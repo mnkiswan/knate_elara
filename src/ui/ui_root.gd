@@ -92,6 +92,10 @@ func _bar(parent: Node, top: bool) -> ColorRect:
 
 
 # ----------------------------------------------------------- device glyphs
+## "xbox", "playstation" or "nintendo": decides the face-button names shown.
+var pad_family := "xbox"
+
+
 func _input(event: InputEvent) -> void:
 	# A phone that somehow started with touch controls off: turn them on at the first touch.
 	if event is InputEventScreenTouch and not Settings.show_touch_controls and OS.has_feature("mobile"):
@@ -99,18 +103,65 @@ func _input(event: InputEvent) -> void:
 		refresh_touch()
 	var pad := event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5)
 	var kb := event is InputEventKey or event is InputEventMouseButton
-	if pad and not using_gamepad:
-		using_gamepad = true
-		hud.refresh_hints()
+	if pad:
+		var family := _family_for(event.device)
+		if not using_gamepad or family != pad_family:
+			using_gamepad = true
+			pad_family = family
+			hud.refresh_hints()
+		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and not OS.has_feature("mobile"):
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		_recover_focus(event)
 	elif kb and using_gamepad:
 		using_gamepad = false
 		hud.refresh_hints()
+	if (kb or (event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0)) \
+			and Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Menus can lose focus (a mouse click on empty space, a closed sub-menu).
+## The next pad press puts it back on the first button of the open menu.
+func _recover_focus(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() != null:
+		return
+	if not (event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down") or event.is_action_pressed("ui_left") \
+			or event.is_action_pressed("ui_right") or event.is_action_pressed("ui_accept")):
+		return
+	var root: Node = _modal_layer.get_child(-1) if _modal_layer.get_child_count() > 0 else get_tree().current_scene
+	if root == null:
+		return
+	for c in root.find_children("*", "BaseButton", true, false):
+		var b := c as BaseButton
+		if b.is_visible_in_tree() and not b.disabled and b.get_focus_mode_with_override() != Control.FOCUS_NONE:
+			b.grab_focus()
+			get_viewport().set_input_as_handled()
+			return
+
+
+static func _family_for(device: int) -> String:
+	var n := (Input.get_joy_name(device) + " " + str(Input.get_joy_info(device).get("vendor_id", ""))).to_lower()
+	if "ps3" in n or "ps4" in n or "ps5" in n or "playstation" in n or "dualshock" in n or "dualsense" in n or "sony" in n or n.ends_with(" 1356"):
+		return "playstation"
+	if "nintendo" in n or "switch" in n or "joy-con" in n or n.ends_with(" 1406") or n.ends_with(" 0x057e"):
+		return "nintendo"
+	return "xbox"
 
 
 func key_label(action: String) -> String:
-	const PAD := {"attack": "X", "dash": "B", "interact": "A", "summon": "Y", "pause": "START", "advance": "A", "skip": "LB", "drink": "RB"}
-	const KEY := {"attack": "J", "dash": "SPACE", "interact": "E", "summon": "Q", "pause": "ESC", "advance": "E", "skip": "TAB", "drink": "R"}
-	return (PAD if using_gamepad else KEY).get(action, action.to_upper())
+	const KEY := {"attack": "J", "dash": "SPACE", "interact": "E", "summon": "Q", "pause": "ESC", "advance": "E", "skip": "TAB", "drink": "R", "grimoire_next": "1-3", "map": "M"}
+	if not using_gamepad:
+		return KEY.get(action, action.to_upper())
+	# Godot names pad buttons by position (bottom/right/left/top), so only the label changes.
+	const FACES := {
+		"xbox": ["A", "B", "X", "Y", "LB", "RB", "RT", "MENU", "VIEW"],
+		"playstation": ["CROSS", "CIRCLE", "SQUARE", "TRIANGLE", "L1", "R1", "R2", "OPTIONS", "SHARE"],
+		"nintendo": ["B", "A", "Y", "X", "L", "R", "ZR", "+", "-"],
+	}
+	const SLOT := {"interact": 0, "advance": 0, "dash": 1, "attack": 2, "summon": 3, "skip": 4, "drink": 5, "grimoire_next": 6, "pause": 7, "map": 8}
+	if not SLOT.has(action):
+		return action.to_upper()
+	return FACES[pad_family][SLOT[action]]
 
 
 # ------------------------------------------------------------- fades etc.

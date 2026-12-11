@@ -122,7 +122,7 @@ func _realm_fall() -> void:
 	var mist := _mist_layer()
 	await UI.fade_in(1.6)
 	UI.letterbox(true)
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(camera, "zoom", Vector2(0.95, 0.95), 5.0)
 	t.tween_property(camera, "global_position", marker("knate_fall") + Vector2(0, -120), 5.0)
 	t.tween_property(mist, "modulate:a", 0.0, 4.0)
@@ -159,7 +159,7 @@ func _realm_fall() -> void:
 	var land := knate.global_position
 	knate.global_position = land + Vector2(0, -420)
 	# He drifts down slowly, swaying, and only drops the last stretch.
-	var ft := create_tween()
+	var ft := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	ft.tween_property(knate, "global_position", land + Vector2(26, -90), 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	ft.parallel().tween_property(knate.sprite, "rotation", deg_to_rad(-60), 1.9).set_trans(Tween.TRANS_SINE)
 	ft.tween_property(knate, "global_position", land, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -172,7 +172,7 @@ func _realm_fall() -> void:
 		var dest: Vector2 = p.global_position
 		p.visible = true
 		p.global_position = sphere.position
-		var pt := create_tween()
+		var pt := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		pt.tween_property(p, "global_position", dest, 0.6).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await Director.wait(0.9)
 	sphere.queue_free()
@@ -248,7 +248,7 @@ func _mist_layer() -> Node2D:
 		s.scale = Vector2(randf_range(10, 22), randf_range(6, 11))
 		s.position = Vector2(randf_range(-600, 4600), randf_range(-300, 4300))
 		root.add_child(s)
-		var t := s.create_tween()
+		var t := s.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		t.tween_property(s, "position:x", s.position.x + randf_range(300, 700), 6.0)
 	return root
 
@@ -301,7 +301,7 @@ func _pick_up(prop: Node2D) -> void:
 	if not is_instance_valid(prop) or not prop.visible:
 		return
 	Audio.sfx("pickup")
-	var pt := create_tween()
+	var pt := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	pt.tween_property(prop, "global_position", player.global_position + Vector2(0, -60), 0.3)
 	pt.parallel().tween_property(prop, "modulate:a", 0.0, 0.3)
 	pt.tween_callback(prop.hide)
@@ -340,7 +340,7 @@ func _on_wake(_by: Node) -> void:
 	for p in [sword, book]:
 		if is_instance_valid(p):
 			p.global_position = player.global_position + Vector2(0, -60)
-			var pt := create_tween()
+			var pt := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 			pt.tween_property(p, "modulate:a", 1.0, 0.15)
 			pt.tween_property(p, "global_position", knate.global_position + Vector2(0, -60), 0.35)
 			pt.tween_property(p, "modulate:a", 0.0, 0.25)

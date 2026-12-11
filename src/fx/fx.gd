@@ -247,7 +247,7 @@ static func damage_number(pos: Vector2, value: int, color := Color(1, 1, 1), big
 	_parent().add_child(l)
 	l.global_position = pos - Vector2(60, 30) + Vector2(randf_range(-18, 18), 0)
 	l.scale = Vector2(0.4, 0.4)
-	var t := l.create_tween()
+	var t := l.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	t.tween_property(l, "scale", Vector2(1.15, 1.15) if big else Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(l, "position:y", l.position.y - 70, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(l, "modulate:a", 0.0, 0.25)

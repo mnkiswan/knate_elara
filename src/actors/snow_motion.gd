@@ -80,6 +80,8 @@ func install(on_actor: Actor, work_style := 0, animal := false) -> void:
 	activity = work_style
 	quadruped = animal
 	base_position = actor.sprite.position
+	# The view is nudged every rendered frame, so it must not be physics-interpolated.
+	actor.sprite.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	actor.mat.shader = SHADER
 	actor.mat.set_shader_parameter("noise_tex", FX.noise_tex())
 	actor.mat.set_shader_parameter("activity", activity)

@@ -366,6 +366,10 @@ func goto_level(id: String, spawn := "start", fade_time := 0.6) -> void:
 	next_spawn = spawn
 	get_tree().paused = false
 	Engine.time_scale = 1.0
+	# Load the next level on a worker thread while the screen fades, so big
+	# backgrounds don't freeze the game on the black frame.
+	var path: String = LEVELS[id]
+	var threaded := ResourceLoader.load_threaded_request(path) == OK
 	await UI.fade_out(fade_time)
 	Director.reset()
 	UI.hud_visible(false)
@@ -374,7 +378,8 @@ func goto_level(id: String, spawn := "start", fade_time := 0.6) -> void:
 	player = null
 	camera = null
 	objective = null
-	var err := get_tree().change_scene_to_file(LEVELS[id])
+	var packed: PackedScene = ResourceLoader.load_threaded_get(path) as PackedScene if threaded else null
+	var err := get_tree().change_scene_to_packed(packed) if packed else get_tree().change_scene_to_file(path)
 	if err != OK:
 		push_error("Failed to load level %s" % id)
 	transitioning = false
@@ -430,6 +435,11 @@ func hitstop(duration := 0.06, scale := 0.05) -> void:
 func shake(trauma := 0.3) -> void:
 	if camera and camera.has_method("add_trauma"):
 		camera.add_trauma(trauma * Settings.screen_shake)
+	# Controller rumble follows the same hits, scaled by the screen-shake setting.
+	if UI.using_gamepad and Settings.screen_shake > 0.0:
+		var strength := clampf(trauma * Settings.screen_shake * 1.4, 0.0, 1.0)
+		for pad in Input.get_connected_joypads():
+			Input.start_joy_vibration(pad, strength * 0.6, strength, 0.12 + strength * 0.2)
 
 
 # -------------------------------------------------------------- saving
