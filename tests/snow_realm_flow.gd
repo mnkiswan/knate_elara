@@ -81,7 +81,7 @@ func _check_redesigned_campaign() -> void:
 		_expect(false, "New Episode II starts at Arrival Valley")
 		return
 	var locations := Campaign.SITES.keys()
-	_expect(locations.size() == 18, "The redesigned route has eighteen playable scenes")
+	_expect(locations.size() == 19, "The redesigned route has nineteen playable scenes")
 	_expect(Game.has_campaign_save() and Game.has_save(true, true), "The new route preserves the earlier Episode II checkpoint")
 	for index in locations.size():
 		var id: String = locations[index]
@@ -166,17 +166,14 @@ func _check_redesigned_campaign() -> void:
 				_expect(not Game.level.get("_guides")["load_cart"].enabled, "The vault guard must be defeated to load supplies")
 				_clear_encounter()
 				await _press("load_cart")
-				var sled: Node = get_tree().get_first_node_in_group("sled_run")
-				_expect(is_instance_valid(sled), "Loading the carts starts the avalanche sled escape")
-				if is_instance_valid(sled):
-					sled.call("win")
-				for frame in range(420):
-					await get_tree().process_frame
-				_expect(Game.flag("campaign_sled_escape"), "Finishing the sled run returns to the vault")
+				_expect(not is_instance_valid(get_tree().get_first_node_in_group("sled_run")),
+					"The sled escape now starts in the throne room, not the vault")
 				_expect(Game.item_count("frostveil_supplies") == 1, "The carts leave with supplies")
 				_expect(Game.load_game(true) and await _wait_for_level(id), "A redesigned campaign checkpoint reloads")
 				_expect(Game.level.get("_guides")["forward"].enabled,
-					"The loaded carts can return to town after continuing")
+					"The vault stair to the throne room opens after continuing")
+			"snow_throne_room":
+				await _check_throne_room()
 			"snow_assault":
 				await _check_assembly_battle()
 		print("CAMPAIGN ", id)
@@ -195,6 +192,53 @@ func _check_redesigned_campaign() -> void:
 	_expect(Game.current_level_id == "snow_ending", "The redesigned campaign reaches the Shattered Sea ending")
 	_expect(FileAccess.get_file_as_string(Game.SNOW_SAVE_PATH) == previous_save,
 		"The redesigned run does not overwrite the earlier Episode II checkpoint")
+
+
+func _check_throne_room() -> void:
+	_expect(not Game.level.get("_guides")["forward"].enabled, "The throne room exit waits for the confrontation")
+	_expect(get_tree().get_nodes_in_group("enemies").is_empty(), "Isolde is a confrontation here, not a fight")
+	Game.player.invulnerable = true
+	await _press("approach")
+	_expect(is_instance_valid(Game.level.get("_actors").get("Isolde")), "Isolde appears on the dais")
+	_expect(not Game.level.get("_guides")["back"].enabled, "The frozen hall seals the way back")
+	_expect(str(Game.flag("snow_summon")) == "dead_shieldmaiden", "The Grimoire opens at Runa's page")
+	var bolts := 0
+	for frame in range(700):
+		await get_tree().process_frame
+		for effect in Game.level.fx_layer.get_children():
+			if effect is Projectile and effect.team == 1:
+				bolts += 1
+		if bolts > 0:
+			break
+	_expect(bolts > 0, "Isolde pins Knate down with frost volleys")
+	_expect(not Game.flag("campaign_throne_isolde_fled"), "Isolde does not break until Runa's shield is out")
+	Game.player.try_summon()
+	var guard: Actor = Game.player.get("_summon")
+	_expect(is_instance_valid(guard) and guard.display_name == "Captain Runa", "Runa answers the summon in the throne room")
+	for frame in range(1500):
+		await get_tree().process_frame
+		if UI.dialogue.get("_waiting"):
+			UI.dialogue.advanced.emit()
+		if Game.flag("campaign_throne_isolde_fled") and not Director.busy:
+			break
+	_expect(Game.flag("campaign_throne_isolde_fled"), "Seeing Runa's shield breaks Isolde's nerve")
+	_expect(not is_instance_valid(Game.level.get("_actors").get("Isolde")), "Isolde leaves the hall")
+	Game.player.invulnerable = false
+	Game.level.get("_guides")["chute"].interact(Game.player)
+	var sled: Node
+	for frame in range(60):
+		await get_tree().process_frame
+		sled = get_tree().get_first_node_in_group("sled_run")
+		if is_instance_valid(sled):
+			break
+	_expect(is_instance_valid(sled), "The ice chute starts the avalanche sled escape")
+	if is_instance_valid(sled):
+		sled.call("win")
+	for frame in range(420):
+		await get_tree().process_frame
+	_expect(Game.flag("campaign_sled_escape"), "Finishing the sled run returns to the throne room")
+	_expect(Game.load_game(true) and await _wait_for_level("snow_throne_room"), "The throne-room checkpoint reloads")
+	_expect(Game.level.get("_guides")["forward"].enabled, "The road to Assembly Square opens after the escape")
 
 
 func _check_watch_archer() -> void:
@@ -715,7 +759,7 @@ func _press(id: String) -> void:
 	var node: Interactable = Game.level.get("_guides").get(id)
 	if node and node.enabled:
 		node.interact(Game.player)
-		await _advance_dialogue(650 if id in ["ledger", "beam", "cell", "elara_ribbon", "load_cart", "free_scout", "runa"] else 175)
+		await _advance_dialogue(650 if id in ["ledger", "beam", "cell", "elara_ribbon", "load_cart", "free_scout", "runa", "approach"] else 175)
 	else:
 		_failures.append("Missing or disabled interaction " + id)
 

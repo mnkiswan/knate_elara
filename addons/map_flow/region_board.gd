@@ -36,7 +36,8 @@ const SNOW_POSITIONS := {
 	"snow_crypt":Vector2(1290,-154), "snow_last_post":Vector2(1290,-361),
 	"snow_defences":Vector2(1093,-454), "snow_castle_front":Vector2(1317,-454),
 	"snow_service":Vector2(1334,-678), "snow_basement":Vector2(1110,-678),
-	"snow_supply_vault":Vector2(886,-665), "snow_assault":Vector2(929,-111)
+	"snow_supply_vault":Vector2(886,-665), "snow_throne_room":Vector2(662,-665),
+	"snow_assault":Vector2(929,-111)
 }
 var save_path := "res://addons/map_flow/region_layout.cfg"
 var layout := {"names":{}, "members":{}, "bounds":{}, "pictures":{}}

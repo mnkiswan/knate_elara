@@ -64,6 +64,7 @@ const LEVELS := {
 	"snow_service": "res://scenes/levels/snow/snow_service.tscn",
 	"snow_basement": "res://scenes/levels/snow/snow_basement.tscn",
 	"snow_supply_vault": "res://scenes/levels/snow/snow_supply_vault.tscn",
+	"snow_throne_room": "res://scenes/levels/snow/snow_throne_room.tscn",
 	"snow_assault": "res://scenes/levels/snow/snow_assault.tscn",
 	"snow_ending": "res://scenes/main/ending.tscn",
 	# Earlier Episode II checkpoints
@@ -150,6 +151,7 @@ const LEVEL_NAMES := {
 	"snow_service": "Castle Service Hall",
 	"snow_basement": "Basement Mechanisms",
 	"snow_supply_vault": "Royal Supply Vault",
+	"snow_throne_room": "The Frozen Throne Room",
 	"snow_assault": "Assault on Assembly Square",
 	"snow_ending": "Episode II Complete",
 }

@@ -3,7 +3,7 @@
 Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start or resume its checkpoint.
 
 * **Episode I · Fate of the Fight** begins in the Aldermere basement. The route leads through Heartwood and Castle Thornhold.
-* **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 18 scenes follow the trail through the workers’ colony, rebel town and castle vault before the queen attacks Assembly Square.
+* **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 19 scenes follow the trail through the workers’ colony, rebel town, castle vault and throne room before the queen attacks Assembly Square.
 
 On Windows, checkpoints live under `%APPDATA%/KnateElaraGame`. Episode I uses `savegame.json` and Episode II uses `frostveil_campaign.json`. Earlier Snow Realm saves in `episode2.json` are available from the Episode II menu.
 
