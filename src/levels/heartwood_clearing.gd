@@ -12,8 +12,8 @@ var looked := {}
 func _setup() -> void:
 	knate = spawn("knate_npc", marker("knate_fall")) as NPC
 	knate.custom_talk = true
-	knate.interact.prompt = "Talk to him"
-	knate.talk_prompt = "Talk to him"
+	knate.interact.prompt = "Wake him"
+	knate.talk_prompt = "Wake him"
 	knate.interact.interacted.connect(_on_wake)
 	sword = _prop("res://assets/props/skull_sword.png", marker("sword"), 0.42, -1.25, "Examine the sword", _on_sword)
 	book = _prop("res://assets/props/grimoire_closed.png", marker("book"), 0.3, 0.2, "Examine the book", _on_book)
@@ -82,7 +82,6 @@ func _start() -> void:
 	if not Game.flag("clearing_intro"):
 		Game.set_flag("clearing_intro")
 		await _realm_fall()
-	_stand_knate_alone()
 	await _elara_arrives()
 
 
@@ -140,6 +139,11 @@ func _realm_fall() -> void:
 	sphere.z_index = 60
 	fx_layer.add_child(sphere)
 	Audio.sfx("portal")
+	# A giant circle opens in the sky with storm winds.
+	for i in 4:
+		get_tree().create_timer(0.3 + i * 0.45, false).timeout.connect(func() -> void:
+			Audio.sfx("whoosh", -6.0 - i * 1.5, 0.1, 0.55 + i * 0.05)
+			Director.shake(0.18))
 	var st := create_tween()
 	st.tween_property(sphere, "scale", Vector2(3.2, 3.2), 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await st.finished
@@ -154,8 +158,12 @@ func _realm_fall() -> void:
 	knate.visible = true
 	var land := knate.global_position
 	knate.global_position = land + Vector2(0, -420)
+	# He drifts down slowly, swaying, and only drops the last stretch.
 	var ft := create_tween()
-	ft.tween_property(knate, "global_position", land, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	ft.tween_property(knate, "global_position", land + Vector2(26, -90), 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	ft.parallel().tween_property(knate.sprite, "rotation", deg_to_rad(-60), 1.9).set_trans(Tween.TRANS_SINE)
+	ft.tween_property(knate, "global_position", land, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	ft.parallel().tween_property(knate.sprite, "rotation", deg_to_rad(-88), 0.28)
 	await ft.finished
 	Audio.sfx("thud")
 	FX.dust(land, Color(0.6, 0.55, 0.45, 0.7), 18)
@@ -168,7 +176,12 @@ func _realm_fall() -> void:
 		pt.tween_property(p, "global_position", dest, 0.6).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await Director.wait(0.9)
 	sphere.queue_free()
-	await Director.wait(0.8)
+	# Calm after the storm: no music, just birds and insects.
+	Audio.stop_music(0.8)
+	Audio.play_ambience("forest_amb", 0.0)
+	for i in 3:
+		get_tree().create_timer(0.4 + i * 0.7, false).timeout.connect(func() -> void: Audio.sfx("wing_flap", -14.0, 0.2, 1.3))
+	await Director.wait(2.2)
 	await Director.say([
 		"narrator: Knate slowly opened his eyes. Trees. Flowers. Strange animals. A beautiful sky.",
 		"narrator: He had never seen this place before.",
@@ -184,6 +197,9 @@ func _realm_fall() -> void:
 		"narrator: For the first time in his life, Knate was completely alone.",
 		"narrator: He didn't know where he was. He didn't know if Grandpa was alive, or if he would ever go home.",
 	])
+	# Too much for one night: he sinks back down and passes out.
+	_lay_knate_down()
+	Audio.sfx("thud", -10.0)
 	await Director.wait(0.8)
 	await UI.fade_out(1.0)
 	camera.set_bounds(bounds)
@@ -194,6 +210,31 @@ func _realm_fall() -> void:
 	Audio.play_music("forest", 2.0)
 	await UI.fade_in(1.0)
 	await Director.end()
+
+
+## A flash of the night before: the soldiers, the glowing stone, Grandpa's promise.
+func _nightmare() -> void:
+	var dark := ColorRect.new()
+	dark.color = Color(0.12, 0.03, 0.12, 0.0)
+	dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var layer := CanvasLayer.new()
+	layer.layer = 70
+	layer.add_child(dark)
+	add_child(layer)
+	Audio.sfx("heartbeat", -8.0, 0.0, 0.85)
+	await create_tween().tween_property(dark, "color:a", 0.82, 0.35).finished
+	Audio.sfx("slam", -8.0, 0.0, 0.8)
+	Director.shake(0.25)
+	await Director.say([
+		"soldier: Find them! Don't let them escape!",
+		"king: Keep running, Monkey!",
+		"king: I'll come back for you. I promise.",
+		"knate/cry: Grandpa!",
+	])
+	Director.flash(Color(1, 1, 1), 0.5)
+	await create_tween().tween_property(dark, "color:a", 0.0, 0.3).finished
+	layer.queue_free()
 
 
 func _mist_layer() -> Node2D:
@@ -224,21 +265,22 @@ func _elara_arrives() -> void:
 	await Director.emote(player, "!")
 	await Director.wait(0.5)
 	await Director.say([
-		"elara/shock: Oh! There's someone in the clearing…",
+		"elara/shock: Oh! Someone's lying in the clearing…",
 		"elara/worried: A boy, all by himself. He doesn't look like any of the Tree-Folk.",
-		"elara/thinking: He looks so lonely. And what are [i]those[/i] lying next to him…",
+		"elara/thinking: And what are [i]those[/i] lying next to him… a sword? And a book?",
 	])
 	await Director.end()
 	UI.hud_visible(true)
-	Quests.start("stranger", "The Stranger", "Examine the sword, the book — and talk to the boy.", 3)
+	Quests.start("stranger", "The Stranger", "Pick up the sword and the book, then wake the boy.", 3)
 
 
 func _on_sword() -> void:
 	looked["sword"] = true
 	await Director.say([
 		"narrator: A sword of dark steel. A tiny grinning skull is carved into its pommel, its eye-sockets glinting violet.",
-		"elara/annoyed: Skulls. Lovely. Whoever forged this had a gloomy sense of humour.",
+		"elara/annoyed: Skulls. Lovely. Whoever forged this had a gloomy sense of humour. I'll hold on to it for him.",
 	])
+	_pick_up(sword)
 	Quests.progress("stranger")
 
 
@@ -250,42 +292,71 @@ func _on_book() -> void:
 		"narrator: Elara opens it. Every page is empty… yet the paper feels warm, like it is breathing.",
 		"elara/worried: Empty. But it hums. I don't like it… and I can't stop looking at it.",
 	])
+	_pick_up(book)
 	Quests.progress("stranger")
+
+
+## Elara carries the item until she hands it to Knate.
+func _pick_up(prop: Node2D) -> void:
+	if not is_instance_valid(prop) or not prop.visible:
+		return
+	Audio.sfx("pickup")
+	var pt := create_tween()
+	pt.tween_property(prop, "global_position", player.global_position + Vector2(0, -60), 0.3)
+	pt.parallel().tween_property(prop, "modulate:a", 0.0, 0.3)
+	pt.tween_callback(prop.hide)
 
 
 func _on_wake(_by: Node) -> void:
 	await Director.begin()
 	player.face(knate)
+	# She gathers anything still on the ground before waking him.
+	for p in [sword, book]:
+		_pick_up(p)
 	await Director.say([
-		"elara/default: Are you okay?",
+		"elara/default: Hey… are you okay?",
 	])
+	await _nightmare()
 	Audio.sfx("gasp")
+	knate.sprite.rotation = 0.0
+	knate.sprite.position = Vector2.ZERO
 	knate.mat.set_shader_parameter("tint", 0.0)
+	if knate.shadow:
+		knate.shadow.scale.x /= 1.8
+	_knate_lying = false
+	knate.sprite.play()
 	knate.face(player)
 	await Director.emote(knate, "!")
 	await Director.say([
-		"knate/shock: Who… who are you? Where am I?",
-		"elara/happy: Easy! You're in the Heartwood. No soldiers here, just trees. Lots of trees.",
-		"knate/worried: The Heartwood? I've never heard of it. I'm from Aldermere… the royal keep…",
-		"elara/thinking: Aldermere? There's no such place in the Verdant Realm. Not that I've heard of.",
-		"narrator: Knate sits in silence for a long moment, staring at the empty book in his hands.",
-		"elara/worried: …Why are you so sad?",
-		"knate/cry: I don't know if Grandpa is alive, or what happened to my kingdom. I don't even know how to get home.",
-		"elara/default: Then let's start with something small. I'm Elara.",
+		"narrator: Knate woke up and saw a girl's cheerful face.",
+		"elara/happy: There you are! You were shouting in your sleep.",
+		"elara/thinking: Who are you? Where did you come from? Did you really fall out of the sky?",
+		"knate/worried: I… I don't…",
+		"elara/thinking: Is that your sword? Why is your book empty? Who's Grandpa?",
+		"narrator: Knate opened his mouth, but no answer came.",
+		"elara/default: That's okay. You don't have to answer. These are yours, I think.",
+	])
+	# Elara hands back the sword and the book.
+	for p in [sword, book]:
+		if is_instance_valid(p):
+			p.global_position = player.global_position + Vector2(0, -60)
+			var pt := create_tween()
+			pt.tween_property(p, "modulate:a", 1.0, 0.15)
+			pt.tween_property(p, "global_position", knate.global_position + Vector2(0, -60), 0.35)
+			pt.tween_property(p, "modulate:a", 0.0, 0.25)
+			pt.tween_callback(p.queue_free)
+			p.show()
+	Audio.sfx("pickup")
+	await Director.wait(0.6)
+	await Director.say([
+		"elara/default: I'm Elara.",
 		"knate/default: …Knate.",
-		"elara/happy: Well, Knate-from-nowhere — nobody should be sad on an empty stomach. Come with me!",
+		"elara/happy: Well, Knate-from-the-sky, nobody should be sad on an empty stomach. Come with me!",
 		"narrator: She takes his hand and pulls him to his feet before he can argue.",
 		"elara/excited: I'll cook you something wonderful. But first we need fish from the Whispering Falls.",
 		"knate/annoyed: You're… very bossy for a stranger.",
-		"elara/laugh: And you're very gloomy for a boy with such fancy hair. Grab your sword — the snakes here bite.",
+		"elara/laugh: And you're very gloomy for a boy with such fancy hair. Keep that sword close. The snakes here bite.",
 	])
-	# Knate gathers his things and joins
-	for p in [sword, book]:
-		var pt := create_tween()
-		pt.tween_property(p, "global_position", knate.global_position + Vector2(0, -60), 0.35)
-		pt.parallel().tween_property(p, "modulate:a", 0.0, 0.35)
-		pt.tween_callback(p.queue_free)
-	Audio.sfx("pickup")
 	await Director.wait(0.5)
 	var pos := knate.global_position
 	knate.queue_free()

@@ -60,6 +60,8 @@ func _ready() -> void:
 	for i in pages.size():
 		titles[lvl._story_heading.text] = true
 		_check(lvl._story_caption.text == pages[i][1], "page %d shows its words" % (i + 1))
+		if pages[i][0] == 3:
+			_check(lvl.get("_siege_db") > -30.0, "the palace fight is heard from the night page")
 		await _frames(4)
 		lvl._step_storyboard(1)
 	_check(titles.size() == 3, "headings name all three parts")
@@ -69,6 +71,7 @@ func _ready() -> void:
 	Input.action_press("move_up")
 	ok = await _advance_until(func() -> bool: return not lvl.get("_run_pursuers").is_empty(), 400)
 	_check(ok, "soldiers give chase")
+	_check(lvl.get("_run_pursuers").any(func(g) -> bool: return g.display_name == "Traitor Squire"), "a squire runs with the knights")
 	_release()
 	ok = await _advance_until(func() -> bool: return lvl.times_caught > 0, 600)
 	_check(ok, "standing still gets Knate caught")
@@ -112,10 +115,10 @@ func _ready() -> void:
 	ok = await _advance_until(func() -> bool: return "stranger" in Quests.active(), 3000)
 	_check(ok, "Elara finds the boy")
 	var knate: Node2D = clearing.knate
-	_check(is_zero_approx(knate.sprite.rotation), "Knate is awake and standing, alone")
+	_check(not is_zero_approx(knate.sprite.rotation), "Knate has collapsed after calling for Grandpa")
 	clearing._on_wake(Game.player)
 	ok = await _advance_until(func() -> bool: return Game.flag("knate_joined"), 2000)
-	_check(ok, "talking to Knate makes him join")
+	_check(ok, "Knate wakes from the nightmare and joins Elara")
 	_finish()
 
 
