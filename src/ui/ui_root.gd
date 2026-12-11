@@ -335,6 +335,14 @@ func _hold(time: float) -> void:
 
 # ------------------------------------------------------------------ pause
 func _unhandled_input(event: InputEvent) -> void:
+	# B / Esc backs out of the open sub-menu (Settings, Controls) or the pause menu.
+	if event.is_action_pressed("ui_cancel") and menu_open() and not is_instance_valid(_story_map):
+		var top := _modal_layer.get_child(-1)
+		for b in top.find_children("*", "Button", true, false):
+			if b.has_meta("menu_back") and b.is_visible_in_tree() and not b.disabled:
+				get_viewport().set_input_as_handled()
+				b.pressed.emit()
+				return
 	if _card_active and (event.is_action_pressed("advance") or event.is_action_pressed("skip")):
 		_card_skip = true
 		get_viewport().set_input_as_handled()
@@ -446,6 +454,10 @@ func _close_defeat() -> void:
 		_defeat_root.queue_free()
 		_defeat_root = null
 	get_tree().paused = false
+
+
+func menu_open() -> bool:
+	return _modal_layer.get_child_count() > 0
 
 
 func open_modal(node: Control) -> void:

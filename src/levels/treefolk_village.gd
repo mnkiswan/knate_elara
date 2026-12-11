@@ -3,6 +3,12 @@ extends Level
 
 
 func _setup() -> void:
+	if Game.flag("tour_started"):
+		# Since the Heartwood tour, the Elder and Thorn are met at their own homes.
+		for n in ["World/Elder", "World/Thorn"]:
+			var node := get_node_or_null(n)
+			if node:
+				node.free()
 	if Game.flag("abducted"):
 		$Exits/South.target_level = "path"
 		$Exits/South.target_spawn = "start"
@@ -29,6 +35,11 @@ func _guide_exit() -> void:
 func _start() -> void:
 	if Life.active():
 		await Life.outing(self)
+		return
+	if Game.flag("abducted"):
+		return
+	if Game.flag("tour_started"):
+		await Heartwood.market(self)
 		return
 	Quests.complete("market")
 	if not Game.flag("village_intro"):

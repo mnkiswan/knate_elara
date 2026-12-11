@@ -32,6 +32,7 @@ godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn
 godot --headless --path . res://tests/flask_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
+godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 ```
 
 The Windows preset builds one self-contained `KnateElara.exe` (x86-64, game data embedded). Export it with **Project → Export → Windows Desktop**, or `godot --headless --export-release "Windows Desktop" build/windows/KnateElara.exe`.
