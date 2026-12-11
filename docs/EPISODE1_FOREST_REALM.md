@@ -103,6 +103,27 @@ Market, Elder Willowbark, Thorn, Brannoch. **The Three Statues** (Water, Forest,
 The dinner already in the game ("River-fish, crisped over applewood…"). **New:** Elara gives Knate his **first flask**.
 The tutorial for Elara's Flasks.
 
+#### 4–13 · The Heartwood tour · `src/levels/heartwood.gd` (built December 2026)
+From the owner's gameplay storyboards. After the maze Elara walks Knate through every place in Willowmere on the
+way home, with an introduction at each map and the objective arrow pointing the way across maps:
+
+| Map | Storyboard scene | Story beat / task |
+|---|---|---|
+| `forest_bridge` River Bridge | 4 · flower garden | Pick three flowers for the Statues (required). |
+| `forest_farm` Forest Farm | 5 · farm | Farmers at work. Optional: plant Bramble's 4 seedlings (carrots for dinner). |
+| `forest_lake` Lakeside Dock | 6 · fruit grove | Optional: shake loose a mango, a banana and a coconut. |
+| `forest_south` Sandy Approach | 7 · Thorn's home, animals | Meet Thorn (required). Cows, sheep, chickens. |
+| `forest_bank` East Riverbank | 8 · colony entrance, statues | Leave the flowers at the Three Statues; the candles gutter (required). |
+| `forest_crossroads` Crossroads | 9 · park, Elder's home | Children playing; meet Elder Willowbark at his tree (required). |
+| `forest_east` Eastern Road | 11 · colony | Optional: catch Mother Moss's three runaway hens (eggs for dinner). |
+| `forest_bend` Market Approach | 12 · colony, stalls | Optional: find Burdock's ball. |
+| `village` Willowmere Market | 13 · market | Shopkeepers calling out; then the south road home. |
+| `home` Elara's Glade | 10 · Elara's home | The first night, playable as Knate: look around while she cooks (her parents' empty chairs), dinner uses what you gathered, choose where to sleep, and next morning she finds him on the floor. |
+
+Every map is populated in code: villagers with jobs (farmers hoe, shopkeepers call out, Rootwarden guards patrol,
+children play) and animals/insects (`src/world/critter.gd`). After the abduction the same people say worried
+lines instead. New props are drawn by `tools/story/heartwood_art.py`; new sounds by `tools/story/world_sfx.py`.
+
 ### ACT II — Seasons in the Heartwood · `life.gd`
 Keep the four playable seasons. Add **one story thread per season** so the months build toward the abduction:
 

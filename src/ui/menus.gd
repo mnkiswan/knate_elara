@@ -50,6 +50,8 @@ static func make_modal(title: String, width := 760.0) -> Array:
 static func button(text: String, cb: Callable, confirm_sound := true) -> Button:
 	var b := Button.new()
 	b.text = text
+	if text in ["Back", "Cancel", "Resume"]:
+		b.set_meta("menu_back", true)
 	b.custom_minimum_size = Vector2(0, 96 if Settings.show_touch_controls else 74)
 	b.pressed.connect(func() -> void:
 		if confirm_sound:

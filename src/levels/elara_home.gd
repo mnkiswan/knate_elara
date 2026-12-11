@@ -25,6 +25,24 @@ func _start() -> void:
 		await _final_evening()
 		return
 	Quests.complete("home")
+	if Game.flag("tour_started") and not Game.flag("tour_home"):
+		Heartwood.advance("tour_home")
+	await _first_night()
+
+
+# ------------------------------------------------------------ first night
+## Storyboard: night falls; Elara cooks while you look around her glade as
+## Knate; dinner at the table; she goes to bed and Knate finds somewhere to
+## sleep; next morning she finds him on the floor.
+const NIGHT_TINT := Color(0.58, 0.62, 0.95)
+const DUSK_TINT := Color(1.0, 0.74, 0.58)
+
+var _cook_npc: NPC
+var _looked := {}
+
+
+func _first_night() -> void:
+	set_tint(DUSK_TINT, 0.01)
 	await Director.begin()
 	var g := marker("gate")
 	await Director.walk_all([[player, [g, g + Vector2(300, -500), marker("elara_seat") + Vector2(0, 60)]], [buddy, [g + Vector2(-60, 40), g + Vector2(240, -460), marker("knate_seat") + Vector2(0, 60)]]])
@@ -35,17 +53,141 @@ func _start() -> void:
 		"knate/worried: Can I help?",
 		"elara/annoyed: Have you ever cooked anything?",
 		"knate/thinking: …I once watched the royal cooks boil an egg.",
-		"elara/laugh: Sit.",
+		"elara/laugh: Sit. Or look around if you like — just don't touch the stove.",
 	])
-	await Director.walk(player, marker("cook"))
+	# Hand control to Knate; Elara becomes the cook at her door.
+	var kpos := buddy.global_position
+	buddy.queue_free()
+	buddy = null
+	switch_player("knate", kpos)
+	_cook_npc = spawn("elara_npc", marker("cook") + Vector2(0, 30)) as NPC
+	_cook_npc.custom_talk = true
+	_cook_npc.talked.connect(func(_n: NPC) -> void: _look("elara"))
+	_cook_npc.face(Vector2.UP)
+	camera.snap_to_target()
+	set_tint(NIGHT_TINT, 4.0)
+	FX.ambient("fireflies", camera)
+	_stove_fx()
+	await Director.end()
+	Quests.start("first_night", "Home, for the First Time", "Look around Elara's glade while she cooks (3 things).", 3)
+	for spot in [
+		["door", marker("door") + Vector2(0, -20), "Look at the door"],
+		["garden", Vector2(1250, 1700), "Look at the herbs"],
+		["table", marker("table"), "Look at the table"],
+		["pond", Vector2(900, 3350), "Look at the pond"],
+		["sky", marker("gate") + Vector2(250, -150), "Look at the sky"],
+	]:
+		_inspect_spot(spot[0], spot[1], spot[2])
+	var waited := 0.0
+	while not Quests.is_done("first_night") and waited < 150.0:
+		await get_tree().create_timer(0.5, false).timeout
+		waited += 0.5
+	await _dinner()
+	await _bedtime()
+
+
+func _stove_fx() -> void:
+	var p := marker("cook") + Vector2(60, -40)
+	var smoke := CPUParticles2D.new()
+	smoke.texture = FX.soft_tex()
+	smoke.position = p
+	smoke.amount = 14
+	smoke.lifetime = 2.6
+	smoke.gravity = Vector2(6, -40)
+	smoke.initial_velocity_min = 8
+	smoke.initial_velocity_max = 20
+	smoke.scale_amount_min = 0.2
+	smoke.scale_amount_max = 0.5
+	smoke.color_ramp = FX._fade_ramp(Color(1, 0.95, 0.9, 0.35))
+	smoke.z_index = 60
+	add_fx(smoke)
+	var glow := Sprite2D.new()
+	glow.texture = FX.soft_tex()
+	glow.position = p + Vector2(0, 30)
+	glow.scale = Vector2(3.0, 2.0)
+	glow.modulate = Color(1.0, 0.6, 0.3, 0.5)
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = m
+	add_fx(glow)
+	var t := glow.create_tween().set_loops()
+	t.tween_property(glow, "modulate:a", 0.32, 0.4)
+	t.tween_property(glow, "modulate:a", 0.55, 0.5)
+	Audio.sfx("sizzle", -8.0)
+
+
+func _inspect_spot(id: String, pos: Vector2, prompt: String) -> void:
+	var n := Node2D.new()
+	n.position = Heartwood.snap(self, pos, 24.0)
+	world.add_child(n)
+	var it := Interactable.new()
+	it.prompt = prompt
+	it.prompt_height = 120.0
+	it.radius = 160.0
+	it.one_shot = true
+	n.add_child(it)
+	it.interacted.connect(func(_by: Node) -> void: _look(id))
+
+
+const LOOK_LINES := {
+	"door": [
+		"narrator: A round door, grown right out of the living tree. Three names are carved above it.",
+		"narrator: Two are old and worn soft by the rain. The third — ELARA — is fresh and bright.",
+		"knate/thinking: …Just her name is new.",
+	],
+	"garden": [
+		"narrator: Herbs in neat rows, each one labelled in careful handwriting.",
+		"narrator: One label, older than the rest: 'GRAN'S. DO NOT PICK. (Yes, you, Elara.)'",
+		"knate/laugh: Ha. She must have been something.",
+	],
+	"table": [
+		"narrator: A round table with four chairs. Two of them have a fine layer of dust.",
+		"knate/worried: Four chairs… and she lives alone?",
+	],
+	"pond": [
+		"narrator: Fish shadows drift under the lily pads. In the water, a boy in a purple hoodie looks back.",
+		"knate/worried: A prince with no kingdom and a book full of empty pages. …Hi.",
+		"narrator: A frog plops into the pond and breaks the reflection. It feels like an answer.",
+	],
+	"sky": [
+		"narrator: The stars here are different. Not one shape he knows.",
+		"knate/worried: Grandpa… are you looking at these too? You said you'd come back.",
+		"knate/thinking: …I'll be here. Somebody has to tell you where the good food is.",
+	],
+	"elara": [
+		"elara/default: Hmm-hm-hmm… Oh! Hungry already? Two more minutes.",
+		"knate/thinking: Elara… whose are the other chairs?",
+		"elara/thinking: …Mum and Dad's. They went trading to the far markets three winters ago.",
+		"elara/default: They haven't come back yet. [i]Yet.[/i] So I keep their chairs dusted. Mostly.",
+		"knate/worried: I'm sorry.",
+		"elara/happy: Don't be. Now there's someone to sit in one. Go on — shoo, I'm cooking!",
+	],
+}
+
+
+func _look(id: String) -> void:
+	if Director.busy:
+		return
+	if _looked.has(id):
+		if id == "elara":
+			await Director.say(["elara/annoyed: Two more minutes means two more minutes, Knate!"])
+		return
+	_looked[id] = true
+	await Director.say(LOOK_LINES[id])
+	Quests.progress("first_night")
+
+
+func _dinner() -> void:
+	await Director.begin()
+	await Director.say(["elara/excited: Dinner! Come and sit before it gets cold!"])
 	await UI.fade_out(0.8)
 	Audio.sfx("sizzle")
-	await UI.narrate([
-		"River-fish, crisped over applewood. Bramble-berries simmered with wild honey.",
-		"Elara cooked the way other people sing — without thinking, with her whole heart.",
-	], 1.8)
-	player.global_position = marker("elara_seat")
-	player.face(buddy)
+	await UI.narrate(_dinner_lines(), 1.8)
+	player.global_position = marker("knate_seat") + Vector2(0, 60)
+	_cook_npc.global_position = marker("elara_seat") + Vector2(0, 60)
+	player.face(_cook_npc)
+	_cook_npc.face(player)
+	camera.snap_to_target()
 	_food_on_table()
 	await UI.fade_in(0.8)
 	await Director.say([
@@ -61,14 +203,67 @@ func _start() -> void:
 		"elara/thinking: Gran used to say good food feeds more than the living. I never knew what she meant.",
 	])
 	Game.add_item("water")
+	await Director.end()
+
+
+func _bedtime() -> void:
+	await Director.begin()
+	await Director.say([
+		"elara/bliss: Mmh… bed for me. Big day tomorrow.",
+		"elara/default: There are spare blankets by the door. Find yourself somewhere cosy. Goodnight, Knate.",
+		"knate/happy: Goodnight, Elara.",
+	])
+	await Director.walk(_cook_npc, marker("door") + Vector2(0, 40))
+	var t := _cook_npc.create_tween()
+	t.tween_property(_cook_npc, "modulate:a", 0.0, 0.6)
+	await t.finished
+	_cook_npc.queue_free()
+	await Director.end()
+	Quests.start("sleep", "Somewhere to Sleep", "Find somewhere to sleep for the night.")
+	var spots := [["the bench by the hedge", Vector2(3300, 1800)], ["the soft moss by the door", marker("door") + Vector2(-160, 80)], ["the chair at the table", marker("table") + Vector2(120, 40)]]
+	var chosen := [""]
+	for sp in spots:
+		var n := Node2D.new()
+		n.position = Heartwood.snap(self, sp[1], 24.0)
+		world.add_child(n)
+		var it := Interactable.new()
+		it.prompt = "Sleep on " + str(sp[0])
+		it.prompt_height = 110.0
+		it.radius = 170.0
+		n.add_child(it)
+		it.interacted.connect(func(_by: Node) -> void:
+			if chosen[0] == "":
+				chosen[0] = sp[0])
+	Game.set_objective(null)
+	var waited := 0.0
+	while chosen[0] == "" and waited < 120.0:
+		await get_tree().create_timer(0.3, false).timeout
+		waited += 0.3
+	if chosen[0] == "":
+		chosen[0] = "the soft moss by the door"
+	Game.set_flag("first_bed", chosen[0])
+	Quests.complete("sleep")
 	await UI.fade_out(1.0)
 	Audio.play_music("hearth", 1.0)
 	await UI.narrate([
-		"That night, Knate slept under a roof of living leaves.",
+		"Knate curled up on " + str(chosen[0]) + ", under a roof of living leaves.",
 		"For the first time since the night of fire, he did not dream of it.",
 	], 2.0)
 	Life.begin()
 	Game.goto_level("home", "start", 0.05)
+
+
+## The first dinner uses whatever the tour gathered (storyboard scenes 5, 6, 11).
+func _dinner_lines() -> Array:
+	var lines := ["River-fish, crisped over applewood. Bramble-berries simmered with wild honey."]
+	if Game.item_count("veg") > 0:
+		lines.append("Bramble's first carrots, roasted sweet in the coals.")
+	if Game.item_count("egg") > 0:
+		lines.append("Mother Moss's eggs, whisked into a cloud.")
+	if Game.item_count("mango") > 0 and Game.item_count("banana") > 0 and Game.item_count("coconut") > 0:
+		lines.append("And for after: mango, banana and coconut, warm from the grove.")
+	lines.append("Elara cooked the way other people sing — without thinking, with her whole heart.")
+	return lines
 
 
 ## After the four playable seasons: the original montage, then Mortis comes.

@@ -58,6 +58,9 @@ func _ready() -> void:
 		Audio.play_music(music)
 	Audio.play_ambience(ambience)
 	_setup()
+	if level_id in Heartwood.MAPS:
+		Heartwood.populate(self)
+		Foliage.wake_level(self)
 	UI.hud_visible(player != null)
 	if player:
 		UI.bind_player(player)
@@ -143,9 +146,11 @@ func _setup() -> void:
 	pass
 
 
-## Override: async story logic once the level is visible.
+## Override: async story logic once the level is visible. Maps without a
+## script of their own (the Heartwood scenes 4–12) get their story here.
 func _start() -> void:
-	pass
+	if level_id in Heartwood.MAPS:
+		await Heartwood.start(self)
 
 
 # ------------------------------------------------------------------- API

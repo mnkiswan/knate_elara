@@ -133,7 +133,16 @@ static func _make_gate(lvl: Level, d: Dictionary) -> void:
 static func _morning_lines(n: int) -> Array:
 	match n:
 		1:
-			return [
+			var bed := str(Game.flag("first_bed", ""))
+			var floor_joke := []
+			if bed != "":
+				floor_joke = [
+					"narrator: Morning. Knate is not on " + bed + ". Knate is on the floor, wrapped in every blanket in the house.",
+					"elara/shock: Knate! Why are you on the FLOOR?",
+					"knate/annoyed: …I started on " + bed + ". I don't know what happened.",
+					"elara/laugh: Princes. Breakfast is in the garden, sleepy-head. Honey bread, still warm.",
+				]
+			return floor_joke + [
 				"narrator: Morning in the Heartwood. Birdsong, and the smell of something baking.",
 				"elara/excited: Up, up, sleepy-head! It's market day in Willowmere.",
 				"knate/annoyed: The sun isn't even properly up yet…",

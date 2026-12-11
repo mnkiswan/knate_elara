@@ -30,8 +30,8 @@ func _on_done(id: String) -> void:
 	set_exit("East", true)
 	await Director.say([
 		"elara/bliss: Perfect! Fish, berries… tonight we feast.",
-		"elara/default: Home is past the market in Willowmere. Everyone will want to see you.",
+		"elara/default: Home is on the far side of Willowmere. I'll show you everything on the way — everyone will want to meet you.",
 		"knate/worried: Everyone?",
-		"elara/laugh: Everyone. Brace yourself.",
+		"elara/laugh: Everyone. Brace yourself. First stop: the River Bridge gardens, just east.",
 	])
-	Quests.start("market", "Willowmere", "Walk through the Tree-Folk market (east).")
+	Heartwood.begin_tour()
