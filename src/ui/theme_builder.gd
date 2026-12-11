@@ -1,6 +1,7 @@
 class_name ThemeBuilder
 extends RefCounted
-## Journal lettering, ink washes and shared interface styles.
+## One place for the game's visual language: plum-night glass panels,
+## antique-gold trim, storybook serif headings and a clean sans for UI.
 
 const GOLD := Color(0.93, 0.78, 0.45)
 const GOLD_DIM := Color(0.62, 0.5, 0.3)
@@ -15,7 +16,6 @@ const LEAF := Color(0.55, 0.85, 0.45)
 static var _theme: Theme
 static var serif: Font
 static var serif_italic: Font
-static var hand: Font
 static var sans: Font
 static var sans_bold: Font
 
@@ -23,7 +23,6 @@ static var sans_bold: Font
 static func fonts() -> void:
 	if sans:
 		return
-	hand = load("res://assets/fonts/Caveat.ttf")
 	sans = load("res://assets/fonts/Poppins-Regular.ttf")
 	sans_bold = load("res://assets/fonts/Poppins-Bold.ttf")
 	var s := FontVariation.new()
@@ -220,29 +219,3 @@ static func keycap(action: String, size := 24) -> Control:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pc.add_child(l)
 	return pc
-
-const PAPER := Color("fff4de")
-const AMBER := Color("ffcc93")
-const WASH := Color("112329f7")
-
-
-static func journal_button(b: Button, quiet := false) -> void:
-	fonts()
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_override("font", sans)
-	b.add_theme_font_size_override("font_size", 27)
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var active: bool = state in ["hover", "pressed", "focus"]
-		var bg := Color.TRANSPARENT if quiet else Color("20383efa")
-		if active:
-			bg = Color("ffcf9530") if quiet else PAPER
-		var box := panel(bg, AMBER, 2, 0, 0)
-		box.content_margin_left = 10
-		box.content_margin_right = 10
-		box.content_margin_top = 4
-		box.content_margin_bottom = 4
-		if active and quiet:
-			box.border_width_bottom = 3
-		b.add_theme_stylebox_override(state, box)
-		var key: String = "font_color" if state == "normal" else "font_" + state + "_color"
-		b.add_theme_color_override(key, (AMBER if quiet else WASH) if active else PAPER)

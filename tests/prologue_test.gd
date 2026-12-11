@@ -48,7 +48,11 @@ func _ready() -> void:
 		return
 	DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir())
 	await get_tree().process_frame
-	Game.new_game()
+	var standalone := "standalone" in OS.get_cmdline_user_args()
+	Game.new_game(standalone)
+	if not standalone:
+		await _test_heartwood()
+		return
 	var ok := await _advance_until(func() -> bool: return Game.current_level_id == "prologue" and is_instance_valid(Game.level) and Game.level.get("_story_active"), 600)
 	_check(ok, "new game opens the storybook")
 	if not ok:
@@ -107,8 +111,17 @@ func _ready() -> void:
 		return _finish()
 	Game.player.invulnerable = true
 	lvl.charge = 0.99
-	ok = await _advance_until(func() -> bool: return Game.current_level_id == "clearing" and is_instance_valid(Game.level) and Game.level != lvl, 3000)
-	_check(ok and Game.flag("prologue_done"), "the portal takes Knate to the Heartwood")
+	ok = await _advance_until(func() -> bool:
+		var scene := get_tree().current_scene
+		return scene != null and scene.scene_file_path == "res://scenes/main/title.tscn", 3000)
+	_check(ok and Game.flag("prologue_done"), "standalone portal returns to title")
+	_check(not Game.has_save() and not Game.standalone_prologue, "no campaign save created or replay state left behind")
+	_finish()
+
+
+func _test_heartwood() -> void:
+	var ok := await _advance_until(func() -> bool: return Game.current_level_id == "clearing" and is_instance_valid(Game.level), 600)
+	_check(ok and Game.flag("prologue_done"), "Episode I starts after the portal")
 	if not ok:
 		return _finish()
 	var clearing := Game.level

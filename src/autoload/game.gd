@@ -300,16 +300,32 @@ func spend_necro(amount: float) -> bool:
 
 
 # --------------------------------------------------------------- routing
-func new_game() -> void:
+## Standalone playback never writes to an episode slot.
+var standalone_prologue := false
+
+
+func new_game(prologue_only := false) -> void:
 	if transitioning:
 		return
 	# Clear the title theme under the fade, before the first story sound.
 	Audio.stop_music(0.28)
 	_reset_progress()
-	goto_level("prologue", "start", 0.45)
+	standalone_prologue = prologue_only
+	if prologue_only:
+		goto_level("prologue", "start", 0.45)
+	else:
+		_start_heartwood()
+
+
+func _start_heartwood() -> void:
+	set_flag("prologue_intro")
+	set_flag("prologue_done")
+	set_flag("map_seen_prologue")
+	goto_level("clearing", "start", 0.45)
 
 
 func _reset_progress() -> void:
+	standalone_prologue = false
 	room_preview = false
 	flags.clear()
 	inventory.clear()
@@ -393,6 +409,7 @@ func goto_title() -> void:
 	player = null
 	get_tree().paused = false
 	Engine.time_scale = 1.0
+	standalone_prologue = false
 	get_tree().change_scene_to_file("res://scenes/main/title.tscn")
 	transitioning = false
 
@@ -431,7 +448,7 @@ func has_save(episode_two := false, legacy_snow := false) -> bool:
 
 
 func save_game() -> void:
-	if room_preview:
+	if room_preview or standalone_prologue:
 		return
 	var data := {
 		"version": 1,
@@ -474,8 +491,10 @@ func load_game(episode_two := false, legacy_snow := false) -> bool:
 	deaths = int(data.get("deaths", 0))
 	Quests.deserialize(data.get("quests", {}))
 	var saved_level: String = data.get("level", "prologue")
-	if saved_level == "realm_fall":
-		goto_level("clearing", "start")
+	if not episode_two and saved_level in ["prologue", "realm_fall"]:
+		# Earlier builds checkpointed the basement in the Episode I slot.
+		Quests.reset()
+		_start_heartwood()
 	else:
 		goto_level(saved_level, data.get("spawn", "start"))
 	return true
@@ -489,4 +508,7 @@ func save_summary(episode_two := false) -> String:
 	if typeof(data) != TYPE_DICTIONARY:
 		return ""
 	var t := int(data.get("play_time", 0))
-	return "%s  ·  %02d:%02d" % [LEVEL_NAMES.get(data.get("level", ""), "Unknown"), t / 60, t % 60]
+	var location: String = data.get("level", "")
+	if not episode_two and location in ["prologue", "realm_fall"]:
+		location = "clearing"
+	return "%s  ·  %02d:%02d" % [LEVEL_NAMES.get(location, "Unknown"), t / 60, t % 60]

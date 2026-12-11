@@ -47,7 +47,7 @@ sets out to bring it back.
 |---|---|---|
 | **Knate** (16) | Exiled prince, Grimoire keeper | A carefree prince who never wanted the throne and trusts too easily (see `OPENING_STORY.md`). Gets the Grimoire from his grandfather in the prologue. |
 | **Elara** (170) | Tree-Folk cook, love interest | Her recipes become **Elara's Flasks**. She leaves the blossom trail (her choice, even while captured). |
-| **King Aldric** | Knate's grandfather, the old king; calls him "Monkey" | One line sets the rule: *"It keeps only the souls of those who fall to you. Never take what isn't given."* |
+| **King Aldric** | Knate's grandfather, the old king; calls him "Prince" | One line sets the rule: *"It keeps only the souls of those who fall to you. Never take what isn't given."* |
 | **Elder Willowbark** (1000) | Tree-Folk leader | Recognises the Grimoire. Warns about the statues' offerings in the Autumn season. |
 | **Thorn** (50) | Elara's friend | Brings the news and the flasks (already in the game). **New:** comes through the roots in the vault, helps with the puzzle and frees Rook. |
 | **Rook** (exists) | Prisoner in Thornhold | Brannoch's brother. Gives the puzzle hint. **New:** gets home in the epilogue. |
@@ -76,7 +76,7 @@ sets out to bring it back.
 ### PROLOGUE — The Boy Who Didn't Want to Be King · `prologue_basement`
 *Redesigned December 2026 from the owner's opening story. Full design: [`OPENING_STORY.md`](OPENING_STORY.md).*
 * **Story:** An illustrated storybook tells Parts One to Three: the carefree prince, the relative who takes
-  control, the night Grandpa wakes him ("Monkey! Get up!").
+  control, the night Grandpa wakes him ("Prince! Get up!").
 * **Gameplay:** A playable chase up the basement stairwell with Knate's own soldiers behind him. Stop too long and
   they catch him (restart from a checkpoint). Then hold the stairs while the portal opens.
 * **Ending:** "Being a king isn't about wearing a crown." Grandpa stays behind and promises to come back.

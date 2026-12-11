@@ -8,4 +8,7 @@ extends Resource
 @export var positions: Dictionary = {}
 
 func route(room: String, door: String, target: String, arrival: String) -> Array:
+	# The rescue chapter reuses the market trigger for a separate story exit.
+	if room == "village" and door == "South" and target == "path":
+		return [target, arrival]
 	return links.get(room + "/" + door, [target, arrival])

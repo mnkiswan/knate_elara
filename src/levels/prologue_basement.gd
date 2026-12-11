@@ -38,7 +38,7 @@ const RUN_CHECKPOINTS := [9350.0, 7900.0, 6200.0]
 ## Spoken while running (Part Three of the opening story). Shown as subtitles, not
 ## cutscenes, so the chase never stops.
 const CHASE_BARKS := [
-	["soldier: Find them!", "soldier: Don't let them escape!", "knate: Grandpa\u2026 those are our soldiers!", "king: Keep running, Monkey!"],
+	["soldier: Find them!", "soldier: Don't let them escape!", "knate: Grandpa\u2026 those are our soldiers!", "king: Keep running, Prince!"],
 	["knate: But they're OUR soldiers!", "king: They are not ours anymore."],
 	["knate: Grandpa, what did I do?", "king: You did nothing.", "knate: Then why are they chasing us?", "king: Because someone wants your crown."],
 ]
@@ -56,7 +56,7 @@ const STORY_PAGES := [
 	[2, "Someone in his own family was watching. At first, he simply offered to help. \u201cI'll take care of the treasury.\u201d \u201cOkay.\u201d"],
 	[2, "\u201cI'll take care of the soldiers.\u201d \u201cOkay.\u201d \u201cI'll speak with the other kingdoms.\u201d \u201cOkay.\u201d Knate trusted him, because he was family."],
 	[2, "Slowly, the soldiers, the advisors and the nobles all began to listen to him. And Knate didn't notice. Until one night\u2026"],
-	[3, "BOOM! The doors exploded open. \u201cMonkey! Get up! We have to go. Now!\u201d Knate had never seen his grandfather so frightened."],
+	[3, "BOOM! The doors exploded open. \u201cPrince! Get up! We have to go. Now!\u201d Knate had never seen his grandfather so frightened."],
 	[4, "They ran through the palace, down the stairs, through the halls. Then Knate heard soldiers. His own soldiers."],
 	[5, "Deep beneath the palace lay the basement. The soldiers were right behind them."],
 ]
@@ -95,7 +95,7 @@ var _king_danger_hold := 0.0
 var _king_camera_weight := 0.0
 var _book_hover: Tween
 const BARKS := [
-	"king: The stone drinks my strength… hold them, Monkey!",
+	"king: The stone drinks my strength… hold them, Prince!",
 	"knate: More of them — they just keep coming!",
 	"king: Half way! The old words are answering!",
 	"knate: Is that all you've got, traitors?!",
@@ -698,7 +698,7 @@ func _chamber_scene() -> void:
 		"traitor: Down here! The old king went into the basement!",
 		"king: The portal needs time to open, and they must not take the Grimoire.",
 		"knate/determined: Then I'll hold them off.",
-		"king: Hold the stairs, Monkey!",
+		"king: Hold the stairs, Prince!",
 	])
 	player.face(Vector2.DOWN)
 	Audio.sfx("step", -7.0, 0.0, 0.76)
@@ -975,4 +975,7 @@ func _finale() -> void:
 	])
 	Game.set_flag("prologue_done")
 	await Director.end()
-	Game.goto_level("clearing", "start", 1.2)
+	if Game.standalone_prologue:
+		Game.goto_title()
+	else:
+		Game.goto_level("clearing", "start", 1.2)

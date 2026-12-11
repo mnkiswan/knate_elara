@@ -64,8 +64,9 @@ var move_button: Button
 var links_button: Button
 var initialized := false
 var connect_button := Button.new()
+var cut_button := Button.new()
 var artwork := CheckButton.new()
-var hint := "Drag levels into place. Choose Connect levels to join two paths."
+var hint := "Drag maps to arrange them. Right-click a line to cut it or choose Cut links to show all lines."
 var source_pin := {}
 
 func button(parent: Control, title: String, fn: Callable) -> Button:
@@ -93,6 +94,12 @@ func _ready() -> void:
 	connect_button.toggle_mode = true
 	bar.add_child(connect_button)
 	connect_button.toggled.connect(set_connecting)
+	cut_button.text = "Cut links"
+	cut_button.tooltip_text = "Show all routes and click a line to disconnect it. Undo restores the link."
+	cut_button.toggle_mode = true
+	bar.add_child(cut_button)
+	cut_button.toggled.connect(set_cutting)
+	canvas.cut_requested.connect(cut_link)
 	canvas.endpoint.connect(pick_endpoint)
 	wires.history = history
 	wires.routes_saved.connect(update_routes)
@@ -153,6 +160,7 @@ func _ready() -> void:
 func _tab_changed(i: int) -> void:
 	if i == 1:
 		connect_button.button_pressed = false
+		cut_button.button_pressed = false
 		wires.open_board()
 		if focus_portal in wires.cards:
 			wires._focus.call_deferred(focus_portal)
@@ -407,7 +415,23 @@ func apply_layout(next: Dictionary) -> void:
 
 
 
+func set_cutting(on: bool) -> void:
+	if on:
+		connect_button.button_pressed = false
+	canvas.cutting = on
+	canvas.drag = ""
+	canvas.mouse_default_cursor_shape = Control.CURSOR_CROSS if on else Control.CURSOR_ARROW
+	update_hint()
+	canvas.queue_redraw()
+
+func cut_link(room: String, door: String) -> void:
+	connect_button.button_pressed = false
+	wires.cut_route(room, door, true)
+	notice.text = wires.status.text
+
 func set_connecting(on: bool) -> void:
+	if on:
+		cut_button.button_pressed = false
 	canvas.connecting = on
 	canvas.source = ""
 	source_pin.clear()
@@ -417,7 +441,9 @@ func set_connecting(on: bool) -> void:
 	canvas.queue_redraw()
 
 func update_hint() -> void:
-	if not canvas.connecting:
+	if canvas.cutting:
+		notice.text = "Click a highlighted line to cut it. Paired portals disconnect both ways. Click Cut links again to finish."
+	elif not canvas.connecting:
 		notice.text = hint
 		if canvas.selected in wires.catalog.exits:
 			var destinations := PackedStringArray()
@@ -457,7 +483,8 @@ func update_routes() -> void:
 			var b_uv: Vector2 = wires.catalog.arrivals[dest[0]].get(dest[1],Vector2(0.5,0.5))
 			if str(dest[1]).begins_with("door_"):
 				b_uv = wires.data.doors.get(dest[0],{}).get(str(dest[1]).trim_prefix("door_"),b_uv)
-			canvas.routes.append({"a":a,"b":dest[0],"from_uv":a_uv,"to_uv":b_uv})
+			canvas.routes.append({"a":a,"key":key,"b":dest[0],"from_uv":a_uv,"to_uv":b_uv,"pair":wires.paired_route(a,key,dest)})
+	update_hint()
 	canvas.queue_redraw()
 
 func pick_endpoint(id: String, uv: Vector2) -> void:

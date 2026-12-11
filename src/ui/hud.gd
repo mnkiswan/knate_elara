@@ -60,9 +60,6 @@ func _ready() -> void:
 func _build_map_button() -> void:
 	_map_button = Button.new()
 	_map_button.text = "Map"
-	T.journal_button(_map_button)
-	_map_button.add_theme_font_override("font", T.hand)
-	_map_button.add_theme_font_size_override("font_size", 36)
 	add_child(_map_button)
 	_map_button.set_anchors_preset(PRESET_CENTER_TOP)
 	_map_button.offset_left = -64
@@ -163,8 +160,7 @@ func _refresh_quests() -> void:
 	for id in Quests.active():
 		var q: Dictionary = Quests.quests[id]
 		var pc := PanelContainer.new()
-		var sb := T.panel(Color("0d2026db"), T.AMBER, 2, 0, 6)
-		sb.border_width_left = 3
+		var sb := T.panel(Color(0.08, 0.03, 0.12, 0.72), Color(0.6, 0.48, 0.3, 0.7), 14, 1, 10)
 		sb.content_margin_left = 20
 		sb.content_margin_right = 20
 		sb.content_margin_top = 10
@@ -173,8 +169,7 @@ func _refresh_quests() -> void:
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", 2)
 		pc.add_child(v)
-		var title := T.label(q.title, 34, T.AMBER, T.hand)
-		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var title := T.label("•  " + q.title, 25, T.GOLD, T.serif)
 		v.add_child(title)
 		var txt := q.text as String
 		if q.target > 0:
@@ -199,7 +194,7 @@ func _on_quest_completed(id: String) -> void:
 # ----------------------------------------------------------------- prompt
 func _build_prompt() -> void:
 	_prompt = PanelContainer.new()
-	var sb := T.panel(T.WASH, T.AMBER, 3, 0, 8)
+	var sb := T.panel(Color(0.08, 0.03, 0.12, 0.88), T.GOLD_DIM, 22, 2, 8)
 	sb.content_margin_left = 12
 	sb.content_margin_right = 18
 	sb.content_margin_top = 6
@@ -285,8 +280,7 @@ func _build_toasts() -> void:
 
 func toast(text: String, color := T.INK) -> void:
 	var pc := PanelContainer.new()
-	var sb := T.panel(T.WASH, color, 3, 0, 6)
-	sb.border_width_left = 3
+	var sb := T.panel(Color(0.07, 0.02, 0.1, 0.86), Color(color.r, color.g, color.b, 0.6), 24, 2, 10)
 	sb.content_margin_left = 28
 	sb.content_margin_right = 28
 	sb.content_margin_top = 8
@@ -320,7 +314,7 @@ func _build_banner() -> void:
 	add_child(_banner)
 	_banner_sub = T.label("", 24, T.GOLD, T.sans_bold, 8)
 	_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner_title = T.label("", 88, T.PAPER, T.hand, 7)
+	_banner_title = T.label("", 76, T.INK, T.serif, 14)
 	_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var line := ColorRect.new()
 	line.color = T.GOLD

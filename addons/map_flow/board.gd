@@ -51,13 +51,14 @@ func _ready() -> void:
 	add_child(graph)
 	graph.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	graph.right_disconnects = true
+	graph.gui_input.connect(_wire_input)
 	graph.show_arrange_button = false
 	graph.zoom_min = 0.18
 	graph.connection_request.connect(_connect_ports)
 	graph.disconnection_request.connect(_disconnect_ports)
 	graph.end_node_move.connect(_save_positions)
 	graph.node_selected.connect(func(n): _select(n.name))
-	status.text = "Drag a gold door to a blue arrival. Right-click a door label to unlink. Grey arrows follow the story."
+	status.text = "Drag a gold door to a blue arrival. Right-click a wire or door label to cut one direction. Grey story links are locked."
 	add_child(status)
 	_setup_dialog()
 
@@ -183,7 +184,7 @@ func _rebuild() -> void:
 				door_label.tooltip_text = "Right-click to disconnect"
 				door_label.gui_input.connect(func(event: InputEvent):
 					if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-						_change_link(id,key,[])
+						cut_route(id,key)
 						door_label.accept_event())
 			card.set_slot(i+1,left,0,BLUE,right,0,STORY if readonly else GOLD)
 		row_height = maxf(row_height,card.get_combined_minimum_size().y)
@@ -207,11 +208,51 @@ func _label(row: Control, value: String, tint: Color, align_right: bool) -> Labe
 	row.add_child(label)
 	return label
 
+func _wire_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		var wire := graph.get_closest_connection_at_point(event.position, 10.0)
+		if not wire.is_empty():
+			var room := str(wire.from_node)
+			cut_route(room, outputs[room][wire.from_port])
+			graph.accept_event()
+
+# Only pair the exact door markers created together by Connect levels.
+# Other routes between the same maps remain independent.
+func paired_route(room: String, door: String, dest: Array) -> String:
+	if dest.size() != 2 or not str(dest[1]).begins_with("door_"):
+		return ""
+	var other: String = dest[0]
+	var marker := str(dest[1]).trim_prefix("door_")
+	var reverse := marker
+	if marker.begins_with("Arrival_") and catalog.exits[other].has(marker.trim_prefix("Arrival_")):
+		reverse = marker.trim_prefix("Arrival_")
+	var key := other + "/" + reverse
+	var own := "Arrival_" + door if catalog.exits[room].has(door) else door
+	if data.links.get(key, []) == [room, "door_" + own]:
+		return key
+	return ""
+
+func cut_route(room: String, door: String, both := false) -> void:
+	if catalog.story[room].has(door):
+		status.text = "Story transitions are locked. Select a travel door instead."
+		return
+	var dest := _effective(room, door)
+	if dest.size() != 2 or dest[0] == "":
+		return
+	var next := _snapshot()
+	var reverse := paired_route(room, door, dest) if both else ""
+	# An explicit empty route overrides built-in destinations on reload.
+	next.links[room + "/" + door] = []
+	if reverse != "":
+		next.links[reverse] = []
+	var arrow := " ↔ " if reverse != "" else " → "
+	_commit("Cut " + _title(room) + arrow + _title(dest[0]), next)
+
 func _connect_ports(from: StringName, out_port: int, to: StringName, in_port: int) -> void:
 	_change_link(from,outputs[from][out_port],[str(to),inputs[to][in_port]])
 
 func _disconnect_ports(from: StringName, out_port: int, _to: StringName, _in_port: int) -> void:
-	_change_link(from,outputs[from][out_port],[])
+	cut_route(from,outputs[from][out_port])
 
 func _change_link(id: String, key: String, route: Array) -> void:
 	if catalog.story[id].has(key):

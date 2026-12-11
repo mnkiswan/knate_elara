@@ -228,7 +228,7 @@ func _nightmare() -> void:
 	Director.shake(0.25)
 	await Director.say([
 		"soldier: Find them! Don't let them escape!",
-		"king: Keep running, Monkey!",
+		"king: Keep running, Prince!",
 		"king: I'll come back for you. I promise.",
 		"knate/cry: Grandpa!",
 	])

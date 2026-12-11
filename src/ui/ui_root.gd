@@ -63,7 +63,7 @@ func _ready() -> void:
 	fl.add_child(_flash)
 	_fade = ColorRect.new()
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_fade.color = Color("0e2026")
+	_fade.color = Color(0.03, 0.01, 0.05, 1.0)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fl.add_child(_fade)
 
@@ -197,7 +197,7 @@ func chapter_card(kicker: String, title: String, hold := 2.6) -> void:
 		c.queue_free()
 	var bg := ColorRect.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color("0e2026")
+	bg.color = Color(0.03, 0.01, 0.05, 1.0)
 	_card.add_child(bg)
 	var v := VBoxContainer.new()
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -206,10 +206,10 @@ func chapter_card(kicker: String, title: String, hold := 2.6) -> void:
 	_card.add_child(v)
 	var k := T.label(kicker.to_upper(), 30, T.GOLD, T.sans_bold)
 	k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var tl := T.label(title, 112, T.PAPER, T.hand)
+	var tl := T.label(title, 96, T.INK, T.serif)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var line := ColorRect.new()
-	line.color = T.AMBER
+	line.color = T.GOLD_DIM
 	line.custom_minimum_size = Vector2(0, 2)
 	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(k)
@@ -284,13 +284,6 @@ func _hold(time: float) -> void:
 
 # ------------------------------------------------------------------ pause
 func _unhandled_input(event: InputEvent) -> void:
-	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and menu_open():
-		var top := _modal_layer.get_child(-1)
-		for b in top.find_children("*", "Button", true, false):
-			if b.has_meta("menu_back") and b.is_visible_in_tree() and not b.disabled:
-				get_viewport().set_input_as_handled()
-				b.pressed.emit()
-				return
 	if _card_active and (event.is_action_pressed("advance") or event.is_action_pressed("skip")):
 		_card_skip = true
 		get_viewport().set_input_as_handled()
@@ -330,31 +323,14 @@ func open_pause() -> void:
 	get_tree().paused = true
 	Audio.sfx("ui_open", -4.0)
 	Audio.duck_music(-8.0, 0.2)
-	var m := Menus.make_modal("Story paused", 790)
+	var m := Menus.make_modal("Paused", 640)
 	_pause_root = m[0]
 	var v: VBoxContainer = m[1]
-	var episode := "Episode II" if Game.current_level_id.begins_with("snow_") else "Episode I"
-	var area := T.label(episode + "   /   " + Game.LEVEL_NAMES.get(Game.current_level_id, ""), 26, T.AMBER, T.serif_italic)
+	var area := T.label(Game.LEVEL_NAMES.get(Game.current_level_id, ""), 26, T.MUTED, T.serif_italic)
 	area.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(area)
-	if not Quests.active().is_empty():
-		var q: Dictionary = Quests.quests[Quests.active().back()]
-		var objective := T.label(q.text, 23, T.PAPER)
-		objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		objective.custom_minimum_size.x = 640
-		v.add_child(objective)
 	var resume := Menus.button("Resume", close_pause)
 	v.add_child(resume)
-	var journal := Menus.button("Quest journal", func():
-		_pause_root.hide()
-		_modal_layer.add_child(Menus.journal(func():
-			_pause_root.show()
-			_pause_root.get_node("%Journal").grab_focus())))
-	journal.name = "Journal"
-	v.add_child(journal)
-	journal.owner = _pause_root
-	journal.unique_name_in_owner = true
 	v.add_child(Menus.button("Settings", func() -> void:
 		_pause_root.visible = false
 		_modal_layer.add_child(Menus.settings(func() -> void:
@@ -419,10 +395,6 @@ func _close_defeat() -> void:
 		_defeat_root.queue_free()
 		_defeat_root = null
 	get_tree().paused = false
-
-
-func menu_open() -> bool:
-	return _modal_layer.get_child_count() > 0
 
 
 func open_modal(node: Control) -> void:

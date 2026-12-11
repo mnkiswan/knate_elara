@@ -13,11 +13,10 @@ static func make_modal(title: String, width := 760.0) -> Array:
 	root.process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color("081015aa")
+	dim.color = Color(0.02, 0.0, 0.05, 0.72)
 	root.add_child(dim)
 	var pc := PanelContainer.new()
-	var sb := T.panel(T.WASH, T.AMBER, 3, 0, 24)
-	sb.border_width_top = 4
+	var sb := T.panel(Color(0.08, 0.03, 0.12, 0.97), T.GOLD_DIM, 28, 3, 40)
 	sb.content_margin_left = 56
 	sb.content_margin_right = 56
 	sb.content_margin_top = 40
@@ -29,9 +28,9 @@ static func make_modal(title: String, width := 760.0) -> Array:
 	pc.grow_vertical = Control.GROW_DIRECTION_BOTH
 	root.add_child(pc)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 13)
+	v.add_theme_constant_override("separation", 18)
 	pc.add_child(v)
-	var tl := T.label(title, 67, T.PAPER, T.hand)
+	var tl := T.label(title, 58, T.GOLD, T.serif, 10)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(tl)
 	var line := ColorRect.new()
@@ -50,10 +49,7 @@ static func make_modal(title: String, width := 760.0) -> Array:
 
 static func button(text: String, cb: Callable, confirm_sound := true) -> Button:
 	var b := Button.new()
-	T.journal_button(b)
 	b.text = text
-	if text in ["Back", "Cancel", "Resume"]:
-		b.set_meta("menu_back", true)
 	b.custom_minimum_size = Vector2(0, 96 if Settings.show_touch_controls else 74)
 	b.pressed.connect(func() -> void:
 		if confirm_sound:
@@ -106,11 +102,11 @@ static func settings(on_close: Callable) -> Control:
 	var m := make_modal("Settings", 900)
 	var root: Control = m[0]
 	var v: VBoxContainer = m[1]
-	v.add_child(T.label("AUDIO", 22, T.AMBER, T.sans_bold))
+	v.add_child(T.label("AUDIO", 22, T.GOLD_DIM, T.sans_bold))
 	v.add_child(slider_row("Master", Settings.master_volume, func(x: float) -> void: Settings.set_value("master_volume", x)))
 	v.add_child(slider_row("Music", Settings.music_volume, func(x: float) -> void: Settings.set_value("music_volume", x)))
 	v.add_child(slider_row("Effects", Settings.sfx_volume, func(x: float) -> void: Settings.set_value("sfx_volume", x)))
-	v.add_child(T.label("DISPLAY & ACCESSIBILITY", 22, T.AMBER, T.sans_bold))
+	v.add_child(T.label("DISPLAY & ACCESSIBILITY", 22, T.GOLD_DIM, T.sans_bold))
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
 		v.add_child(toggle_row("Fullscreen", Settings.fullscreen, func(x: bool) -> void: Settings.set_value("fullscreen", x)))
 		v.add_child(toggle_row("V-Sync", Settings.vsync, func(x: bool) -> void: Settings.set_value("vsync", x)))
@@ -146,7 +142,7 @@ static func controls(on_close: Callable) -> Control:
 	grid.add_theme_constant_override("h_separation", 40)
 	grid.add_theme_constant_override("v_separation", 12)
 	for h in ["ACTION", "KEYBOARD & MOUSE", "GAMEPAD"]:
-		grid.add_child(T.label(h, 20, T.AMBER, T.sans_bold))
+		grid.add_child(T.label(h, 20, T.GOLD_DIM, T.sans_bold))
 	for r in rows:
 		grid.add_child(T.label(r[0], 27, T.INK, T.sans_bold))
 		grid.add_child(T.label(r[1], 25, T.MUTED))
@@ -157,56 +153,4 @@ static func controls(on_close: Callable) -> Control:
 		on_close.call())
 	v.add_child(back)
 	root.ready.connect(func() -> void: back.grab_focus())
-	return root
-
-## Reconstruct the notebook from this save, including earlier checkpoints.
-static func journal(on_close: Callable) -> Control:
-	var m := make_modal("Quest journal", 960)
-	var root: Control = m[0]
-	var v: VBoxContainer = m[1]
-	var ids := Quests.active()
-	for i in range(Quests.order.size() - 1, -1, -1):
-		var id: String = Quests.order[i]
-		if Quests.is_done(id):
-			ids.append(id)
-	var status := T.label("", 21, T.AMBER, T.sans_bold)
-	var heading := T.label("", 52, T.PAPER, T.hand)
-	var entry := T.label("", 28, T.PAPER)
-	for label in [status, heading, entry]:
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.custom_minimum_size.x = 820
-		v.add_child(label)
-	entry.custom_minimum_size.y = 184
-	var nav := HBoxContainer.new()
-	nav.add_theme_constant_override("separation", 18)
-	v.add_child(nav)
-	var index := [0]
-	var show_page := func():
-		if ids.is_empty():
-			heading.text = "No entries yet"
-			entry.text = "Your first objective will appear here."
-			return
-		var q: Dictionary = Quests.quests[ids[index[0]]]
-		status.text = "%s     /     %d of %d" % ["COMPLETED" if q.done else "IN PROGRESS", index[0]+1, ids.size()]
-		heading.text = q.title
-		entry.text = q.text
-		if q.target > 0:
-			entry.text += "\n\n%d / %d" % [q.progress, q.target]
-	for direction in [-1, 1]:
-		var b := button("Previous" if direction < 0 else "Next", func():
-			index[0] = wrapi(index[0] + direction, 0, ids.size())
-			show_page.call())
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nav.add_child(b)
-	nav.visible = ids.size() > 1
-	var back := button("Back", func():
-		root.queue_free()
-		on_close.call())
-	v.add_child(back)
-	show_page.call()
-	root.ready.connect(func():
-		if nav.visible:
-			nav.get_child(1).grab_focus()
-		else:
-			back.grab_focus())
 	return root

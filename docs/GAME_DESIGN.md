@@ -28,7 +28,7 @@ themselves into his army to bring her home.
 | --- | --- |
 | **Knate** (16) | Exiled prince of Aldermere, keeper of the Grimoire. Carefree, kind, treats everyone as equal; trusts people too easily. Must learn what it means to protect people. |
 | **Elara** (170) | Tree-Folk girl with vine hair and flowering shoulders. Bossy, warm, the best cook in Willowmere. |
-| **King Aldric** | Knate's grandfather, the old king ("Monkey!"). Sends his grandson and the Grimoire through a portal and stays behind, promising to come back. |
+| **King Aldric** | Knate's grandfather, the old king ("Prince!"). Sends his grandson and the Grimoire through a portal and stays behind, promising to come back. |
 | **The relative** *(no name yet)* | A member of Knate's family who takes the treasury, soldiers and advisors, then the throne. |
 | **Elder Willowbark** (1000) | Wise leader of the Tree-Folk; recognises the Grimoire. |
 | **Thorn** (50) | Elara's loyal Tree-Folk friend; Knate's first ally after the abduction. |

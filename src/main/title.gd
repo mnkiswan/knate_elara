@@ -4,52 +4,8 @@ extends Control
 const T = preload("res://src/ui/theme_builder.gd")
 
 
-var _fade: Tween
-var _snow := false
-
-
-func _preview(snow: bool) -> void:
-	%EpisodeOne.selected = not snow
-	%EpisodeTwo.selected = snow
-	if snow == _snow:
-		return
-	_snow = snow
-	if _fade:
-		_fade.kill()
-	_fade = create_tween().set_trans(Tween.TRANS_SINE)
-	_fade.tween_property($Frostveil, "modulate:a", float(snow), 0.48)
-
-
-func _decorate() -> void:
-	var wash := GradientTexture2D.new()
-	wash.gradient = Gradient.new()
-	wash.gradient.offsets = PackedFloat32Array([0.0, 0.25, 0.49, 1.0])
-	wash.gradient.colors = PackedColorArray([Color("08181cc9"), Color("08181caa"), Color("08181c00"), Color.TRANSPARENT])
-	$Shade.texture = wash
-	var sketch := $Sketch as Control
-	sketch.draw.connect(func():
-		var ink := Color("ffcf97")
-		sketch.draw_polyline(PackedVector2Array([Vector2(-4,144),Vector2(100,135),Vector2(330,123),Vector2(537,122),Vector2(633,124),Vector2(370,127),Vector2(171,137)]), ink, 2.5, true)
-		for mark in [Vector3(660,46,18),Vector3(685,19,9),Vector3(698,63,6)]:
-			var pos := Vector2(mark.x,mark.y)
-			var line := PackedVector2Array()
-			for i in 9:
-				var r: float = mark.z if i % 2 == 0 else mark.z * 0.24
-				line.append(pos + Vector2.from_angle(i * PI / 4 + 0.15) * r * Vector2(0.67,1))
-			sketch.draw_polyline(line, ink, 2.0, true))
-	for b: Button in [%Settings,%Controls,%Credits,%Quit]:
-		T.journal_button(b, true)
-		b.add_theme_font_size_override("font_size", 36)
-		b.add_theme_font_override("font", T.hand)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	%EpisodeOne.focus_entered.connect(_preview.bind(false))
-	%EpisodeTwo.focus_entered.connect(_preview.bind(true))
-	_preview(false)
-
-
 func _ready() -> void:
 	T.fonts()
-	_decorate()
 	UI.hud_visible(false)
 	UI.vignette(false)
 	Director.reset()
@@ -59,6 +15,7 @@ func _ready() -> void:
 		%EpisodeOne.subtitle = "Continue · " + Game.save_summary()
 	if Game.has_save(true):
 		%EpisodeTwo.subtitle = "Continue · " + Game.save_summary(true)
+	_wire(%Prologue, Game.new_game.bind(true))
 	_wire(%EpisodeOne, _choose_episode.bind(false))
 	_wire(%EpisodeTwo, _choose_episode.bind(true))
 	_wire(%Settings, func(): UI.open_modal(Menus.settings(%Settings.grab_focus)))
@@ -73,16 +30,12 @@ func _ready() -> void:
 
 
 func _wire(button: Button, callback: Callable) -> void:
-	button.mouse_entered.connect(func():
-		if not UI.menu_open():
-			button.grab_focus())
 	button.pressed.connect(func():
 		Audio.sfx("ui_confirm", -4.0)
 		callback.call())
 
 
 func _choose_episode(snow: bool) -> void:
-	_preview(snow)
 	if not Game.has_save(snow):
 		_start(snow)
 		return
@@ -157,6 +110,5 @@ func _credits() -> void:
 		root.queue_free()
 		%Credits.grab_focus())
 	v.add_child(back)
-	back.set_meta("menu_back", true)
 	UI.open_modal(root)
 	back.grab_focus()

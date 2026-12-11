@@ -30,7 +30,7 @@ New Game goes straight to the storybook. There is no cold open any more: the sto
 | Who | Before | Now |
 |---|---|---|
 | **Knate** | 16, "stubborn, gloomy, brave" | A carefree prince who never wanted the throne. Kind, polite, helps anyone, treats everyone as equal. **Weakness: he trusts people too easily.** |
-| **King Aldric** | Knate's father | Knate's **grandfather**, the old king. Calls Knate **"Monkey"**. Stays behind in the basement and promises to come back. (The name Aldric is kept from the old docs.) |
+| **King Aldric** | Knate's father | Knate's **grandfather**, the old king. Calls Knate **"Prince"**. Stays behind in the basement and promises to come back. (The name Aldric is kept from the old docs.) |
 | **The relative** | "Traitor Captain" | A member of Knate's own family. Offers to "take care of" the treasury, the soldiers and the other kingdoms, and Knate says "Okay" each time. **No name yet (open).** He is never seen in the opening, only his soldiers. |
 | **The palace soldiers** | Traitor knights | Knate's *own* guards, who protected him his whole life. They now take the relative's orders. |
 | **Elara** | Finds Knate unconscious | Finds Knate **awake and alone**, and asks *"Are you okay?"* She doesn't know or care that he is a prince. |
@@ -53,7 +53,7 @@ the page. The six panels of `assets/ui/palace_storyboard.png` are reused, so sev
 | 6 | Keys | Someone in his own family was watching. "I'll take care of the treasury." "Okay." |
 | 7 | Keys | "The soldiers." "Okay." "The other kingdoms." "Okay." Because he was family. |
 | 8 | Keys | The soldiers, advisors and nobles listened to him. Knate didn't notice. Until one night… |
-| 9 | Night alarm | BOOM! "Monkey! Get up! We have to go. Now!" |
+| 9 | Night alarm | BOOM! "Prince! Get up! We have to go. Now!" |
 | 10 | Hall chase | Through the palace, down the stairs, through the halls. His own soldiers. |
 | 11 | Stairs | Deep beneath the palace lay the basement. The soldiers were right behind them. **[Run!]** |
 
@@ -73,7 +73,7 @@ dash, and one swing (break a crate to open a lane).
   flashes red and the run restarts from the last checkpoint (stairwell foot, past the rubble, past the crates).
   There is no health loss and no game over. *(Tuning is a guess.)*
 * **Part Three is spoken while running**, as subtitles, so the chase never stops:
-  * Soldiers: "Find them!" "Don't let them escape!" Knate: "Grandpa… those are our soldiers!" Grandpa: "Keep running, Monkey!"
+  * Soldiers: "Find them!" "Don't let them escape!" Knate: "Grandpa… those are our soldiers!" Grandpa: "Keep running, Prince!"
   * Past the rubble: "But they're OUR soldiers!" "They are not ours anymore."
   * Past the crates: "Grandpa, what did I do?" "You did nothing." "Then why are they chasing us?" "Because someone wants your crown."
 * **Knights and a squire.** One of the three pursuers is a squire: the knight art, smaller and lighter,
@@ -111,7 +111,7 @@ Merged from the owner's text and the storyboard doc (owner's choice, 11 Dec 2026
   alone." Then he sinks down and passes out.
 * Chapter card. The player takes **Elara, who comes in from the left** and finds the boy, a sword and a purple book.
   Quest: pick up the sword and the book, then wake him. (If she hasn't, she gathers them as she kneels.)
-* "Hey… are you okay?" → **nightmare**: the screen darkens; "Find them!", "Keep running, Monkey!",
+* "Hey… are you okay?" → **nightmare**: the screen darkens; "Find them!", "Keep running, Prince!",
   "I'll come back for you. I promise." "Grandpa!" White flash.
 * **He wakes to her cheerful face.** She asks who he is, where he came from, who Grandpa is. **He can't answer.**
   "That's okay. You don't have to answer." **She hands him the sword and the book.** Names. **"Come with me!"**

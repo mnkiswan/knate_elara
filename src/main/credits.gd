@@ -13,7 +13,7 @@ const LINES := [
 	["", "Original score & sound effects composed for this demo"],
 	["", "Footsteps from the Kenney audio collection (CC0)"],
 	["h", "Fonts"],
-	["", "Caveat, Lora & Poppins — SIL Open Font License"],
+	["", "Lora & Poppins — SIL Open Font License"],
 	["h", "Engine"],
 	["", "Godot Engine — godotengine.org (MIT)"],
 	["h", "Thank you for playing!"],

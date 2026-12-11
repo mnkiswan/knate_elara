@@ -2,14 +2,15 @@
 
 Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start or resume its checkpoint.
 
-* **Episode I · Fate of the Fight** opens with an illustrated storybook, then a chase through the Aldermere palace basement. The route leads through Heartwood and Castle Thornhold.
+* **Prologue** covers the illustrated opening, the basement chase and the portal defense. It returns to the menu without writing a checkpoint.
+* **Episode I · Fate of the Fight** begins with Knate falling into Heartwood Clearing after the portal opens. Older basement checkpoints continue here.
 * **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 19 scenes follow the trail through the workers’ colony, rebel town, castle vault and throne room before the queen attacks Assembly Square.
 
 On Windows, checkpoints live under `%APPDATA%/KnateElaraGame`. Episode I uses `savegame.json` and Episode II uses `frostveil_campaign.json`. Earlier Snow Realm saves in `episode2.json` are available from the Episode II menu.
 
 ## Editing the campaign
 
-Open **Map Flow → Regions** and select the region. Double-click a map to edit its scene. Dragging changes its position on the board. **Connect levels** links two walkable points for travel in both directions. The board layout is stored in `addons/map_flow/region_layout.cfg` and door overrides in `data/world/map_connections.tres`.
+Open **Map Flow → Regions** and select the region. Double-click a map to edit its scene. Dragging changes its position on the board. **Connect levels** links two walkable points for travel in both directions. Use **Cut links** to reveal all connections in a region and click a highlighted line to cut it. Right-clicking a visible line works too. Paired doors disconnect both ways. In **Portal Links**, right-click a wire to cut only that direction. Grey story transitions are locked. **Undo** restores a cut. The board layout is stored in `addons/map_flow/region_layout.cfg` and door overrides in `data/world/map_connections.tres`.
 
 | What | Where | How |
 |---|---|---|

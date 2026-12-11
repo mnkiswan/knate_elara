@@ -6,6 +6,8 @@ signal picked(id: String)
 signal placed(id: String, bounds: Rect2)
 
 signal endpoint(id: String, point: Vector2)
+signal cut_requested(room: String, door: String)
+var cutting := false
 var connecting := false
 var source := ""
 var source_uv := Vector2.ZERO
@@ -49,6 +51,24 @@ func screen_rect(id: String) -> Rect2:
 func handle(r: Rect2) -> Rect2:
 	return Rect2(r.end-Vector2(10,10), Vector2(12,12))
 
+func _shown(route: Dictionary) -> bool:
+	return cutting or connecting or selected in [route.a, route.b]
+
+func route_at(point: Vector2) -> Dictionary:
+	var nearest := 10.0
+	var hit := {}
+	for route: Dictionary in routes:
+		if not _shown(route):
+			continue
+		var a := on_map(route.a, route.from_uv)
+		var b := on_map(route.b, route.to_uv)
+		var closest := a if a.is_equal_approx(b) else Geometry2D.get_closest_point_to_segment(point, a, b)
+		var distance := point.distance_to(closest)
+		if distance < nearest:
+			nearest = distance
+			hit = route
+	return hit
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("#1e1e1e"))
 	for id: String in tiles:
@@ -63,20 +83,23 @@ func _draw() -> void:
 		else:
 			draw_rect(r,Color("#403c49"))
 			draw_string(get_theme_default_font(),r.get_center(),tiles[id].title)
+	var hovered := route_at(get_local_mouse_position()) if cutting else {}
 	for route: Dictionary in routes:
 		if not tiles.has(route.a) or not tiles.has(route.b):
 			continue
-		if not connecting and selected not in [route.a,route.b]:
+		if not _shown(route):
 			continue
 		var a := on_map(route.a,route.from_uv)
 		var b := on_map(route.b,route.to_uv)
-		draw_line(a,b,Color("#151520"),4,true)
-		draw_line(a,b,Color("#70ded9"),2,true)
+		var hot: bool = not hovered.is_empty() and (route == hovered or route.get("pair", "") == hovered.a + "/" + hovered.key)
+		var tint := Color("#ff796d") if hot else Color("#70ded9")
+		draw_line(a,b,Color("#151520"),6 if hot else 4,true)
+		draw_line(a,b,tint,4 if hot else 2,true)
 		var direction := (b-a).normalized()
 		var tip := a.lerp(b,0.62)
 		if a.distance_to(b)>2:
-			draw_colored_polygon(PackedVector2Array([tip+direction*7,tip-direction*5+direction.orthogonal()*4,tip-direction*5-direction.orthogonal()*4]),Color("#70ded9"))
-		draw_circle(a,4,Color("#70ded9"))
+			draw_colored_polygon(PackedVector2Array([tip+direction*7,tip-direction*5+direction.orthogonal()*4,tip-direction*5-direction.orthogonal()*4]),tint)
+		draw_circle(a,5 if hot else 4,tint)
 	if connecting and tiles.has(source):
 		var start := on_map(source,source_uv)
 		draw_line(start,get_local_mouse_position(),Color("#ffc56a"),2,true)
@@ -111,6 +134,11 @@ func _gui_input(event: InputEvent) -> void:
 			offset = p-world*zoom
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			drag = "pan" if event.pressed else ""
+		elif event.button_index == MOUSE_BUTTON_RIGHT or (cutting and event.button_index == MOUSE_BUTTON_LEFT):
+			if event.pressed and drag.is_empty():
+				var route := route_at(p)
+				if not route.is_empty():
+					cut_requested.emit(route.a, route.key)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if connecting:
 				if event.pressed:
@@ -166,6 +194,10 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _get_tooltip(at_position: Vector2) -> String:
+	var link := route_at(at_position)
+	if not link.is_empty():
+		var arrow := " ↔ " if link.pair != "" else " → "
+		return tiles[link.a].title + " / " + link.key + arrow + tiles[link.b].title + "\n" + ("Click to cut" if cutting else "Right-click to cut")
 	var ids := tiles.keys()
 	ids.reverse()
 	for id: String in ids:

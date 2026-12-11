@@ -63,8 +63,7 @@ func _ready() -> void:
 	_portrait_l = _make_portrait(false)
 	_portrait_r = _make_portrait(true)
 	_panel = PanelContainer.new()
-	var sb := T.panel(Color("0b1c22eb"), T.AMBER, 3, 0, 16)
-	sb.border_width_top = 2
+	var sb := T.panel(Color(0.07, 0.025, 0.11, 0.94), T.GOLD_DIM, 26, 3, 24)
 	sb.content_margin_left = 54
 	sb.content_margin_right = 54
 	sb.content_margin_top = 38
@@ -96,13 +95,13 @@ func _ready() -> void:
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(_text)
 	_name_plate = PanelContainer.new()
-	var nsb := T.panel(T.WASH, T.AMBER, 2, 0, 4)
+	var nsb := T.panel(Color(0.2, 0.1, 0.28, 1.0), T.GOLD, 18, 2, 8)
 	nsb.content_margin_left = 28
 	nsb.content_margin_right = 28
 	nsb.content_margin_top = 4
 	nsb.content_margin_bottom = 6
 	_name_plate.add_theme_stylebox_override("panel", nsb)
-	_name_label = T.label("", 42, T.PAPER, T.hand)
+	_name_label = T.label("", 32, T.GOLD, T.serif)
 	_name_plate.add_child(_name_label)
 	_name_plate.anchor_left = 0.5
 	_name_plate.anchor_top = 1.0
@@ -229,8 +228,8 @@ func show_line(raw: String) -> void:
 	var side: String = info.side
 	_name_plate.offset_left = -740.0 if side == "left" else 740.0 - w
 	_name_plate.offset_right = _name_plate.offset_left + w
-	_name_plate.offset_top = -342.0
-	_name_plate.offset_bottom = -342.0 + _name_plate.get_combined_minimum_size().y
+	_name_plate.offset_top = -326.0
+	_name_plate.offset_bottom = -326.0 + _name_plate.get_combined_minimum_size().y
 	_set_portrait(who, emo, side)
 	_text.text = text
 	_text.visible_characters = 0
@@ -384,9 +383,6 @@ func choose(options: Array) -> int:
 	var first: Button = null
 	for i in options.size():
 		var b := Button.new()
-		T.journal_button(b)
-		b.custom_minimum_size.y = 68
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.text = str(options[i])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		if Settings.show_touch_controls:

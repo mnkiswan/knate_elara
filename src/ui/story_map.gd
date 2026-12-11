@@ -79,7 +79,7 @@ func _ready() -> void:
 	panel.offset_top = 65
 	panel.offset_right = -120
 	panel.offset_bottom = -65
-	var border := T.panel(T.WASH, T.AMBER, 3, 2, 10)
+	var border := T.panel(Color("#201b30"), Color("#74678b"), 24, 2, 10)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		border.set_content_margin(side, 30)
 	panel.add_theme_stylebox_override("panel", border)
@@ -89,7 +89,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 14)
 	layout.add_child(header)
-	_title = T.label("", 48, T.PAPER, T.hand)
+	_title = T.label("", 40, T.GOLD, T.serif)
 	_title.size_flags_horizontal = SIZE_EXPAND_FILL
 	header.add_child(_title)
 	header.add_child(_tab("Heartwood", "heartwood"))

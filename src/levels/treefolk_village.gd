@@ -13,7 +13,17 @@ func _setup() -> void:
 	if thorn:
 		thorn.talked.connect(_on_thorn)
 	if Game.flag("met_elder"):
-		set_exit("South", true)
+		_guide_exit()
+
+
+func _guide_exit() -> void:
+	var south := $Exits/South
+	var route: Array = Game.map_connections.route("village", "South", south.target_level, south.target_spawn)
+	var linked := route.size() == 2 and Game.LEVELS.has(route[0])
+	set_exit("South", linked)
+	if not linked:
+		south.locked_message = ""
+		set_exit("Trail12_1", true)
 
 
 func _start() -> void:
@@ -65,8 +75,8 @@ func _on_elder(npc: NPC) -> void:
 	await Director.end()
 	Game.set_flag("met_elder")
 	Quests.complete("elder")
-	set_exit("South", true)
-	Quests.start("home", "Home", "Go to Elara's home (south exit).")
+	_guide_exit()
+	Quests.start("home", "Home", "Leave the market to the north. Follow the trail north again, then west to Elara's glade." if not $Exits/South.enabled else "Go to Elara's home.")
 
 
 func _on_thorn(npc: NPC) -> void:
