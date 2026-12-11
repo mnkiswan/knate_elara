@@ -1,0 +1,2652 @@
+[gd_scene format=3 uid="uid://bj4rnk5cys046"]
+
+[ext_resource type="Script" uid="uid://doehg58fgn75o" path="res://src/levels/berry_maze.gd" id="1_r"]
+[ext_resource type="Texture2D" uid="uid://buqx6r4g0hgj3" path="res://assets/levels/maze/bg_0_0_0.webp" id="2_r"]
+[ext_resource type="Texture2D" uid="uid://cdx6tf0hpmqhq" path="res://assets/levels/maze/props.png" id="3_r"]
+[ext_resource type="Script" uid="uid://j0vqsovl2ell" path="res://src/world/exit.gd" id="4_r"]
+[ext_resource type="Script" uid="uid://c8upg3vgnjisu" path="res://src/world/berry_bush.gd" id="5_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_speedy.tscn" id="sn_speedy"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_spitter.tscn" id="sn_spit"]
+
+[node name="BerryMaze" type="Node2D" unique_id=28972912]
+script = ExtResource("1_r")
+level_id = "maze"
+music = "forest"
+ambience = "forest_amb"
+ambient_fx = "motes,leaves"
+player_character = "elara"
+companion = "knate"
+
+[node name="Ground" type="Node2D" parent="." unique_id=784632796]
+z_index = -100
+
+[node name="Bg0_0_0" type="Sprite2D" parent="Ground" unique_id=1963856235]
+texture = ExtResource("2_r")
+centered = false
+
+[node name="World" type="Node2D" parent="." unique_id=1968492003]
+y_sort_enabled = true
+
+[node name="Prop0" type="Sprite2D" parent="World" unique_id=1226373386]
+position = Vector2(310, 3746)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop3" type="Sprite2D" parent="World" unique_id=2017501327]
+position = Vector2(327.5, 3771)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop4" type="Sprite2D" parent="World" unique_id=1529822768]
+position = Vector2(359.5, 3803)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop5" type="Sprite2D" parent="World" unique_id=821572027]
+position = Vector2(374, 3794)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop9" type="Sprite2D" parent="World" unique_id=2015610364]
+position = Vector2(312.5, 3778)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop10" type="Sprite2D" parent="World" unique_id=140664598]
+position = Vector2(4007.5, 1147)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop12" type="Sprite2D" parent="World" unique_id=1459021837]
+position = Vector2(4039.5, 1179)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop13" type="Sprite2D" parent="World" unique_id=1076723786]
+position = Vector2(4088.5, 1138)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop17" type="Sprite2D" parent="World" unique_id=1215184012]
+position = Vector2(4022, 1218)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop19" type="Sprite2D" parent="World" unique_id=1507601983]
+position = Vector2(4072.5, 1202)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop20" type="Sprite2D" parent="World" unique_id=474397923]
+position = Vector2(3814, 450)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop23" type="Sprite2D" parent="World" unique_id=1356179907]
+position = Vector2(3848.5, 354)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop25" type="Sprite2D" parent="World" unique_id=1794799154]
+position = Vector2(3943.5, 475)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop26" type="Sprite2D" parent="World" unique_id=255959582]
+position = Vector2(4008.5, 338)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop46" type="Sprite2D" parent="World" unique_id=1302664530]
+position = Vector2(424, 2199)
+texture = ExtResource("3_r")
+offset = Vector2(0, 62)
+region_enabled = true
+region_rect = Rect2(879, 0, 32, 42)
+
+[node name="Prop47" type="Sprite2D" parent="World" unique_id=441498901]
+position = Vector2(520.5, 1148)
+texture = ExtResource("3_r")
+offset = Vector2(0, 64.5)
+region_enabled = true
+region_rect = Rect2(915, 0, 43, 39)
+
+[node name="Prop48" type="Sprite2D" parent="World" unique_id=1466954393]
+position = Vector2(568.5, 946)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop49" type="Sprite2D" parent="World" unique_id=828938097]
+position = Vector2(637.5, 861)
+texture = ExtResource("3_r")
+offset = Vector2(0, 77.5)
+region_enabled = true
+region_rect = Rect2(1152, 0, 37, 29)
+
+[node name="Prop50" type="Sprite2D" parent="World" unique_id=986838084]
+position = Vector2(712.5, 796)
+texture = ExtResource("3_r")
+offset = Vector2(0, 64.5)
+region_enabled = true
+region_rect = Rect2(915, 0, 43, 39)
+
+[node name="Prop51" type="Sprite2D" parent="World" unique_id=1473062934]
+position = Vector2(886, 626)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop52" type="Sprite2D" parent="World" unique_id=508039078]
+position = Vector2(861.5, 669)
+texture = ExtResource("3_r")
+offset = Vector2(0, 77.5)
+region_enabled = true
+region_rect = Rect2(1152, 0, 37, 29)
+
+[node name="Prop53" type="Sprite2D" parent="World" unique_id=1168504821]
+position = Vector2(1080, 488)
+texture = ExtResource("3_r")
+offset = Vector2(0, 56.5)
+region_enabled = true
+region_rect = Rect2(637, 0, 80, 67)
+
+[node name="Prop55" type="Sprite2D" parent="World" unique_id=739282522]
+position = Vector2(1416.5, 380)
+texture = ExtResource("3_r")
+offset = Vector2(0, 64.5)
+region_enabled = true
+region_rect = Rect2(915, 0, 43, 39)
+
+[node name="Prop56" type="Sprite2D" parent="World" unique_id=761078141]
+position = Vector2(1488.5, 338)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40)
+region_enabled = true
+region_rect = Rect2(520, 0, 113, 76)
+
+[node name="Prop59" type="Sprite2D" parent="World" unique_id=1131547692]
+position = Vector2(1703.5, 379)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop60" type="Sprite2D" parent="World" unique_id=174886451]
+position = Vector2(2134, 317)
+texture = ExtResource("3_r")
+offset = Vector2(0, 77.5)
+region_enabled = true
+region_rect = Rect2(1008, 0, 48, 37)
+
+[node name="Prop61" type="Sprite2D" parent="World" unique_id=335365674]
+position = Vector2(2648.5, 402)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop66" type="Sprite2D" parent="World" unique_id=83390547]
+position = Vector2(3127.5, 395)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop67" type="Sprite2D" parent="World" unique_id=1525347497]
+position = Vector2(3192, 375)
+texture = ExtResource("3_r")
+offset = Vector2(0, 62)
+region_enabled = true
+region_rect = Rect2(879, 0, 32, 42)
+
+[node name="Prop68" type="Sprite2D" parent="World" unique_id=921800524]
+position = Vector2(3187.5, 413)
+texture = ExtResource("3_r")
+offset = Vector2(0, 81)
+region_enabled = true
+region_rect = Rect2(1060, 0, 49, 36)
+
+[node name="Prop69" type="Sprite2D" parent="World" unique_id=143356257]
+position = Vector2(3315.5, 365)
+texture = ExtResource("3_r")
+offset = Vector2(0, 81)
+region_enabled = true
+region_rect = Rect2(1060, 0, 49, 36)
+
+[node name="Prop70" type="Sprite2D" parent="World" unique_id=1517819925]
+position = Vector2(3357.5, 349)
+texture = ExtResource("3_r")
+offset = Vector2(0, 77.5)
+region_enabled = true
+region_rect = Rect2(1152, 0, 37, 29)
+
+[node name="Prop71" type="Sprite2D" parent="World" unique_id=1123630939]
+position = Vector2(552.5, 978)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop72" type="Sprite2D" parent="World" unique_id=1853012167]
+position = Vector2(534, 1090)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop73" type="Sprite2D" parent="World" unique_id=2065994048]
+position = Vector2(455.5, 1083)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop74" type="Sprite2D" parent="World" unique_id=1269983762]
+position = Vector2(504, 1111)
+texture = ExtResource("3_r")
+offset = Vector2(0, 62)
+region_enabled = true
+region_rect = Rect2(879, 0, 32, 42)
+
+[node name="Prop75" type="Sprite2D" parent="World" unique_id=1102257169]
+position = Vector2(280.5, 2610)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop78" type="Sprite2D" parent="World" unique_id=283644045]
+position = Vector2(56.5, 3106)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop85" type="Sprite2D" parent="World" unique_id=813809514]
+position = Vector2(120.5, 3084)
+texture = ExtResource("3_r")
+offset = Vector2(0, 64.5)
+region_enabled = true
+region_rect = Rect2(915, 0, 43, 39)
+
+[node name="Prop87" type="Sprite2D" parent="World" unique_id=659505118]
+position = Vector2(167.5, 3051)
+texture = ExtResource("3_r")
+offset = Vector2(0, 40.5)
+region_enabled = true
+region_rect = Rect2(769, 0, 35, 53)
+
+[node name="Prop90" type="Sprite2D" parent="World" unique_id=1138499621]
+position = Vector2(166, 3106)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop93" type="Sprite2D" parent="World" unique_id=1573209333]
+position = Vector2(166, 3154)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop97" type="Sprite2D" parent="World" unique_id=1442310285]
+position = Vector2(182, 3154)
+texture = ExtResource("3_r")
+offset = Vector2(0, 51)
+region_enabled = true
+region_rect = Rect2(721, 0, 44, 56)
+
+[node name="Prop98" type="Sprite2D" parent="World" unique_id=782224561]
+position = Vector2(200.5, 3122)
+texture = ExtResource("3_r")
+offset = Vector2(0, 71.5)
+region_enabled = true
+region_rect = Rect2(808, 0, 67, 45)
+
+[node name="Prop100" type="Sprite2D" parent="World" unique_id=2099893590]
+position = Vector2(4061.5, 3325)
+texture = ExtResource("3_r")
+offset = Vector2(0, 77.5)
+region_enabled = true
+region_rect = Rect2(1152, 0, 37, 29)
+
+[node name="Prop101" type="Sprite2D" parent="World" unique_id=2047309608]
+position = Vector2(804.5, 3736)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop102" type="Sprite2D" parent="World" unique_id=2102489322]
+position = Vector2(964.5, 3736)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop103" type="Sprite2D" parent="World" unique_id=358077037]
+position = Vector2(1156.5, 3688)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop104" type="Sprite2D" parent="World" unique_id=362975281]
+position = Vector2(1332.5, 3624)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop105" type="Sprite2D" parent="World" unique_id=537322517]
+position = Vector2(1492.5, 3656)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop106" type="Sprite2D" parent="World" unique_id=747761484]
+position = Vector2(1700.5, 3640)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop107" type="Sprite2D" parent="World" unique_id=1538565602]
+position = Vector2(740.5, 3048)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop108" type="Sprite2D" parent="World" unique_id=1537670749]
+position = Vector2(724.5, 2872)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop109" type="Sprite2D" parent="World" unique_id=1163685147]
+position = Vector2(740.5, 2680)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop110" type="Sprite2D" parent="World" unique_id=100261129]
+position = Vector2(756.5, 2568)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop111" type="Sprite2D" parent="World" unique_id=1012691319]
+position = Vector2(756.5, 2408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop112" type="Sprite2D" parent="World" unique_id=1056381822]
+position = Vector2(756.5, 2248)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop113" type="Sprite2D" parent="World" unique_id=373206623]
+position = Vector2(436.5, 2072)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop114" type="Sprite2D" parent="World" unique_id=485741217]
+position = Vector2(948.5, 2264)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop115" type="Sprite2D" parent="World" unique_id=842701771]
+position = Vector2(916.5, 2056)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop116" type="Sprite2D" parent="World" unique_id=946418763]
+position = Vector2(916.5, 1864)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop117" type="Sprite2D" parent="World" unique_id=1258130068]
+position = Vector2(1108.5, 1848)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop118" type="Sprite2D" parent="World" unique_id=950412226]
+position = Vector2(1108.5, 1672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop119" type="Sprite2D" parent="World" unique_id=1854561600]
+position = Vector2(932.5, 3048)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop120" type="Sprite2D" parent="World" unique_id=1257742162]
+position = Vector2(1140.5, 3048)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop121" type="Sprite2D" parent="World" unique_id=378372409]
+position = Vector2(788.5, 3352)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop122" type="Sprite2D" parent="World" unique_id=928260399]
+position = Vector2(980.5, 3352)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop123" type="Sprite2D" parent="World" unique_id=1929233933]
+position = Vector2(1156.5, 3352)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop124" type="Sprite2D" parent="World" unique_id=434283945]
+position = Vector2(1348.5, 3336)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop125" type="Sprite2D" parent="World" unique_id=1299704285]
+position = Vector2(1508.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop126" type="Sprite2D" parent="World" unique_id=938384097]
+position = Vector2(1668.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop127" type="Sprite2D" parent="World" unique_id=148081303]
+position = Vector2(1620.5, 2920)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop128" type="Sprite2D" parent="World" unique_id=2038096101]
+position = Vector2(1636.5, 2744)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop129" type="Sprite2D" parent="World" unique_id=1263835993]
+position = Vector2(1636.5, 2568)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop130" type="Sprite2D" parent="World" unique_id=1861968238]
+position = Vector2(1620.5, 2424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop131" type="Sprite2D" parent="World" unique_id=1958281000]
+position = Vector2(1428.5, 2408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop132" type="Sprite2D" parent="World" unique_id=759326667]
+position = Vector2(2084.5, 2376)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop133" type="Sprite2D" parent="World" unique_id=1933535596]
+position = Vector2(2084.5, 2488)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop134" type="Sprite2D" parent="World" unique_id=351879079]
+position = Vector2(2084.5, 2632)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop135" type="Sprite2D" parent="World" unique_id=1515965078]
+position = Vector2(2100.5, 2760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop136" type="Sprite2D" parent="World" unique_id=2037432870]
+position = Vector2(2116.5, 2888)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop137" type="Sprite2D" parent="World" unique_id=1922992236]
+position = Vector2(2100.5, 3032)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop138" type="Sprite2D" parent="World" unique_id=860390152]
+position = Vector2(2084.5, 3128)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop139" type="Sprite2D" parent="World" unique_id=1921287620]
+position = Vector2(2100.5, 3400)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop140" type="Sprite2D" parent="World" unique_id=268690216]
+position = Vector2(2116.5, 3656)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop141" type="Sprite2D" parent="World" unique_id=386259210]
+position = Vector2(2324.5, 3608)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop142" type="Sprite2D" parent="World" unique_id=655379661]
+position = Vector2(2580.5, 3656)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop143" type="Sprite2D" parent="World" unique_id=1179095093]
+position = Vector2(2516.5, 3480)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop144" type="Sprite2D" parent="World" unique_id=1640635021]
+position = Vector2(2532.5, 3272)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop145" type="Sprite2D" parent="World" unique_id=1373425469]
+position = Vector2(2532.5, 3144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop146" type="Sprite2D" parent="World" unique_id=46958768]
+position = Vector2(2532.5, 2984)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop147" type="Sprite2D" parent="World" unique_id=1915007635]
+position = Vector2(2516.5, 2840)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop148" type="Sprite2D" parent="World" unique_id=1969772917]
+position = Vector2(3716.5, 424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop149" type="Sprite2D" parent="World" unique_id=559388228]
+position = Vector2(3492.5, 424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop150" type="Sprite2D" parent="World" unique_id=859684245]
+position = Vector2(3284.5, 504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop151" type="Sprite2D" parent="World" unique_id=2076669191]
+position = Vector2(4020.5, 1288)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop152" type="Sprite2D" parent="World" unique_id=733953456]
+position = Vector2(4020.5, 1464)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop153" type="Sprite2D" parent="World" unique_id=1960725951]
+position = Vector2(4020.5, 1608)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop154" type="Sprite2D" parent="World" unique_id=1188804785]
+position = Vector2(4036.5, 1768)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop155" type="Sprite2D" parent="World" unique_id=381639073]
+position = Vector2(4004.5, 1896)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop156" type="Sprite2D" parent="World" unique_id=838570543]
+position = Vector2(3988.5, 2056)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop157" type="Sprite2D" parent="World" unique_id=1127981165]
+position = Vector2(4020.5, 2200)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop158" type="Sprite2D" parent="World" unique_id=28166680]
+position = Vector2(4036.5, 2360)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop159" type="Sprite2D" parent="World" unique_id=2141344882]
+position = Vector2(4004.5, 2504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop160" type="Sprite2D" parent="World" unique_id=990416424]
+position = Vector2(4036.5, 2632)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop161" type="Sprite2D" parent="World" unique_id=552840532]
+position = Vector2(4004.5, 2792)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop162" type="Sprite2D" parent="World" unique_id=1365113875]
+position = Vector2(4020.5, 2936)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop163" type="Sprite2D" parent="World" unique_id=1789365944]
+position = Vector2(4020.5, 3080)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop164" type="Sprite2D" parent="World" unique_id=40372952]
+position = Vector2(4020.5, 3224)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop165" type="Sprite2D" parent="World" unique_id=1982039007]
+position = Vector2(4004.5, 3384)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop166" type="Sprite2D" parent="World" unique_id=37670876]
+position = Vector2(4036.5, 3528)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop167" type="Sprite2D" parent="World" unique_id=1982402227]
+position = Vector2(4036.5, 3624)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop168" type="Sprite2D" parent="World" unique_id=316475464]
+position = Vector2(3796.5, 3592)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop169" type="Sprite2D" parent="World" unique_id=761041455]
+position = Vector2(3620.5, 3672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop170" type="Sprite2D" parent="World" unique_id=939799260]
+position = Vector2(3412.5, 3720)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop171" type="Sprite2D" parent="World" unique_id=2109265826]
+position = Vector2(3236.5, 3672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop172" type="Sprite2D" parent="World" unique_id=1453283884]
+position = Vector2(3044.5, 3672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop173" type="Sprite2D" parent="World" unique_id=556285554]
+position = Vector2(3236.5, 616)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop174" type="Sprite2D" parent="World" unique_id=1539015925]
+position = Vector2(3252.5, 728)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop175" type="Sprite2D" parent="World" unique_id=184867308]
+position = Vector2(3236.5, 904)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop176" type="Sprite2D" parent="World" unique_id=416895462]
+position = Vector2(3252.5, 808)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop177" type="Sprite2D" parent="World" unique_id=1185354141]
+position = Vector2(3236.5, 1016)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop178" type="Sprite2D" parent="World" unique_id=2123687761]
+position = Vector2(3204.5, 1144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop179" type="Sprite2D" parent="World" unique_id=1287558480]
+position = Vector2(3012.5, 1144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop180" type="Sprite2D" parent="World" unique_id=1336614846]
+position = Vector2(2820.5, 1144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop181" type="Sprite2D" parent="World" unique_id=1239407999]
+position = Vector2(2612.5, 1128)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop182" type="Sprite2D" parent="World" unique_id=76179691]
+position = Vector2(2420.5, 1128)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop183" type="Sprite2D" parent="World" unique_id=1124422388]
+position = Vector2(2228.5, 1112)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop184" type="Sprite2D" parent="World" unique_id=496177419]
+position = Vector2(3668.5, 1096)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop185" type="Sprite2D" parent="World" unique_id=611178506]
+position = Vector2(3668.5, 1240)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop186" type="Sprite2D" parent="World" unique_id=561576098]
+position = Vector2(3668.5, 1416)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop187" type="Sprite2D" parent="World" unique_id=1910871181]
+position = Vector2(3668.5, 1576)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop188" type="Sprite2D" parent="World" unique_id=1667373125]
+position = Vector2(3460.5, 1544)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop189" type="Sprite2D" parent="World" unique_id=1932787648]
+position = Vector2(3172.5, 1544)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop190" type="Sprite2D" parent="World" unique_id=226301004]
+position = Vector2(3316.5, 1544)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop191" type="Sprite2D" parent="World" unique_id=251405150]
+position = Vector2(2948.5, 1528)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop192" type="Sprite2D" parent="World" unique_id=1799899222]
+position = Vector2(3444.5, 1160)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop193" type="Sprite2D" parent="World" unique_id=825288505]
+position = Vector2(2756.5, 1544)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop194" type="Sprite2D" parent="World" unique_id=1896934319]
+position = Vector2(2180.5, 1224)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop195" type="Sprite2D" parent="World" unique_id=1042342458]
+position = Vector2(2180.5, 1352)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop196" type="Sprite2D" parent="World" unique_id=98187471]
+position = Vector2(2180.5, 1528)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop197" type="Sprite2D" parent="World" unique_id=525132789]
+position = Vector2(2180.5, 1416)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop198" type="Sprite2D" parent="World" unique_id=1511316731]
+position = Vector2(2164.5, 1672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop199" type="Sprite2D" parent="World" unique_id=761965475]
+position = Vector2(2148.5, 1784)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop200" type="Sprite2D" parent="World" unique_id=1475231844]
+position = Vector2(2132.5, 1928)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop201" type="Sprite2D" parent="World" unique_id=759880040]
+position = Vector2(3652.5, 1896)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop202" type="Sprite2D" parent="World" unique_id=1413108637]
+position = Vector2(3652.5, 2024)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop203" type="Sprite2D" parent="World" unique_id=894843289]
+position = Vector2(3652.5, 2152)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop204" type="Sprite2D" parent="World" unique_id=2076035142]
+position = Vector2(3636.5, 2328)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop205" type="Sprite2D" parent="World" unique_id=1703848573]
+position = Vector2(3652.5, 2472)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop206" type="Sprite2D" parent="World" unique_id=573702077]
+position = Vector2(3828.5, 2504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop207" type="Sprite2D" parent="World" unique_id=2106653503]
+position = Vector2(3140.5, 1640)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop208" type="Sprite2D" parent="World" unique_id=1458189868]
+position = Vector2(3124.5, 1768)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop209" type="Sprite2D" parent="World" unique_id=1927967517]
+position = Vector2(3140.5, 1848)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop210" type="Sprite2D" parent="World" unique_id=24096078]
+position = Vector2(3156.5, 1976)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop211" type="Sprite2D" parent="World" unique_id=162340993]
+position = Vector2(3172.5, 2136)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop212" type="Sprite2D" parent="World" unique_id=1803194511]
+position = Vector2(3172.5, 2248)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop213" type="Sprite2D" parent="World" unique_id=960635604]
+position = Vector2(3188.5, 2328)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop214" type="Sprite2D" parent="World" unique_id=990101322]
+position = Vector2(3204.5, 2344)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop215" type="Sprite2D" parent="World" unique_id=1713003976]
+position = Vector2(3188.5, 2456)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop216" type="Sprite2D" parent="World" unique_id=1025404027]
+position = Vector2(2980.5, 2408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop217" type="Sprite2D" parent="World" unique_id=785337042]
+position = Vector2(2836.5, 2408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop218" type="Sprite2D" parent="World" unique_id=1047436478]
+position = Vector2(2612.5, 2424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop219" type="Sprite2D" parent="World" unique_id=1282788290]
+position = Vector2(2468.5, 2424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop220" type="Sprite2D" parent="World" unique_id=797757673]
+position = Vector2(2564.5, 1560)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop221" type="Sprite2D" parent="World" unique_id=1965688974]
+position = Vector2(2580.5, 1672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop222" type="Sprite2D" parent="World" unique_id=1568587013]
+position = Vector2(2596.5, 1816)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop223" type="Sprite2D" parent="World" unique_id=475700250]
+position = Vector2(2628.5, 1960)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop224" type="Sprite2D" parent="World" unique_id=29001046]
+position = Vector2(2596.5, 2072)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop225" type="Sprite2D" parent="World" unique_id=2049540855]
+position = Vector2(3169.5, 2760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop226" type="Sprite2D" parent="World" unique_id=355274456]
+position = Vector2(3345.5, 2760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop227" type="Sprite2D" parent="World" unique_id=1421438676]
+position = Vector2(3537.5, 2776)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop228" type="Sprite2D" parent="World" unique_id=1462632413]
+position = Vector2(3697.5, 2760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop229" type="Sprite2D" parent="World" unique_id=1672095148]
+position = Vector2(3812.5, 2776)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop230" type="Sprite2D" parent="World" unique_id=1615294390]
+position = Vector2(3028.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop231" type="Sprite2D" parent="World" unique_id=372200194]
+position = Vector2(3172.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop232" type="Sprite2D" parent="World" unique_id=421594291]
+position = Vector2(3364.5, 3288)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop233" type="Sprite2D" parent="World" unique_id=68261007]
+position = Vector2(3476.5, 3304)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop234" type="Sprite2D" parent="World" unique_id=1050175664]
+position = Vector2(3652.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop235" type="Sprite2D" parent="World" unique_id=1052975211]
+position = Vector2(3780.5, 3320)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop236" type="Sprite2D" parent="World" unique_id=1206105528]
+position = Vector2(3892.5, 3288)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop237" type="Sprite2D" parent="World" unique_id=845199021]
+position = Vector2(2890.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop238" type="Sprite2D" parent="World" unique_id=726116201]
+position = Vector2(3050.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop239" type="Sprite2D" parent="World" unique_id=1235681477]
+position = Vector2(3226.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop240" type="Sprite2D" parent="World" unique_id=970750125]
+position = Vector2(3386.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop241" type="Sprite2D" parent="World" unique_id=246816408]
+position = Vector2(3530.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop242" type="Sprite2D" parent="World" unique_id=796248862]
+position = Vector2(3642.5, 3031)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop243" type="Sprite2D" parent="World" unique_id=794964005]
+position = Vector2(2116.5, 3496)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop244" type="Sprite2D" parent="World" unique_id=917553091]
+position = Vector2(2324.5, 2792)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop245" type="Sprite2D" parent="World" unique_id=365422032]
+position = Vector2(2900.5, 2552)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop246" type="Sprite2D" parent="World" unique_id=127545838]
+position = Vector2(1428.5, 1960)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop247" type="Sprite2D" parent="World" unique_id=917803236]
+position = Vector2(1604.5, 1960)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop248" type="Sprite2D" parent="World" unique_id=2021790104]
+position = Vector2(1796.5, 1976)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop249" type="Sprite2D" parent="World" unique_id=247523275]
+position = Vector2(596.5, 1336)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop250" type="Sprite2D" parent="World" unique_id=422021513]
+position = Vector2(676.5, 984)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop251" type="Sprite2D" parent="World" unique_id=920303461]
+position = Vector2(1124.5, 984)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop252" type="Sprite2D" parent="World" unique_id=549804008]
+position = Vector2(948.5, 1096)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop253" type="Sprite2D" parent="World" unique_id=571266555]
+position = Vector2(948.5, 1240)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop254" type="Sprite2D" parent="World" unique_id=678223087]
+position = Vector2(948.5, 1336)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop255" type="Sprite2D" parent="World" unique_id=803916143]
+position = Vector2(868.5, 1448)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop256" type="Sprite2D" parent="World" unique_id=247832033]
+position = Vector2(532.5, 1096)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop257" type="Sprite2D" parent="World" unique_id=793713123]
+position = Vector2(1300.5, 1656)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop258" type="Sprite2D" parent="World" unique_id=1603506053]
+position = Vector2(1300.5, 1480)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop259" type="Sprite2D" parent="World" unique_id=185869786]
+position = Vector2(1300.5, 1352)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop260" type="Sprite2D" parent="World" unique_id=1448523686]
+position = Vector2(1300.5, 1192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop261" type="Sprite2D" parent="World" unique_id=1613105394]
+position = Vector2(1284.5, 1000)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop262" type="Sprite2D" parent="World" unique_id=710778201]
+position = Vector2(1492.5, 1000)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop263" type="Sprite2D" parent="World" unique_id=1178506386]
+position = Vector2(1636.5, 984)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop264" type="Sprite2D" parent="World" unique_id=1421915753]
+position = Vector2(1668.5, 840)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop265" type="Sprite2D" parent="World" unique_id=1994086958]
+position = Vector2(1652.5, 712)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop266" type="Sprite2D" parent="World" unique_id=788544374]
+position = Vector2(1668.5, 600)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop267" type="Sprite2D" parent="World" unique_id=1218846923]
+position = Vector2(2020.5, 728)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop268" type="Sprite2D" parent="World" unique_id=355466514]
+position = Vector2(2116.5, 744)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop269" type="Sprite2D" parent="World" unique_id=1255809965]
+position = Vector2(2132.5, 744)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop270" type="Sprite2D" parent="World" unique_id=1212084504]
+position = Vector2(2292.5, 760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop271" type="Sprite2D" parent="World" unique_id=1560506327]
+position = Vector2(2484.5, 776)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop272" type="Sprite2D" parent="World" unique_id=1040547544]
+position = Vector2(2660.5, 760)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop273" type="Sprite2D" parent="World" unique_id=1787711387]
+position = Vector2(2868.5, 744)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop274" type="Sprite2D" parent="World" unique_id=722805540]
+position = Vector2(1748.5, 1240)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop275" type="Sprite2D" parent="World" unique_id=1978640312]
+position = Vector2(1748.5, 1336)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop276" type="Sprite2D" parent="World" unique_id=1154571823]
+position = Vector2(1748.5, 1448)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop277" type="Sprite2D" parent="World" unique_id=1365804717]
+position = Vector2(1748.5, 1576)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop278" type="Sprite2D" parent="World" unique_id=1833413822]
+position = Vector2(1748.5, 1688)
+texture = ExtResource("3_r")
+offset = Vector2(0, -100.5)
+region_enabled = true
+region_rect = Rect2(267, 0, 249, 255)
+
+[node name="Prop279" type="Sprite2D" parent="World" unique_id=2090996795]
+position = Vector2(308.5, 3672)
+texture = ExtResource("3_r")
+offset = Vector2(0, -347.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 263, 1195)
+
+[node name="Prop280" type="Sprite2D" parent="World" unique_id=471132810]
+position = Vector2(4020.5, 904)
+texture = ExtResource("3_r")
+offset = Vector2(0, -347.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 263, 1195)
+
+[node name="Bush0" type="Node2D" parent="World" unique_id=2015277990]
+position = Vector2(1210, 560)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush1" type="Node2D" parent="World" unique_id=1263788550]
+position = Vector2(2010, 480)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush2" type="Node2D" parent="World" unique_id=1568447055]
+position = Vector2(2953, 496)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush3" type="Node2D" parent="World" unique_id=1679660411]
+position = Vector2(560, 1570)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush4" type="Node2D" parent="World" unique_id=393570009]
+position = Vector2(494, 1811)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush5" type="Node2D" parent="World" unique_id=299458491]
+position = Vector2(2870, 1780)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush6" type="Node2D" parent="World" unique_id=1594780987]
+position = Vector2(1145, 2720)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush7" type="Node2D" parent="World" unique_id=1163207292]
+position = Vector2(901, 3477)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Bush8" type="Node2D" parent="World" unique_id=1334730494]
+position = Vector2(2780, 3738)
+script = ExtResource("5_r")
+berries = 1
+
+[node name="Snake9" parent="World" unique_id=1908127416 instance=ExtResource("6_r")]
+position = Vector2(2300, 1320)
+
+[node name="Snake10" parent="World" unique_id=339013986 instance=ExtResource("sn_speedy")]
+position = Vector2(1800, 2960)
+
+[node name="Snake11" parent="World" unique_id=1118601435 instance=ExtResource("6_r")]
+position = Vector2(3400, 2560)
+
+[node name="Snake12" parent="World" unique_id=670892128 instance=ExtResource("sn_spit")]
+position = Vector2(3620, 1220)
+
+[node name="GroundDecor" type="Node2D" parent="." unique_id=920973587]
+z_index = -60
+
+[node name="Prop1" type="Sprite2D" parent="GroundDecor" unique_id=532571130]
+position = Vector2(316.5, 3816)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop2" type="Sprite2D" parent="GroundDecor" unique_id=1320902984]
+position = Vector2(332.5, 3800)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop6" type="Sprite2D" parent="GroundDecor" unique_id=868051694]
+position = Vector2(396.5, 3848)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop7" type="Sprite2D" parent="GroundDecor" unique_id=1520996949]
+position = Vector2(406, 3816)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop8" type="Sprite2D" parent="GroundDecor" unique_id=343981302]
+position = Vector2(412.5, 3832)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop11" type="Sprite2D" parent="GroundDecor" unique_id=350589838]
+position = Vector2(4012.5, 1208)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop14" type="Sprite2D" parent="GroundDecor" unique_id=1642667811]
+position = Vector2(4092.5, 1256)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop15" type="Sprite2D" parent="GroundDecor" unique_id=285940176]
+position = Vector2(4057.5, 1256)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop16" type="Sprite2D" parent="GroundDecor" unique_id=988477306]
+position = Vector2(4041.5, 1208)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop18" type="Sprite2D" parent="GroundDecor" unique_id=1506586811]
+position = Vector2(4086, 1224)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop21" type="Sprite2D" parent="GroundDecor" unique_id=2116496758]
+position = Vector2(3830, 488)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop22" type="Sprite2D" parent="GroundDecor" unique_id=952880203]
+position = Vector2(3830, 504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop24" type="Sprite2D" parent="GroundDecor" unique_id=1815498768]
+position = Vector2(3948.5, 504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop27" type="Sprite2D" parent="GroundDecor" unique_id=499705947]
+position = Vector2(2265.5, 408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop28" type="Sprite2D" parent="GroundDecor" unique_id=192670526]
+position = Vector2(2406, 440)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop29" type="Sprite2D" parent="GroundDecor" unique_id=995457436]
+position = Vector2(2726, 424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop30" type="Sprite2D" parent="GroundDecor" unique_id=1290039365]
+position = Vector2(3004.5, 488)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop31" type="Sprite2D" parent="GroundDecor" unique_id=1589382635]
+position = Vector2(3270, 472)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop32" type="Sprite2D" parent="GroundDecor" unique_id=1376300936]
+position = Vector2(3465.5, 424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop33" type="Sprite2D" parent="GroundDecor" unique_id=307761893]
+position = Vector2(3724.5, 440)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop34" type="Sprite2D" parent="GroundDecor" unique_id=314618378]
+position = Vector2(1910, 408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop35" type="Sprite2D" parent="GroundDecor" unique_id=889809063]
+position = Vector2(1705.5, 504)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop36" type="Sprite2D" parent="GroundDecor" unique_id=496080908]
+position = Vector2(1430, 472)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop37" type="Sprite2D" parent="GroundDecor" unique_id=1588597862]
+position = Vector2(825.5, 776)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop38" type="Sprite2D" parent="GroundDecor" unique_id=1308182030]
+position = Vector2(825.5, 792)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop39" type="Sprite2D" parent="GroundDecor" unique_id=1064210304]
+position = Vector2(844.5, 776)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop40" type="Sprite2D" parent="GroundDecor" unique_id=1612169171]
+position = Vector2(838, 792)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop41" type="Sprite2D" parent="GroundDecor" unique_id=1545086166]
+position = Vector2(665.5, 984)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop42" type="Sprite2D" parent="GroundDecor" unique_id=533097349]
+position = Vector2(518, 1096)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop43" type="Sprite2D" parent="GroundDecor" unique_id=1115229948]
+position = Vector2(550, 1464)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop44" type="Sprite2D" parent="GroundDecor" unique_id=1378921880]
+position = Vector2(390, 2152)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop45" type="Sprite2D" parent="GroundDecor" unique_id=920465975]
+position = Vector2(380.5, 2408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop54" type="Sprite2D" parent="GroundDecor" unique_id=1620877790]
+position = Vector2(1270, 520)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop57" type="Sprite2D" parent="GroundDecor" unique_id=432840124]
+position = Vector2(1708.5, 376)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop58" type="Sprite2D" parent="GroundDecor" unique_id=1603591052]
+position = Vector2(1718, 376)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop62" type="Sprite2D" parent="GroundDecor" unique_id=317761102]
+position = Vector2(2745.5, 408)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop63" type="Sprite2D" parent="GroundDecor" unique_id=169595095]
+position = Vector2(2777.5, 440)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop64" type="Sprite2D" parent="GroundDecor" unique_id=2028599424]
+position = Vector2(2876.5, 424)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop65" type="Sprite2D" parent="GroundDecor" unique_id=1533090860]
+position = Vector2(3014, 456)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop76" type="Sprite2D" parent="GroundDecor" unique_id=1856814373]
+position = Vector2(38, 3160)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop77" type="Sprite2D" parent="GroundDecor" unique_id=1699517635]
+position = Vector2(60.5, 3144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop79" type="Sprite2D" parent="GroundDecor" unique_id=158957469]
+position = Vector2(60.5, 3192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop80" type="Sprite2D" parent="GroundDecor" unique_id=840161801]
+position = Vector2(70, 3176)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop81" type="Sprite2D" parent="GroundDecor" unique_id=476595591]
+position = Vector2(76.5, 3192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop82" type="Sprite2D" parent="GroundDecor" unique_id=1854320200]
+position = Vector2(92.5, 3160)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop83" type="Sprite2D" parent="GroundDecor" unique_id=624400993]
+position = Vector2(86, 3176)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop84" type="Sprite2D" parent="GroundDecor" unique_id=771962389]
+position = Vector2(86, 3192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop86" type="Sprite2D" parent="GroundDecor" unique_id=746096148]
+position = Vector2(150, 3096)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="Prop88" type="Sprite2D" parent="GroundDecor" unique_id=1144087209]
+position = Vector2(169.5, 3128)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop89" type="Sprite2D" parent="GroundDecor" unique_id=1184962643]
+position = Vector2(169.5, 3144)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop91" type="Sprite2D" parent="GroundDecor" unique_id=991312187]
+position = Vector2(172.5, 3176)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop92" type="Sprite2D" parent="GroundDecor" unique_id=2008925673]
+position = Vector2(172.5, 3192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(1193, 0, 33, 24)
+
+[node name="Prop94" type="Sprite2D" parent="GroundDecor" unique_id=620514079]
+position = Vector2(185.5, 3160)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop95" type="Sprite2D" parent="GroundDecor" unique_id=1799785741]
+position = Vector2(185.5, 3176)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop96" type="Sprite2D" parent="GroundDecor" unique_id=1581993614]
+position = Vector2(185.5, 3192)
+texture = ExtResource("3_r")
+offset = Vector2(0, -1.5)
+region_enabled = true
+region_rect = Rect2(1113, 0, 35, 35)
+
+[node name="Prop99" type="Sprite2D" parent="GroundDecor" unique_id=955804971]
+position = Vector2(198, 3208)
+texture = ExtResource("3_r")
+offset = Vector2(0, -3.5)
+region_enabled = true
+region_rect = Rect2(962, 0, 42, 37)
+
+[node name="PropCollision" type="StaticBody2D" parent="." unique_id=1769602568]
+collision_mask = 0
+
+[node name="P0" type="CollisionPolygon2D" parent="PropCollision" unique_id=1766801469]
+polygon = PackedVector2Array(745, 3723.4, 855.9, 3723.4, 873.5, 3572.2, 734.9, 3567.2)
+
+[node name="P1" type="CollisionPolygon2D" parent="PropCollision" unique_id=86645675]
+polygon = PackedVector2Array(905, 3723.4, 1015.9, 3723.4, 1033.5, 3572.2, 894.9, 3567.2)
+
+[node name="P2" type="CollisionPolygon2D" parent="PropCollision" unique_id=142829287]
+polygon = PackedVector2Array(1097, 3675.4, 1207.9, 3675.4, 1225.5, 3524.2, 1086.9, 3519.2)
+
+[node name="P3" type="CollisionPolygon2D" parent="PropCollision" unique_id=1914955864]
+polygon = PackedVector2Array(1273, 3611.4, 1383.9, 3611.4, 1401.5, 3460.2, 1262.9, 3455.2)
+
+[node name="P4" type="CollisionPolygon2D" parent="PropCollision" unique_id=2093536595]
+polygon = PackedVector2Array(1433, 3643.4, 1543.9, 3643.4, 1561.5, 3492.2, 1422.9, 3487.2)
+
+[node name="P5" type="CollisionPolygon2D" parent="PropCollision" unique_id=1000335393]
+polygon = PackedVector2Array(1641, 3627.4, 1751.9, 3627.4, 1769.5, 3476.2, 1630.9, 3471.2)
+
+[node name="P6" type="CollisionPolygon2D" parent="PropCollision" unique_id=1246024651]
+polygon = PackedVector2Array(681, 3035.4, 791.9, 3035.4, 809.5, 2884.2, 670.9, 2879.2)
+
+[node name="P7" type="CollisionPolygon2D" parent="PropCollision" unique_id=2026400492]
+polygon = PackedVector2Array(665, 2859.4, 775.9, 2859.4, 793.5, 2708.2, 654.9, 2703.2)
+
+[node name="P8" type="CollisionPolygon2D" parent="PropCollision" unique_id=1547689676]
+polygon = PackedVector2Array(681, 2667.4, 791.9, 2667.4, 809.5, 2516.2, 670.9, 2511.2)
+
+[node name="P9" type="CollisionPolygon2D" parent="PropCollision" unique_id=2108105189]
+polygon = PackedVector2Array(697, 2555.4, 807.9, 2555.4, 825.5, 2404.2, 686.9, 2399.2)
+
+[node name="P10" type="CollisionPolygon2D" parent="PropCollision" unique_id=1295818772]
+polygon = PackedVector2Array(697, 2395.4, 807.9, 2395.4, 825.5, 2244.2, 686.9, 2239.2)
+
+[node name="P11" type="CollisionPolygon2D" parent="PropCollision" unique_id=1789417021]
+polygon = PackedVector2Array(697, 2235.4, 807.9, 2235.4, 825.5, 2084.2, 686.9, 2079.2)
+
+[node name="P12" type="CollisionPolygon2D" parent="PropCollision" unique_id=192321793]
+polygon = PackedVector2Array(377, 2059.4, 487.9, 2059.4, 505.5, 1908.2, 366.9, 1903.2)
+
+[node name="P13" type="CollisionPolygon2D" parent="PropCollision" unique_id=1303942127]
+polygon = PackedVector2Array(889, 2251.4, 999.9, 2251.4, 1017.5, 2100.2, 878.9, 2095.2)
+
+[node name="P14" type="CollisionPolygon2D" parent="PropCollision" unique_id=613369961]
+polygon = PackedVector2Array(857, 2043.4, 967.9, 2043.4, 985.5, 1892.2, 846.9, 1887.2)
+
+[node name="P15" type="CollisionPolygon2D" parent="PropCollision" unique_id=2108327986]
+polygon = PackedVector2Array(857, 1851.4, 967.9, 1851.4, 985.5, 1700.2, 846.9, 1695.2)
+
+[node name="P16" type="CollisionPolygon2D" parent="PropCollision" unique_id=876540170]
+polygon = PackedVector2Array(1049, 1835.4, 1159.9, 1835.4, 1177.5, 1684.2, 1038.9, 1679.2)
+
+[node name="P17" type="CollisionPolygon2D" parent="PropCollision" unique_id=1724444078]
+polygon = PackedVector2Array(1049, 1659.4, 1159.9, 1659.4, 1177.5, 1508.2, 1038.9, 1503.2)
+
+[node name="P18" type="CollisionPolygon2D" parent="PropCollision" unique_id=982454509]
+polygon = PackedVector2Array(873, 3035.4, 983.9, 3035.4, 1001.5, 2884.2, 862.9, 2879.2)
+
+[node name="P19" type="CollisionPolygon2D" parent="PropCollision" unique_id=1175506357]
+polygon = PackedVector2Array(1081, 3035.4, 1191.9, 3035.4, 1209.5, 2884.2, 1070.9, 2879.2)
+
+[node name="P20" type="CollisionPolygon2D" parent="PropCollision" unique_id=760885205]
+polygon = PackedVector2Array(729, 3339.4, 839.9, 3339.4, 857.5, 3188.2, 718.9, 3183.2)
+
+[node name="P21" type="CollisionPolygon2D" parent="PropCollision" unique_id=385373947]
+polygon = PackedVector2Array(921, 3339.4, 1031.9, 3339.4, 1049.5, 3188.2, 910.9, 3183.2)
+
+[node name="P22" type="CollisionPolygon2D" parent="PropCollision" unique_id=881893837]
+polygon = PackedVector2Array(1097, 3339.4, 1207.9, 3339.4, 1225.5, 3188.2, 1086.9, 3183.2)
+
+[node name="P23" type="CollisionPolygon2D" parent="PropCollision" unique_id=2048402972]
+polygon = PackedVector2Array(1289, 3323.4, 1399.9, 3323.4, 1417.5, 3172.2, 1278.9, 3167.2)
+
+[node name="P24" type="CollisionPolygon2D" parent="PropCollision" unique_id=245351592]
+polygon = PackedVector2Array(1449, 3307.4, 1559.9, 3307.4, 1577.5, 3156.2, 1438.9, 3151.2)
+
+[node name="P25" type="CollisionPolygon2D" parent="PropCollision" unique_id=169654277]
+polygon = PackedVector2Array(1609, 3307.4, 1719.9, 3307.4, 1737.5, 3156.2, 1598.9, 3151.2)
+
+[node name="P26" type="CollisionPolygon2D" parent="PropCollision" unique_id=1110844768]
+polygon = PackedVector2Array(1561, 2907.4, 1671.9, 2907.4, 1689.5, 2756.2, 1550.9, 2751.2)
+
+[node name="P27" type="CollisionPolygon2D" parent="PropCollision" unique_id=946236911]
+polygon = PackedVector2Array(1577, 2731.4, 1687.9, 2731.4, 1705.5, 2580.2, 1566.9, 2575.2)
+
+[node name="P28" type="CollisionPolygon2D" parent="PropCollision" unique_id=1259938682]
+polygon = PackedVector2Array(1577, 2555.4, 1687.9, 2555.4, 1705.5, 2404.2, 1566.9, 2399.2)
+
+[node name="P29" type="CollisionPolygon2D" parent="PropCollision" unique_id=1808502829]
+polygon = PackedVector2Array(1561, 2411.4, 1671.9, 2411.4, 1689.5, 2260.2, 1550.9, 2255.2)
+
+[node name="P30" type="CollisionPolygon2D" parent="PropCollision" unique_id=855616703]
+polygon = PackedVector2Array(1369, 2395.4, 1479.9, 2395.4, 1497.5, 2244.2, 1358.9, 2239.2)
+
+[node name="P31" type="CollisionPolygon2D" parent="PropCollision" unique_id=1926138908]
+polygon = PackedVector2Array(2025, 2363.4, 2135.9, 2363.4, 2153.5, 2212.2, 2014.9, 2207.2)
+
+[node name="P32" type="CollisionPolygon2D" parent="PropCollision" unique_id=1919060084]
+polygon = PackedVector2Array(2025, 2475.4, 2135.9, 2475.4, 2153.5, 2324.2, 2014.9, 2319.2)
+
+[node name="P33" type="CollisionPolygon2D" parent="PropCollision" unique_id=1485175575]
+polygon = PackedVector2Array(2025, 2619.4, 2135.9, 2619.4, 2153.5, 2468.2, 2014.9, 2463.2)
+
+[node name="P34" type="CollisionPolygon2D" parent="PropCollision" unique_id=992765349]
+polygon = PackedVector2Array(2041, 2747.4, 2151.9, 2747.4, 2169.5, 2596.2, 2030.9, 2591.2)
+
+[node name="P35" type="CollisionPolygon2D" parent="PropCollision" unique_id=1669966578]
+polygon = PackedVector2Array(2057, 2875.4, 2167.9, 2875.4, 2185.5, 2724.2, 2046.9, 2719.2)
+
+[node name="P36" type="CollisionPolygon2D" parent="PropCollision" unique_id=2085591571]
+polygon = PackedVector2Array(2041, 3019.4, 2151.9, 3019.4, 2169.5, 2868.2, 2030.9, 2863.2)
+
+[node name="P37" type="CollisionPolygon2D" parent="PropCollision" unique_id=1975564188]
+polygon = PackedVector2Array(2025, 3115.4, 2135.9, 3115.4, 2153.5, 2964.2, 2014.9, 2959.2)
+
+[node name="P38" type="CollisionPolygon2D" parent="PropCollision" unique_id=190287483]
+polygon = PackedVector2Array(2041, 3387.4, 2151.9, 3387.4, 2169.5, 3236.2, 2030.9, 3231.2)
+
+[node name="P39" type="CollisionPolygon2D" parent="PropCollision" unique_id=461725105]
+polygon = PackedVector2Array(2057, 3643.4, 2167.9, 3643.4, 2185.5, 3492.2, 2046.9, 3487.2)
+
+[node name="P40" type="CollisionPolygon2D" parent="PropCollision" unique_id=836212471]
+polygon = PackedVector2Array(2265, 3595.4, 2375.9, 3595.4, 2393.5, 3444.2, 2254.9, 3439.2)
+
+[node name="P41" type="CollisionPolygon2D" parent="PropCollision" unique_id=1273773387]
+polygon = PackedVector2Array(2521, 3643.4, 2631.9, 3643.4, 2649.5, 3492.2, 2510.9, 3487.2)
+
+[node name="P42" type="CollisionPolygon2D" parent="PropCollision" unique_id=551777192]
+polygon = PackedVector2Array(2457, 3467.4, 2567.9, 3467.4, 2585.5, 3316.2, 2446.9, 3311.2)
+
+[node name="P43" type="CollisionPolygon2D" parent="PropCollision" unique_id=1838133615]
+polygon = PackedVector2Array(2473, 3259.4, 2583.9, 3259.4, 2601.5, 3108.2, 2462.9, 3103.2)
+
+[node name="P44" type="CollisionPolygon2D" parent="PropCollision" unique_id=1463726583]
+polygon = PackedVector2Array(2473, 3131.4, 2583.9, 3131.4, 2601.5, 2980.2, 2462.9, 2975.2)
+
+[node name="P45" type="CollisionPolygon2D" parent="PropCollision" unique_id=1116908042]
+polygon = PackedVector2Array(2473, 2971.4, 2583.9, 2971.4, 2601.5, 2820.2, 2462.9, 2815.2)
+
+[node name="P46" type="CollisionPolygon2D" parent="PropCollision" unique_id=361645553]
+polygon = PackedVector2Array(2457, 2827.4, 2567.9, 2827.4, 2585.5, 2676.2, 2446.9, 2671.2)
+
+[node name="P47" type="CollisionPolygon2D" parent="PropCollision" unique_id=810657832]
+polygon = PackedVector2Array(3657, 411.4, 3767.9, 411.4, 3785.5, 260.2, 3646.9, 255.2)
+
+[node name="P48" type="CollisionPolygon2D" parent="PropCollision" unique_id=1821906311]
+polygon = PackedVector2Array(3433, 411.4, 3543.9, 411.4, 3561.5, 260.2, 3422.9, 255.2)
+
+[node name="P49" type="CollisionPolygon2D" parent="PropCollision" unique_id=207424091]
+polygon = PackedVector2Array(3225, 491.4, 3335.9, 491.4, 3353.5, 340.2, 3214.9, 335.2)
+
+[node name="P50" type="CollisionPolygon2D" parent="PropCollision" unique_id=2035038061]
+polygon = PackedVector2Array(3961, 1275.4, 4071.9, 1275.4, 4089.5, 1124.2, 3950.9, 1119.2)
+
+[node name="P51" type="CollisionPolygon2D" parent="PropCollision" unique_id=434531963]
+polygon = PackedVector2Array(3961, 1451.4, 4071.9, 1451.4, 4089.5, 1300.2, 3950.9, 1295.2)
+
+[node name="P52" type="CollisionPolygon2D" parent="PropCollision" unique_id=1558030139]
+polygon = PackedVector2Array(3961, 1595.4, 4071.9, 1595.4, 4089.5, 1444.2, 3950.9, 1439.2)
+
+[node name="P53" type="CollisionPolygon2D" parent="PropCollision" unique_id=1431828107]
+polygon = PackedVector2Array(3977, 1755.4, 4087.9, 1755.4, 4105.5, 1604.2, 3966.9, 1599.2)
+
+[node name="P54" type="CollisionPolygon2D" parent="PropCollision" unique_id=1696304934]
+polygon = PackedVector2Array(3945, 1883.4, 4055.9, 1883.4, 4073.5, 1732.2, 3934.9, 1727.2)
+
+[node name="P55" type="CollisionPolygon2D" parent="PropCollision" unique_id=1523750460]
+polygon = PackedVector2Array(3929, 2043.4, 4039.9, 2043.4, 4057.5, 1892.2, 3918.9, 1887.2)
+
+[node name="P56" type="CollisionPolygon2D" parent="PropCollision" unique_id=353440585]
+polygon = PackedVector2Array(3961, 2187.4, 4071.9, 2187.4, 4089.5, 2036.2, 3950.9, 2031.2)
+
+[node name="P57" type="CollisionPolygon2D" parent="PropCollision" unique_id=99814549]
+polygon = PackedVector2Array(3977, 2347.4, 4087.9, 2347.4, 4105.5, 2196.2, 3966.9, 2191.2)
+
+[node name="P58" type="CollisionPolygon2D" parent="PropCollision" unique_id=388620620]
+polygon = PackedVector2Array(3945, 2491.4, 4055.9, 2491.4, 4073.5, 2340.2, 3934.9, 2335.2)
+
+[node name="P59" type="CollisionPolygon2D" parent="PropCollision" unique_id=300777595]
+polygon = PackedVector2Array(3977, 2619.4, 4087.9, 2619.4, 4105.5, 2468.2, 3966.9, 2463.2)
+
+[node name="P60" type="CollisionPolygon2D" parent="PropCollision" unique_id=2133549043]
+polygon = PackedVector2Array(3945, 2779.4, 4055.9, 2779.4, 4073.5, 2628.2, 3934.9, 2623.2)
+
+[node name="P61" type="CollisionPolygon2D" parent="PropCollision" unique_id=1553971585]
+polygon = PackedVector2Array(3961, 2923.4, 4071.9, 2923.4, 4089.5, 2772.2, 3950.9, 2767.2)
+
+[node name="P62" type="CollisionPolygon2D" parent="PropCollision" unique_id=28240452]
+polygon = PackedVector2Array(3961, 3067.4, 4071.9, 3067.4, 4089.5, 2916.2, 3950.9, 2911.2)
+
+[node name="P63" type="CollisionPolygon2D" parent="PropCollision" unique_id=362841899]
+polygon = PackedVector2Array(3961, 3211.4, 4071.9, 3211.4, 4089.5, 3060.2, 3950.9, 3055.2)
+
+[node name="P64" type="CollisionPolygon2D" parent="PropCollision" unique_id=722788452]
+polygon = PackedVector2Array(3945, 3371.4, 4055.9, 3371.4, 4073.5, 3220.2, 3934.9, 3215.2)
+
+[node name="P65" type="CollisionPolygon2D" parent="PropCollision" unique_id=321494898]
+polygon = PackedVector2Array(3977, 3515.4, 4087.9, 3515.4, 4105.5, 3364.2, 3966.9, 3359.2)
+
+[node name="P66" type="CollisionPolygon2D" parent="PropCollision" unique_id=1958735292]
+polygon = PackedVector2Array(3977, 3611.4, 4087.9, 3611.4, 4105.5, 3460.2, 3966.9, 3455.2)
+
+[node name="P67" type="CollisionPolygon2D" parent="PropCollision" unique_id=1844815553]
+polygon = PackedVector2Array(3737, 3579.4, 3847.9, 3579.4, 3865.5, 3428.2, 3726.9, 3423.2)
+
+[node name="P68" type="CollisionPolygon2D" parent="PropCollision" unique_id=1266612801]
+polygon = PackedVector2Array(3561, 3659.4, 3671.9, 3659.4, 3689.5, 3508.2, 3550.9, 3503.2)
+
+[node name="P69" type="CollisionPolygon2D" parent="PropCollision" unique_id=1739805299]
+polygon = PackedVector2Array(3353, 3707.4, 3463.9, 3707.4, 3481.5, 3556.2, 3342.9, 3551.2)
+
+[node name="P70" type="CollisionPolygon2D" parent="PropCollision" unique_id=105343325]
+polygon = PackedVector2Array(3177, 3659.4, 3287.9, 3659.4, 3305.5, 3508.2, 3166.9, 3503.2)
+
+[node name="P71" type="CollisionPolygon2D" parent="PropCollision" unique_id=1076951902]
+polygon = PackedVector2Array(2985, 3659.4, 3095.9, 3659.4, 3113.5, 3508.2, 2974.9, 3503.2)
+
+[node name="P72" type="CollisionPolygon2D" parent="PropCollision" unique_id=967876661]
+polygon = PackedVector2Array(3177, 603.4, 3287.9, 603.4, 3305.5, 452.2, 3166.9, 447.2)
+
+[node name="P73" type="CollisionPolygon2D" parent="PropCollision" unique_id=640687538]
+polygon = PackedVector2Array(3193, 715.4, 3303.9, 715.4, 3321.5, 564.2, 3182.9, 559.2)
+
+[node name="P74" type="CollisionPolygon2D" parent="PropCollision" unique_id=778962770]
+polygon = PackedVector2Array(3177, 891.4, 3287.9, 891.4, 3305.5, 740.2, 3166.9, 735.2)
+
+[node name="P75" type="CollisionPolygon2D" parent="PropCollision" unique_id=410542604]
+polygon = PackedVector2Array(3193, 795.4, 3303.9, 795.4, 3321.5, 644.2, 3182.9, 639.2)
+
+[node name="P76" type="CollisionPolygon2D" parent="PropCollision" unique_id=787337419]
+polygon = PackedVector2Array(3177, 1003.4, 3287.9, 1003.4, 3305.5, 852.2, 3166.9, 847.2)
+
+[node name="P77" type="CollisionPolygon2D" parent="PropCollision" unique_id=11778962]
+polygon = PackedVector2Array(3145, 1131.4, 3255.9, 1131.4, 3273.5, 980.2, 3134.9, 975.2)
+
+[node name="P78" type="CollisionPolygon2D" parent="PropCollision" unique_id=13345203]
+polygon = PackedVector2Array(2953, 1131.4, 3063.9, 1131.4, 3081.5, 980.2, 2942.9, 975.2)
+
+[node name="P79" type="CollisionPolygon2D" parent="PropCollision" unique_id=1126212496]
+polygon = PackedVector2Array(2761, 1131.4, 2871.9, 1131.4, 2889.5, 980.2, 2750.9, 975.2)
+
+[node name="P80" type="CollisionPolygon2D" parent="PropCollision" unique_id=467408314]
+polygon = PackedVector2Array(2553, 1115.4, 2663.9, 1115.4, 2681.5, 964.2, 2542.9, 959.2)
+
+[node name="P81" type="CollisionPolygon2D" parent="PropCollision" unique_id=342672891]
+polygon = PackedVector2Array(2361, 1115.4, 2471.9, 1115.4, 2489.5, 964.2, 2350.9, 959.2)
+
+[node name="P82" type="CollisionPolygon2D" parent="PropCollision" unique_id=748388557]
+polygon = PackedVector2Array(2169, 1099.4, 2279.9, 1099.4, 2297.5, 948.2, 2158.9, 943.2)
+
+[node name="P83" type="CollisionPolygon2D" parent="PropCollision" unique_id=51969212]
+polygon = PackedVector2Array(3609, 1083.4, 3719.9, 1083.4, 3737.5, 932.2, 3598.9, 927.2)
+
+[node name="P84" type="CollisionPolygon2D" parent="PropCollision" unique_id=305981356]
+polygon = PackedVector2Array(3609, 1227.4, 3719.9, 1227.4, 3737.5, 1076.2, 3598.9, 1071.2)
+
+[node name="P85" type="CollisionPolygon2D" parent="PropCollision" unique_id=65931622]
+polygon = PackedVector2Array(3609, 1403.4, 3719.9, 1403.4, 3737.5, 1252.2, 3598.9, 1247.2)
+
+[node name="P86" type="CollisionPolygon2D" parent="PropCollision" unique_id=2087517414]
+polygon = PackedVector2Array(3609, 1563.4, 3719.9, 1563.4, 3737.5, 1412.2, 3598.9, 1407.2)
+
+[node name="P87" type="CollisionPolygon2D" parent="PropCollision" unique_id=395543186]
+polygon = PackedVector2Array(3401, 1531.4, 3511.9, 1531.4, 3529.5, 1380.2, 3390.9, 1375.2)
+
+[node name="P88" type="CollisionPolygon2D" parent="PropCollision" unique_id=196897574]
+polygon = PackedVector2Array(3113, 1531.4, 3223.9, 1531.4, 3241.5, 1380.2, 3102.9, 1375.2)
+
+[node name="P89" type="CollisionPolygon2D" parent="PropCollision" unique_id=362399193]
+polygon = PackedVector2Array(3257, 1531.4, 3367.9, 1531.4, 3385.5, 1380.2, 3246.9, 1375.2)
+
+[node name="P90" type="CollisionPolygon2D" parent="PropCollision" unique_id=1909384363]
+polygon = PackedVector2Array(2889, 1515.4, 2999.9, 1515.4, 3017.5, 1364.2, 2878.9, 1359.2)
+
+[node name="P91" type="CollisionPolygon2D" parent="PropCollision" unique_id=1488930388]
+polygon = PackedVector2Array(3385, 1147.4, 3495.9, 1147.4, 3513.5, 996.2, 3374.9, 991.2)
+
+[node name="P92" type="CollisionPolygon2D" parent="PropCollision" unique_id=558326565]
+polygon = PackedVector2Array(2697, 1531.4, 2807.9, 1531.4, 2825.5, 1380.2, 2686.9, 1375.2)
+
+[node name="P93" type="CollisionPolygon2D" parent="PropCollision" unique_id=2141387648]
+polygon = PackedVector2Array(2121, 1211.4, 2231.9, 1211.4, 2249.5, 1060.2, 2110.9, 1055.2)
+
+[node name="P94" type="CollisionPolygon2D" parent="PropCollision" unique_id=1668384300]
+polygon = PackedVector2Array(2121, 1339.4, 2231.9, 1339.4, 2249.5, 1188.2, 2110.9, 1183.2)
+
+[node name="P95" type="CollisionPolygon2D" parent="PropCollision" unique_id=1407562427]
+polygon = PackedVector2Array(2121, 1515.4, 2231.9, 1515.4, 2249.5, 1364.2, 2110.9, 1359.2)
+
+[node name="P96" type="CollisionPolygon2D" parent="PropCollision" unique_id=1092471544]
+polygon = PackedVector2Array(2121, 1403.4, 2231.9, 1403.4, 2249.5, 1252.2, 2110.9, 1247.2)
+
+[node name="P97" type="CollisionPolygon2D" parent="PropCollision" unique_id=832066650]
+polygon = PackedVector2Array(2105, 1659.4, 2215.9, 1659.4, 2233.5, 1508.2, 2094.9, 1503.2)
+
+[node name="P98" type="CollisionPolygon2D" parent="PropCollision" unique_id=1032278797]
+polygon = PackedVector2Array(2089, 1771.4, 2199.9, 1771.4, 2217.5, 1620.2, 2078.9, 1615.2)
+
+[node name="P99" type="CollisionPolygon2D" parent="PropCollision" unique_id=1833212456]
+polygon = PackedVector2Array(2073, 1915.4, 2183.9, 1915.4, 2201.5, 1764.2, 2062.9, 1759.2)
+
+[node name="P100" type="CollisionPolygon2D" parent="PropCollision" unique_id=2125033853]
+polygon = PackedVector2Array(3593, 1883.4, 3703.9, 1883.4, 3721.5, 1732.2, 3582.9, 1727.2)
+
+[node name="P101" type="CollisionPolygon2D" parent="PropCollision" unique_id=1754413032]
+polygon = PackedVector2Array(3593, 2011.4, 3703.9, 2011.4, 3721.5, 1860.2, 3582.9, 1855.2)
+
+[node name="P102" type="CollisionPolygon2D" parent="PropCollision" unique_id=196182352]
+polygon = PackedVector2Array(3593, 2139.4, 3703.9, 2139.4, 3721.5, 1988.2, 3582.9, 1983.2)
+
+[node name="P103" type="CollisionPolygon2D" parent="PropCollision" unique_id=1238701369]
+polygon = PackedVector2Array(3577, 2315.4, 3687.9, 2315.4, 3705.5, 2164.2, 3566.9, 2159.2)
+
+[node name="P104" type="CollisionPolygon2D" parent="PropCollision" unique_id=1312200481]
+polygon = PackedVector2Array(3593, 2459.4, 3703.9, 2459.4, 3721.5, 2308.2, 3582.9, 2303.2)
+
+[node name="P105" type="CollisionPolygon2D" parent="PropCollision" unique_id=1355201316]
+polygon = PackedVector2Array(3769, 2491.4, 3879.9, 2491.4, 3897.5, 2340.2, 3758.9, 2335.2)
+
+[node name="P106" type="CollisionPolygon2D" parent="PropCollision" unique_id=1000370424]
+polygon = PackedVector2Array(3081, 1627.4, 3191.9, 1627.4, 3209.5, 1476.2, 3070.9, 1471.2)
+
+[node name="P107" type="CollisionPolygon2D" parent="PropCollision" unique_id=1273132740]
+polygon = PackedVector2Array(3065, 1755.4, 3175.9, 1755.4, 3193.5, 1604.2, 3054.9, 1599.2)
+
+[node name="P108" type="CollisionPolygon2D" parent="PropCollision" unique_id=40253745]
+polygon = PackedVector2Array(3081, 1835.4, 3191.9, 1835.4, 3209.5, 1684.2, 3070.9, 1679.2)
+
+[node name="P109" type="CollisionPolygon2D" parent="PropCollision" unique_id=2140164339]
+polygon = PackedVector2Array(3097, 1963.4, 3207.9, 1963.4, 3225.5, 1812.2, 3086.9, 1807.2)
+
+[node name="P110" type="CollisionPolygon2D" parent="PropCollision" unique_id=1709161381]
+polygon = PackedVector2Array(3113, 2123.4, 3223.9, 2123.4, 3241.5, 1972.2, 3102.9, 1967.2)
+
+[node name="P111" type="CollisionPolygon2D" parent="PropCollision" unique_id=1711110481]
+polygon = PackedVector2Array(3113, 2235.4, 3223.9, 2235.4, 3241.5, 2084.2, 3102.9, 2079.2)
+
+[node name="P112" type="CollisionPolygon2D" parent="PropCollision" unique_id=1059608875]
+polygon = PackedVector2Array(3129, 2315.4, 3239.9, 2315.4, 3257.5, 2164.2, 3118.9, 2159.2)
+
+[node name="P113" type="CollisionPolygon2D" parent="PropCollision" unique_id=1928133980]
+polygon = PackedVector2Array(3145, 2331.4, 3255.9, 2331.4, 3273.5, 2180.2, 3134.9, 2175.2)
+
+[node name="P114" type="CollisionPolygon2D" parent="PropCollision" unique_id=1743090351]
+polygon = PackedVector2Array(3129, 2443.4, 3239.9, 2443.4, 3257.5, 2292.2, 3118.9, 2287.2)
+
+[node name="P115" type="CollisionPolygon2D" parent="PropCollision" unique_id=1429474208]
+polygon = PackedVector2Array(2921, 2395.4, 3031.9, 2395.4, 3049.5, 2244.2, 2910.9, 2239.2)
+
+[node name="P116" type="CollisionPolygon2D" parent="PropCollision" unique_id=158258203]
+polygon = PackedVector2Array(2777, 2395.4, 2887.9, 2395.4, 2905.5, 2244.2, 2766.9, 2239.2)
+
+[node name="P117" type="CollisionPolygon2D" parent="PropCollision" unique_id=712584993]
+polygon = PackedVector2Array(2553, 2411.4, 2663.9, 2411.4, 2681.5, 2260.2, 2542.9, 2255.2)
+
+[node name="P118" type="CollisionPolygon2D" parent="PropCollision" unique_id=1060478462]
+polygon = PackedVector2Array(2409, 2411.4, 2519.9, 2411.4, 2537.5, 2260.2, 2398.9, 2255.2)
+
+[node name="P119" type="CollisionPolygon2D" parent="PropCollision" unique_id=684854981]
+polygon = PackedVector2Array(2505, 1547.4, 2615.9, 1547.4, 2633.5, 1396.2, 2494.9, 1391.2)
+
+[node name="P120" type="CollisionPolygon2D" parent="PropCollision" unique_id=1453826501]
+polygon = PackedVector2Array(2521, 1659.4, 2631.9, 1659.4, 2649.5, 1508.2, 2510.9, 1503.2)
+
+[node name="P121" type="CollisionPolygon2D" parent="PropCollision" unique_id=307785206]
+polygon = PackedVector2Array(2537, 1803.4, 2647.9, 1803.4, 2665.5, 1652.2, 2526.9, 1647.2)
+
+[node name="P122" type="CollisionPolygon2D" parent="PropCollision" unique_id=918744793]
+polygon = PackedVector2Array(2569, 1947.4, 2679.9, 1947.4, 2697.5, 1796.2, 2558.9, 1791.2)
+
+[node name="P123" type="CollisionPolygon2D" parent="PropCollision" unique_id=1479989316]
+polygon = PackedVector2Array(2537, 2059.4, 2647.9, 2059.4, 2665.5, 1908.2, 2526.9, 1903.2)
+
+[node name="P124" type="CollisionPolygon2D" parent="PropCollision" unique_id=384634013]
+polygon = PackedVector2Array(2841, 2747.4, 2951.9, 2747.4, 2969.5, 2596.2, 2830.9, 2591.2)
+
+[node name="P125" type="CollisionPolygon2D" parent="PropCollision" unique_id=1224407619]
+polygon = PackedVector2Array(3017, 2747.4, 3127.9, 2747.4, 3145.5, 2596.2, 3006.9, 2591.2)
+
+[node name="P126" type="CollisionPolygon2D" parent="PropCollision" unique_id=1347212081]
+polygon = PackedVector2Array(3209, 2763.4, 3319.9, 2763.4, 3337.5, 2612.2, 3198.9, 2607.2)
+
+[node name="P127" type="CollisionPolygon2D" parent="PropCollision" unique_id=1972029148]
+polygon = PackedVector2Array(3369, 2747.4, 3479.9, 2747.4, 3497.5, 2596.2, 3358.9, 2591.2)
+
+[node name="P128" type="CollisionPolygon2D" parent="PropCollision" unique_id=1859126952]
+polygon = PackedVector2Array(3753, 2763.4, 3863.9, 2763.4, 3881.5, 2612.2, 3742.9, 2607.2)
+
+[node name="P129" type="CollisionPolygon2D" parent="PropCollision" unique_id=1267909425]
+polygon = PackedVector2Array(2969, 3307.4, 3079.9, 3307.4, 3097.5, 3156.2, 2958.9, 3151.2)
+
+[node name="P130" type="CollisionPolygon2D" parent="PropCollision" unique_id=1465710113]
+polygon = PackedVector2Array(3113, 3307.4, 3223.9, 3307.4, 3241.5, 3156.2, 3102.9, 3151.2)
+
+[node name="P131" type="CollisionPolygon2D" parent="PropCollision" unique_id=1043934058]
+polygon = PackedVector2Array(3305, 3275.4, 3415.9, 3275.4, 3433.5, 3124.2, 3294.9, 3119.2)
+
+[node name="P132" type="CollisionPolygon2D" parent="PropCollision" unique_id=10577412]
+polygon = PackedVector2Array(3417, 3291.4, 3527.9, 3291.4, 3545.5, 3140.2, 3406.9, 3135.2)
+
+[node name="P133" type="CollisionPolygon2D" parent="PropCollision" unique_id=472697853]
+polygon = PackedVector2Array(3593, 3307.4, 3703.9, 3307.4, 3721.5, 3156.2, 3582.9, 3151.2)
+
+[node name="P134" type="CollisionPolygon2D" parent="PropCollision" unique_id=514205034]
+polygon = PackedVector2Array(3721, 3307.4, 3831.9, 3307.4, 3849.5, 3156.2, 3710.9, 3151.2)
+
+[node name="P135" type="CollisionPolygon2D" parent="PropCollision" unique_id=298587144]
+polygon = PackedVector2Array(3833, 3275.4, 3943.9, 3275.4, 3961.5, 3124.2, 3822.9, 3119.2)
+
+[node name="P136" type="CollisionPolygon2D" parent="PropCollision" unique_id=1876823300]
+polygon = PackedVector2Array(3049, 2987.4, 3159.9, 2987.4, 3177.5, 2836.2, 3038.9, 2831.2)
+
+[node name="P137" type="CollisionPolygon2D" parent="PropCollision" unique_id=761610217]
+polygon = PackedVector2Array(3209, 2987.4, 3319.9, 2987.4, 3337.5, 2836.2, 3198.9, 2831.2)
+
+[node name="P138" type="CollisionPolygon2D" parent="PropCollision" unique_id=755730203]
+polygon = PackedVector2Array(3385, 2987.4, 3495.9, 2987.4, 3513.5, 2836.2, 3374.9, 2831.2)
+
+[node name="P139" type="CollisionPolygon2D" parent="PropCollision" unique_id=1953544554]
+polygon = PackedVector2Array(3545, 2987.4, 3655.9, 2987.4, 3673.5, 2836.2, 3534.9, 2831.2)
+
+[node name="P140" type="CollisionPolygon2D" parent="PropCollision" unique_id=421043272]
+polygon = PackedVector2Array(3689, 2987.4, 3799.9, 2987.4, 3817.5, 2836.2, 3678.9, 2831.2)
+
+[node name="P141" type="CollisionPolygon2D" parent="PropCollision" unique_id=1739052539]
+polygon = PackedVector2Array(3801, 2987.4, 3911.9, 2987.4, 3929.5, 2836.2, 3790.9, 2831.2)
+
+[node name="P142" type="CollisionPolygon2D" parent="PropCollision" unique_id=2000181395]
+polygon = PackedVector2Array(2057, 3483.4, 2167.9, 3483.4, 2185.5, 3332.2, 2046.9, 3327.2)
+
+[node name="P143" type="CollisionPolygon2D" parent="PropCollision" unique_id=249776900]
+polygon = PackedVector2Array(2265, 2779.4, 2375.9, 2779.4, 2393.5, 2628.2, 2254.9, 2623.2)
+
+[node name="P144" type="CollisionPolygon2D" parent="PropCollision" unique_id=1452787373]
+polygon = PackedVector2Array(2841, 2539.4, 2951.9, 2539.4, 2969.5, 2388.2, 2830.9, 2383.2)
+
+[node name="P145" type="CollisionPolygon2D" parent="PropCollision" unique_id=1144812517]
+polygon = PackedVector2Array(1369, 1947.4, 1479.9, 1947.4, 1497.5, 1796.2, 1358.9, 1791.2)
+
+[node name="P146" type="CollisionPolygon2D" parent="PropCollision" unique_id=642493076]
+polygon = PackedVector2Array(1545, 1947.4, 1655.9, 1947.4, 1673.5, 1796.2, 1534.9, 1791.2)
+
+[node name="P147" type="CollisionPolygon2D" parent="PropCollision" unique_id=1143232910]
+polygon = PackedVector2Array(1737, 1963.4, 1847.9, 1963.4, 1865.5, 1812.2, 1726.9, 1807.2)
+
+[node name="P148" type="CollisionPolygon2D" parent="PropCollision" unique_id=2000148441]
+polygon = PackedVector2Array(537, 1323.4, 647.9, 1323.4, 665.5, 1172.2, 526.9, 1167.2)
+
+[node name="P149" type="CollisionPolygon2D" parent="PropCollision" unique_id=1356499402]
+polygon = PackedVector2Array(617, 971.4, 727.9, 971.4, 745.5, 820.2, 606.9, 815.2)
+
+[node name="P150" type="CollisionPolygon2D" parent="PropCollision" unique_id=1308373410]
+polygon = PackedVector2Array(1065, 971.4, 1175.9, 971.4, 1193.5, 820.2, 1054.9, 815.2)
+
+[node name="P151" type="CollisionPolygon2D" parent="PropCollision" unique_id=498980786]
+polygon = PackedVector2Array(889, 1083.4, 999.9, 1083.4, 1017.5, 932.2, 878.9, 927.2)
+
+[node name="P152" type="CollisionPolygon2D" parent="PropCollision" unique_id=1001454960]
+polygon = PackedVector2Array(889, 1227.4, 999.9, 1227.4, 1017.5, 1076.2, 878.9, 1071.2)
+
+[node name="P153" type="CollisionPolygon2D" parent="PropCollision" unique_id=720783741]
+polygon = PackedVector2Array(889, 1323.4, 999.9, 1323.4, 1017.5, 1172.2, 878.9, 1167.2)
+
+[node name="P154" type="CollisionPolygon2D" parent="PropCollision" unique_id=940889999]
+polygon = PackedVector2Array(809, 1435.4, 919.9, 1435.4, 937.5, 1284.2, 798.9, 1279.2)
+
+[node name="P155" type="CollisionPolygon2D" parent="PropCollision" unique_id=703970775]
+polygon = PackedVector2Array(473, 1083.4, 583.9, 1083.4, 601.5, 932.2, 462.9, 927.2)
+
+[node name="P156" type="CollisionPolygon2D" parent="PropCollision" unique_id=1013115035]
+polygon = PackedVector2Array(1241, 1643.4, 1351.9, 1643.4, 1369.5, 1492.2, 1230.9, 1487.2)
+
+[node name="P157" type="CollisionPolygon2D" parent="PropCollision" unique_id=1103927635]
+polygon = PackedVector2Array(1241, 1467.4, 1351.9, 1467.4, 1369.5, 1316.2, 1230.9, 1311.2)
+
+[node name="P158" type="CollisionPolygon2D" parent="PropCollision" unique_id=2100352078]
+polygon = PackedVector2Array(1241, 1339.4, 1351.9, 1339.4, 1369.5, 1188.2, 1230.9, 1183.2)
+
+[node name="P159" type="CollisionPolygon2D" parent="PropCollision" unique_id=1786284865]
+polygon = PackedVector2Array(1241, 1179.4, 1351.9, 1179.4, 1369.5, 1028.2, 1230.9, 1023.2)
+
+[node name="P160" type="CollisionPolygon2D" parent="PropCollision" unique_id=1191358825]
+polygon = PackedVector2Array(1225, 987.4, 1335.9, 987.4, 1353.5, 836.2, 1214.9, 831.2)
+
+[node name="P161" type="CollisionPolygon2D" parent="PropCollision" unique_id=1489066301]
+polygon = PackedVector2Array(1433, 987.4, 1543.9, 987.4, 1561.5, 836.2, 1422.9, 831.2)
+
+[node name="P162" type="CollisionPolygon2D" parent="PropCollision" unique_id=206783690]
+polygon = PackedVector2Array(1577, 971.4, 1687.9, 971.4, 1705.5, 820.2, 1566.9, 815.2)
+
+[node name="P163" type="CollisionPolygon2D" parent="PropCollision" unique_id=1959589181]
+polygon = PackedVector2Array(1609, 827.4, 1719.9, 827.4, 1737.5, 676.2, 1598.9, 671.2)
+
+[node name="P164" type="CollisionPolygon2D" parent="PropCollision" unique_id=365382279]
+polygon = PackedVector2Array(1593, 699.4, 1703.9, 699.4, 1721.5, 548.2, 1582.9, 543.2)
+
+[node name="P165" type="CollisionPolygon2D" parent="PropCollision" unique_id=1093820366]
+polygon = PackedVector2Array(1609, 587.4, 1719.9, 587.4, 1737.5, 436.2, 1598.9, 431.2)
+
+[node name="P166" type="CollisionPolygon2D" parent="PropCollision" unique_id=404876665]
+polygon = PackedVector2Array(1961, 715.4, 2071.9, 715.4, 2089.5, 564.2, 1950.9, 559.2)
+
+[node name="P167" type="CollisionPolygon2D" parent="PropCollision" unique_id=162176707]
+polygon = PackedVector2Array(2057, 731.4, 2167.9, 731.4, 2185.5, 580.2, 2046.9, 575.2)
+
+[node name="P168" type="CollisionPolygon2D" parent="PropCollision" unique_id=1231790881]
+polygon = PackedVector2Array(2073, 731.4, 2183.9, 731.4, 2201.5, 580.2, 2062.9, 575.2)
+
+[node name="P169" type="CollisionPolygon2D" parent="PropCollision" unique_id=1134540243]
+polygon = PackedVector2Array(2233, 747.4, 2343.9, 747.4, 2361.5, 596.2, 2222.9, 591.2)
+
+[node name="P170" type="CollisionPolygon2D" parent="PropCollision" unique_id=289413600]
+polygon = PackedVector2Array(2425, 763.4, 2535.9, 763.4, 2553.5, 612.2, 2414.9, 607.2)
+
+[node name="P171" type="CollisionPolygon2D" parent="PropCollision" unique_id=471473835]
+polygon = PackedVector2Array(2601, 747.4, 2711.9, 747.4, 2729.5, 596.2, 2590.9, 591.2)
+
+[node name="P172" type="CollisionPolygon2D" parent="PropCollision" unique_id=573579942]
+polygon = PackedVector2Array(2809, 731.4, 2919.9, 731.4, 2937.5, 580.2, 2798.9, 575.2)
+
+[node name="P173" type="CollisionPolygon2D" parent="PropCollision" unique_id=2024321862]
+polygon = PackedVector2Array(1689, 1227.4, 1799.9, 1227.4, 1817.5, 1076.2, 1678.9, 1071.2)
+
+[node name="P174" type="CollisionPolygon2D" parent="PropCollision" unique_id=539090753]
+polygon = PackedVector2Array(1689, 1323.4, 1799.9, 1323.4, 1817.5, 1172.2, 1678.9, 1167.2)
+
+[node name="P175" type="CollisionPolygon2D" parent="PropCollision" unique_id=580473395]
+polygon = PackedVector2Array(1689, 1435.4, 1799.9, 1435.4, 1817.5, 1284.2, 1678.9, 1279.2)
+
+[node name="P176" type="CollisionPolygon2D" parent="PropCollision" unique_id=2130563627]
+polygon = PackedVector2Array(1689, 1563.4, 1799.9, 1563.4, 1817.5, 1412.2, 1678.9, 1407.2)
+
+[node name="P177" type="CollisionPolygon2D" parent="PropCollision" unique_id=530228557]
+polygon = PackedVector2Array(1689, 1675.4, 1799.9, 1675.4, 1817.5, 1524.2, 1678.9, 1519.2)
+
+[node name="P178" type="CollisionPolygon2D" parent="PropCollision" unique_id=1163139522]
+polygon = PackedVector2Array(356, 3730, 350, 3854, 360, 3866, 382, 3888, 410, 3882, 414, 3756)
+
+[node name="P179" type="CollisionPolygon2D" parent="PropCollision" unique_id=22859002]
+polygon = PackedVector2Array(261.1, 3140.3, 258.3, 3233.6, 193.2, 3179.9, 187.5, 3083.7)
+
+[node name="P180" type="CollisionPolygon2D" parent="PropCollision" unique_id=1731179511]
+polygon = PackedVector2Array(4068, 962, 4062, 1086, 4072, 1098, 4094, 1120, 4122, 1114, 4126, 988)
+
+[node name="P181" type="CollisionPolygon2D" parent="PropCollision" unique_id=1057097587]
+polygon = PackedVector2Array(3973.1, 372.3, 3970.3, 465.6, 3905.2, 411.9, 3899.5, 315.7)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2050746392]
+collision_mask = 0
+
+[node name="Wall0" type="CollisionPolygon2D" parent="Walls" unique_id=2146500513]
+build_mode = 1
+polygon = PackedVector2Array(-10, 3127, 71, 3136, 158, 3058, 233, 2995, 239, 2813, 254, 2621, 254, 2621, 314, 2543, 320, 2399, 329, 2324, 359, 2267, 374, 2141, 347, 2064, 335, 1977, 368, 1920, 419, 1863, 386, 1707, 413, 1662, 458, 1644, 455, 1545, 508, 1422, 493, 1320, 478, 1257, 452, 1212, 481, 1069, 580, 976, 643, 907, 715, 868, 784, 766, 805, 715, 889, 697, 913, 640, 949, 661, 1081, 577, 1192, 499, 1318, 433, 1386, 391, 1482, 382, 1593, 409, 1704, 373, 1827, 406, 1926, 394, 2043, 367, 2127, 346, 2300, 385, 2471, 433, 2612, 397, 2744, 421, 2828, 424, 2939, 424, 3083, 421, 3271, 445, 3322, 433, 3436, 406, 3532, 388, 3583, 400, 3637, 382, 3664, 400, 3787, 397, 3883, 403, 3946, 379, 4006, 382, 4092, 433, 4098, -7, -7, 2)
+
+[node name="Wall1" type="CollisionPolygon2D" parent="Walls" unique_id=447714688]
+build_mode = 1
+polygon = PackedVector2Array(2, 3884, 109, 3847, 166, 3864, 208, 3889, 284, 3878, 420, 3884, 522, 3816, 604, 3765, 675, 3776, 723, 3841, 853, 3827, 926, 3881, 997, 3861, 1037, 3889, 1037, 3810, 1249, 3787, 1348, 3725, 1430, 3762, 1549, 3776, 1611, 3742, 1781, 3796, 1911, 3751, 1959, 3725, 2029, 3790, 2117, 3734, 2194, 3731, 2278, 3705, 2411, 3756, 2474, 3731, 2516, 3765, 2564, 3739, 2598, 3785, 2694, 3807, 2773, 3810, 2887, 3816, 3022, 3785, 3082, 3790, 3183, 3799, 3285, 3771, 3376, 3813, 3430, 3782, 3503, 3785, 3616, 3762, 3661, 3771, 3814, 3694, 3899, 3697, 3990, 3759, 4038, 3731, 4094, 3742, 4094, 4084, -7, 4096)
+
+[node name="Wall2" type="CollisionPolygon2D" parent="Walls" unique_id=486219604]
+build_mode = 1
+polygon = PackedVector2Array(4110, 449, 4282, 470, 4276, 1034, 4114, 1051, 4112, 1178, 4206, 1234, 4472, 1036, 4421, 349, 4121, 355)
+
+[node name="Wall3" type="CollisionPolygon2D" parent="Walls" unique_id=1168227518]
+build_mode = 1
+polygon = PackedVector2Array(-28, 3140, -25, 3235, -171, 3213, -159, 3831, -32, 3843, -70, 3945, -337, 3801, -247, 3136)
+
+[node name="Markers" type="Node2D" parent="." unique_id=1429193542]
+
+[node name="start" type="Marker2D" parent="Markers" unique_id=2016688032]
+position = Vector2(170, 3520)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1758978097]
+
+[node name="East" type="Area2D" parent="Exits" unique_id=1737546309]
+position = Vector2(4085, 760)
+script = ExtResource("4_r")
+target_level = "forest_bridge"
+enabled = false
+locked_message = "Elara: Six berries — then we head home through the market."
+size = Vector2(140, 420)
+
+[node name="from_2_1" type="Marker2D" parent="Markers"]
+position = Vector2(200, 3530.0)
+
+[node name="Trail2_1" type="Area2D" parent="Exits"]
+script = ExtResource("4_r")
+position = Vector2(30, 3530.0)
+size = Vector2(180, 180)
+target_level = "falls"
+target_spawn = "from_3_1"
+
+[node name="from_4_1" type="Marker2D" parent="Markers"]
+position = Vector2(3896, 750.0)

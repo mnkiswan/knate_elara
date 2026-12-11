@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/snake/snake_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 28
+
+[node name="Snake" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Stonescale Serpent"
+max_hp = 16
+move_speed = 150.0
+body_height = 90.0
+hurt_radius = 62.0
+attack_range = 150.0
+attack_damage = 2
+windup_time = 0.6
+lunge_speed = 380.0
+strike_radius = 110.0
+strike_reach = 80.0
+knockback_resist = 0.8
+drop_heart_chance = 0.6
+hit_sfx = "hit_heavy"
+shadow_size = Vector2(170, 34)
+attack_sfx = "snake_hiss"
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+modulate = Color(0.72, 0.7, 0.66, 1)
+scale = Vector2(1.35, 1.35)
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

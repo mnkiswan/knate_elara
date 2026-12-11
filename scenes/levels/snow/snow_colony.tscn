@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/SnowRegionScene2(3).png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/WreckedHouses.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/19.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/19-furious.png" id="r5"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/20-furious.png" id="r6"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/21-furious.png" id="r7"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(0, 75.6, 753, 595.35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s2"]
+atlas = ExtResource("r3")
+region = Rect2(0, 75.6, 753, 595.35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r6")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s6"]
+atlas = ExtResource("r7")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[node name="SnowColony" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_colony"
+bounds = Rect2(0, 0, 1780, 4066.30229)
+camera_zoom = 0.9
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(0.992749582, 0.992749582)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(14.24, 569.28232, 302.6, 577.414925, 436.1, 711.6029, 724.46, 557.083413, 890, 646.542064, 1005.7, 675.00618, 1050.2, 939.315828, 1441.8, 1000.31036, 1470.28, 1101.96792, 1340.34, 1223.95699, 1336.78, 1370.34387, 1406.2, 1451.66992, 1461.38, 1606.1894, 1399.08, 1805.43822, 1424, 2081.94677, 1377.72, 2171.40542, 1185.48, 2329.99121, 1160.56, 2533.30632, 1210.4, 2708.15732, 1228.2, 2968.40067, 1383.06, 3065.99192, 1397.3, 3346.56678, 1585.98, 3509.21887, 1610.9, 3724.73289, 1765.76, 3749.13071, 1765.76, 3976.84364, 1539.7, 3976.84364, 1363.48, 3875.18608, 1189.04, 3745.06441, 1021.72, 3631.20794, 897.12, 3541.74929, 788.54, 3586.47862, 692.42, 3700.33508, 672.84, 3838.58936, 606.98, 4025.63926, 395.16, 4025.63926, 409.4, 3867.05347, 423.64, 3696.26878, 366.68, 3566.14711, 375.58, 3236.77662, 434.32, 3053.79302, 494.84, 2878.94202, 557.14, 2671.5606, 548.24, 2529.24002, 614.1, 2334.05751, 646.14, 2163.27282, 834.82, 2012.81963, 841.94, 1817.63712, 715.56, 1691.58175, 633.68, 1488.26664, 585.62, 1394.74168, 446.78, 1354.07866, 290.14, 1382.54278, 176.22, 1423.2058, 14.24, 1293.08413)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1651.84, 3871.11978)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(204.7, 878.321294)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1651.84, 3871.11978)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(76.54, 813.260457)
+
+[node name="Wreck" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(1377.72, 2911.47244)
+scale = Vector2(0.354581673, 0.354581673)
+offset = Vector2(0, -297.675)
+
+[node name="Wreck2" type="Sprite2D" parent="World"]
+texture = SubResource("s2")
+position = Vector2(576.72, 2525.17372)
+scale = Vector2(0.330942895, 0.330942895)
+offset = Vector2(0, -297.675)
+
+[node name="DisplacedFarmhand" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1253.12, 3269.30704)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/DisplacedFarmhand"]
+texture = SubResource("s3")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="DisplacedFarmhand2" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1441.8, 3606.81013)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/DisplacedFarmhand2"]
+texture = SubResource("s4")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="ColonyElder" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1126.74, 3444.15804)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/ColonyElder"]
+texture = SubResource("s5")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="NessaTheForager" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(979, 3244.90922)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/NessaTheForager"]
+texture = SubResource("s6")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)

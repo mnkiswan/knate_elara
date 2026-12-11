@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/communal_house/WovenRug.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/communal_house/Stove.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/communal_house/DiningTable.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/communal_house/Bed.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/communal_house/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/props.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/props/snow_trees.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/20.png" id="r5"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/21.png" id="r6"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/19.png" id="r7"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(203, 301.214401)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(322, 206.426652)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(126, 189.575497)
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r3")
+region = Rect2(2030.28077, 101.696416, 211.48758, 247.95643)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 329, 393)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s6"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s7"]
+atlas = ExtResource("r6")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s8"]
+atlas = ExtResource("r7")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[node name="SnowLonghouse" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_longhouse"
+bounds = Rect2(0, 0, 1750, 2106.39441)
+camera_zoom = 0.9
+show_banner = false
+music = "village"
+tint = Color(0.9294, 0.7961, 0.702, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(0.940354648, 0.940354648)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(71.75, 878.36647, 409.5, 737.238044, 577.5, 594.003224, 1109.5, 594.003224, 1321.25, 652.982268, 1590.75, 838.344976, 1645, 1032.13326, 1627.5, 1360.73079, 1517.25, 1512.39119, 1041.25, 1687.22192, 1022, 1862.05266, 733.25, 1862.05266, 705.25, 1685.11553, 241.5, 1550.30629, 85.75, 1322.81569)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(875, 1792.54164)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(910, 819.387426)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(875, 1792.54164)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(910, 682.471789)
+
+[node name="Door" type="Sprite2D" parent="World"]
+texture = SubResource("s4")
+position = Vector2(910, 598.216013)
+scale = Vector2(0.68680156, 0.68680156)
+offset = Vector2(0, -123.978215)
+
+[node name="Fir" type="Sprite2D" parent="World"]
+texture = SubResource("s5")
+position = Vector2(236.25, 983.68619)
+scale = Vector2(0.5, 0.5)
+offset = Vector2(0, -196.5)
+
+[node name="ColonyElder" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(519.75, 937.345513)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/ColonyElder"]
+texture = SubResource("s6")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="Nessa" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1396.5, 1110.06985)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/Nessa"]
+texture = SubResource("s7")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="NessasSon" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(630, 758.301988)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/NessasSon"]
+texture = SubResource("s8")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="Bed" type="Sprite2D" parent="World"]
+texture = ExtResource("art0")
+scale = Vector2(0.940354648, 0.940354648)
+position = Vector2(408.584095, 911.203654)
+offset = Vector2(0, -224.5)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Bed"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(1.06342857, 1.06342857)
+
+[node name="Collision" type="CollisionShape2D" parent="World/Bed/Footprint"]
+position = Vector2(-16.5840946, -181.33799)
+shape = SubResource("s1")
+
+[node name="DiningTable" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(0.940354648, 0.940354648)
+position = Vector2(1313.20527, 843.498119)
+offset = Vector2(0, -175)
+
+[node name="Footprint" type="StaticBody2D" parent="World/DiningTable"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(1.06342857, 1.06342857)
+
+[node name="Collision" type="CollisionShape2D" parent="World/DiningTable/Footprint"]
+position = Vector2(-25.205266, -97.8344973)
+shape = SubResource("s2")
+
+[node name="Stove" type="Sprite2D" parent="World"]
+texture = ExtResource("art2")
+scale = Vector2(0.940354648, 0.940354648)
+position = Vector2(1565.69049, 986.432026)
+offset = Vector2(0, -130.5)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Stove"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(1.06342857, 1.06342857)
+
+[node name="Collision" type="CollisionShape2D" parent="World/Stove/Footprint"]
+position = Vector2(-4.69048898, 1.46695321)
+shape = SubResource("s3")
+
+[node name="WovenRug" type="Sprite2D" parent="Ground"]
+texture = ExtResource("art3")
+scale = Vector2(0.940354648, 0.940354648)
+position = Vector2(883.933369, 1517.7324)
+offset = Vector2(0, -314)

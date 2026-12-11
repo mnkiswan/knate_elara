@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/forest_guard/forest_guard_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 34
+
+[node name="Thornguard" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Thornguard"
+max_hp = 14
+move_speed = 240.0
+body_height = 190.0
+hurt_radius = 52.0
+attack_range = 170.0
+attack_damage = 2
+windup_time = 0.5
+recover_time = 0.6
+attack_cooldown = 1.4
+knockback_resist = 0.55
+strike_radius = 120.0
+strike_reach = 90.0
+hit_sfx = "hit_armor"
+aggro_range = 700.0
+shadow_size = Vector2(120, 34)
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/villagers/villagers.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 24
+
+[node name="Villager8" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Sage Lirael"
+body_height = 170.0
+lines = PackedStringArray("villager: Seasons bend around Willowmere. Stay a while and you'll see.")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(1350, 555, 212, 340)
+offset = Vector2(0, -170.0)
+scale = Vector2(0.5, 0.5)
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

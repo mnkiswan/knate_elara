@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/gate/SouthBoulder.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/gate/EastBoulder.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/gate/WestBoulder.png" id="art1"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/gate/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/SnowRegionAssets1.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/07.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/11.png" id="r5"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r2")
+region = Rect2(0, 257.599994, 1953, 442.75001)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s2"]
+atlas = ExtResource("r3")
+region = Rect2(148.044, 272.28, 444.132, 471.952)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 631, 623)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="crop1"]
+atlas = ExtResource("art1")
+region = Rect2(18, 26, 234, 122)
+
+[sub_resource type="AtlasTexture" id="crop2"]
+atlas = ExtResource("art2")
+region = Rect2(18, 51, 134, 65)
+
+[node name="SnowFlats" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_flats"
+bounds = Rect2(0, 0, 4200, 952.150558)
+camera_zoom = 1.134274396969896
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+tint = Color(0.7373, 0.8039, 0.8824, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = SubResource("s1")
+centered = false
+scale = Vector2(2.15053763, 2.15053763)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(50.4, 133.301078, 798, 138.061831, 1470, 190.430112, 2142, 228.516134, 2814, 195.190864, 3486, 190.430112, 4137, 166.626348, 4137, 561.768829, 3444, 575.098937, 2856, 561.768829, 2142, 580.811841, 1428, 542.725818, 840, 552.247324, 50.4, 591.285497)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(214.2, 342.774201)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(3826.2, 347.534954)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(214.2, 342.774201)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3998.4, 347.534954)
+
+[node name="BareTree" type="Sprite2D" parent="World"]
+texture = SubResource("s2")
+position = Vector2(3036.6, 552.247324)
+scale = Vector2(0.435005809, 0.435005809)
+offset = Vector2(0, -235.976)
+
+[node name="Brazier" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(840, 495.11829)
+
+[node name="Brazier2" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2100, 447.510762)
+
+[node name="Brazier3" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3360, 476.075279)
+
+[node name="RoyalRoadblock" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1554, 467.505924)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/RoyalRoadblock"]
+texture = SubResource("s3")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="WatchOutrider" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2898, 533.204313)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/WatchOutrider"]
+texture = SubResource("s4")
+scale = Vector2(0.248796148, 0.248796148)
+offset = Vector2(0, -311.5)
+
+[node name="WestBoulder" type="Sprite2D" parent="World"]
+texture = SubResource("crop1")
+scale = Vector2(2.15053763, 2.15053763)
+position = Vector2(991.397849, 263.225819)
+offset = Vector2(0, -61)
+
+[node name="EastBoulder" type="Sprite2D" parent="World"]
+texture = SubResource("crop2")
+scale = Vector2(2.15053763, 2.15053763)
+position = Vector2(3156.98925, 140.645174)
+offset = Vector2(0, -32.5)
+
+[node name="SouthBoulder" type="Sprite2D" parent="World"]
+texture = ExtResource("art3")
+scale = Vector2(2.15053763, 2.15053763)
+position = Vector2(2837.63441, 818.064529)
+offset = Vector2(0, -70.5)

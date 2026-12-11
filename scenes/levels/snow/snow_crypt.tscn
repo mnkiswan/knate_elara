@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/chapel_concept/EastRearPew.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/chapel_concept/WestRearPew.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/chapel_concept/EastPew.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/chapel_concept/WestPew.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/chapel_concept/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/props.png" id="r3"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(445.2, 190.592906)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(448, 184.444748)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(445.2, 184.444748)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(448, 184.444748)
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r3")
+region = Rect2(1001.42227, 988.397751, 576.160759, 460.490513)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(476, 59.4321965)
+
+[node name="SnowCrypt" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_crypt"
+bounds = Rect2(0, 0, 2800, 2049.38608)
+camera_zoom = 0.9
+show_banner = false
+music = "dungeon"
+tint = Color(0.7373, 0.8039, 0.8824, 1)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(1.90995907, 1.90995907)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(498.4, 538.98854, 2301.6, 538.98854, 2301.6, 1787.06467, 1554, 1787.06467, 1554, 2016.59591, 1240.4, 2016.59591, 1240.4, 1787.06467, 498.4, 1787.06467)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1400, 1875.18827)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(1400, 752.124693)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1400, 1875.18827)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1400, 659.902319)
+
+[node name="Gate" type="Sprite2D" parent="World"]
+texture = SubResource("s5")
+position = Vector2(1400, 809.507503)
+scale = Vector2(1.19063992, 1.19063992)
+offset = Vector2(0, -230.245257)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Gate"]
+scale = Vector2(0.839884, 0.839884)
+collision_mask = 0
+
+[node name="CryptBarrier" type="CollisionShape2D" parent="World/Gate/Footprint"]
+position = Vector2(2.8, 37.913643)
+shape = SubResource("s6")
+
+[node name="Notes" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1372, 1705.08922)
+
+[node name="Shield" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1372, 1522.69386)
+
+[node name="Bow" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1372, 1229.63165)
+
+[node name="Lantern" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1372, 963.21146)
+
+[node name="WestPew" type="Sprite2D" parent="World"]
+texture = ExtResource("art0")
+scale = Vector2(1.90995907, 1.90995907)
+position = Vector2(897.680764, 1084.85675)
+offset = Vector2(0, -67.5)
+
+[node name="Footprint" type="StaticBody2D" parent="World/WestPew"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(0.523571429, 0.523571429)
+
+[node name="Collision" type="CollisionShape2D" parent="World/WestPew/Footprint"]
+position = Vector2(-0.280763984, -116.521828)
+shape = SubResource("s1")
+
+[node name="EastPew" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(1.90995907, 1.90995907)
+position = Vector2(1896.58936, 1084.85675)
+offset = Vector2(0, -67.5)
+
+[node name="Footprint" type="StaticBody2D" parent="World/EastPew"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(0.523571429, 0.523571429)
+
+[node name="Collision" type="CollisionShape2D" parent="World/EastPew/Footprint"]
+position = Vector2(-3.7893588, -119.595907)
+shape = SubResource("s2")
+
+[node name="WestRearPew" type="Sprite2D" parent="World"]
+texture = ExtResource("art2")
+scale = Vector2(1.90995907, 1.90995907)
+position = Vector2(897.680764, 1371.35061)
+offset = Vector2(0, -63)
+
+[node name="Footprint" type="StaticBody2D" parent="World/WestRearPew"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(0.523571429, 0.523571429)
+
+[node name="Collision" type="CollisionShape2D" parent="World/WestRearPew/Footprint"]
+position = Vector2(-0.280763984, -121.225104)
+shape = SubResource("s3")
+
+[node name="EastRearPew" type="Sprite2D" parent="World"]
+texture = ExtResource("art3")
+scale = Vector2(1.90995907, 1.90995907)
+position = Vector2(1896.58936, 1371.35061)
+offset = Vector2(0, -63)
+
+[node name="Footprint" type="StaticBody2D" parent="World/EastRearPew"]
+collision_layer = 1
+collision_mask = 0
+scale = Vector2(0.523571429, 0.523571429)
+
+[node name="Collision" type="CollisionShape2D" parent="World/EastRearPew/Footprint"]
+position = Vector2(-3.7893588, -121.225104)
+shape = SubResource("s4")

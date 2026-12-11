@@ -1,0 +1,39 @@
+# Knate & Elara
+
+Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start or resume its checkpoint.
+
+* **Episode I · Fate of the Fight** begins in the Aldermere basement. The route leads through Heartwood and Castle Thornhold.
+* **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 18 scenes follow the trail through the workers’ colony, rebel town and castle vault before the queen attacks Assembly Square.
+
+On Windows, checkpoints live under `%APPDATA%/KnateElaraGame`. Episode I uses `savegame.json` and Episode II uses `frostveil_campaign.json`. Earlier Snow Realm saves in `episode2.json` are available from the Episode II menu.
+
+## Editing the campaign
+
+Open **Map Flow → Regions** and select the region. Double-click a map to edit its scene. Dragging changes its position on the board. **Connect levels** links two walkable points for travel in both directions. The board layout is stored in `addons/map_flow/region_layout.cfg` and door overrides in `data/world/map_connections.tres`.
+
+| What | Where | How |
+|---|---|---|
+| Episode selector | `scenes/main/title.tscn` | Edit the two episode cards in the Inspector. Keep the unique names EpisodeOne and EpisodeTwo. |
+| Menu appearance | `scenes/ui/episode_card.tscn` and `assets/ui/theme/game_theme.tres` | Adjust card layout, type and button styles. |
+| Story routes | `src/autoload/game.gd` | Keep level IDs stable for saves and portals. |
+| Forest and castle | `scenes/levels/` and `src/levels/` | Edit scene geometry and the matching story scripts. |
+| Snow Region | `scenes/levels/snow/` and `src/levels/snow_campaign.gd` | Edit the LayoutPoints markers and quest conditions. Scene order lives in `src/levels/snow_campaign_layout.gd`. |
+| Snow Realm characters | `scenes/actors/snow_realm/*.tscn` | Each character scene sets its directional sheet, movement speed, and routine. Citizens run `snow_citizen.gd`; enemies and the archer run their combat controllers. `snow_motion.gd` drives the procedural pose clips from the directional art. |
+| Snow Realm effects | `src/fx/snow_effects.gd` | Gold pulses mark clues and supplies. Colored circles mark royal strikes, frost attacks, and Isolde’s ward. The two shader files retain their upstream author, CC0 license, and source in their headers. |
+
+## Testing and export
+
+Run these from the project directory with Godot on your path.
+
+```
+godot --headless --fixed-fps 60 --path . res://tests/flow_test.tscn
+godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn
+```
+
+The Android preset targets ARM64 devices and uses the package name `com.knate.knateelara`. Export a debug build through **Project → Export → Android**.
+
+## Art notes
+
+Episode I uses the project's original asset pack. Episode II combines the artist's
+Snow Castle room bases and prop atlas with Snow Realm environment and character concepts. Music
+and sound effects use the project's existing score and SFX.

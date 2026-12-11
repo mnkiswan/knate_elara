@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/levels/thornwood_path.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/path/bg_0_0_0.webp" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/path/bg_0_1_0.webp" id="3_r"]
+[ext_resource type="Script" path="res://src/world/exit.gd" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake.tscn" id="5_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_roamer.tscn" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/thornguard.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_speedy.tscn" id="sn_speedy"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_spitter.tscn" id="sn_spit"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake_tank.tscn" id="sn_tank"]
+
+
+
+[node name="ThornwoodPath" type="Node2D"]
+script = ExtResource("1_r")
+level_id = "path"
+music = "journey"
+ambience = "forest_amb"
+bounds = Rect2(0, 0, 5511, 4096)
+ambient_fx = "leaves,spirits"
+player_character = "knate"
+tint = Color(0.92, 0.9, 1.0, 1)
+checkpoint = true
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Bg0_0_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Bg0_1_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("3_r")
+centered = false
+position = Vector2(2756.0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall0" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(412.0, -122.0, 553.0, 174.0, 604.0, 295.0, 708.0, 297.0, 858.0, 71.0, 1210.0, 151.0, 1370.0, 467.0, 1294.0, 855.0, 930.0, 1275.0, 926.0, 1387.0, 1142.0, 1619.0, 1186.0, 1891.0, 1106.0, 2071.0, 1130.0, 2227.0, 1030.0, 2263.0, 998.0, 2511.0, 1042.0, 2723.0, 882.0, 3259.0, 474.0, 3247.0, 466.0, 3439.0, 718.0, 3551.0, 1310.0, 3531.0, 2190.0, 3515.0, 2406.0, 3267.0, 2606.0, 2979.0, 2934.0, 3059.0, 2982.0, 3219.0, 3202.0, 3083.0, 3458.0, 3167.0, 3682.0, 3515.0, 4030.0, 3559.0, 4698.0, 3607.0, 4834.0, 3735.0, 5086.0, 3491.0, 5118.0, 3299.0, 4626.0, 3295.0, 4422.0, 3387.0, 3606.0, 2927.0, 3406.0, 2651.0, 3270.0, 2343.0, 3230.0, 2019.0, 3370.0, 1739.0, 3962.0, 1667.0, 4282.0, 2175.0, 4554.0, 2199.0, 4731.0, 1973.0, 5301.0, 1610.0, 5509.0, 1463.0, 5717.0, 1448.0, 5712.0, 844.0, 5493.0, 834.0, 5226.0, 860.0, 4943.0, 973.0, 4569.0, 957.0, 4233.0, 1026.0, 3833.0, 946.0, 3448.0, 1079.0, 2941.0, 1031.0, 2503.0, 935.0, 2215.0, 780.0, 2273.0, 375.0, 2396.0, 102.0, 2749.0, -74.0, 5787.0, -7.0, 5870.0, 3587.0, 4685.0, 4086.0, -34.0, 3633.0, 252.0, -256.0, 2737.0, -173.0, 2548.0, -113.0)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1850, 260)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="East" type="Area2D" parent="Exits"]
+position = Vector2(5440, 1200)
+script = ExtResource("4_r")
+target_level = "grounds"
+target_spawn = "start"
+enabled = true
+locked_message = ""
+size = Vector2(160, 420)
+
+[node name="Snake0" parent="World" instance=ExtResource("5_r")]
+position = Vector2(1700, 1400)
+
+[node name="Snake1" parent="World" instance=ExtResource("sn_speedy")]
+position = Vector2(2120, 1330)
+
+[node name="Snake2" parent="World" instance=ExtResource("sn_spit")]
+position = Vector2(2650, 1900)
+
+[node name="SnakeRoamer3" parent="World" instance=ExtResource("6_r")]
+position = Vector2(2250, 2650)
+
+[node name="Thornguard4" parent="World" instance=ExtResource("7_r")]
+position = Vector2(3650, 1260)
+
+[node name="Thornguard5" parent="World" instance=ExtResource("7_r")]
+position = Vector2(4700, 1320)
+
+[node name="Snake6" parent="World" instance=ExtResource("sn_tank")]
+position = Vector2(4100, 1250)

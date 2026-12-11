@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snow_citizen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/04.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 26.0
+
+[node name="castle_guard" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Castle Guard"
+sheet = ExtResource("2")
+routine = 0
+workspace_style = 0
+roam_distance = 220.0
+move_speed = 188.0
+body_height = 158.0
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bckoqkm6gpmiv"]
+
+[ext_resource type="Script" uid="uid://hqxrov3r6u4j" path="res://src/actors/npc.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bl43crih85dn8" path="res://assets/characters/villagers/villagers.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 24.0
+
+[node name="Villager1" type="CharacterBody2D" unique_id=2096726230]
+script = ExtResource("1")
+display_name = "Pip the Fruiter"
+body_height = 170.0
+
+[node name="Body" type="Sprite2D" parent="." unique_id=335035409]
+scale = Vector2(0.601, 0.601)
+texture = ExtResource("2")
+offset = Vector2(0, -141.5)
+region_enabled = true
+region_rect = Rect2(154, 214, 162, 283)
+
+[node name="Feet" type="CollisionShape2D" parent="." unique_id=372254423]
+position = Vector2(0, -6)
+shape = SubResource("feet")

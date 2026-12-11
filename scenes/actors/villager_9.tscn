@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/villagers/villagers.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 24
+
+[node name="Villager9" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Weaver Ysolde"
+body_height = 170.0
+lines = PackedStringArray("villager: I weave cloaks from moonlit vines. Yours looks… very purple.")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(158, 994, 197, 327)
+offset = Vector2(0, -163.5)
+scale = Vector2(0.52, 0.52)
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/snow/snow_valley.tscn" id="1"]
+
+[node name="SnowValley" instance=ExtResource("1")]

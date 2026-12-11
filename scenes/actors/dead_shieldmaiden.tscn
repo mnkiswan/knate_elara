@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snow_shieldmaiden.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/04.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 26
+
+[node name="DeadShieldmaiden" type="CharacterBody2D"]
+script = ExtResource("1")
+sheet = ExtResource("2")
+display_name = "Captain Runa"
+max_hp = 30
+move_speed = 360.0
+body_height = 168.0
+attack_range = 150.0
+attack_damage = 1
+attack_cooldown = 1.1
+engage_range = 700.0
+lifetime = 18.0
+follow_distance = 120.0
+knockback_resist = 0.9
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")

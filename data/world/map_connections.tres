@@ -1,0 +1,93 @@
+[gd_resource type="Resource" format=3 uid="uid://cly28rkb8pqw0"]
+
+[ext_resource type="Script" uid="uid://lr5odb85kl82" path="res://src/world/map_connections.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+links = {
+"snow_assault/Passage1": ["snow_assembly", "door_Passage1"],
+"snow_assault/Passage2": ["snow_rebel_town", "door_Passage1"],
+"snow_assembly/Passage1": ["snow_assault", "door_Passage1"],
+"snow_rebel_town/Passage1": ["snow_assault", "door_Passage2"]
+}
+doors = {
+"snow_assault": {
+"Passage1": Vector2(0.639727, 0.785431),
+"Passage2": Vector2(0.18439429, 0.6408311)
+},
+"snow_assembly": {
+"Passage1": Vector2(0.708818, 0.310506)
+},
+"snow_rebel_town": {
+"Passage1": Vector2(0.355152, 0.324443)
+}
+}
+positions = {
+"castle_bow1": Vector2(1840, 469),
+"castle_bow2": Vector2(40, 861),
+"castle_east": Vector2(1840, 40),
+"castle_middle": Vector2(1390, 40),
+"castle_prison_east": Vector2(40, 40),
+"castle_spear1": Vector2(940, 469),
+"castle_spear2": Vector2(1390, 469),
+"castle_sword1": Vector2(40, 469),
+"castle_sword2": Vector2(490, 469),
+"castle_training": Vector2(490, 40),
+"castle_west": Vector2(940, 40),
+"clearing": Vector2(500, -200),
+"ending": Vector2(490, 861),
+"falls": Vector2(1000, -100),
+"forest_bank": Vector2(40, 1327),
+"forest_bend": Vector2(1390, 1327),
+"forest_bridge": Vector2(490, 861),
+"forest_crossroads": Vector2(490, 1327),
+"forest_east": Vector2(940, 1327),
+"forest_farm": Vector2(940, 861),
+"forest_lake": Vector2(1390, 861),
+"forest_south": Vector2(1840, 861),
+"grounds": Vector2(940, 395),
+"home": Vector2(40, 395),
+"maze": Vector2(1390, 40),
+"path": Vector2(490, 395),
+"prison": Vector2(1380, 400),
+"prologue": Vector2(40, 40),
+"snow_assault": Vector2(940, 3775),
+"snow_assembly": Vector2(1390, 3028),
+"snow_barracks": Vector2(1840, 2000),
+"snow_basement": Vector2(40, 3775),
+"snow_boss": Vector2(1390, 2000),
+"snow_cabin": Vector2(490, 1179),
+"snow_castle_front": Vector2(1390, 3383),
+"snow_chapel": Vector2(500, 2360),
+"snow_colony": Vector2(940, 2673),
+"snow_crypt": Vector2(40, 3383),
+"snow_defences": Vector2(940, 3383),
+"snow_dining": Vector2(1840, 1571),
+"snow_ending": Vector2(1390, 3775),
+"snow_entry": Vector2(490, 1571),
+"snow_first": Vector2(940, 1571),
+"snow_flats": Vector2(40, 3028),
+"snow_gate": Vector2(40, 1571),
+"snow_hamlet": Vector2(1390, 1179),
+"snow_kitchen": Vector2(40, 2355),
+"snow_lab": Vector2(490, 2000),
+"snow_last_post": Vector2(490, 3383),
+"snow_library": Vector2(40, 2000),
+"snow_longhouse": Vector2(1390, 2673),
+"snow_main": Vector2(1390, 1571),
+"snow_memorial": Vector2(1840, 3028),
+"snow_mill": Vector2(1840, 1179),
+"snow_mountain": Vector2(490, 2673),
+"snow_pass": Vector2(40, 1179),
+"snow_rebel_gate": Vector2(490, 3028),
+"snow_rebel_town": Vector2(940, 3028),
+"snow_ruins": Vector2(1840, 2673),
+"snow_service": Vector2(1840, 3383),
+"snow_storage": Vector2(940, 2000),
+"snow_supply_vault": Vector2(490, 3775),
+"snow_valley": Vector2(40, 2680),
+"snow_workers": Vector2(940, 1179),
+"throne": Vector2(40, 861),
+"vault": Vector2(1840, 395),
+"village": Vector2(1840, 40)
+}

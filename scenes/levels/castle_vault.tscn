@@ -1,0 +1,119 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/levels/castle_vault.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/vault/bg_0_0_0.webp" id="2_r"]
+[ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
+[ext_resource type="Script" path="res://src/world/torch.gd" id="4_r"]
+
+
+
+[node name="CastleVault" type="Node2D"]
+script = ExtResource("1_r")
+level_id = "vault"
+music = "dungeon"
+bounds = Rect2(0, 0, 2502, 2301)
+tint = Color(0.72, 0.7, 0.85, 1)
+ambient_fx = "motes"
+player_character = "knate"
+checkpoint = true
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Bg0_0_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall0" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(573.0, 576.0, 1185.0, 586.0, 1175.0, -113.0, 1601.0, -105.0, 1605.0, 579.0, 2214.0, 576.0, 2221.0, 1225.0, 2611.0, 1212.0, 2604.0, 1545.0, 2268.0, 1554.0, 2214.0, 1810.0, 1636.0, 1817.0, 1622.0, 2406.0, 1158.0, 2404.0, 1145.0, 1810.0, 526.0, 1807.0, 542.0, 1386.0, -59.0, 1396.0, -51.0, 1011.0, 542.0, 865.0, 539.0, 559.0, 482.0, 825.0, -46.0, 841.0, -186.0, 1464.0, 489.0, 1427.0, 472.0, 1840.0, 1077.0, 1867.0, 1094.0, 2501.0, 1662.0, 2473.0, 1683.0, 1867.0, 2285.0, 1850.0, 2332.0, 1632.0, 2640.0, 1569.0, 2647.0, 1107.0, 2315.0, 1164.0, 2244.0, 549.0, 1652.0, 525.0, 1629.0, -131.0, 1147.0, -181.0, 1141.0, 545.0, 532.0, 552.0, 540.0, 560.0)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(170, 1250)
+
+[node name="door" type="Marker2D" parent="Markers"]
+position = Vector2(1430, 470)
+
+[node name="reset" type="Marker2D" parent="Markers"]
+position = Vector2(700, 1700)
+
+[node name="plate_a" type="Marker2D" parent="Markers"]
+position = Vector2(1016, 1488)
+
+[node name="plate_b" type="Marker2D" parent="Markers"]
+position = Vector2(1400, 1584)
+
+[node name="plate_c" type="Marker2D" parent="Markers"]
+position = Vector2(1784, 1488)
+
+[node name="block_a" type="Marker2D" parent="Markers"]
+position = Vector2(1208, 912)
+
+[node name="block_b" type="Marker2D" parent="Markers"]
+position = Vector2(1400, 1008)
+
+[node name="block_c" type="Marker2D" parent="Markers"]
+position = Vector2(1592, 912)
+
+[node name="g1" type="Marker2D" parent="Markers"]
+position = Vector2(1000, 800)
+
+[node name="g2" type="Marker2D" parent="Markers"]
+position = Vector2(1850, 820)
+
+[node name="exit" type="Marker2D" parent="Markers"]
+position = Vector2(1430, 60)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="North" type="Area2D" parent="Exits"]
+position = Vector2(1430, 30)
+script = ExtResource("3_r")
+target_level = "castle_training"
+target_spawn = "from_vault"
+enabled = true
+locked_message = ""
+size = Vector2(320, 120)
+
+[node name="TorchA" type="Node2D" parent="World"]
+position = Vector2(540, 640)
+script = ExtResource("4_r")
+
+[node name="TorchB" type="Node2D" parent="World"]
+position = Vector2(2300, 640)
+script = ExtResource("4_r")
+
+[node name="TorchC" type="Node2D" parent="World"]
+position = Vector2(1100, 380)
+script = ExtResource("4_r")
+flame = false
+
+[node name="TorchD" type="Node2D" parent="World"]
+position = Vector2(1760, 380)
+script = ExtResource("4_r")
+flame = false
+
+[node name="from_castle_training" type="Marker2D" parent="Markers"]
+position = Vector2(1428, 212)
+
+
+[node name="from_castle_prison_east" type="Marker2D" parent="Markers"]
+position = Vector2(2190, 1190)
+
+[node name="EastPrison" type="Area2D" parent="Exits"]
+script = ExtResource("3_r")
+position = Vector2(2330, 1190)
+size = Vector2(140, 220)
+target_level = "castle_prison_east"
+target_spawn = "from_vault"

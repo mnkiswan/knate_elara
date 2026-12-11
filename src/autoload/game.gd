@@ -1,0 +1,408 @@
+extends Node
+## Global game state: story flags, inventory, level routing, checkpoints,
+## save/load and "game feel" helpers (hitstop, camera shake).
+
+signal flag_changed(flag: String, value: Variant)
+signal inventory_changed(item: String, amount: int)
+signal level_loaded(level: Node)
+signal necro_changed(value: float, max_value: float)
+
+const SAVE_PATH := "user://savegame.json"
+const SNOW_SAVE_PATH := "user://episode2.json"
+const CAMPAIGN_SAVE_PATH := "user://frostveil_campaign.json"
+
+## Stable level IDs are shared by checkpoints and Map Flow.
+const LEVELS := {
+	# Episode I · Aldermere and Heartwood
+	"prologue": "res://scenes/levels/prologue_basement.tscn",
+	"clearing": "res://scenes/levels/heartwood_clearing.tscn",
+	"falls": "res://scenes/levels/whispering_falls.tscn",
+	"maze": "res://scenes/levels/berry_maze.tscn",
+	"forest_bridge": "res://scenes/levels/forest_bridge.tscn",
+	"forest_farm": "res://scenes/levels/forest_farm.tscn",
+	"forest_lake": "res://scenes/levels/forest_lake.tscn",
+	"forest_south": "res://scenes/levels/forest_south.tscn",
+	"forest_bank": "res://scenes/levels/forest_bank.tscn",
+	"forest_crossroads": "res://scenes/levels/forest_crossroads.tscn",
+	"home": "res://scenes/levels/elara_home.tscn",
+	"forest_east": "res://scenes/levels/forest_east.tscn",
+	"forest_bend": "res://scenes/levels/forest_bend.tscn",
+	"village": "res://scenes/levels/treefolk_village.tscn",
+	# Episode I · Castle Thornhold
+	"path": "res://scenes/levels/thornwood_path.tscn",
+	"grounds": "res://scenes/levels/castle_grounds.tscn",
+	"prison": "res://scenes/levels/castle_prison.tscn",
+	"vault": "res://scenes/levels/castle_vault.tscn",
+	"castle_prison_east": "res://scenes/levels/castle_prison_east.tscn",
+	"castle_training": "res://scenes/levels/castle_training.tscn",
+	"castle_west": "res://scenes/levels/castle_west.tscn",
+	"castle_sword1": "res://scenes/levels/castle_sword1.tscn",
+	"castle_sword2": "res://scenes/levels/castle_sword2.tscn",
+	"castle_middle": "res://scenes/levels/castle_middle.tscn",
+	"castle_spear1": "res://scenes/levels/castle_spear1.tscn",
+	"castle_spear2": "res://scenes/levels/castle_spear2.tscn",
+	"castle_east": "res://scenes/levels/castle_east.tscn",
+	"castle_bow1": "res://scenes/levels/castle_bow1.tscn",
+	"castle_bow2": "res://scenes/levels/castle_bow2.tscn",
+	"throne": "res://scenes/levels/throne_arena.tscn",
+	"ending": "res://scenes/main/ending.tscn",
+	# Episode II · Frostveil Peaks
+	"snow_valley": "res://scenes/levels/snow/snow_valley.tscn",
+	"snow_mountain": "res://scenes/levels/snow/snow_mountain.tscn",
+	"snow_colony": "res://scenes/levels/snow/snow_colony.tscn",
+	"snow_longhouse": "res://scenes/levels/snow/snow_longhouse.tscn",
+	"snow_ruins": "res://scenes/levels/snow/snow_ruins.tscn",
+	"snow_flats": "res://scenes/levels/snow/snow_flats.tscn",
+	"snow_rebel_gate": "res://scenes/levels/snow/snow_rebel_gate.tscn",
+	"snow_rebel_town": "res://scenes/levels/snow/snow_rebel_town.tscn",
+	"snow_assembly": "res://scenes/levels/snow/snow_assembly.tscn",
+	"snow_memorial": "res://scenes/levels/snow/snow_memorial.tscn",
+	"snow_crypt": "res://scenes/levels/snow/snow_crypt.tscn",
+	"snow_last_post": "res://scenes/levels/snow/snow_last_post.tscn",
+	"snow_defences": "res://scenes/levels/snow/snow_defences.tscn",
+	"snow_castle_front": "res://scenes/levels/snow/snow_castle_front.tscn",
+	"snow_service": "res://scenes/levels/snow/snow_service.tscn",
+	"snow_basement": "res://scenes/levels/snow/snow_basement.tscn",
+	"snow_supply_vault": "res://scenes/levels/snow/snow_supply_vault.tscn",
+	"snow_assault": "res://scenes/levels/snow/snow_assault.tscn",
+	"snow_ending": "res://scenes/main/ending.tscn",
+	# Earlier Episode II checkpoints
+	"snow_pass": "res://scenes/levels/snow_realm.tscn",
+	"snow_cabin": "res://scenes/levels/snow_realm.tscn",
+	"snow_workers": "res://scenes/levels/snow_realm.tscn",
+	"snow_hamlet": "res://scenes/levels/snow_realm.tscn",
+	"snow_mill": "res://scenes/levels/snow_realm.tscn",
+	"snow_gate": "res://scenes/levels/snow_realm.tscn",
+	"snow_entry": "res://scenes/levels/snow_realm.tscn",
+	"snow_first": "res://scenes/levels/snow_realm.tscn",
+	"snow_main": "res://scenes/levels/snow_realm.tscn",
+	"snow_dining": "res://scenes/levels/snow_realm.tscn",
+	"snow_library": "res://scenes/levels/snow_realm.tscn",
+	"snow_lab": "res://scenes/levels/snow_realm.tscn",
+	"snow_storage": "res://scenes/levels/snow_realm.tscn",
+	"snow_boss": "res://scenes/levels/snow_realm.tscn",
+	"snow_barracks": "res://scenes/levels/snow_realm.tscn",
+	"snow_kitchen": "res://scenes/levels/snow_realm.tscn",
+	"snow_chapel": "res://scenes/levels/snow_realm.tscn",
+}
+const LEVEL_NAMES := {
+	"castle_prison_east": "East Prison",
+	"castle_training": "Training Hall",
+	"castle_west": "West Hall",
+	"castle_middle": "Central Hall",
+	"castle_east": "East Hall",
+	"castle_sword1": "Swordsman Passage",
+	"castle_sword2": "Swordsman Room",
+	"castle_spear1": "Spearman Passage",
+	"castle_spear2": "Spearman Room",
+	"castle_bow1": "Archer Passage",
+	"castle_bow2": "Archer Room",
+	"forest_bridge": "River Bridge",
+	"forest_farm": "Forest Farm",
+	"forest_lake": "Lakeside Dock",
+	"forest_south": "Sandy Approach",
+	"forest_bank": "East Riverbank",
+	"forest_crossroads": "Forest Crossroads",
+	"forest_east": "Eastern Road",
+	"forest_bend": "Market Approach",
+	"prologue": "Aldermere Keep — Undercroft",
+	"clearing": "Heartwood Clearing",
+	"falls": "Whispering Falls",
+	"maze": "Bramble Maze",
+	"village": "Willowmere Market",
+	"home": "Elara's Glade",
+	"path": "Thornwood Path",
+	"grounds": "Castle Thornhold",
+	"prison": "Thornhold Dungeon",
+	"vault": "Dungeon Crossroads",
+	"throne": "Throne of the Forest King",
+	"snow_pass": "Frostveil Pass",
+	"snow_cabin": "Abandoned Crossing",
+	"snow_workers": "Workers’ Housing",
+	"snow_hamlet": "Snowbound Hamlet",
+	"snow_mill": "Frozen Mill Crossing",
+	"snow_gate": "Snow Castle Forecourt",
+	"snow_entry": "Snow Castle Entry Hall",
+	"snow_first": "Snow Castle First Hall",
+	"snow_main": "Snow Castle Main Hall",
+	"snow_dining": "Snow Castle Dining Hall",
+	"snow_library": "Snow Castle Library",
+	"snow_lab": "Snow Castle Laboratory",
+	"snow_storage": "Snow Castle Storage Room",
+	"snow_boss": "Isolde's Throne Room",
+	"snow_barracks": "Snow Castle Barracks",
+	"snow_kitchen": "Snow Castle Kitchen",
+	"snow_chapel": "Snow Castle Chapel",
+	"snow_valley": "Arrival Valley",
+	"snow_mountain": "Mountain Ambush",
+	"snow_colony": "Workers’ Colony",
+	"snow_longhouse": "Communal Longhouse",
+	"snow_ruins": "Destroyed Settlement",
+	"snow_flats": "Barren Flats",
+	"snow_rebel_gate": "Rebel Town Gate",
+	"snow_rebel_town": "Rebel Town",
+	"snow_assembly": "Assembly Square",
+	"snow_memorial": "Fallen Soldiers’ Memorial",
+	"snow_crypt": "Frozen Watch Crypt",
+	"snow_last_post": "The Archer’s Last Post",
+	"snow_defences": "Castle Outer Defenses",
+	"snow_castle_front": "Snow Castle Front Gate",
+	"snow_service": "Castle Service Hall",
+	"snow_basement": "Basement Mechanisms",
+	"snow_supply_vault": "Royal Supply Vault",
+	"snow_assault": "Assault on Assembly Square",
+	"snow_ending": "Episode II Complete",
+}
+
+var flags := {}
+var inventory := {}
+var room_preview := false
+var current_level_id := ""
+var next_spawn := "start"
+var level: Node = null            ## current Level node
+var player: Node = null           ## currently controlled actor
+var camera: Node = null           ## current CameraRig
+var play_time := 0.0
+var necro := 0.0
+var necro_max := 100.0
+var transitioning := false
+var deaths := 0
+var objective = null           ## Vector2 world point the HUD guides toward (or null)
+var _hitstop_until := 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	randomize()
+
+
+func _process(delta: float) -> void:
+	if level and not get_tree().paused:
+		play_time += delta
+	if _hitstop_until > 0 and Time.get_ticks_msec() >= _hitstop_until:
+		_hitstop_until = 0
+		Engine.time_scale = 1.0
+
+
+# ------------------------------------------------------------------ flags
+func set_flag(flag: String, value: Variant = true) -> void:
+	flags[flag] = value
+	flag_changed.emit(flag, value)
+
+
+func flag(flag_name: String, default: Variant = false) -> Variant:
+	return flags.get(flag_name, default)
+
+
+# -------------------------------------------------------------- inventory
+func add_item(item: String, amount := 1) -> void:
+	inventory[item] = inventory.get(item, 0) + amount
+	inventory_changed.emit(item, inventory[item])
+
+
+func item_count(item: String) -> int:
+	return inventory.get(item, 0)
+
+
+func remove_item(item: String, amount := 1) -> void:
+	inventory[item] = maxi(0, inventory.get(item, 0) - amount)
+	inventory_changed.emit(item, inventory[item])
+
+
+# ------------------------------------------------------------ necro power
+func add_necro(amount: float) -> void:
+	if not flag("grimoire_awakened"):
+		return
+	necro = clampf(necro + amount, 0.0, necro_max)
+	necro_changed.emit(necro, necro_max)
+
+
+func spend_necro(amount: float) -> bool:
+	if necro < amount:
+		return false
+	necro -= amount
+	necro_changed.emit(necro, necro_max)
+	return true
+
+
+# --------------------------------------------------------------- routing
+func new_game() -> void:
+	if transitioning:
+		return
+	# Clear the title theme under the fade, before the first story sound.
+	Audio.stop_music(0.28)
+	_reset_progress()
+	goto_level("prologue", "start", 0.45)
+
+
+func _reset_progress() -> void:
+	room_preview = false
+	flags.clear()
+	inventory.clear()
+	play_time = 0.0
+	necro = 0.0
+	deaths = 0
+	Quests.reset()
+
+
+func start_snow_realm(continue_story := false) -> void:
+	if not continue_story:
+		_reset_progress()
+	set_flag("grimoire_awakened")
+	set_flag("snow_trail_story")
+	set_flag("snow_redesign")
+	goto_level("snow_valley")
+
+
+var map_connections = preload("res://data/world/map_connections.tres")
+
+func use_door(room: String, door: String, target: String, arrival := "start", fade := 0.6) -> void:
+	var route: Array = map_connections.route(room, door, target, arrival)
+	if route.size() != 2 or not LEVELS.has(route[0]):
+		UI.toast("This door is closed.")
+		return
+	goto_level(route[0], route[1], fade)
+
+
+func door_prompt(room: String, door: String, target: String, arrival: String) -> String:
+	var route: Array = map_connections.route(room, door, target, arrival)
+	return "Travel to " + str(LEVEL_NAMES.get(route[0], route[0])) if route.size() == 2 else "Closed door"
+
+
+func goto_level(id: String, spawn := "start", fade_time := 0.6) -> void:
+	if transitioning or not LEVELS.has(id):
+		return
+	transitioning = true
+	next_spawn = spawn
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	await UI.fade_out(fade_time)
+	Director.reset()
+	UI.hud_visible(false)
+	current_level_id = id
+	level = null
+	player = null
+	camera = null
+	objective = null
+	var err := get_tree().change_scene_to_file(LEVELS[id])
+	if err != OK:
+		push_error("Failed to load level %s" % id)
+	transitioning = false
+
+
+## Called by Level._ready once the new scene is in the tree.
+func register_level(l: Node) -> void:
+	level = l
+	level_loaded.emit(l)
+	if not flag("map_seen_" + current_level_id) and LEVELS.has(current_level_id):
+		set_flag("map_seen_" + current_level_id)
+	if l.get("checkpoint") and current_level_id != "":
+		save_game()
+
+
+func set_objective(pos) -> void:
+	objective = pos
+
+
+func goto_title() -> void:
+	transitioning = true
+	await UI.fade_out(0.6)
+	Director.reset()
+	UI.hud_visible(false)
+	level = null
+	player = null
+	get_tree().paused = false
+	Engine.time_scale = 1.0
+	get_tree().change_scene_to_file("res://scenes/main/title.tscn")
+	transitioning = false
+
+
+func respawn() -> void:
+	deaths += 1
+	goto_level(current_level_id, next_spawn, 0.8)
+
+
+# -------------------------------------------------------------- feel
+## Freeze-frame on impact. Short values (0.04–0.12s) sell heavy hits.
+func hitstop(duration := 0.06, scale := 0.05) -> void:
+	Engine.time_scale = scale
+	_hitstop_until = Time.get_ticks_msec() + int(duration * 1000.0)
+
+
+func shake(trauma := 0.3) -> void:
+	if camera and camera.has_method("add_trauma"):
+		camera.add_trauma(trauma * Settings.screen_shake)
+
+
+# -------------------------------------------------------------- saving
+func _save_path(episode_two: bool, legacy_snow := false) -> String:
+	if not episode_two:
+		return SAVE_PATH
+	return CAMPAIGN_SAVE_PATH if not legacy_snow and has_campaign_save() else SNOW_SAVE_PATH
+
+
+func has_campaign_save() -> bool:
+	return FileAccess.file_exists(CAMPAIGN_SAVE_PATH)
+
+
+func has_save(episode_two := false, legacy_snow := false) -> bool:
+	return FileAccess.file_exists(_save_path(episode_two, legacy_snow))
+
+
+func save_game() -> void:
+	if room_preview:
+		return
+	var data := {
+		"version": 1,
+		"level": current_level_id,
+		"spawn": next_spawn,
+		"flags": flags,
+		"inventory": inventory,
+		"quests": Quests.serialize(),
+		"play_time": play_time,
+		"necro": necro,
+		"deaths": deaths,
+		"timestamp": Time.get_datetime_string_from_system(),
+	}
+	var route := SAVE_PATH
+	if current_level_id.begins_with("snow_"):
+		route = CAMPAIGN_SAVE_PATH if flag("snow_redesign") else SNOW_SAVE_PATH
+	var f := FileAccess.open(route, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(data, "\t"))
+
+
+func load_game(episode_two := false, legacy_snow := false) -> bool:
+	if not has_save(episode_two, legacy_snow):
+		return false
+	var f := FileAccess.open(_save_path(episode_two, legacy_snow), FileAccess.READ)
+	if f == null:
+		return false
+	var data = JSON.parse_string(f.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY:
+		return false
+	flags = data.get("flags", {})
+	inventory = data.get("inventory", {})
+	for k in inventory.keys():
+		inventory[k] = int(inventory[k])
+	play_time = data.get("play_time", 0.0)
+	necro = data.get("necro", 0.0)
+	deaths = int(data.get("deaths", 0))
+	Quests.deserialize(data.get("quests", {}))
+	var saved_level: String = data.get("level", "prologue")
+	if saved_level == "realm_fall":
+		goto_level("clearing", "start")
+	else:
+		goto_level(saved_level, data.get("spawn", "start"))
+	return true
+
+
+func save_summary(episode_two := false) -> String:
+	if not has_save(episode_two):
+		return ""
+	var f := FileAccess.open(_save_path(episode_two), FileAccess.READ)
+	var data = JSON.parse_string(f.get_as_text()) if f else null
+	if typeof(data) != TYPE_DICTIONARY:
+		return ""
+	var t := int(data.get("play_time", 0))
+	return "%s  ·  %02d:%02d" % [LEVEL_NAMES.get(data.get("level", ""), "Unknown"), t / 60, t % 60]

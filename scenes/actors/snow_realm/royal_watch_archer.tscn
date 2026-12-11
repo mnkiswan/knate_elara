@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snow_watch_archer.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/11.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 23.0
+
+[node name="RoyalWatchArcher" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Snow Watch Archer"
+sheet = ExtResource("2")
+max_hp = 9
+move_speed = 210.0
+body_height = 155.0
+wander_radius = 65.0
+aggro_range = 720.0
+attack_range = 515.0
+attack_damage = 1
+windup_time = 0.65
+attack_cooldown = 1.65
+recover_time = 0.60
+drop_heart_chance = 0.1
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")

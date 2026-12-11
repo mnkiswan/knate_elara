@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/villagers/villagers.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 24
+
+[node name="Villager4" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Tilly"
+body_height = 170.0
+lines = PackedStringArray("villager: Are you lost? Everyone who comes from the Clearing looks lost.")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(1359, 191, 197, 306)
+offset = Vector2(0, -153.0)
+scale = Vector2(0.556, 0.556)
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

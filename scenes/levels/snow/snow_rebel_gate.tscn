@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/SouthFence.png" id="art6"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/Woodpile.png" id="art5"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/Well.png" id="art4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/EastDwelling.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/WestDwelling.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/EastCottage.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/WestCottage.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/hamlet/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/props.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/04.png" id="r4"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(1001.42227, 988.397751, 576.160759, 460.490513)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s2"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[node name="SnowRebelGate" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_rebel_gate"
+bounds = Rect2(0, 0, 4950, 2040.32258)
+camera_zoom = 0.9
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(2.53456221, 2.53456221)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(59.4, 856.935484, 792, 856.935484, 1237.5, 816.129032, 1534.5, 744.717742, 1588.95, 1346.6129, 1470.15, 1448.62903, 990, 1469.03226, 717.75, 1713.87097, 59.4, 1581.25)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(247.5, 1101.77419)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(1395.9, 1213.99194)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(247.5, 1101.77419)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1395.9, 1081.37097)
+
+[node name="Gate" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(1435.5, 1167.06452)
+scale = Vector2(0.62716871, 0.62716871)
+offset = Vector2(0, -230.245257)
+
+[node name="RebelGatekeeper" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1133.55, 1091.57258)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/RebelGatekeeper"]
+texture = SubResource("s2")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="WestCottage" type="Sprite2D" parent="World"]
+texture = ExtResource("art0")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(2085.9447, 909.907834)
+offset = Vector2(0, -81)
+
+[node name="EastCottage" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(2975.57604, 882.02765)
+offset = Vector2(0, -84.5)
+
+[node name="WestDwelling" type="Sprite2D" parent="World"]
+texture = ExtResource("art2")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(1950.34562, 1462.4424)
+offset = Vector2(0, -77.5)
+
+[node name="EastDwelling" type="Sprite2D" parent="World"]
+texture = ExtResource("art3")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(3116.24424, 1452.30415)
+offset = Vector2(0, -77)
+
+[node name="Well" type="Sprite2D" parent="World"]
+texture = ExtResource("art4")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(2544.70046, 1163.36406)
+offset = Vector2(0, -58)
+
+[node name="Woodpile" type="Sprite2D" parent="World"]
+texture = ExtResource("art5")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(3448.27189, 917.511521)
+offset = Vector2(0, -38)
+
+[node name="SouthFence" type="Sprite2D" parent="World"]
+texture = ExtResource("art6")
+scale = Vector2(2.53456221, 2.53456221)
+position = Vector2(3161.86636, 1571.42857)
+offset = Vector2(0, -31)

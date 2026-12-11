@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snow_worker.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/21-furious.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 26.0
+
+[node name="barefoot_forager_furious" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Barefoot Forager"
+sheet = ExtResource("2")
+max_hp = 5
+move_speed = 248.0
+body_height = 144.0
+wander_radius = 0.0
+attack_cooldown = 1.45
+aggro_range = 410.0
+attack_range = 126.0
+strike_reach = 69.0
+strike_radius = 100.0
+windup_time = 0.53
+lunge_speed = 235.0
+recover_time = 0.9
+drop_heart_chance = 0.0
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")

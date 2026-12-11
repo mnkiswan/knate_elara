@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/SnowRegionScene14/FrozenBoulder.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/SnowRegionScene14/RiverBridge.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/SnowRegionScene14/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/WreckedHouses.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/SnowRegionAssets1.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/06.png" id="r5"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(0, 75.6, 753, 595.35)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(662.64, 190.512)
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r4")
+region = Rect2(1423.5, 54.456, 660.504, 662.548)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[node name="SnowValley" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_valley"
+bounds = Rect2(0, 0, 4900, 2014.55078)
+camera_zoom = 0.9
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(1.19628906, 1.19628906)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(73.5, 1057.63916, 784, 966.984375, 1617, 846.111328, 2940, 725.238281, 3920, 695.02002, 4018, 834.024023, 4694.2, 838.053125, 4860.8, 866.256836, 4860.8, 1134.19209, 4694.2, 1144.26484, 4018, 1150.3085, 3871, 1192.61406, 3381, 1224.84687, 2548, 1349.74902, 1666, 1452.49111, 882, 1466.59297, 73.5, 1329.60352)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(240.1, 1176.49766)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(4493.3, 1009.28994)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(240.1, 1176.49766)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(4694.2, 1009.28994)
+
+[node name="Wreck" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(1514.1, 1138.22119)
+scale = Vector2(0.481540505, 0.481540505)
+offset = Vector2(0, -297.675)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Wreck"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Wreck/Footprint"]
+position = Vector2(0, -95.256)
+shape = SubResource("s2")
+
+[node name="ClothesTree" type="Sprite2D" parent="World"]
+texture = SubResource("s3")
+position = Vector2(1739.5, 1182.54131)
+scale = Vector2(0.370928866, 0.370928866)
+offset = Vector2(0, -331.274)
+
+[node name="Frozenfallen" type="Sprite2D" parent="World"]
+texture = SubResource("s4")
+position = Vector2(1612.1, 1216.78867)
+scale = Vector2(0.326407613, 0.326407613)
+offset = Vector2(0, 0)
+rotation = 1.16
+modulate = Color(0.584, 0.710, 0.776, 1)
+
+[node name="RiverBridge" type="Sprite2D" parent="Ground"]
+texture = ExtResource("art0")
+scale = Vector2(1.19628906, 1.19628906)
+position = Vector2(4289.29443, 1223.80371)
+offset = Vector2(0, -158)
+
+[node name="FrozenBoulder" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(1.19628906, 1.19628906)
+position = Vector2(1969.68994, 1125.70801)
+offset = Vector2(0, -154.5)
+
+[node name="Ribbon" type="Marker2D" parent="World/ClothesTree"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(0.00000000, 48.87988416)

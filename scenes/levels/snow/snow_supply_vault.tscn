@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/storage.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/props.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/07.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/17.png" id="r5"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(1800.50237, 391.931131, 410.400223, 529.049895)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(361.152196, 100.219835)
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r3")
+region = Rect2(1800.50237, 391.931131, 410.400223, 529.049895)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(361.152196, 108.571488)
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r3")
+region = Rect2(2242.91153, 635.316936, 242.353335, 284.521434)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(213.270935, 64.1146389)
+
+[sub_resource type="AtlasTexture" id="s7"]
+atlas = ExtResource("r3")
+region = Rect2(2497.8398, 634.17428, 243.496511, 285.66409)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(214.27693, 60.8665195)
+
+[sub_resource type="AtlasTexture" id="s9"]
+atlas = ExtResource("r3")
+region = Rect2(2583.57801, 966.68728, 107.458554, 130.262825)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s10"]
+size = Vector2(94.5635278, 41.684104)
+
+[sub_resource type="AtlasTexture" id="s11"]
+atlas = ExtResource("r3")
+region = Rect2(2242.91153, 635.316936, 242.353335, 284.521434)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s12"]
+size = Vector2(213.270935, 76.9375667)
+
+[sub_resource type="AtlasTexture" id="s13"]
+atlas = ExtResource("r3")
+region = Rect2(2434.96511, 956.403373, 117.747139, 141.689389)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s14"]
+size = Vector2(103.617483, 45.3406044)
+
+[sub_resource type="AtlasTexture" id="s15"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s16"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[node name="SnowSupplyVault" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_supply_vault"
+bounds = Rect2(0, 0, 3150, 2227.65867)
+camera_zoom = 0.9
+show_banner = false
+music = "dungeon"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(0.888575458, 0.888575458)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(236.25, 646.021016, 885.15, 646.021016, 885.15, 1701.93123, 1152.9, 1701.93123, 1152.9, 646.021016, 2812.95, 646.021016, 2812.95, 982.397475, 3102.75, 982.397475, 3102.75, 1456.88877, 2809.8, 1456.88877, 2809.8, 2189.78848, 236.25, 2189.78848)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(2948.4, 1176.20378)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(2255.4, 1980.38856)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2948.4, 1176.20378)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2353.05, 1995.98217)
+
+[node name="Cask" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(2447.55, 1042.54426)
+scale = Vector2(0.997806475, 0.997806475)
+offset = Vector2(0, -264.524947)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Cask"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Cask/Footprint"]
+position = Vector2(0, -50.1099174)
+shape = SubResource("s2")
+
+[node name="Cask2" type="Sprite2D" parent="World"]
+texture = SubResource("s3")
+position = Vector2(2709, 1042.54426)
+scale = Vector2(0.92105213, 0.92105213)
+offset = Vector2(0, -264.524947)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Cask2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Cask2/Footprint"]
+position = Vector2(0, -54.2857438)
+shape = SubResource("s4")
+
+[node name="Food" type="Sprite2D" parent="World"]
+texture = SubResource("s5")
+position = Vector2(1323, 1180.6591)
+scale = Vector2(1.5597062, 1.5597062)
+offset = Vector2(0, -142.260717)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Food"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Food/Footprint"]
+position = Vector2(0, -32.0573195)
+shape = SubResource("s6")
+
+[node name="Grain" type="Sprite2D" parent="World"]
+texture = SubResource("s7")
+position = Vector2(1833.3, 1158.38251)
+scale = Vector2(1.64293935, 1.64293935)
+offset = Vector2(0, -142.832045)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Grain"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Grain/Footprint"]
+position = Vector2(0, -30.4332598)
+shape = SubResource("s8")
+
+[node name="Crates" type="Sprite2D" parent="World"]
+texture = SubResource("s9")
+position = Vector2(2504.25, 1949.20134)
+scale = Vector2(1.67087675, 1.67087675)
+offset = Vector2(0, -65.1314125)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Crates"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Crates/Footprint"]
+position = Vector2(0, -20.842052)
+shape = SubResource("s10")
+
+[node name="Food2" type="Sprite2D" parent="World"]
+texture = SubResource("s11")
+position = Vector2(1764, 1902.42051)
+scale = Vector2(1.29975517, 1.29975517)
+offset = Vector2(0, -142.260717)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Food2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Food2/Footprint"]
+position = Vector2(0, -38.4687834)
+shape = SubResource("s12")
+
+[node name="Barrel" type="Sprite2D" parent="World"]
+texture = SubResource("s13")
+position = Vector2(1134, 1942.51836)
+scale = Vector2(1.49812557, 1.49812557)
+offset = Vector2(0, -70.8446943)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Barrel"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Barrel/Footprint"]
+position = Vector2(0, -22.6703022)
+shape = SubResource("s14")
+
+[node name="LoadCart" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1930.95, 1430.15687)
+
+[node name="VaultGuard" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2148.3, 1294.26969)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/VaultGuard"]
+texture = SubResource("s15")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="FrostStoreGolem" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1732.5, 1570.49937)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/FrostStoreGolem"]
+texture = SubResource("s16")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="LoadCart2" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1965.6, 1278.67608)

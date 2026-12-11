@@ -1,0 +1,378 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/forest_lake/bg_0_0_0.webp" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/forest_lake/props.png" id="3_r"]
+
+
+
+[ext_resource type="Script" path="res://src/world/exit.gd" id="ForestExit"]
+
+[node name="ForestScene6" type="Node2D"]
+script = ExtResource("1_r")
+level_id = "forest_lake"
+bounds = Rect2(0, 0, 4096, 4096)
+music = "forest"
+ambience = "forest_amb"
+player_character = "elara"
+companion = "knate"
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Bg0_0_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="GroundDecor" type="Node2D" parent="."]
+z_index = -60
+
+[node name="Prop0" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(2486.0, 1751.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop1" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2652.0, 1558.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop2" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2604.0, 2006.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop3" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2617.0, 2056.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop4" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3078.0, 1751.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop5" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2825.0, 1704.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop6" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(3404.0, 1558.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop7" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(3593.0, 1832.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop8" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3638.0, 1543.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop9" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(3308.0, 1654.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop10" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(3161.0, 1544.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop11" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3494.0, 1815.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop12" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3574.0, 1943.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop13" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3590.0, 2247.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop14" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2569.0, 2328.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop15" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(2902.0, 2039.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop16" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2425.0, 2168.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop17" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2425.0, 1976.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop18" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2617.0, 1912.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop19" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2681.0, 1640.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop20" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(2745.0, 1944.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop21" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(3302.0, 1799.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop22" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(3084.0, 1654.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop23" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2956.0, 1622.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop24" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2956.0, 1494.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop25" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2764.0, 2134.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop26" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2572.0, 1686.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop27" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(2396.0, 1766.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop28" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(745.0, 3208.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop29" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(569.0, 3144.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop30" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 48)
+position = Vector2(665.0, 3080.0)
+offset = Vector2(0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop31" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(892.0, 3318.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop32" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(1084.0, 3302.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop33" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(860.0, 3126.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop34" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(104, 0, 40, 37)
+position = Vector2(812.0, 3030.0)
+offset = Vector2(0, 55.5)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop35" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(934.0, 3239.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Prop36" type="Sprite2D" parent="World"]
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(148, 0, 48, 34)
+position = Vector2(1046.0, 3351.0)
+offset = Vector2(0, 64.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall0" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(1601.0, 4033.0, 1653.0, 3981.0, 1721.0, 3991.0, 1775.0, 3933.0, 1876.7, 3918.4, 1965.5, 3917.8, 2081.0, 3917.0, 2149.0, 3883.0, 2253.0, 3909.0, 2529.0, 3957.0, 2634.0, 4024.0, 2703.0, 4057.0, 2703.0, 4057.0, 2863.0, 4067.0, 2863.0, 4063.0, 3147.0, 4043.0, 3302.0, 4050.0, 3406.0, 3960.0, 3572.0, 3924.0, 3651.0, 3854.0, 3763.0, 3835.0, 3825.0, 3850.0, 3887.0, 3848.0, 3971.2, 3800.0, 4032.0, 3767.0, 4098.0, 3724.0, 4093.0, 4099.0, 1592.0, 4096.0)
+
+[node name="Wall1" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(3786.0, 3642.0, 3738.0, 3551.0, 3807.0, 3416.0, 3759.0, 3385.0, 3759.0, 3385.0, 3791.0, 3169.0, 3811.0, 3073.0, 3823.0, 3021.0, 3806.0, 2929.0, 3683.0, 2921.0, 3579.0, 2828.0, 3651.0, 2660.0, 3562.0, 2595.0, 3607.0, 2476.0, 3469.0, 2456.0, 3479.0, 1906.0, 2968.0, 1913.0, 2953.0, 2463.0, 2687.0, 2487.0, 2387.0, 2387.0, 2201.0, 2247.0, 2158.0, 2197.0, 2186.0, 1692.0, 2259.0, 1565.0, 2316.0, 1534.0, 2358.0, 1458.0, 2386.0, 1396.0, 2506.0, 1284.0, 2654.0, 1198.0, 3521.7, 1205.2, 3484.0, 1072.0, 3539.0, 1000.0, 3467.0, 818.0, 3628.0, 589.0, 3424.0, 8.0, 4090.0, -13.0, 4103.0, 1210.0, 4123.0, 3711.0, 3897.0, 3740.0)
+
+[node name="Wall2" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(367.0, 3234.0, 359.0, 3162.0, 363.0, 3028.0, 383.0, 2952.0, 435.0, 2940.0, 473.0, 2930.0, 527.0, 2902.0, 591.0, 2890.0, 747.0, 2900.0, 889.0, 2938.0, 957.0, 3024.0, 957.0, 3144.0, 1123.0, 3168.0, 1219.0, 3204.0, 1239.0, 3330.0, 1205.0, 3406.0, 1147.0, 3448.0, 925.0, 3442.0, 827.0, 3424.0, 767.0, 3380.0, 733.0, 3338.0, 669.0, 3296.0, 447.0, 3294.0, 421.0, 3264.0)
+
+[node name="Wall3" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(1009.0, 4096.0, 980.0, 4036.0, 894.0, 3936.0, 771.0, 3917.0, 621.0, 3910.0, 564.0, 3882.0, 435.0, 3903.0, 243.0, 3903.0, 107.0, 3903.0, 29.0, 3936.0, -9.0, 3946.0, -2.0, 4096.0)
+
+[node name="Wall4" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(209.0, 3871.0, 283.0, 3823.0, 240.0, 3654.0, 276.0, 3561.0, 236.0, 3452.0, 219.0, 3343.0, 247.0, 3278.0, 224.0, 3243.0, 297.0, 3181.0, 326.0, 3126.0, 276.0, 3019.0, 278.0, 2941.0, 328.0, 2872.0, 340.0, 2781.0, 326.0, 2719.0, 366.0, 2679.0, 390.0, 2596.0, 340.0, 2520.0, 362.0, 2387.0, 335.0, 2289.0, 285.0, 2244.0, 409.0, 2165.0, 485.0, 2044.0, 590.0, 2051.0, 687.0, 1989.0, 799.0, 1982.0, 887.0, 1977.0, 928.0, 1930.0, 947.0, 1823.0, 1032.0, 1761.0, 1139.0, 1761.0, 1232.0, 1832.0, 1261.0, 1894.0, 1387.0, 1980.0, 1453.0, 1939.0, 1594.0, 1913.0, 1625.0, 1809.0, 1698.0, 1747.0, 1727.0, 1611.0, 1632.0, 1540.0, 1679.0, 1476.0, 1698.0, 1361.0, 1641.0, 1297.0, 1375.0, 1188.0, 1113.0, 1147.0, 947.0, 1143.0, 771.0, 1128.0, 478.0, 1090.0, 502.0, 1036.0, 461.0, 976.0, 395.0, 910.0, 466.0, 864.0, 516.0, 810.0, 716.0, 695.0, 759.0, 617.0, 811.0, 536.0, 966.0, 503.0, 1075.0, 505.0, 1161.0, 538.0, 1289.0, 505.0, 1449.0, 427.0, 1596.0, 434.0, 1703.0, 484.0, 1777.0, 519.0, 1934.0, 481.0, 2024.0, 486.0, 2160.0, 427.0, 2260.0, 455.0, 2566.0, 441.0, 2935.0, 393.0, 2997.0, 424.0, 3111.0, 458.0, 3244.0, 562.0, 3316.0, 591.0, 3404.0, 569.0, 3408.0, 572.0, 3522.0, 631.0, 3580.0, 584.0, 3406.0, -4.0, -26.0, -5.0, 4.0, 3890.0)
+
+[node name="Wall5" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(1017.0, 4109.0, 1018.0, 4139.0, 1548.0, 4139.0, 1565.0, 4113.0, 1592.0, 4112.0, 1588.0, 4168.0, 1356.8, 4167.2, 1004.0, 4166.0)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1308.0, 3896)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="from_5_1" type="Marker2D" parent="Markers"]
+position = Vector2(1308.0, 3896)
+
+[node name="Trail5_1" type="Area2D" parent="Exits"]
+script = ExtResource("ForestExit")
+position = Vector2(1308.0, 4048.0)
+size = Vector2(180, 180)
+target_level = "forest_farm"
+target_spawn = "from_6_1"
+
+[node name="RoomBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(-4, -4, 4100, -4, 4100, 4100, -4, 4100)

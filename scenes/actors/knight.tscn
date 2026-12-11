@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/knight/knight_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 30
+
+[node name="Knight" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Traitor Knight"
+max_hp = 12
+move_speed = 230.0
+body_height = 170.0
+hurt_radius = 48.0
+attack_range = 150.0
+attack_damage = 2
+windup_time = 0.55
+recover_time = 0.7
+attack_cooldown = 1.5
+knockback_resist = 0.6
+strike_radius = 110.0
+hit_sfx = "hit_armor"
+aggro_range = 900.0
+shadow_size = Vector2(100, 30)
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

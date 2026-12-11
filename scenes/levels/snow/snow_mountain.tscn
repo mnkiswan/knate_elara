@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/TrailBoulder.png" id="art5"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/SwitchbackRock.png" id="art4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/SouthFirs.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/WestRoadFir.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/NorthFirs.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/WestFir.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/pass/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/SnowRegionAssets1.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/06.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/07.png" id="r5"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(74.022, 1316.02, 1252.68, 839.53)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(1102.3584, 268.6496)
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r3")
+region = Rect2(74.022, 1316.02, 1252.68, 839.53)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(1102.3584, 268.6496)
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s6"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s7"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s8"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[node name="SnowMountain" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_mountain"
+bounds = Rect2(0, 0, 5000, 2060.9319)
+camera_zoom = 0.9
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(2.56016385, 2.56016385)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(25, 1659.05018, 1550, 1628.1362, 2750, 1566.30824, 3650, 1380.82437, 3725, 1257.16846, 3500, 1102.59857, 2850, 1040.77061, 1500, 1051.07527, 975, 978.942652, 710, 803.763441, 705, 556.451613, 800, 412.18638, 1250, 350.358423, 2450, 315.322581, 3600, 247.311828, 4975, 288.530466, 4975, 511.111111, 3700, 469.892473, 2500, 535.842294, 1350, 513.172043, 1060, 570.878136, 1035, 680.107527, 1400, 789.336918, 2900, 859.408602, 3750, 931.541219, 3975, 1071.68459, 4120, 1298.3871, 4050, 1504.48029, 3620, 1669.35484, 2800, 1786.82796, 1600, 1854.83871, 25, 1887.81362)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(245, 1760.03584)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(4545, 412.18638)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(245, 1760.03584)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(4750, 412.18638)
+
+[node name="Boulder" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(1700, 1685.84229)
+scale = Vector2(0.239486541, 0.239486541)
+offset = Vector2(0, -419.765)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Boulder"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Boulder/Footprint"]
+position = Vector2(0, -134.3248)
+shape = SubResource("s2")
+
+[node name="Boulder2" type="Sprite2D" parent="World"]
+texture = SubResource("s3")
+position = Vector2(3450, 1405.55556)
+scale = Vector2(0.18759779, 0.18759779)
+offset = Vector2(0, -419.765)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Boulder2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Boulder2/Footprint"]
+position = Vector2(0, -134.3248)
+shape = SubResource("s4")
+
+[node name="Frozenfallen" type="Sprite2D" parent="World"]
+texture = SubResource("s5")
+position = Vector2(1405, 1735.30466)
+scale = Vector2(0.333068993, 0.333068993)
+offset = Vector2(0, 0)
+rotation = 1.16
+modulate = Color(0.584, 0.710, 0.776, 1)
+
+[node name="SnowWatchPatrol" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2200, 1696.14695)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/SnowWatchPatrol"]
+texture = SubResource("s6")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="SnowWatchArcher" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3250, 1558.06452)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/SnowWatchArcher"]
+texture = SubResource("s7")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="HighPassArcher" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2950, 403.942652)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/HighPassArcher"]
+texture = SubResource("s8")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="WestFir" type="Sprite2D" parent="World"]
+texture = ExtResource("art0")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(1093.18996, 322.580645)
+offset = Vector2(0, -50.5)
+
+[node name="NorthFirs" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(3570.14849, 322.580645)
+offset = Vector2(0, -52.5)
+
+[node name="WestRoadFir" type="Sprite2D" parent="World"]
+texture = ExtResource("art2")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(768.049155, 1413.21045)
+offset = Vector2(0, -68.5)
+
+[node name="SouthFirs" type="Sprite2D" parent="World"]
+texture = ExtResource("art3")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(2483.35893, 1679.46749)
+offset = Vector2(0, -83)
+
+[node name="SwitchbackRock" type="Sprite2D" parent="World"]
+texture = ExtResource("art4")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(3575.26882, 901.177675)
+offset = Vector2(0, -27.5)
+
+[node name="TrailBoulder" type="Sprite2D" parent="World"]
+texture = ExtResource("art5")
+scale = Vector2(2.56016385, 2.56016385)
+position = Vector2(3262.92883, 1441.37225)
+offset = Vector2(0, -36.5)

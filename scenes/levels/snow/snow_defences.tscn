@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/MillFence.png" id="art4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/WestFence.png" id="art3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/Bridge.png" id="art2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/StoneOutcrop.png" id="art1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/MillHouse.png" id="art0"]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/layers/mill/Terrain.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/SnowRegionAssets1.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/references/WreckedHouses.png" id="r4"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/07.png" id="r5"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(74.022, 1316.02, 1252.68, 839.53)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(1102.3584, 268.6496)
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r4")
+region = Rect2(1755, 141.75, 933, 765.45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s6"]
+atlas = ExtResource("r5")
+region = Rect2(0, 0, 639, 615)
+filter_clip = true
+
+[node name="SnowDefences" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_defences"
+bounds = Rect2(0, 0, 3900, 1607.52688)
+camera_zoom = 0.9
+show_banner = false
+music = "journey"
+ambient_fx = "snow"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(1.9969278, 1.9969278)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(19.5, 643.010753, 585, 659.086022, 1209, 610.860215, 1794, 626.935484, 2340, 803.763441, 2741.7, 819.83871, 3120, 691.236559, 3880.5, 643.010753, 3880.5, 980.591398, 3198, 1028.8172, 2730, 1036.85484, 2359.5, 1012.74194, 2145, 1044.89247, 1404, 1125.26882, 975, 1077.04301, 390, 1012.74194, 19.5, 980.591398)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(183.3, 787.688172)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(3537.3, 826.268817)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(183.3, 787.688172)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3697.2, 826.268817)
+
+[node name="Boulder" type="Sprite2D" parent="World"]
+texture = SubResource("s1")
+position = Vector2(1696.5, 843.951613)
+scale = Vector2(0.140099626, 0.140099626)
+offset = Vector2(0, -419.765)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Boulder"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Boulder/Footprint"]
+position = Vector2(0, -134.3248)
+shape = SubResource("s2")
+
+[node name="Tent" type="Sprite2D" parent="World"]
+texture = SubResource("s3")
+position = Vector2(3198, 652.655914)
+scale = Vector2(0.275884244, 0.275884244)
+offset = Vector2(0, -382.725)
+
+[node name="OuterWatchArcher" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1684.8, 768.397849)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/OuterWatchArcher"]
+texture = SubResource("s4")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="WatchShieldGuard" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2398.5, 884.139785)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/WatchShieldGuard"]
+texture = SubResource("s5")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="EastBankArcher" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3510, 752.322581)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/EastBankArcher"]
+texture = SubResource("s6")
+scale = Vector2(0.25203252, 0.25203252)
+offset = Vector2(0, -307.5)
+
+[node name="MillHouse" type="Sprite2D" parent="World"]
+texture = ExtResource("art0")
+scale = Vector2(1.9969278, 1.9969278)
+position = Vector2(2130.72197, 738.863287)
+offset = Vector2(0, -142)
+
+[node name="StoneOutcrop" type="Sprite2D" parent="World"]
+texture = ExtResource("art1")
+scale = Vector2(1.9969278, 1.9969278)
+position = Vector2(1457.7573, 652.995392)
+offset = Vector2(0, -79.5)
+
+[node name="Bridge" type="Sprite2D" parent="Ground"]
+texture = ExtResource("art2")
+scale = Vector2(1.9969278, 1.9969278)
+position = Vector2(2555.06912, 1052.38095)
+offset = Vector2(0, -72)
+
+[node name="WestFence" type="Sprite2D" parent="World"]
+texture = ExtResource("art3")
+scale = Vector2(1.9969278, 1.9969278)
+position = Vector2(527.18894, 445.3149)
+offset = Vector2(0, -31)
+
+[node name="MillFence" type="Sprite2D" parent="World"]
+texture = ExtResource("art4")
+scale = Vector2(1.9969278, 1.9969278)
+position = Vector2(1957.98771, 766.820276)
+offset = Vector2(0, -27.5)

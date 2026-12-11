@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/actors/player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/knate/knate_sprite.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/head_knate.png" id="3"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 24
+
+[node name="Knate" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Knate"
+character_id = "knate"
+max_hp = 12
+move_speed = 380.0
+body_height = 150.0
+hurt_radius = 40.0
+combo_damage = Array[int]([2, 2, 4])
+attack_reach = 72.0
+attack_radius = 96.0
+portrait_head = ExtResource("3")
+hit_sfx = "hit_player"
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

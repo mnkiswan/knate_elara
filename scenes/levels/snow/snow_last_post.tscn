@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/boss.png" id="r2"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/props.png" id="r3"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/characters/06.png" id="r4"]
+
+[sub_resource type="AtlasTexture" id="s1"]
+atlas = ExtResource("r3")
+region = Rect2(56.0156294, 50.2768798, 537.292771, 1149.5123)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s2"]
+atlas = ExtResource("r3")
+region = Rect2(618.458275, 525.621926, 162.331008, 297.090654)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s3"]
+atlas = ExtResource("r3")
+region = Rect2(618.458275, 525.621926, 162.331008, 297.090654)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s4"]
+atlas = ExtResource("r3")
+region = Rect2(633.319565, 900.413212, 142.897014, 143.974701)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s5"]
+atlas = ExtResource("r3")
+region = Rect2(2362.94502, 2192.75755, 276.648618, 924.408995)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(243.450784, 152.423481)
+
+[sub_resource type="AtlasTexture" id="s7"]
+atlas = ExtResource("r3")
+region = Rect2(2362.94502, 2192.75755, 276.648618, 924.408995)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(243.450784, 152.423481)
+
+[sub_resource type="AtlasTexture" id="s9"]
+atlas = ExtResource("r4")
+region = Rect2(0, 0, 630.5, 623.5)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="s10"]
+atlas = ExtResource("r3")
+region = Rect2(618.458275, 525.621926, 162.331008, 297.090654)
+filter_clip = true
+
+[node name="SnowLastPost" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_last_post"
+bounds = Rect2(0, 0, 3300, 3035.74219)
+camera_zoom = 0.9
+show_banner = false
+music = "dungeon"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(0.805664062, 0.805664062)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(49.5, 1417.6916, 630.3, 938.044336, 1105.5, 938.044336, 1105.5, 561.612305, 2194.5, 561.612305, 2194.5, 938.044336, 2673, 938.044336, 3247.2, 1423.76309, 3247.2, 2182.69863, 2620.2, 2480.20137, 2620.2, 2990.20605, 679.8, 2990.20605, 679.8, 2480.20137, 49.5, 2182.69863)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1650, 2856.6334)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(1650, 1047.33105)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 2856.6334)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 850.007813)
+
+[node name="Runner" type="Sprite2D" parent="Ground"]
+texture = SubResource("s1")
+position = Vector2(1650, 2628.95273)
+scale = Vector2(1.10554251, 1.10554251)
+offset = Vector2(0, -574.756149)
+
+[node name="Candle" type="Sprite2D" parent="World"]
+texture = SubResource("s2")
+position = Vector2(1260.6, 1275.01172)
+scale = Vector2(1.01644167, 1.01644167)
+offset = Vector2(0, -148.545327)
+
+[node name="Candle2" type="Sprite2D" parent="World"]
+texture = SubResource("s3")
+position = Vector2(2036.1, 1275.01172)
+scale = Vector2(1.01644167, 1.01644167)
+offset = Vector2(0, -148.545327)
+
+[node name="Shield" type="Sprite2D" parent="World"]
+texture = SubResource("s4")
+position = Vector2(1650, 722.506641)
+scale = Vector2(1.66273594, 1.66273594)
+offset = Vector2(0, -71.9873507)
+
+[node name="Column" type="Sprite2D" parent="World"]
+texture = SubResource("s5")
+position = Vector2(874.5, 1760.73047)
+scale = Vector2(0.656066895, 0.656066895)
+offset = Vector2(0, -462.204498)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Column"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Column/Footprint"]
+position = Vector2(0, -76.2117406)
+shape = SubResource("s6")
+
+[node name="Column2" type="Sprite2D" parent="World"]
+texture = SubResource("s7")
+position = Vector2(2425.5, 1760.73047)
+scale = Vector2(0.656066895, 0.656066895)
+offset = Vector2(0, -462.204498)
+
+[node name="Footprint" type="StaticBody2D" parent="World/Column2"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="World/Column2/Footprint"]
+position = Vector2(0, -76.2117406)
+shape = SubResource("s8")
+
+[node name="CaptainElsin" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 1314.47637)
+
+[node name="FacingSouth" type="Sprite2D" parent="LayoutPoints/CaptainElsin"]
+texture = SubResource("s9")
+scale = Vector2(0.248596632, 0.248596632)
+offset = Vector2(0, -311.75)
+
+[node name="ElsinPost" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1560.9, 1745.55176)
+
+[node name="LitLantern" type="Sprite2D" parent="World"]
+texture = SubResource("s10")
+position = Vector2(2250.6, 1554.3)
+scale = Vector2(1.21973, 1.21973)
+offset = Vector2(0, -148.545327)
+visible = false
+
+[node name="CairnLantern" type="Marker2D" parent="World/LitLantern"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(0.00000000, 0.00000000)

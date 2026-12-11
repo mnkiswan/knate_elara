@@ -1,0 +1,858 @@
+extends Level
+## PROLOGUE — "The Fall of the Crown"
+## Knate's family has betrayed the crown. He fights through the palace basement
+## and holds the line while his grandfather opens a portal to another world.
+
+signal storyboard_finished
+
+signal basement_escape_finished
+const RUN_OBSTACLE = preload("res://src/world/basement_obstacle.gd")
+const RUN_HINTS := [
+	"Grandpa: To the right! Use A / D or the arrows to steer around the rubble.",
+	"Grandpa: Now left! Press Space / B to dash if you need it.",
+	"Grandpa: Break the crates! Get close and left-click / X to swing.",
+	"Grandpa: That's it. Keep running!",
+	"Grandpa: In here. Quickly!",
+]
+var _escape_running := false
+var _run_best_y := INF
+var _run_hint := 0
+var _crate_lane_open := false
+var _crate_lane_x := 0.0
+var _run_pursuers: Array[Enemy] = []
+var _pursuit_age := 0.0
+var _guard_footfalls := PackedFloat32Array()
+var _run_pulse := 0.0
+var _last_chase_y := INF
+var _run_effort := 0.0
+
+const STORYBOARD_CAPTIONS := [
+	"Knate was meant to inherit the throne. He'd rather be up a tree.",
+	"Outside the palace, the boy who didn't want to rule was always the first to help.",
+	"A relative offered to take charge of the palace guard. Knate trusted him with the keys.",
+	"Knate! Get up! We have to go. Now!",
+	"The guards who used to protect Knate were chasing him.",
+	"",
+]
+
+var _story_art: TextureRect
+var _story_previous: TextureRect
+var _story_stage: Control
+var _story_heading: Label
+var _story_cold := false
+var _story_atlas: Texture2D
+var _story_caption: Label
+var _story_count: Label
+var _story_back: Button
+var _story_next: Button
+var _story_dissolve: Tween
+var _story_page := 0
+var _story_active := false
+
+const CHARGE_TIME := 55.0
+
+var king: NPC
+var _palace_backdrop: CanvasLayer
+var glows: Array[Sprite2D] = []
+var charge := 0.0
+var _charging := false
+var _spawn_t := 0.0
+var _wave := 0
+var _bark_i := 0
+var _last_pct := -1
+var _king_danger_hold := 0.0
+var _king_camera_weight := 0.0
+var _book_hover: Tween
+const BARKS := [
+	"king: The circle drinks my strength… hold them, Knate!",
+	"knate: More of them — they just keep coming!",
+	"king: Half way! The old words are answering!",
+	"knate: Is that all you've got, traitors?!",
+	"king: Almost there, Knate!",
+]
+
+
+func _setup() -> void:
+	# Do not reveal the basement, or its location banner, during the palace story.
+	show_banner = false
+	_setup_palace_backdrop()
+	_spawn_king()
+	var entrance := marker("start")
+	player.global_position = entrance + Vector2(-92.0, 0.0)
+	player.face(Vector2.UP)
+	king.global_position = entrance + Vector2(110.0, -65.0)
+	king.face(Vector2.UP)
+	for n in ["RitualGlowA", "RitualGlowB", "RitualGlowC"]:
+		var g := get_node_or_null("Ground/" + n) as Sprite2D
+		if g:
+			glows.append(g)
+	# Grimoire resting on the central pedestal
+	var book := Sprite2D.new()
+	book.texture = load("res://assets/props/grimoire_closed.png")
+	book.scale = Vector2(0.32, 0.32)
+	book.position = marker("circle") + Vector2(0, -40)
+	book.name = "Grimoire"
+	book.z_index = 2
+	world.add_child(book)
+	_book_hover = book.create_tween().set_loops()
+	_book_hover.tween_property(book, "position:y", book.position.y - 14.0, 1.4).set_trans(Tween.TRANS_SINE)
+	_book_hover.tween_property(book, "position:y", book.position.y, 1.4).set_trans(Tween.TRANS_SINE)
+
+
+func _spawn_king() -> void:
+	king = spawn("king_npc", marker("king")) as NPC
+	king.custom_talk = true
+	king.interact.set_enabled(false)
+	king.face(Vector2.DOWN)
+
+
+func _start() -> void:
+	player.set_controls(false)
+	UI.hud_visible(false)
+	await Director.begin(false)
+	await _palace_story()
+	var pursuers := await _basement_chase()
+	Game.set_flag("prologue_intro")
+	await _chamber_scene()
+	await Director.end()
+	UI.hud_visible(true)
+	player.set_controls(true)
+	UI.toast("Attack: J / X    Dash: Space / B", ThemeBuilder.GOLD)
+	_begin_defense()
+	if not pursuers.is_empty():
+		_spawn_t = 4.0
+	for i in pursuers.size():
+		_configure_guard(pursuers[i], i == 1, i)
+
+
+func _setup_palace_backdrop() -> void:
+	_palace_backdrop = CanvasLayer.new()
+	_palace_backdrop.name = "PalaceStoryBackdrop"
+	_palace_backdrop.layer = 75
+	add_child(_palace_backdrop)
+	var page := ColorRect.new()
+	page.name = "Page"
+	page.theme = ThemeBuilder.get_theme()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	page.color = Color("#100b17")
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_palace_backdrop.add_child(page)
+	_story_heading = ThemeBuilder.label("EPISODE I  /  FATE OF THE FIGHT", 29, ThemeBuilder.GOLD, ThemeBuilder.serif)
+	_story_heading.anchor_right = 1.0
+	_story_heading.anchor_top = 0.034
+	_story_heading.anchor_bottom = 0.085
+	_story_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_story_heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_story_heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(_story_heading)
+
+	_story_stage = Control.new()
+	_story_stage.anchor_left = 0.058
+	_story_stage.anchor_top = 0.104
+	_story_stage.anchor_right = 0.942
+	_story_stage.anchor_bottom = 0.806
+	_story_stage.clip_contents = true
+	_story_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(_story_stage)
+	_story_previous = _create_story_layer()
+	_story_art = _create_story_layer()
+	_story_art.name = "StoryboardArt"
+
+	_story_caption = ThemeBuilder.label("", 34, ThemeBuilder.INK, ThemeBuilder.serif)
+	_story_caption.anchor_left = 0.10
+	_story_caption.anchor_top = 0.816
+	_story_caption.anchor_right = 0.90
+	_story_caption.anchor_bottom = 0.886
+	_story_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_story_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_story_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_story_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(_story_caption)
+
+	var bar := HBoxContainer.new()
+	bar.anchor_left = 0.08
+	bar.anchor_right = 0.92
+	bar.anchor_top = 0.902
+	bar.anchor_bottom = 0.969
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("separation", 24)
+	page.add_child(bar)
+	_story_back = Menus.button("Back", func() -> void: _step_storyboard(-1))
+	_story_back.custom_minimum_size.x = 165
+	_story_back.focus_mode = Control.FOCUS_NONE
+	bar.add_child(_story_back)
+	_story_count = ThemeBuilder.label("", 25, ThemeBuilder.GOLD, ThemeBuilder.serif)
+	_story_count.custom_minimum_size.x = 100
+	_story_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_story_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	bar.add_child(_story_count)
+	_story_next = Menus.button("Next", func() -> void: _step_storyboard(1))
+	_story_next.custom_minimum_size.x = 240
+	_story_next.focus_mode = Control.FOCUS_NONE
+	bar.add_child(_story_next)
+
+
+func _create_story_layer() -> TextureRect:
+	var art := TextureRect.new()
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_story_stage.add_child(art)
+	return art
+
+
+func _cold_open() -> void:
+	_story_cold = true
+	_story_heading.modulate.a = 0.0
+	_story_caption.text = ""
+	_story_back.hide()
+	_story_next.hide()
+	_story_count.hide()
+	_show_story_frame(3, 0.18, true)
+	Audio.sfx("slam", -10.0, 0.0, 0.77)
+	Audio.sfx("heartbeat", -12.0, 0.0, 0.88)
+	await Director.wait(0.28)
+	if _story_cold:
+		_story_caption.text = "Knate! Get up!"
+	await Director.wait(1.25)
+	if _story_cold:
+		_end_cold_open()
+
+
+func _end_cold_open() -> void:
+	_story_cold = false
+	_story_heading.modulate.a = 1.0
+	_story_back.show()
+	_story_next.show()
+	_story_count.show()
+	_story_page = 0
+	_story_active = true
+	_show_storyboard_page(false)
+
+
+func _palace_story() -> void:
+	var atlas: Texture2D = load("res://assets/ui/palace_storyboard.png")
+	if atlas == null:
+		_palace_backdrop.hide()
+		Audio.play_music("grimoire", 0.55, -17.0)
+		await Director.say([
+			"narrator: Prince Knate never wanted the throne. He trusted a relative who took control of the palace soldiers.",
+			"king: Knate! Get up! We have to go. Now!",
+			"narrator: They fled into the palace basement as the soldiers closed in.",
+		])
+	else:
+		_story_atlas = atlas
+		_cold_open()
+		await storyboard_finished
+	# Set the live shot before the last illustration dissolves.
+	camera.follow = false
+	camera.position_smoothing_enabled = false
+	camera.global_position = _two_shot(player, king)
+	camera.zoom = Vector2.ONE * 1.34
+	var page := _palace_backdrop.get_node("Page") as ColorRect
+	if _story_dissolve:
+		_story_dissolve.kill()
+	var reveal := create_tween().set_ignore_time_scale(true)
+	reveal.tween_property(page, "modulate:a", 0.0, 0.46)
+	await reveal.finished
+	_palace_backdrop.queue_free()
+
+
+func _show_story_frame(index: int, dissolve: float, cold := false) -> void:
+	# Keep the previous image beneath the incoming one, not a black flash between slides.
+	if _story_dissolve:
+		_story_dissolve.kill()
+	_story_previous.texture = _story_art.texture
+	_story_previous.pivot_offset = _story_art.pivot_offset
+	_story_previous.scale = _story_art.scale
+	# Atlas is two columns by three rows. The inset removes the printed dividers.
+	var tile := Vector2(_story_atlas.get_width() / 2.0, _story_atlas.get_height() / 3.0)
+	var cell := Vector2(index % 2, floori(index / 2.0))
+	var frame := AtlasTexture.new()
+	frame.atlas = _story_atlas
+	frame.region = Rect2((cell * tile).floor() + Vector2(4, 5), tile.floor() - Vector2(8, 10))
+	frame.filter_clip = true
+	_story_art.texture = frame
+	# The palace-hall shot has its pursuers at the far left; don't push them out of frame.
+	var focus_x := 0.12 if index == 4 else (0.52 if index % 2 == 0 else 0.46)
+	_story_art.pivot_offset = _story_stage.size * Vector2(focus_x, 0.45)
+	_story_art.scale = Vector2.ONE * (1.15 if cold else 1.01)
+	_story_art.modulate.a = 0.0
+	_story_dissolve = create_tween().set_parallel().set_ignore_time_scale(true).set_trans(Tween.TRANS_SINE)
+	_story_dissolve.tween_property(_story_art, "modulate:a", 1.0, dissolve)
+	_story_dissolve.tween_property(_story_art, "scale", Vector2.ONE * (1.22 if cold else 1.054), 1.55 if cold else 4.5)
+
+
+func _show_storyboard_page(play_sound := true) -> void:
+	_show_story_frame(_story_page, 0.13 if _story_page == 3 else 0.30)
+	_story_caption.text = STORYBOARD_CAPTIONS[_story_page]
+	_story_count.text = "%02d / %02d" % [_story_page + 1, STORYBOARD_CAPTIONS.size()]
+	_story_back.disabled = _story_page == 0
+	_story_next.text = "Enter basement" if _story_page + 1 == STORYBOARD_CAPTIONS.size() else "Next"
+	# The Grimoire theme is a quiet motif, reprised at the portal. Its first
+	# interruption is Aldric waking Knate; the pursuit cue then carries into gameplay.
+	if _story_page < 3:
+		Audio.play_music("grimoire", 0.82, -17.0)
+	else:
+		Audio.play_music("dungeon", 0.27, -17.0)
+	if play_sound and _story_page == 2:
+		Audio.sfx("plate_on", -20.0, 0.0, 0.85)
+	elif play_sound and _story_page == 3:
+		Audio.sfx("slam", -10.0, 0.0, 0.9)
+	elif play_sound and _story_page == 4:
+		Audio.sfx("step", -9.0, 0.0, 0.84)
+	elif play_sound and _story_page == 5:
+		Audio.sfx("heartbeat", -14.0, 0.0, 0.92)
+
+
+func _step_storyboard(direction: int) -> void:
+	if not _story_active:
+		return
+	var next := _story_page + direction
+	if next < 0:
+		return
+	if next >= STORYBOARD_CAPTIONS.size():
+		_story_active = false
+		_story_next.disabled = true
+		_story_back.disabled = true
+		storyboard_finished.emit()
+		return
+	_story_page = next
+	_show_storyboard_page(direction > 0)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if (not _story_active and not _story_cold) or event.is_echo():
+		return
+	if event.is_action_pressed("advance") or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		if _story_cold:
+			_end_cold_open()
+		else:
+			_step_storyboard(1)
+	elif event.is_action_pressed("ui_left"):
+		get_viewport().set_input_as_handled()
+		_step_storyboard(-1)
+
+
+func _basement_chase() -> Array[Enemy]:
+	var entrance := marker("start")
+	var run_speed := player.move_speed
+	Audio.play_music("dungeon", 0.4, -17.0)
+	# Keep the cue continuous from the illustrated stairwell to the live shot.
+	Audio.duck_music(-23.0, 0.18)
+	UI.letterbox(true, 0.20)
+	Audio.sfx("step", -9.0, 0.0, 0.84)
+	player.face(Vector2.DOWN)
+	await Director.wait(0.25)
+	Audio.sfx("slam", -12.0, 0.0, 0.82)
+	Director.shake(0.28)
+	player.face(Vector2.UP)
+	king.face(Vector2.UP)
+	Audio.set_music_level(-15.0, 0.65)
+	# Match the motion in the illustration: both are already moving when control arrives.
+	var knate_path := player.global_position + Vector2(0, -142)
+	var aldric_path := king.global_position + Vector2(0, -144)
+	camera.pan_to(knate_path + Vector2(38, -125), 0.37, camera_zoom)
+	await Director.walk_all([[player, [knate_path]], [king, [aldric_path]]], 380.0)
+	_build_run_obstacles(entrance.x)
+	var king_layer := king.collision_layer
+	king.collision_layer = Combat.LAYER_ALLY
+	king.set_physics_process(false)
+	await Director.end()
+	player.move_speed = 465.0
+	player.basement_melee = true
+	player.basement_breakable_aim = true
+	player.set_controls(true)
+	UI.hud_visible(true)
+	Quests.start("basement_escape", "Follow Grandpa", "Grandpa: This way! Hold W or Up to run deeper.", 0, false)
+	_escape_running = true
+	await basement_escape_finished
+	_escape_running = false
+	camera.follow_focus_offset = Vector2.ZERO
+	Audio.set_music_level(-16.0, 0.55)
+	Quests.complete("basement_escape")
+	Game.set_objective(null)
+	player.set_controls(false)
+	player.move_speed = run_speed
+	player.basement_breakable_aim = false
+	king.collision_layer = king_layer
+	king.set_physics_process(true)
+	king.velocity = Vector2.ZERO
+	king.play_anim("idle")
+	for guard in _run_pursuers:
+		guard.play_anim("idle")
+		guard.set_physics_process(true)
+	await Director.begin()
+	await camera.pan_to(_two_shot(player, king), 0.30, 1.26)
+	return _run_pursuers
+
+
+func _build_run_obstacles(x: float) -> void:
+	# The stairwell is narrow here; alternate open lanes to teach steering.
+	_add_run_obstacle("RubbleLeft", Vector2(x - 147.0, 8220.0), 560.0)
+	_add_run_obstacle("RubbleRight", Vector2(x + 142.0, 7370.0), 570.0)
+	for lane in range(-1, 2):
+		var crate := _add_run_obstacle("EscapeCrate%d" % (lane + 2), Vector2(x + lane * 292.0, 6460.0), 294.0, true)
+		crate.broken.connect(_open_escape_lane)
+
+
+func _add_run_obstacle(label: String, point: Vector2, width: float, can_break := false) -> RUN_OBSTACLE:
+	var obstacle := RUN_OBSTACLE.new()
+	obstacle.name = label
+	obstacle.width = width
+	obstacle.breakable = can_break
+	add_actor(obstacle, point)
+	return obstacle
+
+
+func _open_escape_lane(point: Vector2) -> void:
+	if not _crate_lane_open:
+		_crate_lane_open = true
+		_crate_lane_x = point.x
+		Quests.set_text("basement_escape", "Grandpa: That's it. Keep going!")
+		Game.shake(0.18)
+
+
+func _tick_basement_escape(delta: float) -> void:
+	var y := player.global_position.y
+	_run_best_y = minf(_run_best_y, y)
+	var start := marker("start")
+	var chamber := marker("defend")
+	if _run_pursuers.is_empty() and _run_best_y < start.y - 385.0:
+		_spawn_pursuers(start)
+
+	var guide_y := maxf(chamber.y - 12.0, y - 220.0)
+	if not _crate_lane_open:
+		guide_y = maxf(guide_y, 6575.0)
+	_move_run_actor(king, Vector2(_escape_route_x(guide_y, true), guide_y), 560.0, delta)
+	Game.set_objective(king.global_position)
+
+	if _last_chase_y != INF:
+		var actual_pace := clampf((_last_chase_y - y) / maxf(delta * 465.0, 0.01), 0.0, 1.0)
+		_run_effort = lerpf(_run_effort, actual_pace, 1.0 - exp(-delta * 9.0))
+	_last_chase_y = y
+	if not _run_pursuers.is_empty():
+		_tick_pursuers(delta, maxf(y, king.global_position.y))
+
+	var hint := 0
+	if _run_best_y < 8700.0:
+		hint = 1
+	if _run_best_y < 7930.0:
+		hint = 2
+	if _run_best_y < 6980.0:
+		hint = 3
+	if _crate_lane_open and _run_best_y < 6330.0:
+		hint = 4
+	if _run_best_y < 4700.0:
+		hint = 5
+	if hint > _run_hint:
+		_run_hint = hint
+		Quests.set_text("basement_escape", RUN_HINTS[hint - 1])
+	if y <= chamber.y + 75.0 and _crate_lane_open:
+		basement_escape_finished.emit()
+
+
+func _spawn_pursuers(start: Vector2) -> void:
+	for i in 3:
+		var guard := spawn("knight", start + Vector2((i - 1) * 85.0, 20.0 + i * 74.0)) as Enemy
+		guard.name = "ChaseSoldier%d" % (i + 1)
+		guard.set_physics_process(false)
+		guard.set_facing(Vector2.UP)
+		guard.play_anim("run", true)
+		_run_pursuers.append(guard)
+		_guard_footfalls.append(0.12 + i * 0.14)
+	Audio.sfx_at("slam", start, -9.0)
+	Audio.set_music_level(-10.0, 1.0)
+	Game.shake(0.19)
+	Quests.set_text("basement_escape", "Grandpa: The guards are behind us! Keep running with W / Up.")
+
+
+func _tick_pursuers(delta: float, rear: float) -> void:
+	_pursuit_age += delta
+	var effort := _run_effort
+	for i in _run_pursuers.size():
+		var guard := _run_pursuers[i]
+		var old := guard.global_position
+		# Fast enough to close the gap, with a little room for the tutorial.
+		# The spacing changes with Knate's speed; dashing can open the gap again.
+		var pace := 570.0 - i * 25.0
+		var gap := lerpf(194.0, 294.0, effort) + i * 84.0
+		var target_y := rear + gap
+		if _pursuit_age < i * 0.12:
+			continue
+		var next_y := move_toward(old.y, target_y, pace * delta)
+		# Guards tuck into the same gaps instead of crossing the rubble or crates.
+		if not _crate_lane_open:
+			next_y = maxf(next_y, 6555.0)
+		var lane := 45.0 if next_y < 8570.0 and next_y > 6250.0 else 112.0
+		var aim_x := _escape_route_x(next_y, true) + (i - 1) * lane
+		var motion := Vector2(move_toward(old.x, aim_x, 940.0 * delta), next_y) - old
+		guard.global_position += motion
+		if motion.length_squared() > 2.0:
+			guard.set_facing(Vector2(motion.x * 0.65, minf(-2.0, motion.y)))
+			guard.play_anim("run", false, 1.14 - 0.08 * i)
+			_guard_footfalls[i] -= delta
+			if _guard_footfalls[i] <= 0.0:
+				_guard_footfalls[i] = 0.29 + i * 0.037
+				Audio.sfx_at("step", guard.global_position, -8.0 - i * 2.5, 0.19)
+				if i == 0:
+					FX.dust(guard.global_position, Color(0.62, 0.51, 0.46, 0.40), 3)
+		else:
+			guard.play_anim("idle")
+	var distance := _run_pursuers[0].global_position.y - rear
+	var reveal := 1.0 - smoothstep(2.1, 4.0, _pursuit_age)
+	var in_pursuit := 1.0 - smoothstep(515.0, 890.0, distance)
+	var framing := maxf(reveal, in_pursuit)
+	var blend := 1.0 - exp(-delta * 5.0)
+	camera.zoom = camera.zoom.lerp(Vector2.ONE * lerpf(camera_zoom, camera_zoom * 0.83, framing), blend)
+	camera.follow_focus_offset = camera.follow_focus_offset.lerp(Vector2(0.0, 222.0 * framing), blend)
+
+	_run_pulse = maxf(0.0, _run_pulse - delta)
+	if distance < 360.0 and _run_pulse <= 0.0:
+		_run_pulse = lerpf(0.74, 1.18, smoothstep(190.0, 360.0, distance))
+		Audio.sfx("heartbeat", lerpf(-15.0, -22.0, smoothstep(190.0, 360.0, distance)), 0.03, 0.96)
+
+
+func _escape_route_x(y: float, use_open_lane: bool) -> float:
+	var center := marker("start").x
+	var gate_x := _crate_lane_x if use_open_lane and _crate_lane_open else center
+	var route := [
+		Vector2(center + 110.0, 9500.0), Vector2(center + 225.0, 8580.0),
+		Vector2(center + 245.0, 8140.0), Vector2(center - 248.0, 7700.0),
+		Vector2(center - 248.0, 7280.0), Vector2(gate_x, 6780.0),
+		Vector2(gate_x, 6300.0), Vector2(center, 5830.0),
+		Vector2(center + 88.0, 3070.0),
+	]
+	for i in range(1, route.size()):
+		var from: Vector2 = route[i - 1]
+		var to: Vector2 = route[i]
+		if y >= to.y:
+			return lerpf(from.x, to.x, clampf(inverse_lerp(from.y, to.y, y), 0.0, 1.0))
+	return route[-1].x
+
+
+func _move_run_actor(actor: Actor, point: Vector2, speed: float, delta: float) -> void:
+	var motion := point - actor.global_position
+	if motion.length_squared() > 15.0:
+		actor.set_facing(motion)
+		actor.global_position = actor.global_position.move_toward(point, speed * delta)
+		actor.play_anim("run")
+	else:
+		actor.face(Vector2.UP)
+
+
+
+func _two_shot(a: Node2D, b: Node2D) -> Vector2:
+	return (a.global_position + b.global_position) * 0.5 + Vector2(0, -72)
+
+
+func _show_the_pursuers() -> void:
+	if _run_pursuers.is_empty():
+		return
+	var lead := _run_pursuers[0]
+	var lead_pos := lead.global_position
+	player.face(lead)
+	king.face(lead)
+	Audio.sfx_at("step", lead_pos, -4.0, 0.0)
+	await Director.pan((lead_pos + _run_pursuers[-1].global_position) * 0.5 + Vector2(0, -68), 0.42, 1.38)
+	Audio.sfx_at("hit_armor", lead_pos, -17.0)
+	await Director.wait(0.25)
+	await Director.pan(_two_shot(player, king), 0.36, 1.36)
+
+
+func _chamber_scene() -> void:
+	await _show_the_pursuers()
+	player.face(king)
+	king.face(player)
+	await Director.say([
+		"knate/shock: Those are our soldiers! Why are they chasing us?",
+		"king: They aren't ours anymore. Someone in our own family wants your crown.",
+	])
+	var stone := marker("circle")
+	# Reveal the room as they separate: Aldric circles the stone, Knate watches the stairs.
+	camera.pan_to(stone + Vector2(0, 295), 1.10, 0.84)
+	await Director.walk_all([
+		[king, [stone + Vector2(259, 270), stone + Vector2(259, -105), marker("king")]],
+		[player, [stone + Vector2(-56, 385)]],
+	], 465.0)
+	await Director.pan(stone + Vector2(0, 125), 0.50, 1.21)
+	player.face(king)
+	king.face(player)
+	await Director.say([
+		"narrator: Barely able to run, his grandfather stopped beside an ancient stone.",
+		"knate/worried: Grandpa, what did I do?",
+		"king: You did nothing.",
+		"knate/worried: Where are we going?",
+	])
+	king.face(stone - king.global_position)
+	await Director.pan(stone + Vector2(0, -65), 0.62, 1.63)
+	Audio.sfx_at("stone_drag", stone, -13.0)
+	if not glows.is_empty():
+		var reveal := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		for i in glows.size():
+			reveal.tween_property(glows[i], "modulate:a", 0.43 - i * 0.10, 0.48).set_delay(i * 0.14)
+	Audio.sfx_at("cast", stone, -12.0)
+	await Director.wait(0.50)
+	await Director.pan(_two_shot(player, king), 0.48, 1.22)
+	king.face(player)
+	await Director.say([
+		"narrator: When his grandfather touched the stone, it began to glow.",
+		"knate/shock: What is that?",
+		"king: A portal.",
+		"knate/worried: A portal to where?",
+		"king: Another world.",
+		"knate/worried: You're coming with me, right?",
+		"narrator: His grandfather didn't answer.",
+		"king: The Grimoire can't fall into their hands, and the portal needs time to open.",
+		"knate/determined: Then I'll buy you that time.",
+		"king: Hold the stairs, Knate!",
+	])
+	player.face(Vector2.DOWN)
+	Audio.sfx("step", -7.0, 0.0, 0.76)
+	await Director.pan(player.global_position + Vector2(0, 128), 0.46, camera_zoom)
+
+
+
+func _begin_defense() -> void:
+	Quests.start("defend", "Protect the King", "Hold off the traitors while the circle charges.", 100)
+	king.team = Actor.Team.PLAYER
+	# During the fight the NPC is a damageable actor, not part of the stone/walls.
+	king.collision_layer = Combat.LAYER_ALLY
+	king.invulnerable = false
+	king.knockback_resist = 1.0
+	king.hurt_iframes = 0.7
+	king._make_hurtbox()
+	king.hp_changed.connect(_king_health)
+	king.damaged.connect(_king_hit)
+	king.died.connect(_king_fell)
+	_clear_defense_camera()
+	camera.zoom = Vector2.ONE * camera_zoom
+	_king_health(king.hp, king.max_hp)
+	Game.set_objective(king.global_position)
+	charge = 0.0
+	_wave = 0
+	_bark_i = 0
+	_last_pct = -1
+	Quests.set_progress("defend", 0)
+	_charging = true
+	player.basement_melee = true
+	_spawn_t = 1.0
+	Audio.play_music("battle", 0.8, -5.0)
+	Audio.sfx("magic_charge", -4.0)
+
+
+func _king_health(hp: int, maximum: int) -> void:
+	Quests.set_text("defend", "Aldric: %d/%d HP · Stop the knights before the ritual finishes." % [hp, maximum])
+
+
+func _king_hit(_amount: int) -> void:
+	if _charging:
+		_king_danger_hold = maxf(_king_danger_hold, 1.6)
+
+
+func _update_defense_camera(delta: float) -> void:
+	# Only actual attack windups/strikes (not guards merely on the map) pull the camera back.
+	_king_danger_hold = maxf(0.0, _king_danger_hold - delta)
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var guard := node as Enemy
+		if not is_instance_valid(guard) or guard.dead or guard.target != king:
+			continue
+		if guard.state in [Enemy.S.WINDUP, Enemy.S.ATTACK] and guard.global_position.distance_to(king.global_position) < 290.0:
+			_king_danger_hold = maxf(_king_danger_hold, 1.25)
+			break
+	var danger := _king_danger_hold > 0.0
+	# Quick on the way out, slow on the way back; hits cannot cause a zoom pulse each frame.
+	_king_camera_weight = move_toward(_king_camera_weight, 1.0 if danger else 0.0, delta / (0.36 if danger else 0.90))
+	var weight := smoothstep(0.0, 1.0, _king_camera_weight)
+	var separation := king.global_position - player.global_position
+	var frame := (separation * 0.5).limit_length(760.0)
+	var safe_extent := get_viewport_rect().size * Vector2(0.72, 0.55)
+	var fit := minf(safe_extent.x / (absf(separation.x) + 180.0), safe_extent.y / (absf(separation.y) + 180.0))
+	camera.follow_focus_offset = frame * weight
+	camera.zoom = Vector2.ONE * lerpf(camera_zoom, clampf(fit, camera_zoom * 0.52, camera_zoom * 0.75), weight)
+
+
+func _clear_defense_camera() -> void:
+	_king_danger_hold = 0.0
+	_king_camera_weight = 0.0
+	camera.follow_focus_offset = Vector2.ZERO
+
+
+func _king_fell(_actor: Actor) -> void:
+	if not _charging:
+		return
+	_charging = false
+	_clear_defense_camera()
+	camera.zoom_to(camera_zoom, 0.65)
+	_retry_defense.call_deferred()
+
+
+func _retry_defense() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		enemy.queue_free()
+	if player.dead:
+		return
+	player.set_controls(false)
+	UI.toast("Aldric fell. The ritual was broken.")
+	await get_tree().create_timer(1.8, false).timeout
+	if player.dead:
+		return
+	_spawn_king()
+	player.global_position = marker("defend")
+	player.heal(player.max_hp)
+	player.set_controls(true)
+	_begin_defense()
+
+
+func _physics_process(delta: float) -> void:
+	if _escape_running and not Director.busy:
+		_tick_basement_escape(delta)
+		return
+	if not _charging or Director.busy:
+		return
+	_update_defense_camera(delta)
+	charge = minf(1.0, charge + delta / CHARGE_TIME)
+	var pct := int(charge * 100.0)
+	if charge < 1.0 and pct != _last_pct:
+		_last_pct = pct
+		Quests.set_progress("defend", pct)
+	for i in glows.size():
+		glows[i].modulate.a = clampf(0.30 + charge * 1.4 - i * 0.2, 0.0, 1.0) * (0.75 + 0.25 * sin(Time.get_ticks_msec() / 220.0 + i))
+	_spawn_t -= delta
+	if _spawn_t <= 0.0 and enemies_alive() < 5:
+		_spawn_wave()
+	var bark_at := (_bark_i + 1) * 0.18
+	if _bark_i < BARKS.size() and charge >= bark_at:
+		_bark_i += 1
+		UI.toast(BARKS[_bark_i - 1].split(": ", true, 1)[1], Color(0.85, 0.75, 1.0))
+	if charge >= 1.0:
+		_charging = false
+		_finale()
+
+
+func _spawn_wave() -> void:
+	_wave += 1
+	_spawn_t = 7.5 - minf(_wave * 0.4, 3.0)
+	var points := ["spawn_s", "spawn_l", "spawn_r"]
+	var count := 1 + mini(_wave / 3, 1)
+	for i in count:
+		var p := marker(points[(i + _wave) % points.size()]) + Vector2(randf_range(-80, 80), randf_range(-40, 40))
+		var e := spawn("knight", p) as Enemy
+		_configure_guard(e, (_wave + i) % 2 == 0, i)
+		FX.smoke(p, Color(0.3, 0.25, 0.35, 0.8), 14, 0.8)
+
+
+func _configure_guard(soldier: Enemy, intercept: bool, order: int) -> void:
+	var stone := marker("circle")
+	soldier.guard_bypass.assign([
+		stone + Vector2(-296.0, 248.0), stone + Vector2(-296.0, -129.0),
+		stone + Vector2(296.0, 248.0), stone + Vector2(296.0, -129.0),
+	])
+	soldier.guard_objective = king
+	soldier.guard_interceptor = player
+	soldier.guard_prefers_player = intercept
+	var offset := soldier.global_position.x - stone.x
+	soldier.guard_ritual_side = signf(offset) if absf(offset) > 70.0 else (-1.0 if (_wave + order) % 2 == 0 else 1.0)
+	soldier.target = player if intercept else king
+	soldier.aggro_range = 3000.0
+	soldier.max_hp = 10
+	soldier.hp = 10
+	soldier.knockback_resist = 0.23
+	soldier.lunge_speed = 310.0
+	soldier.attack_damage = 1
+	soldier._cd = 0.25 + order * 0.4
+	soldier.state = Enemy.S.CHASE
+
+
+func _finale() -> void:
+	_clear_defense_camera()
+	player.basement_melee = false
+	king.invulnerable = true
+	Game.set_objective(null)
+	Quests.complete("defend")
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e is Actor and not e.dead:
+			e.die()
+	await Director.begin()
+	Audio.play_music("grimoire", 2.0)
+	for g in glows:
+		create_tween().tween_property(g, "modulate:a", 1.0, 0.6)
+	var stone := marker("circle")
+	Audio.sfx_at("magic_charge", stone, -8.0)
+	await Director.pan(stone + Vector2(0, -55), 0.55, 1.45)
+	Director.shake(0.40)
+	Director.flash(Color(0.75, 0.5, 1.0, 0.34), 0.65)
+	await Director.walk(player, stone + Vector2(0, 190), 470.0)
+	player.face(king)
+	king.face(player)
+	await Director.pan(_two_shot(player, king), 0.50, 1.48)
+	await Director.say([
+		"narrator: Knate grabbed his grandfather's hand.",
+		"knate/worried: Grandpa?",
+		"king: You're not ready to be king.",
+		"knate/shock: But I am a king.",
+		"king: Being a king isn't about wearing a crown.",
+		"narrator: The soldiers were getting closer. His grandfather took Knate by the shoulders.",
+		"king: One day, you'll understand what it means to protect people.",
+		"king: Take the Grimoire. The book has already chosen its keeper.",
+		"narrator: The portal grew brighter.",
+		"knate/cry: Grandpa, wait!",
+		"king: You have to go. I'll come back for you.",
+		"knate/worried: Promise?",
+		"narrator: His grandfather smiled.",
+		"king: I promise.",
+	])
+	var reinforcements: Array = []
+	var stairs := marker("defend") + Vector2(0, 275)
+	# Show the source of the order instead of leaving the threat off-screen.
+	Audio.sfx_at("slam", stairs, -9.0)
+	await Director.pan(stairs + Vector2(0, -58), 0.42, 1.30)
+	for i in 3:
+		var lane := float(i - 1) * 142.0
+		var soldier := spawn("knight", stairs + Vector2(lane, 365.0 + i * 60.0)) as Enemy
+		soldier.face(Vector2.UP)
+		reinforcements.append([soldier, [stairs + Vector2(lane, i * 55.0)]])
+	await Director.walk_all(reinforcements, 490.0)
+	await Director.say(["traitor: There! Seize the boy and the book!"])
+	king.face(Vector2.DOWN)
+	await Director.pan(_two_shot(player, king), 0.38, 1.32)
+	await Director.say(["king: GO!"])
+	for pair in reinforcements:
+		var soldier := pair[0] as Enemy
+		Director.walk(soldier, Vector2(soldier.global_position.x, stone.y + 620.0), 450.0)
+	# Portal sphere engulfs Knate
+	var sphere := Sprite2D.new()
+	sphere.texture = FX.soft_tex()
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/portal.gdshader")
+	sphere.material = mat
+	sphere.position = player.global_position + Vector2(0, -80)
+	sphere.scale = Vector2(0.1, 0.1)
+	sphere.z_index = 60
+	fx_layer.add_child(sphere)
+	var gm := world.get_node_or_null("Grimoire")
+	if gm:
+		if _book_hover:
+			_book_hover.kill()
+		Audio.sfx_at("book", stone, -8.0)
+		create_tween().tween_property(gm, "global_position", player.global_position + Vector2(0, -90), 0.6).set_trans(Tween.TRANS_BACK)
+	Audio.sfx("portal")
+	var t := create_tween()
+	t.tween_property(sphere, "scale", Vector2(7.0, 7.0), 1.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	Director.shake(0.9)
+	await t.finished
+	Director.flash(Color(1, 1, 1), 1.4)
+	player.visible = false
+	if gm:
+		gm.visible = false
+	Audio.sfx("boom")
+	await Director.pan(stone + Vector2(0, 145), 0.62, 0.93)
+	await Director.wait(0.38)
+	await Director.say([
+		"narrator: When the soldiers entered the basement, only his grandfather was there.",
+	])
+	Game.set_flag("prologue_done")
+	await Director.end()
+	Game.goto_level("clearing", "start", 1.2)

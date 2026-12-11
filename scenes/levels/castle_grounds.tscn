@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/levels/castle_grounds.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/grounds/bg_0_0_0.webp" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/levels/grounds/bg_0_1_0.webp" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/thornguard.tscn" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/snake.tscn" id="5_r"]
+
+
+
+[node name="CastleGrounds" type="Node2D"]
+script = ExtResource("1_r")
+level_id = "grounds"
+music = "journey"
+ambience = "forest_amb"
+bounds = Rect2(0, 0, 5333, 4096)
+ambient_fx = "spirits"
+player_character = "knate"
+tint = Color(0.88, 0.86, 0.98, 1)
+checkpoint = true
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Bg0_0_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="Bg0_1_0" type="Sprite2D" parent="Ground"]
+texture = ExtResource("3_r")
+centered = false
+position = Vector2(2667.0, 0.0)
+scale = Vector2(1.0, 1.0)
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall0" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(-138.0, 1036.0, -116.0, 830.0, 30.0, 823.0, 383.0, 826.0, 572.0, 766.0, 825.0, 758.0, 1042.0, 559.0, 1070.0, 406.0, 2566.0, 390.0, 2566.0, 99.0, 3053.0, 106.0, 3050.0, 382.0, 4307.0, 374.0, 4715.0, 854.0, 4798.0, 1303.0, 4971.0, 1824.0, 4809.0, 2141.0, 4416.0, 2534.0, 3971.0, 2900.0, 4156.0, 3304.0, 4518.0, 3384.0, 5175.0, 3546.0, 5372.0, 3754.0, 5379.0, 4052.0, 5334.0, 4173.0, 4635.0, 4120.0, 4499.0, 3935.0, 4284.0, 3961.0, 4167.0, 3644.0, 3793.0, 3361.0, 3533.0, 3199.0, 3186.0, 3251.0, 2291.0, 3421.0, 1509.0, 3433.0, 1018.0, 3300.0, 807.0, 3123.0, 475.0, 2791.0, 679.0, 2519.0, 777.0, 2043.0, 777.0, 1866.0, 554.0, 1428.0, 403.0, 1398.0, 331.0, 1496.0, 56.0, 1484.0, -12.0, 1560.0, -18.0, 4186.0, 6294.0, 4337.0, 4331.0, -133.0, -328.0, -35.0, -148.0, 1636.0, -59.0, 1547.0)
+
+[node name="Wall1" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(1872.0, 1796.0, 1993.0, 1675.0, 2121.0, 1524.0, 2454.0, 1526.0, 2988.0, 1463.0, 3195.0, 1597.0, 3341.0, 1788.0, 3472.0, 1811.0, 3472.0, 1934.0, 3512.0, 2003.0, 3472.0, 2123.0, 3467.0, 2217.0, 3202.0, 2257.0, 2439.0, 2227.0, 2313.0, 2333.0, 1773.0, 2262.0, 1743.0, 2015.0)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(220, 1170)
+
+[node name="gate" type="Marker2D" parent="Markers"]
+position = Vector2(2840, 330)
+
+[node name="capture" type="Marker2D" parent="Markers"]
+position = Vector2(2840, 720)
+
+[node name="amb_a" type="Marker2D" parent="Markers"]
+position = Vector2(2300, 600)
+
+[node name="amb_b" type="Marker2D" parent="Markers"]
+position = Vector2(3400, 600)
+
+[node name="amb_c" type="Marker2D" parent="Markers"]
+position = Vector2(2840, 1100)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Thornguard0" parent="World" instance=ExtResource("4_r")]
+position = Vector2(900, 1220)
+
+[node name="Thornguard1" parent="World" instance=ExtResource("4_r")]
+position = Vector2(3830, 1360)
+
+[node name="Snake2" parent="World" instance=ExtResource("5_r")]
+position = Vector2(1500, 2600)
+
+[node name="Snake3" parent="World" instance=ExtResource("5_r")]
+position = Vector2(4000, 2550)
