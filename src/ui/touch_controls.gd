@@ -161,7 +161,7 @@ func _process(_d: float) -> void:
 	var water := Game.item_count("water")
 	(db.node as Control).visible = water > 0 and p != null and p.get("character_id") == "knate"
 	if db.label:
-		(db.label as Label).text = "Drink ×%d" % water
+		(db.label as Label).text = "Drink %d/%d" % [water, Game.flask_slots()]
 	# Attack hidden while unarmed (e.g. in the dungeon before the sword)
 	(_buttons["attack"].node as Control).modulate.a = 1.0 if (p != null and p.get("armed") != false) else 0.35
 

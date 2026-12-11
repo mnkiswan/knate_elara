@@ -232,9 +232,11 @@ func _abduction() -> void:
 		"thorn: Go, then. I'll warn the Elder and gather the Tree-Folk. Be careful, Knate.",
 		"knate/determined: Hold on, Elara. I'm coming.",
 	])
+	# Thorn's gift opens a third flask slot, so both flasks fit beside Elara's.
+	Game.add_flask_slot()
 	Game.add_item("water", 2)
 	Audio.sfx("pickup")
-	UI.toast("Got 2× Sweet Fresh Water — press " + UI.key_label("drink") + " to drink and restore 3 hearts.", ThemeBuilder.LEAF)
+	UI.toast("Got 2× Sweet Fresh Water (%d/%d flasks) — press " % [Game.item_count("water"), Game.flask_slots()] + UI.key_label("drink") + " to drink and restore 3 hearts.", ThemeBuilder.LEAF)
 	await Director.end()
 	Game.set_flag("abducted")
 	Game.set_flag("has_sword")

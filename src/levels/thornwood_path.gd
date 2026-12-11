@@ -77,7 +77,8 @@ func _on_scout(_npc: NPC) -> void:
 	Game.set_flag("path_scout")
 	Game.add_item("water")
 	Audio.sfx("pickup")
-	UI.toast("Got Sweet Fresh Water ×1", ThemeBuilder.LEAF)
+	# Thornwood Path is a rest point, so the flasks are usually full already.
+	UI.toast("Sweet Fresh Water — flasks %d/%d" % [Game.item_count("water"), Game.flask_slots()], ThemeBuilder.LEAF)
 	Game.set_objective((get_node("Exits/East") as Node2D).global_position)
 
 

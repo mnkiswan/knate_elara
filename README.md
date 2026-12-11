@@ -28,6 +28,7 @@ Run these from the project directory with Godot on your path.
 ```
 godot --headless --fixed-fps 60 --path . res://tests/flow_test.tscn
 godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn
+godot --headless --path . res://tests/flask_test.tscn
 ```
 
 The Android preset targets ARM64 devices and uses the package name `com.knate.knateelara`. Export a debug build through **Project → Export → Android**.
