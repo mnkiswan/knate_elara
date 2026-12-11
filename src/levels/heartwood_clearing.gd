@@ -1,7 +1,7 @@
 extends Level
 ## CHAPTER I — "The Girl of the Vines"
 ## Realm-fall cinematic → Elara discovers an unconscious boy, a skull-hilted
-## sword and a purple book with empty pages. Wake him, and he joins you.
+## sword and a purple book. Knate is alone; talk to him, and he joins you.
 
 var knate: NPC
 var sword: Node2D
@@ -12,8 +12,8 @@ var looked := {}
 func _setup() -> void:
 	knate = spawn("knate_npc", marker("knate_fall")) as NPC
 	knate.custom_talk = true
-	knate.interact.prompt = "Wake him"
-	knate.talk_prompt = "Wake him"
+	knate.interact.prompt = "Talk to him"
+	knate.talk_prompt = "Talk to him"
 	knate.interact.interacted.connect(_on_wake)
 	sword = _prop("res://assets/props/skull_sword.png", marker("sword"), 0.42, -1.25, "Examine the sword", _on_sword)
 	book = _prop("res://assets/props/grimoire_closed.png", marker("book"), 0.3, 0.2, "Examine the book", _on_book)
@@ -57,7 +57,11 @@ func _prop(tex: String, pos: Vector2, s: float, rot: float, prompt: String, cb: 
 	return root
 
 
+var _knate_lying := false
+
+
 func _lay_knate_down() -> void:
+	_knate_lying = true
 	knate.play_anim("idle")
 	knate.sprite.rotation = deg_to_rad(-88)
 	knate.sprite.position = Vector2(40, -30)
@@ -78,7 +82,21 @@ func _start() -> void:
 	if not Game.flag("clearing_intro"):
 		Game.set_flag("clearing_intro")
 		await _realm_fall()
+	_stand_knate_alone()
 	await _elara_arrives()
+
+
+## Part Five of the opening story: Knate is awake, alone, with his back to the path.
+func _stand_knate_alone() -> void:
+	if _knate_lying:
+		_knate_lying = false
+		knate.sprite.rotation = 0.0
+		knate.sprite.position = Vector2.ZERO
+		if knate.shadow:
+			knate.shadow.scale.x /= 1.8
+	knate.sprite.play()
+	knate.mat.set_shader_parameter("tint", 0.12)
+	knate.face(Vector2.UP)
 
 
 # ------------------------------------------------------------ realm fall
@@ -92,7 +110,7 @@ func _realm_fall() -> void:
 	Audio.play_music("grimoire", 0.5)
 	UI.hud_visible(false)
 	# Chaos in the dark
-	await UI.narrate(["Knate fell into a world he had never seen before."], 0.9)
+	await UI.narrate(["Knate fell from the sky."], 0.9)
 	# High above the forest
 	camera.follow = false
 	camera.position_smoothing_enabled = false
@@ -150,7 +168,23 @@ func _realm_fall() -> void:
 		pt.tween_property(p, "global_position", dest, 0.6).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await Director.wait(0.9)
 	sphere.queue_free()
-	await Director.wait(1.4)
+	await Director.wait(0.8)
+	await Director.say([
+		"narrator: Knate slowly opened his eyes. Trees. Flowers. Strange animals. A beautiful sky.",
+		"narrator: He had never seen this place before.",
+	])
+	_stand_knate_alone()
+	FX.dust(knate.global_position, Color(0.6, 0.55, 0.45, 0.5), 8)
+	await Director.wait(0.5)
+	await Director.say([
+		"knate/worried: Grandpa?",
+		"narrator: Nothing.",
+		"knate/cry: Grandpa!",
+		"narrator: Nothing. He waited. Still nothing.",
+		"narrator: For the first time in his life, Knate was completely alone.",
+		"narrator: He didn't know where he was. He didn't know if Grandpa was alive, or if he would ever go home.",
+	])
+	await Director.wait(0.8)
 	await UI.fade_out(1.0)
 	camera.set_bounds(bounds)
 	await UI.chapter_card("Chapter I", "The Girl of the Vines", 2.2)
@@ -190,13 +224,13 @@ func _elara_arrives() -> void:
 	await Director.emote(player, "!")
 	await Director.wait(0.5)
 	await Director.say([
-		"elara/shock: Oh! Someone's lying in the clearing…",
-		"elara/worried: A boy? Here, in the Heartwood? He doesn't look like any of the Tree-Folk.",
-		"elara/thinking: And what are [i]those[/i] lying next to him…",
+		"elara/shock: Oh! There's someone in the clearing…",
+		"elara/worried: A boy, all by himself. He doesn't look like any of the Tree-Folk.",
+		"elara/thinking: He looks so lonely. And what are [i]those[/i] lying next to him…",
 	])
 	await Director.end()
 	UI.hud_visible(true)
-	Quests.start("stranger", "The Stranger", "Examine the sword, the book — and wake the boy.", 3)
+	Quests.start("stranger", "The Stranger", "Examine the sword, the book — and talk to the boy.", 3)
 
 
 func _on_sword() -> void:
@@ -223,19 +257,14 @@ func _on_wake(_by: Node) -> void:
 	await Director.begin()
 	player.face(knate)
 	await Director.say([
-		"elara/default: Are you okay? Can you hear me?",
-		"narrator: Elara pokes his cheek. Then pokes it harder.",
+		"elara/default: Are you okay?",
 	])
-	Director.shake(0.2)
 	Audio.sfx("gasp")
-	knate.sprite.rotation = 0.0
-	knate.sprite.position = Vector2.ZERO
 	knate.mat.set_shader_parameter("tint", 0.0)
-	knate.shadow.scale.x /= 1.8
 	knate.face(player)
 	await Director.emote(knate, "!")
 	await Director.say([
-		"knate/shock: Grandpa? ... Where am I?",
+		"knate/shock: Who… who are you? Where am I?",
 		"elara/happy: Easy! You're in the Heartwood. No soldiers here, just trees. Lots of trees.",
 		"knate/worried: The Heartwood? I've never heard of it. I'm from Aldermere… the royal keep…",
 		"elara/thinking: Aldermere? There's no such place in the Verdant Realm. Not that I've heard of.",

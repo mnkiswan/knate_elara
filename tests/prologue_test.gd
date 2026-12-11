@@ -1,0 +1,124 @@
+extends Node
+## Opening story: storybook pages, the basement chase (including being caught),
+## the portal and Part Five in the Heartwood.
+##   godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
+
+var fails := 0
+var lvl: Node
+
+
+func _check(ok: bool, what: String) -> void:
+	printerr(("PASS " if ok else "FAIL ") + what)
+	if not ok:
+		fails += 1
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _release() -> void:
+	for a in ["move_left", "move_right", "move_up", "move_down", "attack"]:
+		Input.action_release(a)
+
+
+func _advance_until(cond: Callable, limit: int) -> bool:
+	for i in limit:
+		await get_tree().physics_frame
+		if UI.dialogue.get("_waiting"):
+			UI.dialogue.advanced.emit()
+		if cond.call():
+			return true
+	return false
+
+
+func _ready() -> void:
+	# Survive scene changes: run from a copy under the root.
+	if get_tree().current_scene == self:
+		var d := Node.new()
+		d.set_script(get_script())
+		d.process_mode = Node.PROCESS_MODE_ALWAYS
+		get_tree().root.add_child.call_deferred(d)
+		return
+	var profile := "KnatePrologueTest" + str(Time.get_ticks_usec())
+	ProjectSettings.set_setting("application/config/custom_user_dir_name", profile)
+	if not OS.get_user_data_dir().ends_with(profile):
+		get_tree().quit(1)
+		return
+	DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir())
+	await get_tree().process_frame
+	Game.new_game()
+	var ok := await _advance_until(func() -> bool: return Game.current_level_id == "prologue" and is_instance_valid(Game.level) and Game.level.get("_story_active"), 600)
+	_check(ok, "new game opens the storybook")
+	if not ok:
+		return _finish()
+	lvl = Game.level
+	var pages: Array = lvl.STORY_PAGES
+	_check(pages.size() >= 10, "the storybook tells Parts One to Three (%d pages)" % pages.size())
+	var titles := {}
+	for i in pages.size():
+		titles[lvl._story_heading.text] = true
+		_check(lvl._story_caption.text == pages[i][1], "page %d shows its words" % (i + 1))
+		await _frames(4)
+		lvl._step_storyboard(1)
+	_check(titles.size() == 3, "headings name all three parts")
+	ok = await _advance_until(func() -> bool: return lvl.get("_escape_running"), 900)
+	_check(ok, "the chase hands control to the player")
+	# Run a little, then stand still: the soldiers must catch up.
+	Input.action_press("move_up")
+	ok = await _advance_until(func() -> bool: return not lvl.get("_run_pursuers").is_empty(), 400)
+	_check(ok, "soldiers give chase")
+	_release()
+	ok = await _advance_until(func() -> bool: return lvl.times_caught > 0, 600)
+	_check(ok, "standing still gets Knate caught")
+	await _advance_until(func() -> bool: return lvl.get("_escape_running"), 200)
+	var caught_before: int = lvl.times_caught
+	# Now run properly to the chamber.
+	var finished := false
+	for i in 3600:
+		await get_tree().physics_frame
+		if UI.dialogue.get("_waiting"):
+			UI.dialogue.advanced.emit()
+		if not lvl.get("_escape_running"):
+			if lvl.get("_charging"):
+				finished = true
+				break
+			_release()
+			continue
+		_release()
+		var p: Vector2 = Game.player.global_position
+		var gx: float = lvl._escape_route_x(p.y - 160.0, true)
+		Input.action_press("move_up")
+		if gx - p.x > 30.0:
+			Input.action_press("move_right")
+		elif p.x - gx > 30.0:
+			Input.action_press("move_left")
+		if not lvl.get("_crate_lane_open") and p.y < 6700.0 and i % 12 < 3:
+			Input.action_press("attack")
+	_release()
+	_check(finished, "Knate reaches the stone and the defense begins")
+	_check(lvl.times_caught == caught_before, "a steady run is not caught (caught %d more)" % (lvl.times_caught - caught_before))
+	_check(lvl.get("_bark_stage") == 3, "every chase line from Part Three was spoken")
+	if not finished:
+		return _finish()
+	Game.player.invulnerable = true
+	lvl.charge = 0.99
+	ok = await _advance_until(func() -> bool: return Game.current_level_id == "clearing" and is_instance_valid(Game.level) and Game.level != lvl, 3000)
+	_check(ok and Game.flag("prologue_done"), "the portal takes Knate to the Heartwood")
+	if not ok:
+		return _finish()
+	var clearing := Game.level
+	ok = await _advance_until(func() -> bool: return "stranger" in Quests.active(), 3000)
+	_check(ok, "Elara finds the boy")
+	var knate: Node2D = clearing.knate
+	_check(is_zero_approx(knate.sprite.rotation), "Knate is awake and standing, alone")
+	clearing._on_wake(Game.player)
+	ok = await _advance_until(func() -> bool: return Game.flag("knate_joined"), 2000)
+	_check(ok, "talking to Knate makes him join")
+	_finish()
+
+
+func _finish() -> void:
+	printerr("prologue_test: %d failure(s)" % fails)
+	get_tree().quit(1 if fails > 0 else 0)

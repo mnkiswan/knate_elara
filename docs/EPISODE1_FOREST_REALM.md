@@ -18,15 +18,16 @@ every scene here maps to a level that already exists. Names marked **(proposed)*
 | 6 | **Knate gets captured by losing an unwinnable fight** (Canva: "fight… Knate defeated and caught"). | `castle_grounds.gd` | Players hate scripted losses. Knate **wins** the patrol fight, then gets caught in a **thorn snare** Draegon sets off from the walls. A cutscene, not a fail state. |
 | 7 | **Thorn's rescue mission** (Canva) and **Rook in the prison** (game) are two versions of the same scene. | Prison / vault | Merge them: Rook guides Knate, and **Thorn arrives through the roots** in the vault to help with the puzzle, then frees Rook. Each Tree-Folk character gets a payoff. |
 | 8 | **52 days with 13 events** (Canva), with Days 40–45 empty. | `life.gd` | Already improved in the game: **4 playable seasons**. Keep it, and give each season a *story thread* so it is not just chores (see Scene 6). |
-| 9 | **Knate never thinks about his father** after the prologue. | Prologue / Winter | One quiet beat in Winter, and the King's line in the prologue sets the Grimoire rule. |
+| 9 | **Knate never thinks about his grandfather** after the prologue. | Prologue / Winter | One quiet beat in Winter (Grandpa promised to come back), and the King's line in the prologue sets the Grimoire rule. |
 | 10 | **Nothing links the forest to the snow.** | Ending | **Elara plucks her own shoulder blossoms** and drops them as a trail. Knate finds the first one at Thornhold, which leads straight into Episode II Scene 1. |
 
 ---
 
 ## 2. Story in one paragraph
 
-Aldermere falls to traitors. Knate's father, **King Aldric**, holds the basement long enough to throw his
-son, and the Grimoire, through a portal. Knate wakes in the Heartwood, where **Elara**, a Tree-Folk girl
+Aldermere falls to Knate's own family: a relative he trusted takes the treasury, the soldiers and the advisors.
+Knate's grandfather, **King Aldric**, holds the basement long enough to throw his grandson, and the Grimoire,
+through a portal, and promises to come back for him. Knate wakes in the Heartwood, where **Elara**, a Tree-Folk girl
 who cooks "the way other people sing", takes him in. Over four seasons he stops looking for a way home.
 But each season her offerings at the Three Statues draw something from the other side, and in other
 villages cooks start disappearing. On the last night **Mortis's dead soldiers** take her. Knate breaks
@@ -44,9 +45,9 @@ sets out to bring it back.
 
 | Character | Role | Change |
 |---|---|---|
-| **Knate** (16) | Exiled prince, Grimoire keeper | Gets the Grimoire rule from his father in the prologue. |
+| **Knate** (16) | Exiled prince, Grimoire keeper | A carefree prince who never wanted the throne and trusts too easily (see `OPENING_STORY.md`). Gets the Grimoire from his grandfather in the prologue. |
 | **Elara** (170) | Tree-Folk cook, love interest | Her recipes become **Elara's Flasks**. She leaves the blossom trail (her choice, even while captured). |
-| **King Aldric** | Knate's father | One line sets the rule: *"It keeps only the souls of those who fall to you. Never take what isn't given."* |
+| **King Aldric** | Knate's grandfather, the old king; calls him "Monkey" | One line sets the rule: *"It keeps only the souls of those who fall to you. Never take what isn't given."* |
 | **Elder Willowbark** (1000) | Tree-Folk leader | Recognises the Grimoire. Warns about the statues' offerings in the Autumn season. |
 | **Thorn** (50) | Elara's friend | Brings the news and the flasks (already in the game). **New:** comes through the roots in the vault, helps with the puzzle and frees Rook. |
 | **Rook** (exists) | Prisoner in Thornhold | Brannoch's brother. Gives the puzzle hint. **New:** gets home in the epilogue. |
@@ -72,17 +73,19 @@ sets out to bring it back.
 
 ## 5. Scene by scene (mapped to existing levels)
 
-### PROLOGUE — The Fall of Aldermere · `prologue_basement`
-* **Story:** Traitor soldiers chase Knate and the King into the basement library. The King needs **2½ minutes**
-  to open the portal. Knate holds the stairs.
-* **Gameplay:** Defend the King against armoured knights. Timer bar on the HUD.
-* **Change:** As the portal opens, the King pushes the Grimoire into Knate's arms with the rule line. Blackout.
+### PROLOGUE — The Boy Who Didn't Want to Be King · `prologue_basement`
+*Redesigned December 2026 from the owner's opening story. Full design: [`OPENING_STORY.md`](OPENING_STORY.md).*
+* **Story:** An illustrated storybook tells Parts One to Three: the carefree prince, the relative who takes
+  control, the night Grandpa wakes him ("Monkey! Get up!").
+* **Gameplay:** A playable chase up the basement stairwell with Knate's own soldiers behind him. Stop too long and
+  they catch him (restart from a checkpoint). Then hold the stairs while the portal opens.
+* **Ending:** "Being a king isn't about wearing a crown." Grandpa stays behind and promises to come back.
 
 ### ACT I — The Heartwood *(Elara's chapter)*
 
 #### 1 · The Clearing · `heartwood_clearing`
-Elara (playable) finds Knate unconscious with the book and his skull-hilt sword (Canva inspect lines: sword, book, Knate).
-Wake him. He follows her. **Quiet moment.**
+Part Five of the opening: Knate falls from the sky, calls for Grandpa, and is completely alone. Elara (playable) finds
+him with the book and his skull-hilt sword. "Are you okay?" He follows her. **Quiet moment.**
 
 #### 2 · Whispering Falls · `whispering_falls`
 Fish with Elara, first **Ambush Snake**. She talks about the falls. **Teach:** fishing and basic combat (as Elara).
@@ -153,7 +156,9 @@ He goes back to free Rook and the other prisoners, and Knate solves the seal alo
 ## 6. Pacing
 
 ```
-Fight  ▆ Prologue  Basement defence
+Story  ▂ Prologue  Storybook (Parts One to Three)
+Run    ▆ Prologue  Basement chase
+Fight  ▇ Prologue  Hold the stairs
 Quiet  ▁ 1 Clearing
 Light  ▂ 2 Falls / 3 Maze
 Quiet  ▁ 4 Village / 5 First dinner
@@ -173,7 +178,7 @@ Quiet  ▁ Epilogue
 
 | File | Change |
 |---|---|
-| `src/levels/prologue_basement.gd` | Add the King's Grimoire rule line at the portal. |
+| `src/levels/prologue_basement.gd` | *(Rebuilt December 2026, see `OPENING_STORY.md`.)* 11-page storybook, catchable chase with spoken Part Three, farewell from the owner's text. *Not built:* the King's Grimoire rule line. |
 | `src/levels/elara_home.gd` | Abduction: a short playable hit window; breaking the sword triggers the page. First dinner: first flask. |
 | `src/levels/life.gd` | One story line per season (rumour, Rook, Willowbark's warning, father beat); winter confession. |
 | `src/levels/treefolk_village.gd` | Three Statues offering beat. |

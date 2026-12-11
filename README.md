@@ -2,7 +2,7 @@
 
 Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start or resume its checkpoint.
 
-* **Episode I · Fate of the Fight** begins in the Aldermere basement. The route leads through Heartwood and Castle Thornhold.
+* **Episode I · Fate of the Fight** opens with an illustrated storybook, then a chase through the Aldermere palace basement. The route leads through Heartwood and Castle Thornhold.
 * **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 19 scenes follow the trail through the workers’ colony, rebel town, castle vault and throne room before the queen attacks Assembly Square.
 
 On Windows, checkpoints live under `%APPDATA%/KnateElaraGame`. Episode I uses `savegame.json` and Episode II uses `frostveil_campaign.json`. Earlier Snow Realm saves in `episode2.json` are available from the Episode II menu.
@@ -29,6 +29,7 @@ Run these from the project directory with Godot on your path.
 godot --headless --fixed-fps 60 --path . res://tests/flow_test.tscn
 godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn
 godot --headless --path . res://tests/flask_test.tscn
+godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 ```
 
 The Android preset targets ARM64 devices and uses the package name `com.knate.knateelara`. Export a debug build through **Project → Export → Android**.

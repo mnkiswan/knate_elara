@@ -25,21 +25,46 @@ var _guard_footfalls := PackedFloat32Array()
 var _run_pulse := 0.0
 var _last_chase_y := INF
 var _run_effort := 0.0
+## Standing still lets the soldiers close in; they catch Knate after a short grace.
+var _run_stall := 0.0
+var _run_checkpoint := 0
+var times_caught := 0
+var _bark_queue: Array[String] = []
+var _bark_wait := 0.0
+var _bark_stage := 0
+const CATCH_DISTANCE := 96.0
+## Restart points on the run, from the stairwell foot to the crate line (y only).
+const RUN_CHECKPOINTS := [9350.0, 7900.0, 6200.0]
+## Spoken while running (Part Three of the opening story). Shown as subtitles, not
+## cutscenes, so the chase never stops.
+const CHASE_BARKS := [
+	["soldier: Find them!", "soldier: Don't let them escape!", "knate: Grandpa\u2026 those are our soldiers!", "king: Keep running, Monkey!"],
+	["knate: But they're OUR soldiers!", "king: They are not ours anymore."],
+	["knate: Grandpa, what did I do?", "king: You did nothing.", "knate: Then why are they chasing us?", "king: Because someone wants your crown."],
+]
+const BARK_COLORS := {"king": Color(0.98, 0.84, 0.52), "knate": Color(0.93, 0.93, 1.0), "soldier": Color(0.98, 0.52, 0.45)}
 
-const STORYBOARD_CAPTIONS := [
-	"Knate was meant to inherit the throne. He'd rather be up a tree.",
-	"Outside the palace, the boy who didn't want to rule was always the first to help.",
-	"A relative offered to take charge of the palace guard. Knate trusted him with the keys.",
-	"Knate! Get up! We have to go. Now!",
-	"The guards who used to protect Knate were chasing him.",
-	"",
+## The storybook told before play: [illustration frame, caption]. Text follows
+## the owner's opening story (Parts One to Three). Frames are the six panels of
+## palace_storyboard.png: 0 tree, 1 market, 2 keys, 3 night alarm, 4 hall chase, 5 stairs.
+const STORY_PAGES := [
+	[0, "Once upon a time, there was a young prince named Knate. He had a palace, soldiers and servants. He had everything a prince could want."],
+	[0, "But Knate didn't want gold. He didn't want power. He didn't even want the throne. He wanted to climb trees, swim, eat fruit and watch the sunset from somewhere high."],
+	[0, "\u201cKnate, what will you do when you become king?\u201d He would smile. \u201cI don't know.\u201d And then he would run away."],
+	[1, "Knate was kind. If an old woman dropped her basket, he helped her. If a child fell down, he ran to help. To Knate, everyone was equal."],
+	[1, "But Knate had one big weakness. He trusted people too easily."],
+	[2, "Someone in his own family was watching. At first, he simply offered to help. \u201cI'll take care of the treasury.\u201d \u201cOkay.\u201d"],
+	[2, "\u201cI'll take care of the soldiers.\u201d \u201cOkay.\u201d \u201cI'll speak with the other kingdoms.\u201d \u201cOkay.\u201d Knate trusted him, because he was family."],
+	[2, "Slowly, the soldiers, the advisors and the nobles all began to listen to him. And Knate didn't notice. Until one night\u2026"],
+	[3, "BOOM! The doors exploded open. \u201cMonkey! Get up! We have to go. Now!\u201d Knate had never seen his grandfather so frightened."],
+	[4, "They ran through the palace, down the stairs, through the halls. Then Knate heard soldiers. His own soldiers."],
+	[5, "Deep beneath the palace lay the basement. The soldiers were right behind them."],
 ]
 
 var _story_art: TextureRect
 var _story_previous: TextureRect
 var _story_stage: Control
 var _story_heading: Label
-var _story_cold := false
 var _story_atlas: Texture2D
 var _story_caption: Label
 var _story_count: Label
@@ -64,7 +89,7 @@ var _king_danger_hold := 0.0
 var _king_camera_weight := 0.0
 var _book_hover: Tween
 const BARKS := [
-	"king: The circle drinks my strength… hold them, Knate!",
+	"king: The stone drinks my strength… hold them, Monkey!",
 	"knate: More of them — they just keep coming!",
 	"king: Half way! The old words are answering!",
 	"knate: Is that all you've got, traitors?!",
@@ -137,7 +162,7 @@ func _setup_palace_backdrop() -> void:
 	page.color = Color("#100b17")
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palace_backdrop.add_child(page)
-	_story_heading = ThemeBuilder.label("EPISODE I  /  FATE OF THE FIGHT", 29, ThemeBuilder.GOLD, ThemeBuilder.serif)
+	_story_heading = ThemeBuilder.label("THE BOY WHO DIDN'T WANT TO BE KING", 29, ThemeBuilder.GOLD, ThemeBuilder.serif)
 	_story_heading.anchor_right = 1.0
 	_story_heading.anchor_top = 0.034
 	_story_heading.anchor_bottom = 0.085
@@ -150,7 +175,7 @@ func _setup_palace_backdrop() -> void:
 	_story_stage.anchor_left = 0.058
 	_story_stage.anchor_top = 0.104
 	_story_stage.anchor_right = 0.942
-	_story_stage.anchor_bottom = 0.806
+	_story_stage.anchor_bottom = 0.76
 	_story_stage.clip_contents = true
 	_story_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(_story_stage)
@@ -158,11 +183,11 @@ func _setup_palace_backdrop() -> void:
 	_story_art = _create_story_layer()
 	_story_art.name = "StoryboardArt"
 
-	_story_caption = ThemeBuilder.label("", 34, ThemeBuilder.INK, ThemeBuilder.serif)
-	_story_caption.anchor_left = 0.10
-	_story_caption.anchor_top = 0.816
-	_story_caption.anchor_right = 0.90
-	_story_caption.anchor_bottom = 0.886
+	_story_caption = ThemeBuilder.label("", 31, ThemeBuilder.INK, ThemeBuilder.serif)
+	_story_caption.anchor_left = 0.08
+	_story_caption.anchor_top = 0.772
+	_story_caption.anchor_right = 0.92
+	_story_caption.anchor_bottom = 0.894
 	_story_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_story_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_story_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -202,35 +227,6 @@ func _create_story_layer() -> TextureRect:
 	return art
 
 
-func _cold_open() -> void:
-	_story_cold = true
-	_story_heading.modulate.a = 0.0
-	_story_caption.text = ""
-	_story_back.hide()
-	_story_next.hide()
-	_story_count.hide()
-	_show_story_frame(3, 0.18, true)
-	Audio.sfx("slam", -10.0, 0.0, 0.77)
-	Audio.sfx("heartbeat", -12.0, 0.0, 0.88)
-	await Director.wait(0.28)
-	if _story_cold:
-		_story_caption.text = "Knate! Get up!"
-	await Director.wait(1.25)
-	if _story_cold:
-		_end_cold_open()
-
-
-func _end_cold_open() -> void:
-	_story_cold = false
-	_story_heading.modulate.a = 1.0
-	_story_back.show()
-	_story_next.show()
-	_story_count.show()
-	_story_page = 0
-	_story_active = true
-	_show_storyboard_page(false)
-
-
 func _palace_story() -> void:
 	var atlas: Texture2D = load("res://assets/ui/palace_storyboard.png")
 	if atlas == null:
@@ -243,7 +239,9 @@ func _palace_story() -> void:
 		])
 	else:
 		_story_atlas = atlas
-		_cold_open()
+		_story_page = 0
+		_story_active = true
+		_show_storyboard_page(false)
 		await storyboard_finished
 	# Set the live shot before the last illustration dissolves.
 	camera.follow = false
@@ -285,25 +283,41 @@ func _show_story_frame(index: int, dissolve: float, cold := false) -> void:
 
 
 func _show_storyboard_page(play_sound := true) -> void:
-	_show_story_frame(_story_page, 0.13 if _story_page == 3 else 0.30)
-	_story_caption.text = STORYBOARD_CAPTIONS[_story_page]
-	_story_count.text = "%02d / %02d" % [_story_page + 1, STORYBOARD_CAPTIONS.size()]
+	var frame: int = STORY_PAGES[_story_page][0]
+	var previous_frame: int = STORY_PAGES[_story_page - 1][0] if _story_page > 0 else -1
+	# Pages that share a picture keep it and only change the words.
+	if frame != previous_frame or _story_art.texture == null or not play_sound:
+		_show_story_frame(frame, 0.13 if frame == 3 else 0.30)
+	_story_caption.text = STORY_PAGES[_story_page][1]
+	_story_heading.text = _story_part_title(_story_page)
+	_story_count.text = "%02d / %02d" % [_story_page + 1, STORY_PAGES.size()]
 	_story_back.disabled = _story_page == 0
-	_story_next.text = "Enter basement" if _story_page + 1 == STORYBOARD_CAPTIONS.size() else "Next"
+	_story_next.text = "Run!" if _story_page + 1 == STORY_PAGES.size() else "Next"
 	# The Grimoire theme is a quiet motif, reprised at the portal. Its first
-	# interruption is Aldric waking Knate; the pursuit cue then carries into gameplay.
-	if _story_page < 3:
+	# interruption is the night alarm; the pursuit cue then carries into gameplay.
+	if frame < 3:
 		Audio.play_music("grimoire", 0.82, -17.0)
 	else:
 		Audio.play_music("dungeon", 0.27, -17.0)
-	if play_sound and _story_page == 2:
+	if not play_sound or frame == previous_frame:
+		return
+	if frame == 2:
 		Audio.sfx("plate_on", -20.0, 0.0, 0.85)
-	elif play_sound and _story_page == 3:
+	elif frame == 3:
 		Audio.sfx("slam", -10.0, 0.0, 0.9)
-	elif play_sound and _story_page == 4:
+		Audio.sfx("heartbeat", -12.0, 0.0, 0.88)
+	elif frame == 4:
 		Audio.sfx("step", -9.0, 0.0, 0.84)
-	elif play_sound and _story_page == 5:
+	elif frame == 5:
 		Audio.sfx("heartbeat", -14.0, 0.0, 0.92)
+
+
+func _story_part_title(page: int) -> String:
+	if page < 5:
+		return "PART ONE  /  THE BOY WHO DIDN'T WANT TO BE KING"
+	if page < 8:
+		return "PART TWO  /  THE BETRAYAL"
+	return "PART THREE  /  THE NIGHT OF THE ESCAPE"
 
 
 func _step_storyboard(direction: int) -> void:
@@ -312,7 +326,7 @@ func _step_storyboard(direction: int) -> void:
 	var next := _story_page + direction
 	if next < 0:
 		return
-	if next >= STORYBOARD_CAPTIONS.size():
+	if next >= STORY_PAGES.size():
 		_story_active = false
 		_story_next.disabled = true
 		_story_back.disabled = true
@@ -323,14 +337,11 @@ func _step_storyboard(direction: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if (not _story_active and not _story_cold) or event.is_echo():
+	if not _story_active or event.is_echo():
 		return
 	if event.is_action_pressed("advance") or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		if _story_cold:
-			_end_cold_open()
-		else:
-			_step_storyboard(1)
+		_step_storyboard(1)
 	elif event.is_action_pressed("ui_left"):
 		get_viewport().set_input_as_handled()
 		_step_storyboard(-1)
@@ -450,6 +461,14 @@ func _tick_basement_escape(delta: float) -> void:
 	if hint > _run_hint:
 		_run_hint = hint
 		Quests.set_text("basement_escape", RUN_HINTS[hint - 1])
+	if _bark_stage == 1 and _run_best_y < 7930.0:
+		_queue_barks(1)
+	elif _bark_stage == 2 and _crate_lane_open and _run_best_y < 6200.0:
+		_queue_barks(2)
+	_tick_barks(delta)
+	for i in RUN_CHECKPOINTS.size():
+		if _run_best_y < RUN_CHECKPOINTS[i] - 120.0 and (i != 2 or _crate_lane_open):
+			_run_checkpoint = maxi(_run_checkpoint, i)
 	if y <= chamber.y + 75.0 and _crate_lane_open:
 		basement_escape_finished.emit()
 
@@ -467,27 +486,37 @@ func _spawn_pursuers(start: Vector2) -> void:
 	Audio.set_music_level(-10.0, 1.0)
 	Game.shake(0.19)
 	Quests.set_text("basement_escape", "Grandpa: The guards are behind us! Keep running with W / Up.")
+	_queue_barks(0)
 
 
 func _tick_pursuers(delta: float, rear: float) -> void:
 	_pursuit_age += delta
 	var effort := _run_effort
+	var at_crates := not _crate_lane_open and rear < 6800.0
+	if effort < 0.3:
+		_run_stall += delta
+	else:
+		_run_stall = maxf(0.0, _run_stall - delta * 2.0)
+	var squeeze := clampf((_run_stall - (2.6 if at_crates else 1.3)) * 170.0, 0.0, 260.0)
 	for i in _run_pursuers.size():
 		var guard := _run_pursuers[i]
 		var old := guard.global_position
 		# Fast enough to close the gap, with a little room for the tutorial.
 		# The spacing changes with Knate's speed; dashing can open the gap again.
 		var pace := 570.0 - i * 25.0
-		var gap := lerpf(194.0, 294.0, effort) + i * 84.0
+		var gap := maxf(40.0, lerpf(194.0, 294.0, effort) + i * 84.0 - squeeze)
 		var target_y := rear + gap
 		if _pursuit_age < i * 0.12:
 			continue
 		var next_y := move_toward(old.y, target_y, pace * delta)
 		# Guards tuck into the same gaps instead of crossing the rubble or crates.
 		if not _crate_lane_open:
-			next_y = maxf(next_y, 6555.0)
+			next_y = maxf(next_y, 6555.0 + (CATCH_DISTANCE * 0.5 if i == 0 else 0.0))
 		var lane := 45.0 if next_y < 8570.0 and next_y > 6250.0 else 112.0
 		var aim_x := _escape_route_x(next_y, true) + (i - 1) * lane
+		if i == 0:
+			# The lead soldier closes on Knate himself once he stalls.
+			aim_x = lerpf(aim_x, player.global_position.x, clampf(squeeze / 120.0, 0.0, 1.0))
 		var motion := Vector2(move_toward(old.x, aim_x, 940.0 * delta), next_y) - old
 		guard.global_position += motion
 		if motion.length_squared() > 2.0:
@@ -502,6 +531,10 @@ func _tick_pursuers(delta: float, rear: float) -> void:
 		else:
 			guard.play_anim("idle")
 	var distance := _run_pursuers[0].global_position.y - rear
+	var reach := _run_pursuers[0].global_position - player.global_position
+	if absf(reach.y) < CATCH_DISTANCE and absf(reach.x) < 150.0 and _pursuit_age > 2.0:
+		_caught.call_deferred()
+		return
 	var reveal := 1.0 - smoothstep(2.1, 4.0, _pursuit_age)
 	var in_pursuit := 1.0 - smoothstep(515.0, 890.0, distance)
 	var framing := maxf(reveal, in_pursuit)
@@ -513,6 +546,55 @@ func _tick_pursuers(delta: float, rear: float) -> void:
 	if distance < 360.0 and _run_pulse <= 0.0:
 		_run_pulse = lerpf(0.74, 1.18, smoothstep(190.0, 360.0, distance))
 		Audio.sfx("heartbeat", lerpf(-15.0, -22.0, smoothstep(190.0, 360.0, distance)), 0.03, 0.96)
+
+
+func _queue_barks(stage: int) -> void:
+	if stage < _bark_stage:
+		return
+	_bark_stage = stage + 1
+	for line in CHASE_BARKS[stage]:
+		_bark_queue.append(line)
+
+
+func _tick_barks(delta: float) -> void:
+	_bark_wait -= delta
+	if _bark_queue.is_empty() or _bark_wait > 0.0:
+		return
+	var line: String = _bark_queue.pop_front()
+	var parts := line.split(": ", true, 1)
+	var who := "Grandpa" if parts[0] == "king" else parts[0].capitalize()
+	UI.toast("%s: %s" % [who, parts[1]], BARK_COLORS.get(parts[0], ThemeBuilder.INK))
+	_bark_wait = 1.7 if parts[0] == "soldier" else 2.25
+
+
+func _caught() -> void:
+	if not _escape_running:
+		return
+	_escape_running = false
+	times_caught += 1
+	player.set_controls(false)
+	Audio.sfx("hit_armor", -6.0)
+	Director.shake(0.35)
+	UI.flash(Color(0.9, 0.2, 0.15, 0.55), 0.4)
+	UI.toast("A soldier grabbed Knate's cloak! Don't stop running.", Color(0.98, 0.52, 0.45))
+	await get_tree().create_timer(0.55, false).timeout
+	await UI.fade_out(0.3)
+	var y: float = RUN_CHECKPOINTS[_run_checkpoint]
+	player.global_position = Vector2(_escape_route_x(y, true), y)
+	player.face(Vector2.UP)
+	king.global_position = Vector2(_escape_route_x(y - 230.0, true), y - 230.0)
+	for i in _run_pursuers.size():
+		var guard := _run_pursuers[i]
+		var gy := y + 620.0 + i * 90.0
+		guard.global_position = Vector2(_escape_route_x(gy, true) + (i - 1) * 60.0, gy)
+	_run_best_y = y
+	_last_chase_y = INF
+	_run_effort = 1.0
+	_run_stall = 0.0
+	camera.reset_smoothing()
+	await UI.fade_in(0.3)
+	player.set_controls(true)
+	_escape_running = true
 
 
 func _escape_route_x(y: float, use_open_lane: bool) -> float:
@@ -567,8 +649,8 @@ func _chamber_scene() -> void:
 	player.face(king)
 	king.face(player)
 	await Director.say([
-		"knate/shock: Those are our soldiers! Why are they chasing us?",
-		"king: They aren't ours anymore. Someone in our own family wants your crown.",
+		"narrator: Knate finally understood. His own family had betrayed him.",
+		"narrator: And now they wanted him dead.",
 	])
 	var stone := marker("circle")
 	# Reveal the room as they separate: Aldric circles the stone, Knate watches the stairs.
@@ -581,9 +663,7 @@ func _chamber_scene() -> void:
 	player.face(king)
 	king.face(player)
 	await Director.say([
-		"narrator: Barely able to run, his grandfather stopped beside an ancient stone.",
-		"knate/worried: Grandpa, what did I do?",
-		"king: You did nothing.",
+		"narrator: Grandpa could barely run anymore. He stopped beside an ancient stone.",
 		"knate/worried: Where are we going?",
 	])
 	king.face(stone - king.global_position)
@@ -604,10 +684,11 @@ func _chamber_scene() -> void:
 		"knate/worried: A portal to where?",
 		"king: Another world.",
 		"knate/worried: You're coming with me, right?",
-		"narrator: His grandfather didn't answer.",
-		"king: The Grimoire can't fall into their hands, and the portal needs time to open.",
-		"knate/determined: Then I'll buy you that time.",
-		"king: Hold the stairs, Knate!",
+		"narrator: Grandpa didn't answer.",
+		"traitor: Down here! The old king went into the basement!",
+		"king: The portal needs time to open, and they must not take the Grimoire.",
+		"knate/determined: Then I'll hold them off.",
+		"king: Hold the stairs, Monkey!",
 	])
 	player.face(Vector2.DOWN)
 	Audio.sfx("step", -7.0, 0.0, 0.76)
@@ -616,7 +697,7 @@ func _chamber_scene() -> void:
 
 
 func _begin_defense() -> void:
-	Quests.start("defend", "Protect the King", "Hold off the traitors while the circle charges.", 100)
+	Quests.start("defend", "Protect Grandpa", "Hold off the soldiers while the portal opens.", 100)
 	king.team = Actor.Team.PLAYER
 	# During the fight the NPC is a damageable actor, not part of the stone/walls.
 	king.collision_layer = Combat.LAYER_ALLY
@@ -644,7 +725,7 @@ func _begin_defense() -> void:
 
 
 func _king_health(hp: int, maximum: int) -> void:
-	Quests.set_text("defend", "Aldric: %d/%d HP · Stop the knights before the ritual finishes." % [hp, maximum])
+	Quests.set_text("defend", "Grandpa: %d/%d HP · Stop the soldiers before the portal opens." % [hp, maximum])
 
 
 func _king_hit(_amount: int) -> void:
@@ -695,7 +776,7 @@ func _retry_defense() -> void:
 	if player.dead:
 		return
 	player.set_controls(false)
-	UI.toast("Aldric fell. The ritual was broken.")
+	UI.toast("Grandpa fell. The portal closed. Try again!")
 	await get_tree().create_timer(1.8, false).timeout
 	if player.dead:
 		return
@@ -734,9 +815,10 @@ func _physics_process(delta: float) -> void:
 
 func _spawn_wave() -> void:
 	_wave += 1
-	_spawn_t = 7.5 - minf(_wave * 0.4, 3.0)
+	_spawn_t = 6.8 - minf(_wave * 0.45, 3.0)
 	var points := ["spawn_s", "spawn_l", "spawn_r"]
-	var count := 1 + mini(_wave / 3, 1)
+	# The last stretch is a final push: the soldiers come two and three at a time.
+	var count := 1 + mini(_wave / 3, 1) + (1 if charge >= 0.8 else 0)
 	for i in count:
 		var p := marker(points[(i + _wave) % points.size()]) + Vector2(randf_range(-80, 80), randf_range(-40, 40))
 		var e := spawn("knight", p) as Enemy
@@ -789,19 +871,24 @@ func _finale() -> void:
 	king.face(player)
 	await Director.pan(_two_shot(player, king), 0.50, 1.48)
 	await Director.say([
-		"narrator: Knate grabbed his grandfather's hand.",
+		"narrator: Knate grabbed his hand.",
 		"knate/worried: Grandpa?",
-		"king: You're not ready to be king.",
+		"king: You are not ready to be king.",
 		"knate/shock: But I am a king.",
+		"narrator: His grandfather smiled sadly.",
 		"king: Being a king isn't about wearing a crown.",
-		"narrator: The soldiers were getting closer. His grandfather took Knate by the shoulders.",
-		"king: One day, you'll understand what it means to protect people.",
-		"king: Take the Grimoire. The book has already chosen its keeper.",
-		"narrator: The portal grew brighter.",
+		"narrator: The soldiers were getting closer. Grandpa held Knate by the shoulders.",
+		"king: One day, you will understand.",
+		"knate/worried: Understand what?",
+		"king: What it means to protect people.",
+		"king: Take the Grimoire. It has already chosen its keeper.",
+		"narrator: The portal became brighter. Knate became afraid.",
 		"knate/cry: Grandpa, wait!",
-		"king: You have to go. I'll come back for you.",
+		"king: You must go.",
+		"knate/cry: No!",
+		"king: I'll come back for you.",
 		"knate/worried: Promise?",
-		"narrator: His grandfather smiled.",
+		"narrator: Grandpa smiled.",
 		"king: I promise.",
 	])
 	var reinforcements: Array = []
@@ -851,7 +938,8 @@ func _finale() -> void:
 	await Director.pan(stone + Vector2(0, 145), 0.62, 0.93)
 	await Director.wait(0.38)
 	await Director.say([
-		"narrator: When the soldiers entered the basement, only his grandfather was there.",
+		"narrator: The soldiers entered the basement. But Knate was gone.",
+		"narrator: Only his grandfather remained.",
 	])
 	Game.set_flag("prologue_done")
 	await Director.end()
