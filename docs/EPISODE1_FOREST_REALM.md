@@ -181,7 +181,8 @@ Quiet  ▁ Epilogue
 | `src/levels/castle_vault.gd` | Thorn rises through the roots after the guards fall, then leaves to free the prisoners. |
 | `src/levels/throne_arena.gd` | Rot reveal at 50%; change "winged silhouette" to the thorn-locked page. |
 | `src/levels/thornwood_path.gd` | Blossom trail pickup. |
-| `src/actors/player.gd` | Sweet Fresh Water (the existing flask) now also gives +25 Necro once the Grimoire is awake. *Not built:* slot cap and refills at checkpoints. |
+| `src/actors/player.gd` | Sweet Fresh Water (the existing flask) now also gives +25 Necro once the Grimoire is awake. |
+| `src/autoload/game.gd` (built 2026-12-11) | **Flask slots:** the first flask opens 2 slots; Thorn's gift opens a 3rd (max 3). Extra flasks past the cap are not kept. **Refills:** every slot refills at rest points (`home`, `village`, `path`, `vault`, `snow_longhouse`, `snow_rebel_town`, `snow_last_post`) and on respawn after death. Old saves get slots that fit what they carry. *Not built:* +1 slot per season recipe (no recipe beat exists yet). |
 | `src/main/ending.gd` | Souls bound: 1 (+1 sealed page). Epilogue line about Rook and the blossom trail. |
 | New: `scenes/actors/snake_speedy.tscn`, `snake_tank.tscn`, `snake_spitter.tscn` + `src/actors/enemy_spitter.gd` | Placed in Whispering Falls (Tank), Bramble Maze (Speedy, Spitter) and Thornwood (all three). They reuse the snake art with a colour tint and size change. They need their own sprites later. |
 | *Not built* | Abduction stays a cutscene (the sword-break is shown, not played). |
@@ -192,6 +193,6 @@ Quiet  ▁ Epilogue
 
 1. **Draegon's page:** thorn-locked (pays off in Episode IV) or simply remove it?
 2. **Abduction hit window:** playable 10 s, or keep it a pure cutscene with the sword-break shown?
-3. **Flasks:** replace heart pickups, or exist alongside them?
+3. **Flasks:** replace heart pickups, or exist alongside them? (The slot cap and refills are built; heart pickups still drop as before.)
 4. **Episode II in the game vs the doc:** the README describes an 18-scene Episode II route that is already built
    (workers' colony, Elsin's watch post, castle vault). `docs/EPISODE2_SNOW_REALM.md` is a separate 13-scene redesign. Decide which one is the plan before building more of the snow.

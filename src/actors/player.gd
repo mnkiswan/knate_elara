@@ -418,4 +418,4 @@ func try_drink() -> void:
 	FX.ring(global_position + Vector2(0, -60), 160.0, Color(0.5, 1.0, 0.6, 1.0), 0.6)
 	FX.hit_spark(global_position + Vector2(0, -110), Color(0.7, 1.0, 0.8))
 	var left := Game.item_count("water")
-	UI.toast("Sweet Fresh Water — tastes like Elara's kitchen.  (%d left)" % left, ThemeBuilder.LEAF)
+	UI.toast("Sweet Fresh Water — tastes like Elara's kitchen.  (%d/%d left)" % [left, Game.flask_slots()], ThemeBuilder.LEAF)

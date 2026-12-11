@@ -472,7 +472,7 @@ func _refresh_hints() -> void:
 	if player and player.get("can_summon") and Game.flag("grimoire_awakened"):
 		items.append(["summon", "Summon"])
 	if player and player.get("character_id") == "knate" and Game.item_count("water") > 0:
-		items.append(["drink", "Sweet Water ×%d" % Game.item_count("water")])
+		items.append(["drink", "Sweet Water %d/%d" % [Game.item_count("water"), Game.flask_slots()]])
 	items.append(["pause", "Menu"])
 	for it in items:
 		var h := HBoxContainer.new()

@@ -154,6 +154,21 @@ const LEVEL_NAMES := {
 	"snow_ending": "Episode II Complete",
 }
 
+## Elara's Flasks (Sweet Fresh Water). Knate carries at most `flask_slots()`
+## flasks. The first flask opens FLASK_BASE_SLOTS slots; story beats (later:
+## one per recipe learned) add more with add_flask_slot(), up to FLASK_MAX_SLOTS.
+## Rest points and a respawn after death refill every slot.
+const FLASK_ITEM := "water"
+const FLASK_BASE_SLOTS := 2
+const FLASK_MAX_SLOTS := 3
+const FLASK_SLOTS_FLAG := "flask_slots"
+## Levels that refill the flasks when entered: safe hubs and the last calm room
+## before a hard stretch.
+const FLASK_REFILL_LEVELS := [
+	"home", "village", "path", "vault",
+	"snow_longhouse", "snow_rebel_town", "snow_last_post",
+]
+
 var flags := {}
 var inventory := {}
 var room_preview := false
@@ -169,6 +184,7 @@ var transitioning := false
 var deaths := 0
 var objective = null           ## Vector2 world point the HUD guides toward (or null)
 var _hitstop_until := 0
+var _refill_on_load := false      ## set by respawn(): refill flasks in the next level
 
 
 func _ready() -> void:
@@ -195,9 +211,14 @@ func flag(flag_name: String, default: Variant = false) -> Variant:
 
 
 # -------------------------------------------------------------- inventory
-func add_item(item: String, amount := 1) -> void:
+## Adds items and returns how many were actually added. Flasks stop at the
+## slot cap, so this can be less than `amount`.
+func add_item(item: String, amount := 1) -> int:
+	if item == FLASK_ITEM:
+		return add_flasks(amount)
 	inventory[item] = inventory.get(item, 0) + amount
 	inventory_changed.emit(item, inventory[item])
+	return amount
 
 
 func item_count(item: String) -> int:
@@ -207,6 +228,57 @@ func item_count(item: String) -> int:
 func remove_item(item: String, amount := 1) -> void:
 	inventory[item] = maxi(0, inventory.get(item, 0) - amount)
 	inventory_changed.emit(item, inventory[item])
+
+
+# ----------------------------------------------------------------- flasks
+func flask_slots() -> int:
+	return int(flag(FLASK_SLOTS_FLAG, 0))
+
+
+func has_flasks() -> bool:
+	return flask_slots() > 0
+
+
+## Fills empty flask slots. The very first flask opens the base slots.
+## Returns how many flasks were added (0 when every slot is already full).
+func add_flasks(amount := 1) -> int:
+	if not has_flasks():
+		set_flag(FLASK_SLOTS_FLAG, FLASK_BASE_SLOTS)
+	var have := item_count(FLASK_ITEM)
+	var added := clampi(amount, 0, maxi(0, flask_slots() - have))
+	inventory[FLASK_ITEM] = have + added
+	inventory_changed.emit(FLASK_ITEM, inventory[FLASK_ITEM])
+	return added
+
+
+## Opens one more flask slot (up to FLASK_MAX_SLOTS). Returns true if it grew.
+func add_flask_slot() -> bool:
+	var slots := mini(maxi(flask_slots(), FLASK_BASE_SLOTS) + 1, FLASK_MAX_SLOTS)
+	if slots == flask_slots():
+		return false
+	set_flag(FLASK_SLOTS_FLAG, slots)
+	return true
+
+
+## Tops every flask slot back up. Returns how many flasks were refilled.
+func refill_flasks() -> int:
+	if not has_flasks():
+		return 0
+	var missing := flask_slots() - item_count(FLASK_ITEM)
+	if missing <= 0:
+		return 0
+	inventory[FLASK_ITEM] = flask_slots()
+	inventory_changed.emit(FLASK_ITEM, inventory[FLASK_ITEM])
+	return missing
+
+
+## Saves from before the slot cap: give them slots that fit what they carry.
+func _migrate_flasks() -> void:
+	var have := item_count(FLASK_ITEM)
+	if not has_flasks() and have > 0:
+		set_flag(FLASK_SLOTS_FLAG, clampi(have, FLASK_BASE_SLOTS, FLASK_MAX_SLOTS))
+	if has_flasks() and have > flask_slots():
+		inventory[FLASK_ITEM] = flask_slots()
 
 
 # ------------------------------------------------------------ necro power
@@ -296,6 +368,12 @@ func register_level(l: Node) -> void:
 	level_loaded.emit(l)
 	if not flag("map_seen_" + current_level_id) and LEVELS.has(current_level_id):
 		set_flag("map_seen_" + current_level_id)
+	var refilled := 0
+	if _refill_on_load or current_level_id in FLASK_REFILL_LEVELS:
+		refilled = refill_flasks()
+	_refill_on_load = false
+	if refilled > 0:
+		UI.toast("Flasks refilled — Sweet Fresh Water ×%d" % flask_slots(), ThemeBuilder.LEAF)
 	if l.get("checkpoint") and current_level_id != "":
 		save_game()
 
@@ -319,6 +397,7 @@ func goto_title() -> void:
 
 func respawn() -> void:
 	deaths += 1
+	_refill_on_load = true
 	goto_level(current_level_id, next_spawn, 0.8)
 
 
@@ -385,6 +464,9 @@ func load_game(episode_two := false, legacy_snow := false) -> bool:
 	inventory = data.get("inventory", {})
 	for k in inventory.keys():
 		inventory[k] = int(inventory[k])
+	if flags.has(FLASK_SLOTS_FLAG):
+		flags[FLASK_SLOTS_FLAG] = int(flags[FLASK_SLOTS_FLAG])
+	_migrate_flasks()
 	play_time = data.get("play_time", 0.0)
 	necro = data.get("necro", 0.0)
 	deaths = int(data.get("deaths", 0))
