@@ -76,7 +76,7 @@ func hit(_source: Node) -> void:
 		Game.level.add_fx(wood)
 		wood.global_position = global_position + Vector2(randf_range(-width * 0.33, width * 0.33), randf_range(-68, -16))
 		var end := wood.global_position + Vector2(randf_range(-120, 120), randf_range(-75, 32))
-		var t := wood.create_tween().set_parallel()
+		var t := wood.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_parallel()
 		t.tween_property(wood, "global_position", end, 0.40).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		t.tween_property(wood, "rotation", randf_range(-3, 3), 0.40)
 		t.tween_property(wood, "modulate:a", 0.0, 0.30).set_delay(0.14)

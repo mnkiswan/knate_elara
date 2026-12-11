@@ -671,7 +671,7 @@ func _runa_falls() -> void:
 	Game.set_flag("snow_shield_bound")
 	Game.set_flag("snow_summon", "dead_shieldmaiden")
 	Game.add_necro(50)
-	UI.toast("New soul: Dead Shieldmaiden. Press 3 to choose her, then summon. Stand close behind her shield.", Color("#bfe3ff"))
+	UI.toast("New soul: Dead Shieldmaiden. " + ("Press RT to choose her" if UI.using_gamepad else "Press 3 to choose her") + ", then summon. Stand close behind her shield.", Color("#bfe3ff"))
 	_complete("Open the basement mechanisms and clear a way for Frostia’s carts. Runa’s shield can turn the frost traps.")
 
 

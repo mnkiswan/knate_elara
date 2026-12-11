@@ -98,6 +98,8 @@ func _state_move(delta: float) -> void:
 		elif Input.is_action_just_pressed("slot_3") and Game.flag("snow_shield_bound"):
 			Game.set_flag("snow_summon", "dead_shieldmaiden")
 			UI.toast("Grimoire: Dead Shieldmaiden")
+		elif Input.is_action_just_pressed("grimoire_next") or Input.is_action_just_pressed("grimoire_prev"):
+			_cycle_soul(1 if Input.is_action_just_pressed("grimoire_next") else -1)
 	if Input.is_action_just_pressed("dash") and _dash_cd <= 0.0:
 		_start_dash()
 	elif Input.is_action_just_pressed("attack") and not _attack_names.is_empty() and armed:
@@ -419,3 +421,17 @@ func try_drink() -> void:
 	FX.hit_spark(global_position + Vector2(0, -110), Color(0.7, 1.0, 0.8))
 	var left := Game.item_count("water")
 	UI.toast("Sweet Fresh Water — tastes like Elara's kitchen.  (%d/%d left)" % [left, Game.flask_slots()], ThemeBuilder.LEAF)
+
+
+## Gamepad: RT / LT step through the bound souls (keyboard uses 1-3).
+func _cycle_soul(step: int) -> void:
+	var souls := [["dead_swordsman", "Dead Swordsman"], ["dead_archer", "Dead Archer"]]
+	if Game.flag("snow_shield_bound"):
+		souls.append(["dead_shieldmaiden", "Dead Shieldmaiden"])
+	var current := 0
+	for i in souls.size():
+		if souls[i][0] == str(Game.flag("snow_summon")):
+			current = i
+	var pick: Array = souls[wrapi(current + step, 0, souls.size())]
+	Game.set_flag("snow_summon", pick[0])
+	UI.toast("Grimoire: " + pick[1])

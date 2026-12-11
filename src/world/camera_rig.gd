@@ -32,6 +32,7 @@ func snap_to_target() -> void:
 	if target:
 		global_position = target.global_position + Vector2(0, -70)
 		reset_smoothing()
+		reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:
@@ -56,7 +57,7 @@ func add_trauma(a: float) -> void:
 func pan_to(pos: Vector2, time := 1.5, zoom_to := -1.0) -> void:
 	follow = false
 	position_smoothing_enabled = false
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(self, "global_position", pos, time)
 	if zoom_to > 0.0:
 		t.tween_property(self, "zoom", Vector2.ONE * zoom_to, time)
@@ -71,7 +72,7 @@ func zoom_to(z: float, time := 1.0) -> void:
 
 func resume_follow(time := 0.8) -> void:
 	if target:
-		var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		t.tween_property(self, "global_position", target.global_position + Vector2(0, -70), time)
 		await t.finished
 	position_smoothing_enabled = true
