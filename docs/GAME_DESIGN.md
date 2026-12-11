@@ -5,8 +5,8 @@
 ## Pitch
 
 A hand-painted, top-down action-adventure in the spirit of classic 2D Zelda,
-told like an animated storybook. A prince who loses his kingdom wakes in a
-living forest, is taken in by a girl made half of vines — and carries a
+told like an animated storybook. A carefree prince who never wanted the throne is
+betrayed by his own family, and wakes in a living forest, is taken in by a girl made half of vines — and carries a
 necromancer's grimoire whose empty pages fill with the souls of the warriors he
 defeats. When she is stolen by the King of the Dead, he must turn the dead
 themselves into his army to bring her home.
@@ -26,14 +26,18 @@ themselves into his army to bring her home.
 
 | Character | Role |
 | --- | --- |
-| **Knate** (16) | Exiled prince of Aldermere, keeper of the Grimoire. Stubborn, gloomy, brave. |
+| **Knate** (16) | Exiled prince of Aldermere, keeper of the Grimoire. Carefree, kind, treats everyone as equal; trusts people too easily. Must learn what it means to protect people. |
 | **Elara** (170) | Tree-Folk girl with vine hair and flowering shoulders. Bossy, warm, the best cook in Willowmere. |
-| **King Aldric** | Knate's father. Sends his son and the Grimoire beyond the traitors' reach. |
+| **King Aldric** | Knate's grandfather, the old king ("Monkey!"). Sends his grandson and the Grimoire through a portal and stays behind, promising to come back. |
+| **The relative** *(no name yet)* | A member of Knate's family who takes the treasury, soldiers and advisors, then the throne. |
 | **Elder Willowbark** (1000) | Wise leader of the Tree-Folk; recognises the Grimoire. |
 | **Thorn** (50) | Elara's loyal Tree-Folk friend; Knate's first ally after the abduction. |
 | **Draegon** (500) | The Forest King, gone rotten, now serving Mortis. Episode I boss. |
 | **Mortis** | The Dead Soldiers' King. Steals the finest cooks from every realm. |
 | **The Dead Swordsman** | First soul bound to the Grimoire. Laughs a lot. Hits hard. |
+
+**Theme:** a prince who never wanted to be king must learn what it means to protect people.
+The opening is designed in [`OPENING_STORY.md`](OPENING_STORY.md).
 
 ## Core loop
 
