@@ -95,6 +95,16 @@ static func build_theme() -> Theme:
 	disabled.border_color = Color(0.3, 0.25, 0.32, 0.6)
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 		pass
+	# Tooltips: a small framed card, not the engine's bare dark strip.
+	var tip := panel(Color(0.11, 0.05, 0.17, 0.96), GOLD_DIM, 14, 2, 10)
+	tip.content_margin_left = 18
+	tip.content_margin_right = 18
+	tip.content_margin_top = 10
+	tip.content_margin_bottom = 12
+	t.set_stylebox("panel", "TooltipPanel", tip)
+	t.set_font("font", "TooltipLabel", sans)
+	t.set_font_size("font_size", "TooltipLabel", 22)
+	t.set_color("font_color", "TooltipLabel", INK)
 	t.set_stylebox("normal", "Button", normal)
 	t.set_stylebox("hover", "Button", hover)
 	t.set_stylebox("pressed", "Button", pressed)

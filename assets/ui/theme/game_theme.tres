@@ -350,6 +350,25 @@ variation_opentype = {
 "wght": 500
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.11, 0.05, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.5, 0.3, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
 [resource]
 default_font = ExtResource("1_qva2l")
 default_font_size = 30
@@ -439,3 +458,7 @@ TitleLabel/colors/font_outline_color = Color(0.04, 0, 0.07, 0.95)
 TitleLabel/constants/outline_size = 8
 TitleLabel/font_sizes/font_size = 44
 TitleLabel/fonts/font = SubResource("FontVariation_plne8")
+TooltipLabel/colors/font_color = Color(0.97, 0.94, 0.9, 1)
+TooltipLabel/font_sizes/font_size = 22
+TooltipLabel/fonts/font = ExtResource("1_qva2l")
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_tooltip")
