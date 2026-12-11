@@ -52,7 +52,7 @@ static func _heart_tex() -> Texture2D:
 	return load("res://assets/ui/heart.png")
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_t += delta
 	if _sprite:
 		_sprite.position.y = -40.0 + sin(_t * 3.0) * 8.0

@@ -471,6 +471,8 @@ func _refresh_hints() -> void:
 	var items := [["attack", attack_hint], ["dash", "Dash"], ["interact", "Interact"]]
 	if player and player.get("can_summon") and Game.flag("grimoire_awakened"):
 		items.append(["summon", "Summon"])
+		if Game.flag("snow_archer_bound"):
+			items.append(["grimoire_next", "Soul"])
 	if player and player.get("character_id") == "knate" and Game.item_count("water") > 0:
 		items.append(["drink", "Sweet Water %d/%d" % [Game.item_count("water"), Game.flask_slots()]])
 	items.append(["pause", "Menu"])

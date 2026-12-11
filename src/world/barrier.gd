@@ -52,7 +52,7 @@ func open() -> void:
 			t.tween_property(self, "modulate:a", 0.0, 0.25)
 		"slide":
 			Audio.sfx_at("gate_open", global_position)
-			var t2 := create_tween()
+			var t2 := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 			t2.tween_property(self, "position:y", position.y - size.y - 40.0, 1.0).set_trans(Tween.TRANS_QUAD)
 			t2.parallel().tween_property(self, "modulate:a", 0.0, 1.0)
 		_:

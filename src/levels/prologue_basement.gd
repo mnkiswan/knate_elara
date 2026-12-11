@@ -125,7 +125,7 @@ func _setup() -> void:
 	book.name = "Grimoire"
 	book.z_index = 2
 	world.add_child(book)
-	_book_hover = book.create_tween().set_loops()
+	_book_hover = book.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_loops()
 	_book_hover.tween_property(book, "position:y", book.position.y - 14.0, 1.4).set_trans(Tween.TRANS_SINE)
 	_book_hover.tween_property(book, "position:y", book.position.y, 1.4).set_trans(Tween.TRANS_SINE)
 
@@ -952,7 +952,7 @@ func _finale() -> void:
 		if _book_hover:
 			_book_hover.kill()
 		Audio.sfx_at("book", stone, -8.0)
-		create_tween().tween_property(gm, "global_position", player.global_position + Vector2(0, -90), 0.6).set_trans(Tween.TRANS_BACK)
+		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(gm, "global_position", player.global_position + Vector2(0, -90), 0.6).set_trans(Tween.TRANS_BACK)
 	Audio.sfx("portal")
 	var t := create_tween()
 	t.tween_property(sphere, "scale", Vector2(7.0, 7.0), 1.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)

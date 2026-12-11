@@ -173,7 +173,7 @@ func _abduction() -> void:
 	Audio.sfx("hit_heavy")
 	Director.shake(0.7)
 	Director.flash(Color(0.6, 0.8, 1.0), 0.4)
-	var t := create_tween()
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	t.tween_property(buddy, "global_position", buddy.global_position + Vector2(-260, 60), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(buddy.sprite, "rotation", deg_to_rad(-85), 0.35)
 	await t.finished

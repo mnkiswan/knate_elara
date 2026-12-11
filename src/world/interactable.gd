@@ -30,7 +30,7 @@ func _ready() -> void:
 		s.material = m
 		_marker.add_child(s)
 		_marker.position = Vector2(0, -prompt_height + 30)
-		var t := create_tween().set_loops()
+		var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_loops()
 		t.tween_property(_marker, "position:y", -prompt_height + 18, 0.8).set_trans(Tween.TRANS_SINE)
 		t.tween_property(_marker, "position:y", -prompt_height + 30, 0.8).set_trans(Tween.TRANS_SINE)
 	_update_marker()

@@ -44,6 +44,7 @@ var _walk_speed := 0.0
 var _walk_stuck := 0.0
 var _walk_last := Vector2.ZERO
 var _flash_tween: Tween
+var _interp_last := Vector2.INF
 
 
 func _ready() -> void:
@@ -111,6 +112,11 @@ func _make_hurtbox() -> void:
 
 # ------------------------------------------------------------------ loop
 func _physics_process(delta: float) -> void:
+	# A jump far bigger than any dash is a teleport (spawn, cutscene placement):
+	# snap instead of letting physics interpolation smear across the screen.
+	if _interp_last.distance_squared_to(global_position) > 240.0 * 240.0:
+		reset_physics_interpolation()
+	_interp_last = global_position
 	if iframes > 0.0:
 		iframes -= delta
 		if sprite and iframes <= 0.0:

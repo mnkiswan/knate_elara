@@ -580,7 +580,7 @@ func _bind_archer() -> void:
 	Game.set_flag("snow_archer_bound")
 	Game.set_flag("grimoire_awakened")
 	Game.add_necro(65.0)
-	UI.toast("Dead Archer bound. 1 / 2 selects a soul. " + UI.key_label("summon") + " summons it.")
+	UI.toast("Dead Archer bound. " + ("RT / LT" if UI.using_gamepad else "1 / 2") + " selects a soul. " + UI.key_label("summon") + " summons it.")
 	(_actors["Dead Archer"] as NPC).queue_free()
 	if _guides.has("bridge_post"):
 		_set_enabled("bridge_post", true)
@@ -623,7 +623,7 @@ func _signal_archer(post_coord: Array, target_coord: Array, on_hit: Callable) ->
 	arrow.rotation = arrow.position.direction_to(target).angle() + PI * 0.5
 	fx_layer.add_child(arrow)
 	Audio.sfx_at("swing", from)
-	var shot := create_tween()
+	var shot := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	shot.tween_property(arrow, "position", target, 0.32)
 	await shot.finished
 	arrow.queue_free()

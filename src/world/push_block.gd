@@ -62,7 +62,7 @@ func _try_move(dir: Vector2) -> void:
 		return
 	_moving = true
 	Audio.sfx_at("stone_drag", global_position)
-	var t := create_tween()
+	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	t.tween_property(self, "global_position", global_position + motion, 0.28).set_trans(Tween.TRANS_QUAD)
 	await t.finished
 	FX.dust(global_position + Vector2(0, 20), Color(0.6, 0.55, 0.5, 0.6), 6)
