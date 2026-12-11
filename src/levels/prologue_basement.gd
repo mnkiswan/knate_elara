@@ -61,6 +61,12 @@ const STORY_PAGES := [
 	[5, "Deep beneath the palace lay the basement. The soldiers were right behind them."],
 ]
 
+## Distant fighting in the palace above: louder in the night pages, fading as
+## Knate and Grandpa go deeper into the basement. -60 dB means silent.
+var _siege_db := -60.0
+var _siege_t := 0.0
+const SIEGE_SOUNDS := ["boom", "hit_armor", "slam", "enemy_swing", "metal_break", "hit_heavy"]
+
 var _story_art: TextureRect
 var _story_previous: TextureRect
 var _story_stage: Control
@@ -299,6 +305,8 @@ func _show_storyboard_page(play_sound := true) -> void:
 		Audio.play_music("grimoire", 0.82, -17.0)
 	else:
 		Audio.play_music("dungeon", 0.27, -17.0)
+	# The palace is under attack from the night page on.
+	_siege_db = [-60.0, -60.0, -60.0, -11.0, -13.0, -18.0][frame]
 	if not play_sound or frame == previous_frame:
 		return
 	if frame == 2:
@@ -381,6 +389,7 @@ func _basement_chase() -> Array[Enemy]:
 	_escape_running = true
 	await basement_escape_finished
 	_escape_running = false
+	_siege_db = -60.0
 	camera.follow_focus_offset = Vector2.ZERO
 	Audio.set_music_level(-16.0, 0.55)
 	Quests.complete("basement_escape")
@@ -475,7 +484,8 @@ func _tick_basement_escape(delta: float) -> void:
 
 func _spawn_pursuers(start: Vector2) -> void:
 	for i in 3:
-		var guard := spawn("knight", start + Vector2((i - 1) * 85.0, 20.0 + i * 74.0)) as Enemy
+		# Knights and a squire charge together (the squire is quicker and lighter).
+		var guard := spawn("squire" if i == 1 else "knight", start + Vector2((i - 1) * 85.0, 20.0 + i * 74.0)) as Enemy
 		guard.name = "ChaseSoldier%d" % (i + 1)
 		guard.set_physics_process(false)
 		guard.set_facing(Vector2.UP)
@@ -787,6 +797,22 @@ func _retry_defense() -> void:
 	_begin_defense()
 
 
+func _process(delta: float) -> void:
+	if _escape_running:
+		# Deeper means quieter: from the stairwell foot to the chamber.
+		var depth := clampf(inverse_lerp(9400.0, 5200.0, player.global_position.y), 0.0, 1.0)
+		_siege_db = lerpf(-21.0, -38.0, depth)
+	if _siege_db <= -59.0:
+		return
+	_siege_t -= delta
+	if _siege_t > 0.0:
+		return
+	_siege_t = randf_range(0.35, 1.1)
+	Audio.sfx(SIEGE_SOUNDS.pick_random(), _siege_db + randf_range(-4.0, 0.0), 0.12, randf_range(0.55, 0.8))
+	if randf() < 0.18 and _siege_db > -16.0:
+		Director.shake(0.06)
+
+
 func _physics_process(delta: float) -> void:
 	if _escape_running and not Director.busy:
 		_tick_basement_escape(delta)
@@ -821,7 +847,8 @@ func _spawn_wave() -> void:
 	var count := 1 + mini(_wave / 3, 1) + (1 if charge >= 0.8 else 0)
 	for i in count:
 		var p := marker(points[(i + _wave) % points.size()]) + Vector2(randf_range(-80, 80), randf_range(-40, 40))
-		var e := spawn("knight", p) as Enemy
+		# Knights and squires come one by one from the entrance, alternating.
+		var e := spawn("squire" if (_wave + i) % 2 == 1 else "knight", p) as Enemy
 		_configure_guard(e, (_wave + i) % 2 == 0, i)
 		FX.smoke(p, Color(0.3, 0.25, 0.35, 0.8), 14, 0.8)
 
@@ -839,10 +866,11 @@ func _configure_guard(soldier: Enemy, intercept: bool, order: int) -> void:
 	soldier.guard_ritual_side = signf(offset) if absf(offset) > 70.0 else (-1.0 if (_wave + order) % 2 == 0 else 1.0)
 	soldier.target = player if intercept else king
 	soldier.aggro_range = 3000.0
-	soldier.max_hp = 10
-	soldier.hp = 10
-	soldier.knockback_resist = 0.23
-	soldier.lunge_speed = 310.0
+	var squire := soldier.display_name == "Traitor Squire"
+	soldier.max_hp = 5 if squire else 10
+	soldier.hp = soldier.max_hp
+	soldier.knockback_resist = 0.15 if squire else 0.23
+	soldier.lunge_speed = 400.0 if squire else 310.0
 	soldier.attack_damage = 1
 	soldier._cd = 0.25 + order * 0.4
 	soldier.state = Enemy.S.CHASE
@@ -930,7 +958,11 @@ func _finale() -> void:
 	t.tween_property(sphere, "scale", Vector2(7.0, 7.0), 1.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	Director.shake(0.9)
 	await t.finished
+	# A giant blast: white-out, shock rings and a long rumble.
 	Director.flash(Color(1, 1, 1), 1.4)
+	FX.ring(sphere.position, 900.0, Color(0.85, 0.6, 1.0, 1.0), 0.7)
+	FX.ring(sphere.position, 1400.0, Color(1.0, 0.95, 1.0, 0.8), 1.1)
+	Audio.sfx("whoosh", -4.0, 0.0, 0.6)
 	player.visible = false
 	if gm:
 		gm.visible = false

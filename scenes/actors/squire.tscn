@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/knight/knight_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 30
+
+[node name="Squire" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Traitor Squire"
+max_hp = 6
+move_speed = 300.0
+body_height = 140.0
+hurt_radius = 48.0
+attack_range = 150.0
+attack_damage = 1
+windup_time = 0.4
+recover_time = 0.55
+attack_cooldown = 1.1
+knockback_resist = 0.25
+strike_radius = 95.0
+hit_sfx = "hit_armor"
+aggro_range = 900.0
+shadow_size = Vector2(82, 26)
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+modulate = Color(1.0, 0.9, 0.78, 1)
+scale = Vector2(0.8, 0.8)
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")

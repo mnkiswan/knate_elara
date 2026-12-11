@@ -84,8 +84,9 @@ sets out to bring it back.
 ### ACT I — The Heartwood *(Elara's chapter)*
 
 #### 1 · The Clearing · `heartwood_clearing`
-Part Five of the opening: Knate falls from the sky, calls for Grandpa, and is completely alone. Elara (playable) finds
-him with the book and his skull-hilt sword. "Are you okay?" He follows her. **Quiet moment.**
+Part Five of the opening: a storm circle in the sky, Knate drifts down, calls for Grandpa, is completely alone and
+collapses. Elara (playable) picks up his book and skull-hilt sword, wakes him from a nightmare, hands them back and
+says "Come with me." He follows her. **Quiet moment.** (See `OPENING_STORY.md` 3.6.)
 
 #### 2 · Whispering Falls · `whispering_falls`
 Fish with Elara, first **Ambush Snake**. She talks about the falls. **Teach:** fishing and basic combat (as Elara).
