@@ -35,7 +35,7 @@ const FROSTVEIL_CAMPAIGN := {
 }
 const CAMPAIGN_CASTLE := {
 	"snow_defences": Vector2(.12,.57), "snow_castle_front": Vector2(.31,.57), "snow_service": Vector2(.50,.57),
-	"snow_basement": Vector2(.69,.35), "snow_supply_vault": Vector2(.89,.35), "snow_assembly": Vector2(.89,.70),
+	"snow_basement": Vector2(.69,.35), "snow_supply_vault": Vector2(.89,.35), "snow_throne_room": Vector2(.89,.12), "snow_assembly": Vector2(.89,.70),
 }
 const HEARTWOOD_ROAD := ["prologue", "clearing", "falls", "maze", "village", "home", "path",
 	"grounds", "prison", "vault", "throne", "ending"]
@@ -168,7 +168,7 @@ func _snow_roads() -> void:
 		var ids := Campaign.SITES.keys()
 		for i in range(1, ids.size() - 1):
 			_roads.append([ids[i - 1], ids[i]])
-		_roads.append(["snow_supply_vault", "snow_assembly"])
+		_roads.append(["snow_throne_room", "snow_assembly"])
 		return
 	for room in Snow.BACK:
 		_roads.append([room, Snow.BACK[room][0]])

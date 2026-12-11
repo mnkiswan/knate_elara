@@ -42,8 +42,16 @@ Isolde's second phase, when the rebels light two braziers in the square. It drai
 refills near braziers. When it's empty, Knate moves at 60% speed and loses 1 health every 4 s, but never his
 last heart. Frost creeps in from the screen edges as it gets low.
 
-**Not built:** the throne-room confrontation with Isolde (she speaks from off-screen before the sled run instead)
-and the 13-scene structure (the 18-scene route was kept).
+**Also built (first version, 2026-12-11):** the **throne-room confrontation** (`snow_throne_room`, a 19th scene
+after the Supply Vault). Frostia's carts leave by road while Knate climbs the vault stair to draw Isolde off. She
+appears on the dais, freezes the hall and pins Knate down with frost volleys. The Grimoire opens at Runa's page;
+once Runa's shield has turned three volleys, Isolde recognises her ("You... you dug her up?"), loses her nerve and
+brings the roof snow down. Knate escapes by the ice chute, so the **sled run moved here from the vault**. No boss
+fight, as the doc asks. Guesses still open: the room reuses the `boss.png` room base (also used by the Last Post)
+with props from the castle atlas; the Library and Ledger beat is left out because the writ already plays that role
+in the Ruins; the Map Flow board preview image for the new scene was not generated.
+
+**Not built:** the 13-scene structure (the 18-scene route was kept, now 19 with the throne room).
 
 ---
 

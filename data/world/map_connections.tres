@@ -85,6 +85,7 @@ positions = {
 "snow_service": Vector2(1840, 3383),
 "snow_storage": Vector2(940, 2000),
 "snow_supply_vault": Vector2(490, 3775),
+"snow_throne_room": Vector2(1840, 3775),
 "snow_valley": Vector2(40, 2680),
 "snow_workers": Vector2(940, 1179),
 "throne": Vector2(40, 861),

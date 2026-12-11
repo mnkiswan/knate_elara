@@ -15,6 +15,9 @@ const WarmthMeter = preload("res://src/world/warmth.gd")
 var _granary: Actor
 var _raid_wave := 0
 var _raid_running := false
+var _isolde_volleys := 0
+var _volleys_with_runa := 0
+var _frost_timer: Timer
 const RAID_WAVES := [
 	[["11", "Collector", 0, 10], ["11", "Collector", 1, 10], ["11", "Collector", 2, 10]],
 	[["11", "Collector", 0, 10], ["11", "Collector", 0, 10], ["11", "Collector", 1, 10], ["11", "Collector", 2, 10]],
@@ -85,6 +88,7 @@ func _setup() -> void:
 		"snow_service": _service()
 		"snow_basement": _basement()
 		"snow_supply_vault": _supply_vault()
+		"snow_throne_room": _throne_room()
 		"snow_assault": _assault()
 
 
@@ -753,16 +757,146 @@ func _load_cart() -> void:
 	await Director.say([
 		"frostia: Grain on the first cart. Fuel at the back. Leave the medicine where the medic can reach it.",
 		"scout: Somebody rang the royal bell. Isolde knows the store is open.",
-		"knate: Get the carts to the square. We’ll unload near the alleys so people can get to cover.",
-		"isolde: Thieves in my stores. With a grave-book, no less.",
-		"isolde: You want the mountain’s grain? Then take the mountain with it.",
-		"narrator: Far above, something cracks like a whip. The whole castle shudders.",
-		"frostia: Avalanche! The ice chute, now! Get the sled onto the chute!",
+		"isolde: Thieves in my stores. With a grave-book, no less. Stay where you are. I am coming down.",
+		"frostia: If she reaches the loading door, she freezes the carts and the horses with them.",
+		"knate: Then she doesn’t reach it. Take the road to the square. I’ll go up and give her something else to look at.",
+		"frostia: …The throne room is up the vault stair. Don’t be a hero, Knate. Be quick.",
 	])
 	await Director.end()
 	_set_enabled("load_cart", false)
 	Game.add_item("frostveil_supplies")
+	_complete("Frostia’s carts are rolling. Climb the vault stair to the throne room and keep Isolde’s eyes on you.")
+
+
+# ----------------------------------------------------------- throne room
+## Doc scene 12, part 3. No boss fight: Isolde freezes the hall and pins Knate
+## down with frost volleys until Runa's shield stands in front of him. Seeing
+## her old captain breaks her nerve, and she calls the mountain down instead.
+## Knate escapes down the ice chute (src/ui/sled_run.gd).
+func _throne_room() -> void:
+	_decorate([
+		["runner", [.5, .817], .12, false, true], ["runner", [.5, .538], .12, false, true],
+		["throne", _point("Throne"), .07, true],
+		["column", [.33, .47], .06, true], ["column", [.67, .47], .06, true],
+		["column", [.33, .74], .06, true], ["column", [.67, .74], .06, true],
+		["candle", [.41, .27], .04, false], ["candle", [.59, .27], .04, false],
+	])
+	if _done():
+		return
+	if Game.flag("campaign_throne_isolde_fled"):
+		_open_chute()
+		return
+	_interact("approach", "Walk up to the empty throne", _point("ApproachThrone"), _confront_isolde)
+	_goal("The throne room is empty. Walk up the carpet and wait for the Queen.", "approach")
+
+
+func _confront_isolde() -> void:
+	_set_enabled("approach", false)
+	if _guides.has("back"):
+		_set_enabled("back", false)
+	await Director.begin()
+	FX.smoke(_p(_point("Isolde")), Color(0.7, 0.9, 1.0, 0.9), 30, 1.2)
+	Audio.sfx("summon", -4.0)
+	_npc("01", "Isolde", _point("Isolde"), "", Callable(), 185)
+	(_actors["Isolde"] as NPC).interact.set_enabled(false)
+	await Director.pan(_p(_point("Isolde")), .65)
+	await Director.say([
+		"narrator: Frost runs down the pillars before she arrives. Then the Snow Queen is simply there, on the step below her own throne.",
+		"isolde: A boy with a grave-book, standing on my carpet while my grain rolls out of the back door.",
+		"knate: It was never your grain. It was theirs.",
+		"isolde: Everything under this crown is mine to keep safe. Even from itself.",
+		"isolde: You want to see what the crown does? Look.",
+	])
+	await Director.end()
+	set_tint(Color("#b9d4ff"), 1.2)
+	Director.shake(.3)
+	Audio.sfx("metal_break", -6.0)
+	for site in [[.33, .47], [.67, .47], [.33, .74], [.67, .74]]:
+		FX.ring(_p(site), 160.0, Color("#d8f3ff"), .6)
+	Game.set_flag("snow_summon", "dead_shieldmaiden")
+	Game.add_necro(100)
+	UI.toast("The Grimoire falls open at Runa’s page. Summon her and stand behind her shield.", Color("#bfe3ff"))
+	_goal("Isolde freezes the hall. Summon Runa (3, then summon) and keep behind her shield.")
+	_frost_timer = Timer.new()
+	_frost_timer.wait_time = 2.4
+	_frost_timer.autostart = true
+	_frost_timer.timeout.connect(_frost_volley)
+	add_child(_frost_timer)
+
+
+func _runa_out() -> bool:
+	var guard: Node = player.get("_summon") if is_instance_valid(player) else null
+	return is_instance_valid(guard) and guard.has_method("guards")
+
+
+func _frost_volley() -> void:
+	var queen: NPC = _actors.get("Isolde")
+	if Director.busy or not is_instance_valid(queen) or not is_instance_valid(player) or player.dead:
+		return
+	_isolde_volleys += 1
+	if _runa_out():
+		_volleys_with_runa += 1
+		if _volleys_with_runa > 2:
+			_isolde_shaken()
+			return
+	elif _isolde_volleys % 4 == 0 and Game.necro < 50.0:
+		Game.add_necro(50)
+		UI.toast("Runa’s page is glowing. Summon her!", Color("#bfe3ff"))
+	var origin := queen.global_position + Vector2(0, -62)
+	var aim := origin.direction_to(player.global_position)
+	queen.set_facing(aim)
+	FX.ring(queen.global_position, 135.0, Color("#a4d9ff"), .5)
+	for index in range(-2, 3):
+		var bolt := Projectile.new()
+		bolt.speed = 560.0
+		bolt.damage = 1
+		bolt.source = queen
+		add_fx(bolt)
+		bolt.setup(origin + aim * 35.0, aim.rotated(index * .18), FX.soft_tex(), Color("#9de9ff"), .5)
+	Audio.sfx_at("summon", queen.global_position, -8.0)
+
+
+func _isolde_shaken() -> void:
+	if is_instance_valid(_frost_timer):
+		_frost_timer.queue_free()
+	for effect in fx_layer.get_children():
+		if effect is Projectile and effect.team == 1:
+			effect.queue_free()
+	await Director.begin()
+	await Director.pan(_p(_point("HallCenter")), .6)
+	await Director.say([
+		"narrator: The frost breaks against a tower shield and goes nowhere. Isolde lowers her hand.",
+		"isolde: That shield… I know that shield. I left her in the ice. I left her standing.",
+		"runa: You did. I am still standing, Isolde.",
+		"isolde: You… you dug her up?",
+		"knate: She woke up on her own. She wanted to see who would kneel first.",
+		"isolde: Every cook I sent him bought this kingdom one more winter alive. A dead captain doesn’t change that!",
+		"runa: I refused to hand him one. You froze me for it. That is all that changed.",
+		"isolde: …Then the mountain can have the both of you.",
+		"narrator: She drives her staff into the dais. Far above, the snowfields on the castle roof tear loose.",
+		"elsin: Knate! The ice chute by the east wall. Run!",
+	])
+	var queen: NPC = _actors.get("Isolde")
+	if is_instance_valid(queen):
+		FX.smoke(queen.global_position, Color(0.7, 0.9, 1.0, 0.9), 30, 1.2)
+		queen.queue_free()
+	await Director.end()
+	Director.shake(.5)
+	Audio.sfx("boom", -4.0)
+	Game.set_flag("campaign_throne_isolde_fled")
+	Game.save_game()
+	_open_chute()
+
+
+func _open_chute() -> void:
+	_interact("chute", "Jump on the sled and ride the ice chute", _point("Chute"), _ride_chute)
+	_goal("The roof is coming down. Reach the ice chute by the east wall!", "chute")
+
+
+func _ride_chute() -> void:
+	_set_enabled("chute", false)
 	await _sled_escape()
+	set_tint(Color("#f4ece0"), 1.0)
 	_complete("You made it out. Bring the sacks to Assembly Square.")
 
 

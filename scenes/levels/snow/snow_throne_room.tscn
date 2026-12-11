@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/snow_campaign.gd" id="r1"]
+
+[ext_resource type="Texture2D" path="res://assets/snow_realm/castle/boss.png" id="r2"]
+
+[node name="SnowThroneRoom" type="Node2D"]
+script = ExtResource("r1")
+level_id = "snow_throne_room"
+bounds = Rect2(0, 0, 3300, 3035.74219)
+camera_zoom = 0.9
+show_banner = false
+music = "dungeon"
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Terrain" type="Sprite2D" parent="Ground"]
+modulate = Color(0.86, 0.93, 1.08, 1)
+texture = ExtResource("r2")
+centered = false
+scale = Vector2(0.805664062, 0.805664062)
+metadata/_edit_lock_ = true
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WalkableBoundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(49.5, 1417.6916, 630.3, 938.044336, 1105.5, 938.044336, 1105.5, 561.612305, 2194.5, 561.612305, 2194.5, 938.044336, 2673, 938.044336, 3247.2, 1423.76309, 3247.2, 2182.69863, 2620.2, 2480.20137, 2620.2, 2990.20605, 679.8, 2990.20605, 679.8, 2480.20137, 49.5, 2182.69863)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1650, 2856.6334)
+
+[node name="return" type="Marker2D" parent="Markers"]
+position = Vector2(1650, 2700)
+
+[node name="BackExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 2856.6334)
+
+[node name="ForwardExit" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(3020, 1800)
+
+[node name="Chute" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(2980, 1800)
+
+[node name="Throne" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 760)
+
+[node name="Isolde" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 900)
+
+[node name="ApproachThrone" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 1650)
+
+[node name="HallCenter" type="Marker2D" parent="LayoutPoints"]
+unique_name_in_owner = true
+metadata/_edit_group_ = true
+position = Vector2(1650, 1500)

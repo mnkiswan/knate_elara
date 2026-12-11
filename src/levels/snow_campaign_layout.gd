@@ -19,8 +19,10 @@ const SITES := {
 	"snow_service": "scout_freed",
 	"snow_basement": "basement_open",
 	"snow_supply_vault": "supplies_loaded",
+	"snow_throne_room": "throne_confronted",
 	"snow_assault": "queen_defeated",
 }
 
 const PRISON_PUZZLE := ["shield", "bow", "lantern"]
-const CASTLE_ROOMS := ["snow_castle_front", "snow_service", "snow_basement", "snow_supply_vault"]
+const CASTLE_ROOMS := ["snow_castle_front", "snow_service", "snow_basement", "snow_supply_vault",
+	"snow_throne_room"]
