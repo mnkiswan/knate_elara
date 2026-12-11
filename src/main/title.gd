@@ -16,6 +16,9 @@ func _ready() -> void:
 	if Game.has_save(true):
 		%EpisodeTwo.subtitle = "Continue · " + Game.save_summary(true)
 	_wire(%Prologue, Game.new_game.bind(true))
+	# The Prologue button's label turns gold like the other buttons' text.
+	for sig in ["mouse_entered", "focus_entered", "mouse_exited", "focus_exited"]:
+		%Prologue.connect(sig, func() -> void: _tint_prologue.call_deferred())
 	_wire(%EpisodeOne, _choose_episode.bind(false))
 	_wire(%EpisodeTwo, _choose_episode.bind(true))
 	_wire(%Settings, func(): UI.open_modal(Menus.settings(%Settings.grab_focus)))
@@ -27,6 +30,11 @@ func _ready() -> void:
 	Audio.play_ambience("")
 	Audio.play_music("title", 1.0)
 	UI.fade_in(0.45)
+
+
+func _tint_prologue() -> void:
+	var lit: bool = %Prologue.has_focus() or %Prologue.is_hovered()
+	%Name.add_theme_color_override("font_color", T.GOLD if lit else T.INK)
 
 
 func _wire(button: Button, callback: Callable) -> void:
