@@ -2,9 +2,13 @@ extends Node
 ## Opening story: storybook pages, the basement chase (including being caught),
 ## the portal and Part Five in the Heartwood.
 ##   godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
+## Add "-- standalone" for the replay-only opening, "-- journey" for the
+## Prologue button's run that carries on into Episode I.
 
 var fails := 0
 var lvl: Node
+## "journey": the Prologue button's full run, which carries on into Episode I.
+var journey := false
 
 
 func _check(ok: bool, what: String) -> void:
@@ -48,8 +52,10 @@ func _ready() -> void:
 		return
 	DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir())
 	await get_tree().process_frame
-	var standalone := "standalone" in OS.get_cmdline_user_args()
-	Game.new_game(standalone)
+	var args := OS.get_cmdline_user_args()
+	journey = "journey" in args
+	var standalone := journey or "standalone" in args
+	Game.new_game(standalone, journey)
 	if not standalone:
 		await _test_heartwood()
 		return
@@ -111,6 +117,15 @@ func _ready() -> void:
 		return _finish()
 	Game.player.invulnerable = true
 	lvl.charge = 0.99
+	if journey:
+		_check(not Game.has_save(), "no checkpoint is written during the Prologue")
+		ok = await _advance_until(func() -> bool: return Game.current_level_id == "clearing" and is_instance_valid(Game.level) and Game.level != lvl, 3000)
+		_check(ok and Game.flag("prologue_done"), "the portal carries the journey into Episode I")
+		_check(not Game.standalone_prologue and not Game.prologue_continues, "the run is a normal Episode I run after the portal")
+		_check(Game.has_save() and Game.save_summary().begins_with("Heartwood Clearing"), "arriving in the Heartwood writes the Episode I checkpoint")
+		# The wake-up with Elara follows, exactly as in a New Game.
+		await _test_heartwood()
+		return
 	ok = await _advance_until(func() -> bool:
 		var scene := get_tree().current_scene
 		return scene != null and scene.scene_file_path == "res://scenes/main/title.tscn", 3000)

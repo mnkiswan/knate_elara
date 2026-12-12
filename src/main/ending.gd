@@ -75,16 +75,44 @@ func _run(art: TextureRect) -> void:
 	v.add_child(h)
 	var b := Menus.button("Credits", func() -> void: _roll())
 	if not snow:
-		h.add_child(Menus.button("Continue to Episode II", func() -> void:
-			if Game.has_campaign_save():
-				Game.load_game(true)
-			else:
-				Game.start_snow_realm(true)))
+		_next_button = Menus.button("Continue to Episode II", _continue_to_episode_two)
+		h.add_child(_next_button)
 	h.add_child(b)
 	h.add_child(Menus.button("Return to Title", func() -> void: Game.goto_title()))
 	v.modulate.a = 0.0
 	create_tween().tween_property(v, "modulate:a", 1.0, 1.2)
 	b.grab_focus()
+
+
+## Episode II carries this run on (souls, flasks, time played). An older
+## Episode II checkpoint is only opened or replaced when the player says so.
+var _next_button: Button
+
+
+func _continue_to_episode_two() -> void:
+	if not Game.has_campaign_save():
+		Game.start_snow_realm(true)
+		return
+	var m := Menus.make_modal("Episode II", 840)
+	var root: Control = m[0]
+	var box: VBoxContainer = m[1]
+	var carry := Menus.button("Carry on this journey", func() -> void:
+		root.queue_free()
+		Game.start_snow_realm(true))
+	box.add_child(carry)
+	var note := T.label("This replaces your Episode II checkpoint.", 24, T.MUTED)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(note)
+	box.add_child(Menus.button("Continue · " + Game.save_summary(true), func() -> void:
+		if Game.load_game(true):
+			root.queue_free()
+		else:
+			UI.toast("Could not open this checkpoint.")))
+	box.add_child(Menus.button("Back", func() -> void:
+		root.queue_free()
+		_next_button.grab_focus()))
+	UI.open_modal(root)
+	carry.grab_focus()
 
 
 ## Counts the pages the Grimoire actually holds at the end of each episode.
