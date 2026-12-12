@@ -975,7 +975,4 @@ func _finale() -> void:
 	])
 	Game.set_flag("prologue_done")
 	await Director.end()
-	if Game.standalone_prologue:
-		Game.goto_title()
-	else:
-		Game.goto_level("clearing", "start", 1.2)
+	Game.finish_prologue()

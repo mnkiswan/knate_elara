@@ -306,17 +306,23 @@ func spend_necro(amount: float) -> bool:
 
 
 # --------------------------------------------------------------- routing
-## Standalone playback never writes to an episode slot.
+## While the Prologue plays, nothing is written to an episode slot.
 var standalone_prologue := false
+## A run started from the Prologue carries on into Episode I after the portal,
+## then into Episode II from the Episode I ending.
+var prologue_continues := false
 
 
-func new_game(prologue_only := false) -> void:
+## prologue_only plays the opening; then_heartwood carries the run on into
+## Episode I instead of returning to the title.
+func new_game(prologue_only := false, then_heartwood := false) -> void:
 	if transitioning:
 		return
 	# Clear the title theme under the fade, before the first story sound.
 	Audio.stop_music(0.28)
 	_reset_progress()
 	standalone_prologue = prologue_only
+	prologue_continues = prologue_only and then_heartwood
 	if prologue_only:
 		goto_level("prologue", "start", 0.45)
 	else:
@@ -330,8 +336,20 @@ func _start_heartwood() -> void:
 	goto_level("clearing", "start", 0.45)
 
 
+## Called when the portal closes at the end of the Prologue.
+func finish_prologue() -> void:
+	if standalone_prologue and not prologue_continues:
+		goto_title()
+		return
+	# From here on the run checkpoints into the Episode I slot as usual.
+	standalone_prologue = false
+	prologue_continues = false
+	goto_level("clearing", "start", 1.2)
+
+
 func _reset_progress() -> void:
 	standalone_prologue = false
+	prologue_continues = false
 	room_preview = false
 	flags.clear()
 	inventory.clear()
@@ -453,6 +471,7 @@ func goto_title() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	standalone_prologue = false
+	prologue_continues = false
 	get_tree().change_scene_to_file("res://scenes/main/title.tscn")
 	transitioning = false
 

@@ -38,6 +38,9 @@ jobs:
       - name: Run opening story tests
         run: godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 
+      - name: Run Prologue journey into Episode I
+        run: godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn -- journey
+
       - name: Run Heartwood campaign tests
         run: godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 

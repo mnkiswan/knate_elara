@@ -2,7 +2,7 @@
 
 Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start or resume its checkpoint.
 
-* **Prologue** covers the illustrated opening, the basement chase and the portal defense. It returns to the menu without writing a checkpoint.
+* **Prologue** starts a new journey: the illustrated opening, the basement chase and the portal defense, then straight on into Episode I and, from the Episode I ending, Episode II. Nothing is saved during the Prologue; the Episode I checkpoint is written once Knate reaches the Heartwood. With an Episode I checkpoint already on file, the menu also offers **Replay the Prologue only**, which returns to the title and leaves saves untouched.
 * **Episode I · Fate of the Fight** begins with Knate falling into Heartwood Clearing after the portal opens. Older basement checkpoints continue here.
 * **Episode II · Frostveil Peaks** opens in Arrival Valley. Its 19 scenes follow the trail through the workers’ colony, rebel town, castle vault and throne room before the queen attacks Assembly Square.
 

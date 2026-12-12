@@ -15,7 +15,7 @@ func _ready() -> void:
 		%EpisodeOne.subtitle = "Continue · " + Game.save_summary()
 	if Game.has_save(true):
 		%EpisodeTwo.subtitle = "Continue · " + Game.save_summary(true)
-	_wire(%Prologue, Game.new_game.bind(true))
+	_wire(%Prologue, _choose_prologue)
 	# The Prologue button's label turns gold like the other buttons' text.
 	for sig in ["mouse_entered", "focus_entered", "mouse_exited", "focus_exited"]:
 		%Prologue.connect(sig, func() -> void: _tint_prologue.call_deferred())
@@ -79,6 +79,33 @@ func _choose_episode(snow: bool) -> void:
 		card.grab_focus()))
 	UI.open_modal(root)
 	resume.grab_focus()
+
+
+## The Prologue starts a full journey that carries on into Episode I and II.
+## With an Episode I checkpoint on file, the player can still just replay it.
+func _choose_prologue() -> void:
+	if not Game.has_save():
+		Game.new_game(true, true)
+		return
+	var modal := Menus.make_modal("Prologue", 840)
+	var root: Control = modal[0]
+	var body: VBoxContainer = modal[1]
+	var note := T.label("A new journey plays on into Episode I. Your Episode I checkpoint is replaced once Knate reaches the Heartwood.", 26, T.MUTED)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(note)
+	var journey := Menus.button("Begin a new journey", func():
+		root.queue_free()
+		Game.new_game(true, true))
+	body.add_child(journey)
+	body.add_child(Menus.button("Replay the Prologue only", func():
+		root.queue_free()
+		Game.new_game(true)))
+	body.add_child(Menus.button("Back", func():
+		root.queue_free()
+		%Prologue.grab_focus()))
+	UI.open_modal(root)
+	journey.grab_focus()
 
 
 func _confirm_restart(snow: bool, card: Button) -> void:
