@@ -32,12 +32,15 @@ godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn
 godot --headless --path . res://tests/flask_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
+godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 ```
 
 The Windows preset builds one self-contained `KnateElara.exe` (x86-64, game data embedded). Export it with **Project → Export → Windows Desktop**, or `godot --headless --export-release "Windows Desktop" build/windows/KnateElara.exe`.
 
-The Android preset targets ARM64 devices and uses the package name `com.knate.knateelara`. Export a debug build through **Project → Export → Android**.
+The Android preset targets ARM64 devices and uses the package name `com.knate.knateelara`. Export a debug build through **Project → Export → Android**. Build outputs default to `build/windows/` and `build/android/`; these local artifacts are ignored by Git.
+
+GitHub Actions runs the headless import and test suite on pushes to `main` / `codex/**` and on pull requests. The workflow is defined in `.github/workflows/godot-checks.yml`.
 
 ## Art notes
 
