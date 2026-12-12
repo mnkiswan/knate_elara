@@ -1,5 +1,15 @@
-[gd_scene load_steps=137 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/castle_seal.gd" id="seal"]
+[ext_resource type="Script" path="res://src/world/seal_door.gd" id="seal_door"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_puzzles/spear.png" id="portrait"]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/LadyLeft.tscn" id="decor_LadyLeft"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/LadyRight.tscn" id="decor_LadyRight"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Planter.tscn" id="decor_Planter"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_middle/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -416,8 +426,48 @@ z_index = -100
 texture = ExtResource("2_r")
 centered = false
 
+[node name="FloorSeal" type="Node2D" parent="Ground"]
+position = Vector2(900, 788)
+script = ExtResource("seal")
+symbol = "spear"
+sheet = ExtResource("portrait")
+
+[node name="SealDoor" type="Node2D" parent="."]
+position = Vector2(855, 1435)
+script = ExtResource("seal_door")
+door_size = Vector2(282, 164)
+region = Rect2(837, 166, 609, 365)
+destination = "castle_spear1"
+
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtLadyLeft1" parent="World" instance=ExtResource("decor_LadyLeft")]
+position = Vector2(415, 442)
+
+[node name="CourtLadyRight2" parent="World" instance=ExtResource("decor_LadyRight")]
+position = Vector2(1385, 442)
+
+[node name="CourtLamp3" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(560, 415)
+
+[node name="CourtLamp4" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1240, 415)
+
+[node name="CourtBench5" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(900, 346)
+
+[node name="CourtPlanter6" parent="World" instance=ExtResource("decor_Planter")]
+position = Vector2(735, 350)
+
+[node name="CourtPlanter7" parent="World" instance=ExtResource("decor_Planter")]
+position = Vector2(1065, 350)
+
+[node name="CourtStandard8" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(642, 1320)
+
+[node name="CourtStandard9" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1158, 1320)
 
 [node name="Markers" type="Node2D" parent="."]
 
@@ -961,31 +1011,31 @@ position = Vector2(900.0, 1678.92)
 position = Vector2(900.0, 833.42)
 
 [node name="from_castle_west" type="Marker2D" parent="Markers"]
-position = Vector2(180.0, 930.05)
+position = Vector2(180.0, 785)
 
 [node name="To_castle_west" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(84.0, 930.05)
+position = Vector2(84.0, 785)
 size = Vector2(94,94)
 target_level = "castle_west"
 target_spawn = "from_castle_middle"
 
 [node name="from_castle_east" type="Marker2D" parent="Markers"]
-position = Vector2(1620.0, 954.21)
+position = Vector2(1620.0, 750)
 
 [node name="To_castle_east" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(1716.0, 954.21)
+position = Vector2(1716.0, 750)
 size = Vector2(94,94)
 target_level = "castle_east"
 target_spawn = "from_castle_middle"
 
 [node name="from_castle_spear1" type="Marker2D" parent="Markers"]
-position = Vector2(804.0, 1582.29)
+position = Vector2(855, 1140)
 
 [node name="To_castle_spear1" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(900.0, 1582.29)
+position = Vector2(855, 1290)
 size = Vector2(94,94)
 target_level = "castle_spear1"
 target_spawn = "from_castle_middle"

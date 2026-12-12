@@ -1,5 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Flowers.tscn" id="decor_Flowers"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/LadyLeft.tscn" id="decor_LadyLeft"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/LadyRight.tscn" id="decor_LadyRight"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/throne_arena.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/throne/bg_0_0_0.webp" id="2_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/throne/bg_0_1_0.webp" id="3_r"]
@@ -49,6 +54,42 @@ scale = Vector2(1.0, 1.0)
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtLadyLeft1" parent="World" instance=ExtResource("decor_LadyLeft")]
+position = Vector2(1430, 1105)
+
+[node name="CourtLadyRight2" parent="World" instance=ExtResource("decor_LadyRight")]
+position = Vector2(2630, 1105)
+
+[node name="CourtStandard3" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1620, 1110)
+
+[node name="CourtStandard4" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(2440, 1110)
+
+[node name="CourtFlowers5" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(979, 1055)
+
+[node name="CourtFlowers6" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(3151, 1055)
+
+[node name="CourtFlowers7" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(623, 1055)
+
+[node name="CourtFlowers8" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(3507, 1055)
+
+[node name="CourtLamp9" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(344, 1880)
+
+[node name="CourtLamp10" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(3786, 1880)
+
+[node name="CourtLamp11" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(344, 3100)
+
+[node name="CourtLamp12" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(3786, 3100)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 1

@@ -22,7 +22,7 @@ const OUTDOORS := {
 	"home":Rect2(642,114,162,162), "forest_east":Rect2(1000,198,319,100), "forest_bend":Rect2(1230,298,119,172),
 	"village":Rect2(1220,470,162,162)
 }
-const KEEP := {"path":Rect2(458,510,110,82),"grounds":Rect2(568,510,107,82),"prison":Rect2(115,320,180,118),"vault":Rect2(295,320,104,96),
+const KEEP := {"prison_entrance":Rect2(290, 420, 140, 180.47),"prison_hall":Rect2(150, 110, 132, 174.65),"castle_front":Rect2(544,308,156,156),"path":Rect2(458,510,110,82),"grounds":Rect2(568,510,107,82),"prison":Rect2(115,320,180,118),"vault":Rect2(295,320,104,96),
 	"castle_prison_east":Rect2(399,333,100,72), "castle_training":Rect2(289,192,110,128),"castle_west":Rect2(410,189,104,70),"castle_middle":Rect2(545,189,104,70),"castle_east":Rect2(680,189,104,70),
 	"castle_sword1":Rect2(420,104,82,85),"castle_sword2":Rect2(421,16,80,88),"castle_spear1":Rect2(562,259,62,116),"castle_spear2":Rect2(561,375,64,81),
 	"castle_bow1":Rect2(787,90,55,161),"castle_bow2":Rect2(780,0,70,90),"throne":Rect2(681,335,110,112)}

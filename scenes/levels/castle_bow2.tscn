@@ -1,5 +1,10 @@
-[gd_scene load_steps=151 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/soul_shrine.gd" id="shrine"]
+[ext_resource type="PackedScene" path="res://assets/characters/dead_archer/dead_archer_sprite.tscn" id="spirit"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_bow2/hall_objects.png" id="hall_objects"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_bow2/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -460,6 +465,89 @@ centered = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(504, 441)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(896, 441)
+
+[node name="CourtLamp3" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(179, 938)
+
+[node name="CourtLamp4" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1221, 938)
+
+[node name="HallPillar1" type="StaticBody2D" parent="World"]
+position = Vector2(305, 543)
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="World/HallPillar1"]
+texture = ExtResource("hall_objects")
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-169, -755)
+region_enabled = true
+region_rect = Rect2(252, 315, 450, 820)
+region_filter_clip_enabled = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/HallPillar1"]
+polygon = PackedVector2Array(-38, -26, -26, -49, 26, -49, 38, -26, 29, -7, 0, 0, -29, -7)
+
+[node name="HallPillar2" type="StaticBody2D" parent="World"]
+position = Vector2(1095, 543)
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="World/HallPillar2"]
+texture = ExtResource("hall_objects")
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-161, -755)
+region_enabled = true
+region_rect = Rect2(2190, 315, 465, 820)
+region_filter_clip_enabled = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/HallPillar2"]
+polygon = PackedVector2Array(-38, -26, -26, -49, 26, -49, 38, -26, 29, -7, 0, 0, -29, -7)
+
+[node name="HallPillar3" type="StaticBody2D" parent="World"]
+position = Vector2(305, 916)
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="World/HallPillar3"]
+texture = ExtResource("hall_objects")
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-139, -738)
+region_enabled = true
+region_rect = Rect2(185, 1837, 450, 848)
+region_filter_clip_enabled = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/HallPillar3"]
+polygon = PackedVector2Array(-38, -26, -26, -49, 26, -49, 38, -26, 29, -7, 0, 0, -29, -7)
+
+[node name="HallPillar4" type="StaticBody2D" parent="World"]
+position = Vector2(1095, 916)
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="World/HallPillar4"]
+texture = ExtResource("hall_objects")
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-139, -738)
+region_enabled = true
+region_rect = Rect2(2237, 1837, 412, 848)
+region_filter_clip_enabled = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/HallPillar4"]
+polygon = PackedVector2Array(-38, -26, -26, -49, 26, -49, 38, -26, 29, -7, 0, 0, -29, -7)
+
+[node name="SoulShrine" type="Node2D" parent="World"]
+position = Vector2(700, 369)
+script = ExtResource("shrine")
+soul = "dead_archer"
+manifestation = Vector2(0, -104)
+spirit_scene = ExtResource("spirit")
 
 [node name="Markers" type="Node2D" parent="."]
 

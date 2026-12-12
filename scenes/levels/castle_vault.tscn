@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/castle_vault.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/vault/bg_0_0_0.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -28,6 +29,12 @@ scale = Vector2(1.0, 1.0)
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(989, 663)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1811, 663)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 1
@@ -117,3 +124,16 @@ position = Vector2(2330, 1190)
 size = Vector2(140, 220)
 target_level = "castle_prison_east"
 target_spawn = "from_vault"
+
+[node name="from_hall" type="Marker2D" parent="Markers"]
+position = Vector2(1410, 260)
+
+[node name="from_entrance" type="Marker2D" parent="Markers"]
+position = Vector2(1390, 2070)
+
+[node name="South" type="Area2D" parent="Exits"]
+position = Vector2(1390, 2260)
+script = ExtResource("3_r")
+target_level = "prison_entrance"
+target_spawn = "from_vault"
+size = Vector2(445, 105)

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
+[ext_resource type="Script" path="res://src/levels/level.gd" id="level"]
+[ext_resource type="Script" path="res://src/world/exit.gd" id="exit"]
+[ext_resource type="Texture2D" path="res://assets/levels/prison_hall/bg.webp" id="art"]
+
+[node name="PrisonHall" type="Node2D"]
+script = ExtResource("level")
+level_id = "prison_hall"
+bounds = Rect2(0, 0, 2250, 2977)
+music = "dungeon"
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Background" type="Sprite2D" parent="Ground"]
+texture = ExtResource("art")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CourtBench1" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(810, 640)
+
+[node name="CourtBench2" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1440, 640)
+
+[node name="CourtLamp3" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(842, 1021)
+
+[node name="CourtLamp4" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1408, 1021)
+
+[node name="CourtStandard5" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(920, 1940)
+
+[node name="CourtStandard6" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1330, 1940)
+
+[node name="CourtLamp7" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(908, 2745)
+
+[node name="CourtLamp8" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1342, 2745)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="North" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 2250, 0, 2250, 730, 2070, 730, 2070, 505, 1840, 310, 410, 310, 180, 512, 180, 600, 0, 600)
+
+[node name="Fireplace" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(962, 290, 1288, 290, 1288, 340, 962, 340)
+
+[node name="West" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 182, 0, 182, 2980, 0, 2980)
+
+[node name="East" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2076, 890, 2250, 890, 2250, 2980, 2076, 2980)
+
+[node name="SouthWest" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 2780, 1025, 2780, 1025, 2980, 0, 2980)
+
+[node name="SouthEast" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1225, 2780, 2250, 2780, 2250, 2980, 1225, 2980)
+
+[node name="Pillar490" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(437, 305, 543, 305, 543, 650, 437, 650)
+
+[node name="Pillar1760" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1707, 305, 1813, 305, 1813, 650, 1707, 650)
+
+[node name="Cabinets180" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(180, 1044, 955, 1044, 955, 1548, 180, 1548)
+
+[node name="Cabinets1294" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1294, 1044, 2069, 1044, 2069, 1548, 1294, 1548)
+
+[node name="Partition355" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(355, 1950, 870, 1950, 870, 2530, 355, 2530)
+
+[node name="Partition1380" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1380, 1950, 1895, 1950, 1895, 2530, 1380, 2530)
+
+[node name="EastStop" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2250, 700, 2300, 700, 2300, 920, 2250, 920)
+
+[node name="SouthStop" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1010, 2977, 1240, 2977, 1240, 3010, 1010, 3010)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1125, 2760)
+
+[node name="from_vault" type="Marker2D" parent="Markers"]
+position = Vector2(1125, 2810)
+
+[node name="from_west" type="Marker2D" parent="Markers"]
+position = Vector2(2020, 810)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="South" type="Area2D" parent="Exits"]
+position = Vector2(1125, 2950)
+script = ExtResource("exit")
+target_level = "vault"
+target_spawn = "from_hall"
+size = Vector2(210, 70)
+
+[node name="East" type="Area2D" parent="Exits"]
+position = Vector2(2220, 810)
+script = ExtResource("exit")
+target_level = "castle_west"
+target_spawn = "from_castle_training"
+size = Vector2(80, 168)

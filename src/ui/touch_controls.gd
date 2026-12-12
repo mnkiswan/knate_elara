@@ -55,6 +55,7 @@ func _ready() -> void:
 	_add_button("dash", "res://assets/ui/btn_dash.png", Vector2(-470, -150), 160, "Dash")
 	_add_button("interact", "res://assets/ui/btn_interact.png", Vector2(-260, -480), 170, "Interact")
 	_add_button("summon", "res://assets/ui/btn_summon.png", Vector2(-470, -390), 150, "Summon")
+	_add_button("grimoire_next", "res://assets/ui/grimoire_icon.png", Vector2(-660, -350), 120, "Soul")
 	_add_button("drink", "res://assets/ui/heart.png", Vector2(-660, -140), 120, "Drink")
 	_add_button("pause", "res://assets/ui/btn_pause.png", Vector2(-110, 0), 110, "", true)
 	resized.connect(_layout)
@@ -155,6 +156,7 @@ func _process(_d: float) -> void:
 	var sb: Dictionary = _buttons["summon"]
 	var can_summon: bool = p != null and bool(p.get("can_summon")) and Game.flag("grimoire_awakened")
 	(sb.node as Control).visible = can_summon
+	(_buttons["grimoire_next"].node as Control).visible = can_summon and p.available_souls().size() > 1
 	(sb.node as Control).modulate.a = 1.0 if Game.necro >= 50.0 else 0.45
 	# Drink only with a flask
 	var db: Dictionary = _buttons["drink"]

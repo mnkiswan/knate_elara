@@ -1,5 +1,11 @@
-[gd_scene load_steps=150 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/soul_shrine.gd" id="shrine"]
+[ext_resource type="PackedScene" path="res://assets/characters/dead_swordsman/dead_swordsman_sprite.tscn" id="spirit"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_sword2/hall_objects.png" id="hall_art"]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_sword2/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -457,6 +463,153 @@ centered = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(596, 483)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1024, 483)
+
+[node name="CourtLamp3" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(569, 1100)
+
+[node name="CourtLamp4" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1051, 1100)
+
+
+[node name="NorthWestColumn" type="StaticBody2D" parent="World"]
+position = Vector2(207, 623)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/NorthWestColumn"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(83, 150, 428, 775)
+region_filter_clip_enabled = true
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-291, -737)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/NorthWestColumn"]
+polygon = PackedVector2Array(-44, -31, -32, -56, 0, -64, 32, -56, 44, -31, 34, -10, 0, 0, -34, -10)
+
+[node name="NorthWestSwords" type="StaticBody2D" parent="World"]
+position = Vector2(403, 623)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/NorthWestSwords"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(2458, 235, 555, 722)
+region_filter_clip_enabled = true
+scale = Vector2(0.30, 0.30)
+centered = false
+offset = Vector2(-278, -674)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/NorthWestSwords"]
+polygon = PackedVector2Array(-73, -82, -53, -122, 0, -143, 70, -141, 66, -33, 32, 0, -48, -9)
+
+[node name="SouthWestColumn" type="StaticBody2D" parent="World"]
+position = Vector2(207, 1090)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/SouthWestColumn"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(83, 1554, 428, 775)
+region_filter_clip_enabled = true
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-291, -737)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/SouthWestColumn"]
+polygon = PackedVector2Array(-44, -31, -32, -56, 0, -64, 32, -56, 44, -31, 34, -10, 0, 0, -34, -10)
+
+[node name="SouthWestSwords" type="StaticBody2D" parent="World"]
+position = Vector2(403, 1090)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/SouthWestSwords"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(2458, 1716, 555, 722)
+region_filter_clip_enabled = true
+scale = Vector2(0.30, 0.30)
+centered = false
+offset = Vector2(-278, -674)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/SouthWestSwords"]
+polygon = PackedVector2Array(-73, -82, -53, -122, 0, -143, 70, -141, 66, -33, 32, 0, -48, -9)
+
+[node name="NorthEastColumn" type="StaticBody2D" parent="World"]
+position = Vector2(1413, 623)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/NorthEastColumn"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(1658, 150, 428, 775)
+region_filter_clip_enabled = true
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-138, -737)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/NorthEastColumn"]
+polygon = PackedVector2Array(44, -31, 32, -56, 0, -64, -32, -56, -44, -31, -34, -10, 0, 0, 34, -10)
+
+[node name="NorthEastSwords" type="StaticBody2D" parent="World"]
+position = Vector2(1217, 623)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/NorthEastSwords"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(4893, 235, 555, 722)
+region_filter_clip_enabled = true
+scale = Vector2(0.30, 0.30)
+centered = false
+offset = Vector2(-278, -674)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/NorthEastSwords"]
+polygon = PackedVector2Array(73, -82, 53, -122, 0, -143, -70, -141, -66, -33, -32, 0, 48, -9)
+
+[node name="SouthEastColumn" type="StaticBody2D" parent="World"]
+position = Vector2(1413, 1090)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/SouthEastColumn"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(1658, 1554, 428, 775)
+region_filter_clip_enabled = true
+scale = Vector2(0.36, 0.36)
+centered = false
+offset = Vector2(-138, -737)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/SouthEastColumn"]
+polygon = PackedVector2Array(44, -31, 32, -56, 0, -64, -32, -56, -44, -31, -34, -10, 0, 0, 34, -10)
+
+[node name="SouthEastSwords" type="StaticBody2D" parent="World"]
+position = Vector2(1217, 1090)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="World/SouthEastSwords"]
+texture = ExtResource("hall_art")
+region_enabled = true
+region_rect = Rect2(4893, 1716, 555, 722)
+region_filter_clip_enabled = true
+scale = Vector2(0.30, 0.30)
+centered = false
+offset = Vector2(-278, -674)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="World/SouthEastSwords"]
+polygon = PackedVector2Array(73, -82, 53, -122, 0, -143, -70, -141, -66, -33, -32, 0, 48, -9)
+[node name="SoulShrine" type="Node2D" parent="World"]
+position = Vector2(810, 425)
+script = ExtResource("shrine")
+soul = "dead_swordsman"
+manifestation = Vector2(0, -134)
+spirit_scene = ExtResource("spirit")
 
 [node name="Markers" type="Node2D" parent="."]
 

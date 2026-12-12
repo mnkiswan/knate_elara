@@ -1,5 +1,7 @@
-[gd_scene load_steps=158 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/arrow_lane.gd" id="arrow_lane"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_bow1/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -481,6 +483,36 @@ centered = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtLamp1" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(234, 1360)
+
+[node name="CourtLamp2" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(530, 451)
+
+[node name="ArrowLane1" type="Node2D" parent="World"]
+position = Vector2(325, 194)
+z_index = 2
+script = ExtResource("arrow_lane")
+delay = 0
+
+[node name="ArrowLane2" type="Node2D" parent="World"]
+position = Vector2(368, 194)
+z_index = 2
+script = ExtResource("arrow_lane")
+delay = 1.45
+
+[node name="ArrowLane3" type="Node2D" parent="World"]
+position = Vector2(410, 194)
+z_index = 2
+script = ExtResource("arrow_lane")
+delay = 0.38
+
+[node name="ArrowLane4" type="Node2D" parent="World"]
+position = Vector2(453, 194)
+z_index = 2
+script = ExtResource("arrow_lane")
+delay = 1.83
 
 [node name="Markers" type="Node2D" parent="."]
 
@@ -1105,10 +1137,10 @@ shape = SubResource("RectangleShape2D_154")
 position = Vector2(309.0, 1788.0)
 
 [node name="start" type="Marker2D" parent="Markers"]
-position = Vector2(333.72, 900.0)
+position = Vector2(389, 900.0)
 
 [node name="from_castle_east" type="Marker2D" parent="Markers"]
-position = Vector2(333.72, 1548.0)
+position = Vector2(389, 1548.0)
 
 [node name="To_castle_east" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
@@ -1118,7 +1150,7 @@ target_level = "castle_east"
 target_spawn = "from_castle_bow1"
 
 [node name="from_castle_bow2" type="Marker2D" parent="Markers"]
-position = Vector2(333.72, 324.0)
+position = Vector2(389, 324.0)
 
 [node name="To_castle_bow2" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")

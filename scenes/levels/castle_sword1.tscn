@@ -1,5 +1,10 @@
-[gd_scene load_steps=152 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/spinning_swords.gd" id="spinner"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_sword1/spin_1.png" id="spin_1"]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_sword1/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -464,6 +469,214 @@ centered = false
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="CourtLamp1" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(637, 350)
+
+[node name="CourtLamp2" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(999, 350)
+
+[node name="CourtStandard3" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(634, 1450)
+
+[node name="CourtStandard4" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1002, 1450)
+
+
+[node name="SpinNorthWest" type="Sprite2D" parent="World"]
+position = Vector2(521, 325)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 120)
+speed = 103.0
+phase = 0.1
+
+[node name="SpinNorthEast" type="Sprite2D" parent="World"]
+position = Vector2(1132, 325)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 120)
+speed = 103.0
+phase = 0.6
+
+[node name="SpinNorth" type="Sprite2D" parent="World"]
+position = Vector2(208, 507)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(1248, 0)
+speed = 282.0
+phase = 0.12
+
+[node name="SpinSpine" type="Sprite2D" parent="World"]
+position = Vector2(806, 583)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 551)
+speed = 182.0
+phase = 0.25
+
+[node name="SpinWest" type="Sprite2D" parent="World"]
+position = Vector2(344, 722)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(364, 0)
+speed = 170.0
+phase = 0.73
+
+[node name="SpinMiddleLeft" type="Sprite2D" parent="World"]
+position = Vector2(211, 907)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(503, 0)
+speed = 195.0
+phase = 0.09
+
+[node name="SpinMiddleRight" type="Sprite2D" parent="World"]
+position = Vector2(905, 907)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(552, 0)
+speed = 211.0
+phase = 0.32
+
+[node name="SpinWestVertical" type="Sprite2D" parent="World"]
+position = Vector2(512, 992)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 395)
+speed = 174.0
+phase = 0.39
+
+[node name="SpinEastVertical" type="Sprite2D" parent="World"]
+position = Vector2(1112, 976)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 176)
+speed = 125.0
+phase = 0.6
+
+[node name="SpinShortLeft" type="Sprite2D" parent="World"]
+position = Vector2(908, 1080)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(132, 0)
+speed = 98.0
+phase = 0.28
+
+[node name="SpinShortRight" type="Sprite2D" parent="World"]
+position = Vector2(1186, 1080)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(117, 0)
+speed = 98.0
+phase = 0.72
+
+[node name="SpinSouthWest" type="Sprite2D" parent="World"]
+position = Vector2(208, 1222)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(215, 0)
+speed = 127.0
+phase = 0.16
+
+[node name="SpinSouth" type="Sprite2D" parent="World"]
+position = Vector2(607, 1222)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(847, 0)
+speed = 248.0
+phase = 0.26
+
+[node name="SpinSouthEast" type="Sprite2D" parent="World"]
+position = Vector2(1112, 1297)
+texture = ExtResource("spin_1")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(0, 0, 608, 674)
+centered = false
+offset = Vector2(-254, -371)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("spinner")
+travel = Vector2(0, 102)
+speed = 92.0
+phase = 0.4
 [node name="Markers" type="Node2D" parent="."]
 
 [node name="Exits" type="Node2D" parent="."]
@@ -1063,7 +1276,7 @@ shape = SubResource("RectangleShape2D_148")
 position = Vector2(818.0, 1788.0)
 
 [node name="start" type="Marker2D" parent="Markers"]
-position = Vector2(805.97, 900.0)
+position = Vector2(805.97, 1490.0)
 
 [node name="from_castle_west" type="Marker2D" parent="Markers"]
 position = Vector2(805.97, 1572.0)

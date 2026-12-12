@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="statue_left.png" id="1"]
+[ext_resource type="Texture2D" path="statue_right.png" id="2"]
+[ext_resource type="Texture2D" path="topiary_bed_north.png" id="3"]
+[ext_resource type="Texture2D" path="tall_hedge_left.png" id="4"]
+[ext_resource type="Texture2D" path="tall_hedge_right.png" id="5"]
+[ext_resource type="Texture2D" path="banner_north_left.png" id="6"]
+[ext_resource type="Texture2D" path="banner_north_right.png" id="7"]
+[ext_resource type="Texture2D" path="orb_lamp_north_left.png" id="8"]
+[ext_resource type="Texture2D" path="orb_lamp_north_right.png" id="9"]
+[ext_resource type="Texture2D" path="topiary_bed_upper_left.png" id="10"]
+[ext_resource type="Texture2D" path="upright_bench_upper_left.png" id="11"]
+[ext_resource type="Texture2D" path="banner_inner_upper_left.png" id="12"]
+[ext_resource type="Texture2D" path="orb_lamp_upper_left.png" id="13"]
+[ext_resource type="Texture2D" path="urn_upper_left.png" id="14"]
+[ext_resource type="Texture2D" path="topiary_bed_upper_right.png" id="15"]
+[ext_resource type="Texture2D" path="upright_bench_upper_right.png" id="16"]
+[ext_resource type="Texture2D" path="banner_inner_upper_right.png" id="17"]
+[ext_resource type="Texture2D" path="orb_lamp_upper_right.png" id="18"]
+[ext_resource type="Texture2D" path="urn_upper_right.png" id="19"]
+[ext_resource type="Texture2D" path="curved_bench_upper_left.png" id="20"]
+[ext_resource type="Texture2D" path="curved_bench_upper_right.png" id="21"]
+[ext_resource type="Texture2D" path="banner_terrace_left.png" id="22"]
+[ext_resource type="Texture2D" path="banner_terrace_right.png" id="23"]
+[ext_resource type="Texture2D" path="fountain.png" id="24"]
+[ext_resource type="Texture2D" path="bench_upper_outer_left.png" id="25"]
+[ext_resource type="Texture2D" path="bench_upper_outer_right.png" id="26"]
+[ext_resource type="Texture2D" path="bench_upper_inner_left.png" id="27"]
+[ext_resource type="Texture2D" path="bench_upper_inner_right.png" id="28"]
+[ext_resource type="Texture2D" path="topiary_bed_lower_left.png" id="29"]
+[ext_resource type="Texture2D" path="banner_inner_lower_left.png" id="30"]
+[ext_resource type="Texture2D" path="banner_walk_right.png" id="31"]
+[ext_resource type="Texture2D" path="urn_walk_left.png" id="32"]
+[ext_resource type="Texture2D" path="urn_walk_right.png" id="33"]
+[ext_resource type="Texture2D" path="bench_walk_outer_left.png" id="34"]
+[ext_resource type="Texture2D" path="bench_walk_outer_right.png" id="35"]
+[ext_resource type="Texture2D" path="bench_walk_inner_left.png" id="36"]
+[ext_resource type="Texture2D" path="bench_walk_inner_right.png" id="37"]
+[ext_resource type="Texture2D" path="curved_bench_lower_left.png" id="38"]
+[ext_resource type="Texture2D" path="curved_bench_lower_right.png" id="39"]
+[ext_resource type="Texture2D" path="topiary_bed_lower_right.png" id="40"]
+[ext_resource type="Texture2D" path="banner_inner_lower_right.png" id="41"]
+[ext_resource type="Texture2D" path="orb_lamp_middle_left.png" id="42"]
+[ext_resource type="Texture2D" path="orb_lamp_middle_right.png" id="43"]
+[ext_resource type="Texture2D" path="upright_bench_lower_left.png" id="44"]
+[ext_resource type="Texture2D" path="upright_bench_lower_right.png" id="45"]
+[ext_resource type="Texture2D" path="flower_hedge_outer_left.png" id="46"]
+[ext_resource type="Texture2D" path="flower_hedge_outer_right.png" id="47"]
+[ext_resource type="Texture2D" path="tree_left.png" id="48"]
+[ext_resource type="Texture2D" path="tree_right.png" id="49"]
+[ext_resource type="Texture2D" path="orb_lamp_south_left.png" id="50"]
+[ext_resource type="Texture2D" path="orb_lamp_south_right.png" id="51"]
+[ext_resource type="Texture2D" path="topiary_bed_south.png" id="52"]
+[ext_resource type="Texture2D" path="urn_south_outer_left.png" id="53"]
+[ext_resource type="Texture2D" path="urn_south_inner_left.png" id="54"]
+[ext_resource type="Texture2D" path="urn_south_inner_right.png" id="55"]
+[ext_resource type="Texture2D" path="urn_south_outer_right.png" id="56"]
+[ext_resource type="Texture2D" path="flower_hedge_inner_left.png" id="57"]
+[ext_resource type="Texture2D" path="flower_hedge_inner_right.png" id="58"]
+[ext_resource type="Texture2D" path="bench_south_left.png" id="59"]
+[ext_resource type="Texture2D" path="bench_south_right.png" id="60"]
+[ext_resource type="Texture2D" path="banner_walk_left.png" id="61"]
+[ext_resource type="Texture2D" path="urn_garden_lower_left.png" id="62"]
+[ext_resource type="Texture2D" path="urn_garden_lower_right.png" id="63"]
+
+[node name="CastleFrontProps" type="Node2D"]
+
+[node name="statue_left" type="Sprite2D" parent="."]
+position = Vector2(1371, 826)
+centered = false
+texture = ExtResource("1")
+
+[node name="statue_right" type="Sprite2D" parent="."]
+position = Vector2(5328, 826)
+centered = false
+texture = ExtResource("2")
+
+[node name="topiary_bed_north" type="Sprite2D" parent="."]
+position = Vector2(3061, 1715)
+centered = false
+texture = ExtResource("3")
+
+[node name="tall_hedge_left" type="Sprite2D" parent="."]
+position = Vector2(104, 1829)
+centered = false
+texture = ExtResource("4")
+
+[node name="tall_hedge_right" type="Sprite2D" parent="."]
+position = Vector2(6444, 1829)
+centered = false
+texture = ExtResource("5")
+
+[node name="banner_north_left" type="Sprite2D" parent="."]
+position = Vector2(1817, 2464)
+centered = false
+texture = ExtResource("6")
+
+[node name="banner_north_right" type="Sprite2D" parent="."]
+position = Vector2(5015, 2464)
+centered = false
+texture = ExtResource("7")
+
+[node name="orb_lamp_north_left" type="Sprite2D" parent="."]
+position = Vector2(2961, 2465)
+centered = false
+texture = ExtResource("8")
+
+[node name="orb_lamp_north_right" type="Sprite2D" parent="."]
+position = Vector2(3858, 2465)
+centered = false
+texture = ExtResource("9")
+
+[node name="topiary_bed_upper_left" type="Sprite2D" parent="."]
+position = Vector2(615, 2718)
+centered = false
+texture = ExtResource("10")
+
+[node name="upright_bench_upper_left" type="Sprite2D" parent="."]
+position = Vector2(2655, 3020)
+centered = false
+texture = ExtResource("11")
+
+[node name="banner_inner_upper_left" type="Sprite2D" parent="."]
+position = Vector2(2619, 3372)
+centered = false
+texture = ExtResource("12")
+
+[node name="orb_lamp_upper_left" type="Sprite2D" parent="."]
+position = Vector2(1970, 3679)
+centered = false
+texture = ExtResource("13")
+
+[node name="urn_upper_left" type="Sprite2D" parent="."]
+position = Vector2(1239, 3918)
+centered = false
+texture = ExtResource("14")
+
+[node name="topiary_bed_upper_right" type="Sprite2D" parent="."]
+position = Vector2(4240, 2718)
+centered = false
+texture = ExtResource("15")
+
+[node name="upright_bench_upper_right" type="Sprite2D" parent="."]
+position = Vector2(4255, 3020)
+centered = false
+texture = ExtResource("16")
+
+[node name="banner_inner_upper_right" type="Sprite2D" parent="."]
+position = Vector2(4213, 3372)
+centered = false
+texture = ExtResource("17")
+
+[node name="orb_lamp_upper_right" type="Sprite2D" parent="."]
+position = Vector2(4982, 3679)
+centered = false
+texture = ExtResource("18")
+
+[node name="urn_upper_right" type="Sprite2D" parent="."]
+position = Vector2(5639, 3918)
+centered = false
+texture = ExtResource("19")
+
+[node name="curved_bench_upper_left" type="Sprite2D" parent="."]
+position = Vector2(2103, 3633)
+centered = false
+texture = ExtResource("20")
+
+[node name="curved_bench_upper_right" type="Sprite2D" parent="."]
+position = Vector2(4352, 3633)
+centered = false
+texture = ExtResource("21")
+
+[node name="banner_terrace_left" type="Sprite2D" parent="."]
+position = Vector2(415, 3698)
+centered = false
+texture = ExtResource("22")
+
+[node name="banner_terrace_right" type="Sprite2D" parent="."]
+position = Vector2(6417, 3698)
+centered = false
+texture = ExtResource("23")
+
+[node name="fountain" type="Sprite2D" parent="."]
+position = Vector2(2820, 3753)
+centered = false
+texture = ExtResource("24")
+
+[node name="bench_upper_outer_left" type="Sprite2D" parent="."]
+position = Vector2(738, 3986)
+centered = false
+texture = ExtResource("25")
+
+[node name="bench_upper_outer_right" type="Sprite2D" parent="."]
+position = Vector2(5829, 3986)
+centered = false
+texture = ExtResource("26")
+
+[node name="bench_upper_inner_left" type="Sprite2D" parent="."]
+position = Vector2(1429, 3994)
+centered = false
+texture = ExtResource("27")
+
+[node name="bench_upper_inner_right" type="Sprite2D" parent="."]
+position = Vector2(5137, 3994)
+centered = false
+texture = ExtResource("28")
+
+[node name="topiary_bed_lower_left" type="Sprite2D" parent="."]
+position = Vector2(317, 4866)
+centered = false
+texture = ExtResource("29")
+
+[node name="banner_inner_lower_left" type="Sprite2D" parent="."]
+position = Vector2(1616, 5593)
+centered = false
+texture = ExtResource("30")
+
+[node name="banner_walk_right" type="Sprite2D" parent="."]
+position = Vector2(6595, 4565)
+centered = false
+texture = ExtResource("31")
+
+[node name="urn_walk_left" type="Sprite2D" parent="."]
+position = Vector2(1024, 4646)
+centered = false
+texture = ExtResource("32")
+
+[node name="urn_walk_right" type="Sprite2D" parent="."]
+position = Vector2(5854, 4646)
+centered = false
+texture = ExtResource("33")
+
+[node name="bench_walk_outer_left" type="Sprite2D" parent="."]
+position = Vector2(533, 4715)
+centered = false
+texture = ExtResource("34")
+
+[node name="bench_walk_outer_right" type="Sprite2D" parent="."]
+position = Vector2(6033, 4715)
+centered = false
+texture = ExtResource("35")
+
+[node name="bench_walk_inner_left" type="Sprite2D" parent="."]
+position = Vector2(1216, 4716)
+centered = false
+texture = ExtResource("36")
+
+[node name="bench_walk_inner_right" type="Sprite2D" parent="."]
+position = Vector2(5350, 4716)
+centered = false
+texture = ExtResource("37")
+
+[node name="curved_bench_lower_left" type="Sprite2D" parent="."]
+position = Vector2(1926, 4845)
+centered = false
+texture = ExtResource("38")
+
+[node name="curved_bench_lower_right" type="Sprite2D" parent="."]
+position = Vector2(4656, 4845)
+centered = false
+texture = ExtResource("39")
+
+[node name="topiary_bed_lower_right" type="Sprite2D" parent="."]
+position = Vector2(4625, 4866)
+centered = false
+texture = ExtResource("40")
+
+[node name="banner_inner_lower_right" type="Sprite2D" parent="."]
+position = Vector2(5196, 5592)
+centered = false
+texture = ExtResource("41")
+
+[node name="orb_lamp_middle_left" type="Sprite2D" parent="."]
+position = Vector2(2257, 4776)
+centered = false
+texture = ExtResource("42")
+
+[node name="orb_lamp_middle_right" type="Sprite2D" parent="."]
+position = Vector2(4465, 4776)
+centered = false
+texture = ExtResource("43")
+
+[node name="upright_bench_lower_left" type="Sprite2D" parent="."]
+position = Vector2(2377, 5343)
+centered = false
+texture = ExtResource("44")
+
+[node name="upright_bench_lower_right" type="Sprite2D" parent="."]
+position = Vector2(4529, 5343)
+centered = false
+texture = ExtResource("45")
+
+[node name="flower_hedge_outer_left" type="Sprite2D" parent="."]
+position = Vector2(483, 5449)
+centered = false
+texture = ExtResource("46")
+
+[node name="flower_hedge_outer_right" type="Sprite2D" parent="."]
+position = Vector2(5862, 5449)
+centered = false
+texture = ExtResource("47")
+
+[node name="tree_left" type="Sprite2D" parent="."]
+position = Vector2(452, 5698)
+centered = false
+texture = ExtResource("48")
+
+[node name="tree_right" type="Sprite2D" parent="."]
+position = Vector2(6033, 5698)
+centered = false
+texture = ExtResource("49")
+
+[node name="orb_lamp_south_left" type="Sprite2D" parent="."]
+position = Vector2(2964, 5664)
+centered = false
+texture = ExtResource("50")
+
+[node name="orb_lamp_south_right" type="Sprite2D" parent="."]
+position = Vector2(3764, 5664)
+centered = false
+texture = ExtResource("51")
+
+[node name="topiary_bed_south" type="Sprite2D" parent="."]
+position = Vector2(3134, 6018)
+centered = false
+texture = ExtResource("52")
+
+[node name="urn_south_outer_left" type="Sprite2D" parent="."]
+position = Vector2(848, 6436)
+centered = false
+texture = ExtResource("53")
+
+[node name="urn_south_inner_left" type="Sprite2D" parent="."]
+position = Vector2(2083, 6436)
+centered = false
+texture = ExtResource("54")
+
+[node name="urn_south_inner_right" type="Sprite2D" parent="."]
+position = Vector2(4795, 6436)
+centered = false
+texture = ExtResource("55")
+
+[node name="urn_south_outer_right" type="Sprite2D" parent="."]
+position = Vector2(6030, 6436)
+centered = false
+texture = ExtResource("56")
+
+[node name="flower_hedge_inner_left" type="Sprite2D" parent="."]
+position = Vector2(1410, 6459)
+centered = false
+texture = ExtResource("57")
+
+[node name="flower_hedge_inner_right" type="Sprite2D" parent="."]
+position = Vector2(4935, 6459)
+centered = false
+texture = ExtResource("58")
+
+[node name="bench_south_left" type="Sprite2D" parent="."]
+position = Vector2(996, 6501)
+centered = false
+texture = ExtResource("59")
+
+[node name="bench_south_right" type="Sprite2D" parent="."]
+position = Vector2(5594, 6501)
+centered = false
+texture = ExtResource("60")
+
+[node name="banner_walk_left" type="Sprite2D" parent="."]
+position = Vector2(237, 4565)
+centered = false
+texture = ExtResource("61")
+
+[node name="urn_garden_lower_left" type="Sprite2D" parent="."]
+position = Vector2(337, 5424)
+centered = false
+texture = ExtResource("62")
+
+[node name="urn_garden_lower_right" type="Sprite2D" parent="."]
+position = Vector2(6541, 5424)
+centered = false
+texture = ExtResource("63")
+

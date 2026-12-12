@@ -1,4 +1,6 @@
-[gd_scene load_steps=152 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/spear_floor.gd" id="floor_trap"]
 
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_spear1/ground.webp" id="2_r"]
@@ -1084,3 +1086,91 @@ position = Vector2(468.98, 1668.0)
 size = Vector2(94,94)
 target_level = "castle_spear2"
 target_spawn = "from_castle_spear1"
+
+[node name="FloorSpears1" type="Node2D" parent="World"]
+position = Vector2(204, 464)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 7
+rows = 3
+delay = 0.45
+
+[node name="FloorSpears2" type="Node2D" parent="World"]
+position = Vector2(579, 443)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 8
+rows = 4
+delay = 0
+
+[node name="FloorSpears3" type="Node2D" parent="World"]
+position = Vector2(554, 734)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 9
+rows = 4
+delay = 1.35
+
+[node name="FloorSpears4" type="Node2D" parent="World"]
+position = Vector2(423.5, 855)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 4
+rows = 3
+delay = 0.65
+
+[node name="FloorSpears5" type="Node2D" parent="World"]
+position = Vector2(293.5, 923)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 4
+rows = 4
+delay = 1.75
+
+[node name="FloorSpears6" type="Node2D" parent="World"]
+position = Vector2(533, 1059)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 9
+rows = 3
+delay = 0.15
+
+[node name="FloorSpears7" type="Node2D" parent="World"]
+position = Vector2(81, 1219)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 4
+rows = 4
+delay = 1
+
+[node name="FloorSpears8" type="Node2D" parent="World"]
+position = Vector2(256.5, 1219)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 10
+rows = 4
+delay = 0.3
+
+[node name="FloorSpears9" type="Node2D" parent="World"]
+position = Vector2(635.5, 1239)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 8
+rows = 3
+delay = 1.6
+
+[node name="FloorSpears10" type="Node2D" parent="World"]
+position = Vector2(458.5, 1507)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 3
+rows = 3
+delay = 0.5
+
+[node name="FloorSpears11" type="Node2D" parent="World"]
+position = Vector2(631, 1507)
+y_sort_enabled = true
+script = ExtResource("floor_trap")
+columns = 8
+rows = 3
+delay = 1.2

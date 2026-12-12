@@ -88,17 +88,11 @@ func _state_move(delta: float) -> void:
 	_apply_movement(delta, move_speed)
 	if not controls_enabled or Director.busy or stun > 0.0:
 		return
-	if Game.flag("snow_archer_bound"):
-		if Input.is_action_just_pressed("slot_1"):
-			Game.set_flag("snow_summon", "dead_swordsman")
-			UI.toast("Grimoire: Dead Swordsman")
-		elif Input.is_action_just_pressed("slot_2"):
-			Game.set_flag("snow_summon", "dead_archer")
-			UI.toast("Grimoire: Dead Archer")
-		elif Input.is_action_just_pressed("slot_3") and Game.flag("snow_shield_bound"):
-			Game.set_flag("snow_summon", "dead_shieldmaiden")
-			UI.toast("Grimoire: Dead Shieldmaiden")
-		elif Input.is_action_just_pressed("grimoire_next") or Input.is_action_just_pressed("grimoire_prev"):
+	if can_summon:
+		for i in 3:
+			if Input.is_action_just_pressed("slot_%d" % (i + 1)):
+				_select_soul(_slots()[i])
+		if Input.is_action_just_pressed("grimoire_next") or Input.is_action_just_pressed("grimoire_prev"):
 			_cycle_soul(1 if Input.is_action_just_pressed("grimoire_next") else -1)
 	if Input.is_action_just_pressed("dash") and _dash_cd <= 0.0:
 		_start_dash()
@@ -109,7 +103,11 @@ func _state_move(delta: float) -> void:
 		if _focus:
 			_focus.interact(self)
 	elif Input.is_action_just_pressed("summon"):
-		try_summon()
+		_update_focus()
+		if _focus and _focus.is_in_group("soul_shrines"):
+			_focus.interact(self)
+		else:
+			try_summon()
 	elif Input.is_action_just_pressed("drink"):
 		try_drink()
 
@@ -320,6 +318,12 @@ func _update_focus() -> void:
 func try_summon() -> void:
 	if not can_summon or not Game.flag("grimoire_awakened"):
 		return
+	var souls := available_souls()
+	if souls.is_empty():
+		return
+	var kind := str(Game.flag(_selection_key(), souls[0]))
+	if kind not in souls:
+		kind = souls[0]
 	if _summon and is_instance_valid(_summon):
 		UI.toast("A soul from the Grimoire is already fighting for you.")
 		return
@@ -327,13 +331,10 @@ func try_summon() -> void:
 		UI.toast("Not enough necrotic energy — strike foes to fill the Grimoire.")
 		Audio.sfx("ui_deny")
 		return
-	var chosen := str(Game.flag("snow_summon", "dead_archer"))
-	var archer: bool = bool(Game.flag("snow_archer_bound")) and chosen == "dead_archer"
-	var shield: bool = bool(Game.flag("snow_shield_bound")) and chosen == "dead_shieldmaiden"
-	var kind := "dead_shieldmaiden" if shield else ("dead_archer" if archer else "dead_swordsman")
-	var scene: PackedScene = load("res://scenes/actors/%s.tscn" % kind)
+	var scene_id := "castle_archer" if kind == "dead_archer" and not _snow_book() else kind
+	var scene: PackedScene = load("res://scenes/actors/%s.tscn" % scene_id)
 	_summon = scene.instantiate()
-	if archer and Game.flag("snow_grimoire_elsin"):
+	if scene_id == "dead_archer" and Game.flag("snow_grimoire_elsin"):
 		_summon.display_name = "Captain Elsin"
 	var spot := global_position + facing * 110.0
 	Game.level.add_actor(_summon, spot)
@@ -423,15 +424,42 @@ func try_drink() -> void:
 	UI.toast("Sweet Fresh Water — tastes like Elara's kitchen.  (%d/%d left)" % [left, Game.flask_slots()], ThemeBuilder.LEAF)
 
 
-## Gamepad: RT / LT step through the bound souls (keyboard uses 1-3).
+const CASTLE_SLOTS := ["dead_swordsman", "dead_archer", "dead_spearman"]
+const SNOW_SLOTS := ["dead_swordsman", "dead_archer", "dead_shieldmaiden"]
+
+func _snow_book() -> bool:
+	return Game.current_level_id.begins_with("snow_")
+
+func _slots() -> Array:
+	return SNOW_SLOTS if _snow_book() else CASTLE_SLOTS
+
+func _selection_key() -> String:
+	return "snow_summon" if _snow_book() else "castle_summon"
+
+func available_souls() -> Array[String]:
+	var result: Array[String] = []
+	if _snow_book():
+		result.append("dead_swordsman")
+		if Game.flag("snow_archer_bound"):
+			result.append("dead_archer")
+		if Game.flag("snow_shield_bound"):
+			result.append("dead_shieldmaiden")
+	else:
+		for kind in CASTLE_SLOTS:
+			if Game.flag("bound_" + kind):
+				result.append(kind)
+	return result
+
+func _select_soul(kind: String) -> void:
+	if kind not in available_souls():
+		UI.toast("This soul is not bound to the Grimoire yet.")
+		return
+	Game.set_flag(_selection_key(), kind)
+	UI.toast("Grimoire: " + kind.capitalize())
+
 func _cycle_soul(step: int) -> void:
-	var souls := [["dead_swordsman", "Dead Swordsman"], ["dead_archer", "Dead Archer"]]
-	if Game.flag("snow_shield_bound"):
-		souls.append(["dead_shieldmaiden", "Dead Shieldmaiden"])
-	var current := 0
-	for i in souls.size():
-		if souls[i][0] == str(Game.flag("snow_summon")):
-			current = i
-	var pick: Array = souls[wrapi(current + step, 0, souls.size())]
-	Game.set_flag("snow_summon", pick[0])
-	UI.toast("Grimoire: " + pick[1])
+	var souls := available_souls()
+	if souls.is_empty():
+		return
+	var current := souls.find(str(Game.flag(_selection_key(), souls[0])))
+	_select_soul(souls[wrapi(current + step, 0, souls.size())])

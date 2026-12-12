@@ -130,7 +130,7 @@ func _spawn_party() -> void:
 		Game.player = player
 		camera.target = player
 		if player_character == "knate":
-			player.can_summon = Game.flag("grimoire_awakened")
+			player.can_summon = Game.flag("grimoire_awakened") and not player.available_souls().is_empty()
 		apply_bonuses(player)
 	if companion != "" and player:
 		buddy = load("res://scenes/actors/%s_follower.tscn" % companion).instantiate()
@@ -220,7 +220,7 @@ func switch_player(new_char: String, pos: Vector2) -> Player:
 	Game.player = player
 	camera.target = player
 	if new_char == "knate":
-		player.can_summon = Game.flag("grimoire_awakened")
+		player.can_summon = Game.flag("grimoire_awakened") and not player.available_souls().is_empty()
 	apply_bonuses(player)
 	UI.bind_player(player)
 	return player

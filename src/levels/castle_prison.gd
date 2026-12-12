@@ -1,6 +1,5 @@
 extends Level
-## Thornhold Dungeon — the Grimoire awakens. Summon the Dead Swordsman,
-## break the bars, recover the skull sword and escape.
+## Thorn frees Knate. Recover the skull sword and escape.
 
 var bars: Barrier
 var rack: Node2D
@@ -67,15 +66,15 @@ func _on_rook(npc: NPC) -> void:
 		return
 	Game.set_flag("met_rook")
 	await Director.say([
-		"villager: Psst. Boy. That racket — was that you, breaking iron with a skeleton?",
-		"knate/shock: You saw that?",
+		"villager: Psst. Boy. Those roots that tore the bars out… was that one of my people?",
+		"knate/shock: Thorn. You saw him?",
 		"villager: I'm old, not blind. Name's Rook. Brannoch of Willowmere is my brother — tell him I'm still too stubborn to die.",
 		"knate/worried: I'll get you out of there—",
 		"villager: No time, and these bars are oak-iron. Listen instead. I've heard the guards grumbling for a year.",
 		"villager: The way to the King's throne is sealed by rune plates in the crossroads beyond. Three crystals, three plates.",
 		"villager: Push each crystal onto a plate. Never shove one into a corner — and if you do, touch the old stone. It puts them all back.",
 		"knate/determined: Three crystals, three plates. Got it. I'll come back for you, Rook.",
-		"villager: Ha! Bring an army of skeletons when you do.",
+		"villager: Tell Thorn to bring a bigger tree!",
 	])
 	UI.dialogue.name_override.erase("villager")
 
@@ -92,74 +91,84 @@ func _start() -> void:
 	player.play_anim("idle")
 	await Director.wait(0.6)
 	await Director.say([
-		"knate/annoyed: Ugh… my head. Stone walls. Iron bars. Of course.",
-		"knate/angry: And my sword's gone. Great.",
+		"knate/worried: They took my sword. I can't even get out of this cell.",
+		"knate/worried: Elara… I'm sorry.",
 	])
-	await Director.wait(0.4)
-	Audio.sfx("heartbeat")
-	FX.ring(player.global_position + Vector2(0, -80), 240.0, Color(0.7, 0.4, 1.0, 1.0), 0.8)
-	player.flash(Color(0.7, 0.4, 1.0), 0.8)
-	await Director.say([
-		"narrator: The Grimoire slides out of Knate's bag on its own and falls open on the cold floor.",
-		"grimoire: …bound… soul… CALL…",
-		"knate/shock: The page from that night — the skeleton!",
-	])
-	# Summon the Dead Swordsman (first time — scripted)
-	var sw: Node2D = load("res://scenes/actors/dead_swordsman.tscn").instantiate()
-	sw.set("lifetime", 0.0)
-	sw.set("scripted", true)
-	add_actor(sw, marker("swordsman"))
-	FX.smoke(sw.global_position, Color(0.55, 0.25, 0.95, 0.9), 40, 1.4)
-	FX.ring(sw.global_position, 260.0)
-	Audio.sfx("summon")
-	Director.shake(0.5)
-	await Director.wait(0.8)
-	(sw as Actor).face(player)
-	Audio.sfx("laugh")
-	var pick := await Director.say([
-		"swordsman: Hehehe! Heh-heh-HEHEHE!",
-		"knate/shock: Gah! W-what ARE you?!",
-		"swordsman: Hehe… heh.",
-		"narrator: The skeleton just stands there, rattling, grinning, waiting. Its hollow eyes glow the same violet as the book.",
-		"knate/thinking: It's… waiting for me? Like a soldier waiting for orders.",
-		["Command him: \"Break the bars!\"", "Command him: \"...Dance?\""],
-	])
-	if pick == 1:
-		var spin := create_tween()
-		spin.tween_property((sw as Actor).sprite, "scale:x", -1.0, 0.15)
-		spin.tween_property((sw as Actor).sprite, "scale:x", 1.0, 0.15)
-		spin.tween_property((sw as Actor).sprite, "scale:x", -1.0, 0.15)
-		spin.tween_property((sw as Actor).sprite, "scale:x", 1.0, 0.15)
-		Audio.sfx("laugh")
-		await spin.finished
-		await Director.say(["swordsman: Hehe! Hehehe!", "knate/annoyed: …Okay. That was my fault. Now — break those bars!"])
-	else:
-		await Director.say(["knate/determined: You there — break those bars!"])
-	await Director.walk(sw, marker("bars") + Vector2(0, 110), 300.0)
-	(sw as Actor).set_facing(Vector2.UP)
-	(sw as Actor).play_anim("attack", true)
-	Audio.sfx("swing")
-	await Director.wait(0.25)
-	bars.open()
-	Game.set_flag("bars_broken")
-	await Director.wait(0.5)
-	(sw as Actor).face(player)
-	Audio.sfx("laugh")
-	await Director.say(["swordsman: Hehehe!"])
-	sw.call("vanish")
+	var entry := marker("thorn_entry")
+	Audio.sfx("stone_drag")
+	Director.shake(0.25)
+	FX.dust(entry, Color(0.65, 0.51, 0.35), 18)
+	player.face(entry - player.global_position)
 	await Director.wait(0.6)
+	FX.smoke(entry, Color(0.35, 0.55, 0.25, 0.95), 26, 1.1)
+	FX.ring(entry, 145.0, ThemeBuilder.LEAF, 0.65)
+	var thorn := spawn("thorn_npc", entry) as NPC
+	thorn.interact.set_enabled(false)
+	thorn.face(player)
+	player.face(thorn)
+	thorn.modulate.a = 0.0
+	thorn.position.y += 55.0
+	var rise := create_tween().set_parallel()
+	rise.tween_property(thorn, "position:y", entry.y, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	rise.tween_property(thorn, "modulate:a", 1.0, 0.4)
+	await rise.finished
+	await Director.say([
+		"thorn: Save that apology for Elara. She'll want to hear it herself.",
+		"knate/shock: Thorn! How did you find me?",
+		"thorn: I put an ear to the roots. Heard you kicking that door halfway across the forest.",
+		"knate/grin: Did you hear what I called the king?",
+		"thorn: So did half the forest. Stand back.",
+	])
+	await Director.walk(thorn, marker("bars") + Vector2(0, 110), 260.0)
+	thorn.face(Vector2.UP)
+	player.face(thorn)
+	await _break_bars()
+	thorn.face(player)
+	await Director.say([
+		"thorn: Your sword's on the rack down the hall. I'll draw the patrol away.",
+		"knate/worried: What if they catch you?",
+		"thorn: Then it's your turn to break me out. Meet me at the crossroads.",
+	])
+	FX.smoke(thorn.global_position, Color(0.35, 0.55, 0.25, 0.95), 26, 1.1)
+	Audio.sfx("unsummon", -4.0)
+	await create_tween().tween_property(thorn, "modulate:a", 0.0, 0.35).finished
+	thorn.queue_free()
+	Audio.sfx("heartbeat")
+	FX.ring(player.global_position + Vector2(0, -80), 180.0, Color(0.7, 0.4, 1.0), 0.8)
+	await Director.say(["narrator: The Grimoire stirs in Knate's bag. Three seals glow faintly on the page."])
 	Game.set_flag("grimoire_awakened")
-	player.can_summon = true
+	player.can_summon = not player.available_souls().is_empty()
 	Game.necro = 100.0
 	Game.necro_changed.emit(Game.necro, Game.necro_max)
 	UI.hud.refresh_hints()
-	await Director.say([
-		"knate/excited: The Grimoire… it answered me. The dead answer me.",
-		"knate/determined: Alright, bony. Let's get out of here — and get my sword back.",
-	])
 	await Director.end()
-	UI.toast("New power: Summon the Dead Swordsman — " + UI.key_label("summon") + ". Strikes refill the Grimoire.", ThemeBuilder.GOLD)
+	UI.toast("Open the Grimoire at the castle shrines to bind souls.", ThemeBuilder.GOLD)
 	_after_break()
+
+
+func _break_bars() -> void:
+	Audio.sfx("stone_drag")
+	var roots := Node2D.new()
+	roots.position = marker("bars")
+	world.add_child(roots)
+	for side in [-1, 1]:
+		var vine := Line2D.new()
+		vine.width = 11.0
+		vine.default_color = Color("78974c")
+		vine.joint_mode = Line2D.LINE_JOINT_ROUND
+		vine.points = PackedVector2Array([Vector2(75, 8), Vector2(42, -35), Vector2(75, -58),
+			Vector2(24, -85), Vector2(32, -112), Vector2(83, -139), Vector2(90, -180)])
+		vine.scale = Vector2(side, 0.0)
+		roots.add_child(vine)
+		var t := vine.create_tween()
+		t.tween_property(vine, "scale:y", 1.0, 0.7)
+		t.tween_property(vine, "position:x", side * 62.0, 0.2)
+		t.tween_property(vine, "scale:y", 0.0, 0.35)
+	await Director.wait(0.75)
+	bars.open()
+	Game.set_flag("bars_broken")
+	await Director.wait(0.6)
+	roots.queue_free()
 
 
 func _after_break() -> void:

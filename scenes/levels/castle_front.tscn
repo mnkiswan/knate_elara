@@ -1,0 +1,850 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/exit.gd" id="exit"]
+
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/statue_left.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/statue_right.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_north.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/tall_hedge_left.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/tall_hedge_right.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_north_left.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_north_right.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_north_left.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_north_right.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_upper_left.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/upright_bench_upper_left.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_inner_upper_left.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_upper_left.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_upper_left.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_upper_right.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/upright_bench_upper_right.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_inner_upper_right.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_upper_right.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_upper_right.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/curved_bench_upper_left.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/curved_bench_upper_right.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_terrace_left.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_terrace_right.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/fountain.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_upper_outer_left.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_upper_outer_right.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_upper_inner_left.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_upper_inner_right.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_lower_left.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_inner_lower_left.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_walk_right.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_walk_left.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_walk_right.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_walk_outer_left.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_walk_outer_right.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_walk_inner_left.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_walk_inner_right.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/curved_bench_lower_left.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/curved_bench_lower_right.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_lower_right.png" id="40"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_inner_lower_right.png" id="41"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_middle_left.png" id="42"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_middle_right.png" id="43"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/upright_bench_lower_left.png" id="44"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/upright_bench_lower_right.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/flower_hedge_outer_left.png" id="46"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/flower_hedge_outer_right.png" id="47"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/tree_left.png" id="48"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/tree_right.png" id="49"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_south_left.png" id="50"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/orb_lamp_south_right.png" id="51"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/topiary_bed_south.png" id="52"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_south_outer_left.png" id="53"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_south_inner_left.png" id="54"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_south_inner_right.png" id="55"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_south_outer_right.png" id="56"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/flower_hedge_inner_left.png" id="57"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/flower_hedge_inner_right.png" id="58"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_south_left.png" id="59"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/bench_south_right.png" id="60"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/banner_walk_left.png" id="61"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_garden_lower_left.png" id="62"]
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/urn_garden_lower_right.png" id="63"]
+
+[ext_resource type="Script" path="res://src/levels/castle_front.gd" id="level"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_front/bg_0_0.webp" id="bg00"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_front/bg_0_1.webp" id="bg01"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_front/bg_1_0.webp" id="bg10"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_front/bg_1_1.webp" id="bg11"]
+
+[node name="CastleFront" type="Node2D"]
+script = ExtResource("level")
+level_id = "castle_front"
+music = "journey"
+ambience = "forest_amb"
+bounds = Rect2(0, 0, 4096, 4096)
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Tile00" type="Sprite2D" parent="Ground"]
+position = Vector2(0, 0)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+texture = ExtResource("bg00")
+
+[node name="Tile01" type="Sprite2D" parent="Ground"]
+position = Vector2(0, 2048)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+texture = ExtResource("bg01")
+
+[node name="Tile10" type="Sprite2D" parent="Ground"]
+position = Vector2(2048, 0)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+texture = ExtResource("bg10")
+
+[node name="Tile11" type="Sprite2D" parent="Ground"]
+position = Vector2(2048, 2048)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+texture = ExtResource("bg11")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="statue_left" type="Sprite2D" parent="World"]
+position = Vector2(890.2949, 868.3520)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-150.5, -658)
+texture = ExtResource("1")
+
+[node name="statue_right" type="Sprite2D" parent="World"]
+position = Vector2(3205.7051, 868.3520)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-150.5, -658)
+texture = ExtResource("2")
+
+[node name="topiary_bed_north" type="Sprite2D" parent="World"]
+position = Vector2(2048.2926, 1739.6297)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-439.5, -1258)
+texture = ExtResource("3")
+
+[node name="tall_hedge_left" type="Sprite2D" parent="World"]
+position = Vector2(193.0971, 2361.6366)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-226.0, -2207)
+texture = ExtResource("4")
+
+[node name="tall_hedge_right" type="Sprite2D" parent="World"]
+position = Vector2(3884.1783, 2361.6366)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-194.0, -2207)
+texture = ExtResource("5")
+
+[node name="banner_north_left" type="Sprite2D" parent="World"]
+position = Vector2(1112.3566, 1639.5703)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("6")
+
+[node name="banner_north_right" type="Sprite2D" parent="World"]
+position = Vector2(2983.6434, 1639.5703)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("7")
+
+[node name="orb_lamp_north_left" type="Sprite2D" parent="World"]
+position = Vector2(1785.5634, 1709.2023)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-90.5, -456)
+texture = ExtResource("8")
+
+[node name="orb_lamp_north_right" type="Sprite2D" parent="World"]
+position = Vector2(2310.4366, 1709.2023)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-90.5, -456)
+texture = ExtResource("9")
+
+[node name="topiary_bed_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(987.4286, 2402.5966)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-1072.5, -1388)
+texture = ExtResource("10")
+
+[node name="upright_bench_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(1579.8857, 2000.0183)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-45.0, -398)
+texture = ExtResource("11")
+
+[node name="banner_inner_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(1581.6411, 2170.8800)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("12")
+
+[node name="orb_lamp_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(1167.6526, 2356.3703)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-25.5, -348)
+texture = ExtResource("13")
+
+[node name="urn_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(760.6857, 2403.1817)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("14")
+
+[node name="topiary_bed_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(3108.5714, 2402.5966)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-1072.5, -1388)
+texture = ExtResource("15")
+
+[node name="upright_bench_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(2516.1143, 2000.0183)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-45.0, -398)
+texture = ExtResource("16")
+
+[node name="banner_inner_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(2514.3589, 2170.8800)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("17")
+
+[node name="orb_lamp_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(2929.2251, 2356.3703)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-24.0, -348)
+texture = ExtResource("18")
+
+[node name="urn_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(3335.3143, 2403.1817)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("19")
+
+[node name="curved_bench_upper_left" type="Sprite2D" parent="World"]
+position = Vector2(1390.0069, 2378.6057)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-272.5, -432)
+texture = ExtResource("20")
+
+[node name="curved_bench_upper_right" type="Sprite2D" parent="World"]
+position = Vector2(2705.9931, 2378.6057)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-272.5, -432)
+texture = ExtResource("21")
+
+[node name="banner_terrace_left" type="Sprite2D" parent="World"]
+position = Vector2(291.9863, 2361.6366)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("22")
+
+[node name="banner_terrace_right" type="Sprite2D" parent="World"]
+position = Vector2(3804.0137, 2361.6366)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("23")
+
+[node name="fountain" type="Sprite2D" parent="World"]
+position = Vector2(2047.4149, 2931.5657)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-679.0, -1257)
+texture = ExtResource("24")
+
+[node name="bench_upper_outer_left" type="Sprite2D" parent="World"]
+position = Vector2(558.8114, 2406.1074)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -126)
+texture = ExtResource("25")
+
+[node name="bench_upper_outer_right" type="Sprite2D" parent="World"]
+position = Vector2(3537.4811, 2406.1074)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-216.5, -126)
+texture = ExtResource("26")
+
+[node name="bench_upper_inner_left" type="Sprite2D" parent="World"]
+position = Vector2(963.1451, 2410.7886)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -126)
+texture = ExtResource("27")
+
+[node name="bench_upper_inner_right" type="Sprite2D" parent="World"]
+position = Vector2(3132.8549, 2410.7886)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -126)
+texture = ExtResource("28")
+
+[node name="topiary_bed_lower_left" type="Sprite2D" parent="World"]
+position = Vector2(787.6023, 3509.1017)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-1029.0, -1131)
+texture = ExtResource("29")
+
+[node name="banner_inner_lower_left" type="Sprite2D" parent="World"]
+position = Vector2(1000.3017, 3470.4823)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-93.5, -338)
+texture = ExtResource("30")
+
+[node name="banner_walk_right" type="Sprite2D" parent="World"]
+position = Vector2(3908.1691, 2868.9554)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("31")
+
+[node name="urn_walk_left" type="Sprite2D" parent="World"]
+position = Vector2(634.8800, 2829.1657)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("32")
+
+[node name="urn_walk_right" type="Sprite2D" parent="World"]
+position = Vector2(3461.1200, 2829.1657)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("33")
+
+[node name="bench_walk_outer_left" type="Sprite2D" parent="World"]
+position = Vector2(438.8571, 2832.0914)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -125)
+texture = ExtResource("34")
+
+[node name="bench_walk_outer_right" type="Sprite2D" parent="World"]
+position = Vector2(3657.1429, 2832.0914)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -125)
+texture = ExtResource("35")
+
+[node name="bench_walk_inner_left" type="Sprite2D" parent="World"]
+position = Vector2(838.5097, 2832.0914)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -124)
+texture = ExtResource("36")
+
+[node name="bench_walk_inner_right" type="Sprite2D" parent="World"]
+position = Vector2(3257.4903, 2832.0914)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-217.0, -124)
+texture = ExtResource("37")
+
+[node name="curved_bench_lower_left" type="Sprite2D" parent="World"]
+position = Vector2(1249.2800, 3018.1669)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-209.0, -313)
+texture = ExtResource("38")
+
+[node name="curved_bench_lower_right" type="Sprite2D" parent="World"]
+position = Vector2(2846.7200, 3018.1669)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-209.0, -313)
+texture = ExtResource("39")
+
+[node name="topiary_bed_lower_right" type="Sprite2D" parent="World"]
+position = Vector2(3308.3977, 3509.1017)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-1029.0, -1131)
+texture = ExtResource("40")
+
+[node name="banner_inner_lower_right" type="Sprite2D" parent="World"]
+position = Vector2(3095.4057, 3470.4823)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-94.0, -339)
+texture = ExtResource("41")
+
+[node name="orb_lamp_middle_left" type="Sprite2D" parent="World"]
+position = Vector2(1402.2949, 3063.2229)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-139.5, -459)
+texture = ExtResource("42")
+
+[node name="orb_lamp_middle_right" type="Sprite2D" parent="World"]
+position = Vector2(2693.7051, 3063.2229)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-138.5, -459)
+texture = ExtResource("43")
+
+[node name="upright_bench_lower_left" type="Sprite2D" parent="World"]
+position = Vector2(1418.3863, 3359.3051)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-47.0, -398)
+texture = ExtResource("44")
+
+[node name="upright_bench_lower_right" type="Sprite2D" parent="World"]
+position = Vector2(2677.6137, 3359.3051)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-47.0, -398)
+texture = ExtResource("45")
+
+[node name="flower_hedge_outer_left" type="Sprite2D" parent="World"]
+position = Vector2(474.2583, 3289.6731)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-327.5, -173)
+texture = ExtResource("46")
+
+[node name="flower_hedge_outer_right" type="Sprite2D" parent="World"]
+position = Vector2(3621.7417, 3289.6731)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-327.5, -173)
+texture = ExtResource("47")
+
+[node name="tree_left" type="Sprite2D" parent="World"]
+position = Vector2(415.1589, 3808.1097)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-257.5, -810)
+texture = ExtResource("48")
+
+[node name="tree_right" type="Sprite2D" parent="World"]
+position = Vector2(3680.8411, 3808.1097)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-257.5, -810)
+texture = ExtResource("49")
+
+[node name="orb_lamp_south_left" type="Sprite2D" parent="World"]
+position = Vector2(1812.4800, 3582.8297)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-133.5, -459)
+texture = ExtResource("50")
+
+[node name="orb_lamp_south_right" type="Sprite2D" parent="World"]
+position = Vector2(2283.8126, 3582.8297)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-139.0, -459)
+texture = ExtResource("51")
+
+[node name="topiary_bed_south" type="Sprite2D" parent="World"]
+position = Vector2(2048.0000, 4096.0000)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-366.0, -982)
+texture = ExtResource("52")
+
+[node name="urn_south_outer_left" type="Sprite2D" parent="World"]
+position = Vector2(536.5760, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-69.0, -189)
+texture = ExtResource("53")
+
+[node name="urn_south_inner_left" type="Sprite2D" parent="World"]
+position = Vector2(1254.5463, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("54")
+
+[node name="urn_south_inner_right" type="Sprite2D" parent="World"]
+position = Vector2(2841.4537, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("55")
+
+[node name="urn_south_outer_right" type="Sprite2D" parent="World"]
+position = Vector2(3564.1051, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("56")
+
+[node name="flower_hedge_inner_left" type="Sprite2D" parent="World"]
+position = Vector2(1016.6857, 3880.6674)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-327.5, -173)
+texture = ExtResource("57")
+
+[node name="flower_hedge_inner_right" type="Sprite2D" parent="World"]
+position = Vector2(3082.5326, 3880.6674)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-333.0, -173)
+texture = ExtResource("58")
+
+[node name="bench_south_left" type="Sprite2D" parent="World"]
+position = Vector2(703.3417, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-206.0, -124)
+texture = ExtResource("59")
+
+[node name="bench_south_right" type="Sprite2D" parent="World"]
+position = Vector2(3399.6800, 3876.5714)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-216.0, -124)
+texture = ExtResource("60")
+
+[node name="banner_walk_left" type="Sprite2D" parent="World"]
+position = Vector2(187.8309, 2868.9554)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-84.0, -338)
+texture = ExtResource("61")
+
+[node name="urn_garden_lower_left" type="Sprite2D" parent="World"]
+position = Vector2(232.8869, 3284.4069)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("62")
+
+[node name="urn_garden_lower_right" type="Sprite2D" parent="World"]
+position = Vector2(3863.1131, 3284.4069)
+scale = Vector2(0.585142857, 0.585142857)
+centered = false
+offset = Vector2(-61.0, -189)
+texture = ExtResource("63")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-25.6, -25.6, 4121.6, -25.6, 4121.6, 536.32, -25.6, 536.32)
+
+[node name="South" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-25.6, 4083.2, 4121.6, 4083.2, 4121.6, 4121.6, -25.6, 4121.6)
+
+[node name="West" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(-25.6, 0.0, 96.0, 0.0, 96.0, 4096.0, -25.6, 4096.0)
+
+[node name="East" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4000.0, 0.0, 4121.6, 0.0, 4121.6, 4096.0, 4000.0, 4096.0)
+
+[node name="NorthGarden" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1849.6, 1004.8, 2246.4, 1004.8, 2246.4, 1715.2, 1849.6, 1715.2)
+
+[node name="SouthGarden" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1832.96, 3520.0, 2261.76, 3520.0, 2261.76, 4096.0, 1832.96, 4096.0)
+
+[node name="Basin" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2429.44, 2592.0, 2422.11, 2651.93, 2400.4, 2709.56, 2365.16, 2762.67, 2317.72, 2809.22, 2259.92, 2847.43, 2193.97, 2875.82, 2122.42, 2893.3, 2048.0, 2899.2, 1973.58, 2893.3, 1902.03, 2875.82, 1836.08, 2847.43, 1778.28, 2809.22, 1730.84, 2762.67, 1695.6, 2709.56, 1673.89, 2651.93, 1666.56, 2592.0, 1673.89, 2532.07, 1695.6, 2474.44, 1730.84, 2421.33, 1778.28, 2374.78, 1836.08, 2336.57, 1902.03, 2308.18, 1973.58, 2290.7, 2048.0, 2284.8, 2122.42, 2290.7, 2193.97, 2308.18, 2259.92, 2336.57, 2317.72, 2374.78, 2365.16, 2421.33, 2400.4, 2474.44, 2422.11, 2532.07)
+
+[node name="Upperleft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(363.52, 2035.2, 972.8, 2035.2, 1139.2, 1881.6, 1139.2, 1593.6, 1536.0, 1593.6, 1536.0, 2073.6, 1280.0, 2163.2, 1164.8, 2316.8, 363.52, 2316.8)
+
+[node name="Lowerleft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(185.6, 2848.0, 1120.0, 2848.0, 1379.84, 3072.0, 1379.84, 3481.6, 1053.44, 3481.6, 902.4, 3238.4, 185.6, 3238.4)
+
+[node name="Shrubsleft" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(83.2, 3609.6, 230.4, 3763.2, 1408.0, 4006.4, 1497.6, 4096.0, 83.2, 4096.0)
+
+[node name="Upperright" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3732.48, 2035.2, 3123.2, 2035.2, 2956.8, 1881.6, 2956.8, 1593.6, 2560.0, 1593.6, 2560.0, 2073.6, 2816.0, 2163.2, 2931.2, 2316.8, 3732.48, 2316.8)
+
+[node name="Lowerright" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3910.4, 2848.0, 2976.0, 2848.0, 2716.16, 3072.0, 2716.16, 3481.6, 3042.56, 3481.6, 3193.6, 3238.4, 3910.4, 3238.4)
+
+[node name="Shrubsright" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4012.8, 3609.6, 3865.6, 3763.2, 2688.0, 4006.4, 2598.4, 4096.0, 4012.8, 4096.0)
+
+[node name="statue_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(807.09, 806.91, 973.49, 806.91, 973.49, 860.67, 807.09, 860.67)
+
+[node name="statue_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3122.51, 806.91, 3288.91, 806.91, 3288.91, 860.67, 3122.51, 860.67)
+
+[node name="tall_hedge_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(79.37, 1090.71, 306.83, 1090.71, 306.83, 2353.96, 79.37, 2353.96)
+
+[node name="tall_hedge_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3786.55, 1090.71, 3981.8, 1090.71, 3981.8, 2353.96, 3786.55, 2353.96)
+
+[node name="banner_north_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1099.56, 1613.97, 1125.16, 1613.97, 1125.16, 1631.89, 1099.56, 1631.89)
+
+[node name="banner_north_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2970.84, 1613.97, 2996.44, 1613.97, 2996.44, 1631.89, 2970.84, 1631.89)
+
+[node name="orb_lamp_north_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1772.76, 1683.6, 1798.36, 1683.6, 1798.36, 1701.52, 1772.76, 1701.52)
+
+[node name="orb_lamp_north_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2297.64, 1683.6, 2323.24, 1683.6, 2323.24, 1701.52, 2297.64, 1701.52)
+
+[node name="upright_bench_upper_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1557.24, 1787.61, 1602.53, 1787.61, 1602.53, 1992.34, 1557.24, 1992.34)
+
+[node name="banner_inner_upper_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1568.84, 2145.28, 1594.44, 2145.28, 1594.44, 2163.2, 1568.84, 2163.2)
+
+[node name="orb_lamp_upper_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1154.85, 2330.77, 1180.45, 2330.77, 1180.45, 2348.69, 1154.85, 2348.69)
+
+[node name="urn_upper_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(747.89, 2377.58, 773.49, 2377.58, 773.49, 2395.5, 747.89, 2395.5)
+
+[node name="upright_bench_upper_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2493.47, 1787.61, 2538.76, 1787.61, 2538.76, 1992.34, 2493.47, 1992.34)
+
+[node name="banner_inner_upper_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2501.56, 2145.28, 2527.16, 2145.28, 2527.16, 2163.2, 2501.56, 2163.2)
+
+[node name="orb_lamp_upper_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2916.43, 2330.77, 2942.03, 2330.77, 2942.03, 2348.69, 2916.43, 2348.69)
+
+[node name="urn_upper_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3322.51, 2377.58, 3348.11, 2377.58, 3348.11, 2395.5, 3322.51, 2395.5)
+
+[node name="curved_bench_upper_left0" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1230.56, 2282.41, 1283.71, 2282.41, 1283.71, 2319.53, 1230.56, 2319.53)
+
+[node name="curved_bench_upper_left1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1283.71, 2241.97, 1336.86, 2241.97, 1336.86, 2279.09, 1283.71, 2279.09)
+
+[node name="curved_bench_upper_left2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1336.86, 2214.14, 1390.01, 2214.14, 1390.01, 2251.26, 1336.86, 2251.26)
+
+[node name="curved_bench_upper_left3" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1390.01, 2191.51, 1443.16, 2191.51, 1443.16, 2228.63, 1390.01, 2228.63)
+
+[node name="curved_bench_upper_left4" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1443.16, 2171.94, 1496.31, 2171.94, 1496.31, 2209.06, 1443.16, 2209.06)
+
+[node name="curved_bench_upper_left5" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1496.31, 2154.45, 1549.46, 2154.45, 1549.46, 2191.57, 1496.31, 2191.57)
+
+[node name="curved_bench_upper_right0" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2546.54, 2154.45, 2599.69, 2154.45, 2599.69, 2191.57, 2546.54, 2191.57)
+
+[node name="curved_bench_upper_right1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2599.69, 2171.94, 2652.84, 2171.94, 2652.84, 2209.06, 2599.69, 2209.06)
+
+[node name="curved_bench_upper_right2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2652.84, 2191.51, 2705.99, 2191.51, 2705.99, 2228.63, 2652.84, 2228.63)
+
+[node name="curved_bench_upper_right3" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2705.99, 2214.14, 2759.14, 2214.14, 2759.14, 2251.26, 2705.99, 2251.26)
+
+[node name="curved_bench_upper_right4" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2759.14, 2241.97, 2812.29, 2241.97, 2812.29, 2279.09, 2759.14, 2279.09)
+
+[node name="curved_bench_upper_right5" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2812.29, 2282.41, 2865.44, 2282.41, 2865.44, 2319.53, 2812.29, 2319.53)
+
+[node name="banner_terrace_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(279.19, 2336.04, 304.79, 2336.04, 304.79, 2353.96, 279.19, 2353.96)
+
+[node name="banner_terrace_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3791.21, 2336.04, 3816.81, 2336.04, 3816.81, 2353.96, 3791.21, 2353.96)
+
+[node name="bench_upper_outer_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(449.61, 2351.55, 668.01, 2351.55, 668.01, 2398.43, 449.61, 2398.43)
+
+[node name="bench_upper_outer_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3428.53, 2351.55, 3646.43, 2351.55, 3646.43, 2398.43, 3428.53, 2398.43)
+
+[node name="bench_upper_inner_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(853.95, 2356.23, 1072.34, 2356.23, 1072.34, 2403.11, 853.95, 2403.11)
+
+[node name="bench_upper_inner_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3023.66, 2356.23, 3242.05, 2356.23, 3242.05, 2403.11, 3023.66, 2403.11)
+
+[node name="banner_inner_lower_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(987.5, 3444.88, 1013.1, 3444.88, 1013.1, 3462.8, 987.5, 3462.8)
+
+[node name="banner_walk_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3895.37, 2843.36, 3920.97, 2843.36, 3920.97, 2861.28, 3895.37, 2861.28)
+
+[node name="urn_walk_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(622.08, 2803.57, 647.68, 2803.57, 647.68, 2821.49, 622.08, 2821.49)
+
+[node name="urn_walk_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3448.32, 2803.57, 3473.92, 2803.57, 3473.92, 2821.49, 3448.32, 2821.49)
+
+[node name="bench_walk_outer_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(329.66, 2777.97, 548.06, 2777.97, 548.06, 2824.41, 329.66, 2824.41)
+
+[node name="bench_walk_outer_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3547.94, 2777.97, 3766.34, 2777.97, 3766.34, 2824.41, 3547.94, 2824.41)
+
+[node name="bench_walk_inner_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(729.31, 2778.4, 947.71, 2778.4, 947.71, 2824.41, 729.31, 2824.41)
+
+[node name="bench_walk_inner_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3148.29, 2778.4, 3366.69, 2778.4, 3366.69, 2824.41, 3148.29, 2824.41)
+
+[node name="curved_bench_lower_left0" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1126.99, 2860.68, 1167.75, 2860.68, 1167.75, 2897.8, 1126.99, 2897.8)
+
+[node name="curved_bench_lower_left1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1167.75, 2871.8, 1208.52, 2871.8, 1208.52, 2908.92, 1167.75, 2908.92)
+
+[node name="curved_bench_lower_left2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1208.52, 2884.25, 1249.28, 2884.25, 1249.28, 2921.37, 1208.52, 2921.37)
+
+[node name="curved_bench_lower_left3" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1249.28, 2898.64, 1290.04, 2898.64, 1290.04, 2935.76, 1249.28, 2935.76)
+
+[node name="curved_bench_lower_left4" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1290.04, 2916.35, 1330.81, 2916.35, 1330.81, 2953.47, 1290.04, 2953.47)
+
+[node name="curved_bench_lower_left5" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1330.81, 2942.07, 1371.57, 2942.07, 1371.57, 2979.19, 1330.81, 2979.19)
+
+[node name="curved_bench_lower_right0" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2724.43, 2942.07, 2765.19, 2942.07, 2765.19, 2979.19, 2724.43, 2979.19)
+
+[node name="curved_bench_lower_right1" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2765.19, 2916.35, 2805.96, 2916.35, 2805.96, 2953.47, 2765.19, 2953.47)
+
+[node name="curved_bench_lower_right2" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2805.96, 2898.64, 2846.72, 2898.64, 2846.72, 2935.76, 2805.96, 2935.76)
+
+[node name="curved_bench_lower_right3" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2846.72, 2884.25, 2887.48, 2884.25, 2887.48, 2921.37, 2846.72, 2921.37)
+
+[node name="curved_bench_lower_right4" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2887.48, 2871.8, 2928.25, 2871.8, 2928.25, 2908.92, 2887.48, 2908.92)
+
+[node name="curved_bench_lower_right5" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2928.25, 2860.68, 2969.01, 2860.68, 2969.01, 2897.8, 2928.25, 2897.8)
+
+[node name="banner_inner_lower_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3082.61, 3444.88, 3108.21, 3444.88, 3108.21, 3462.8, 3082.61, 3462.8)
+
+[node name="orb_lamp_middle_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1389.49, 3037.62, 1415.09, 3037.62, 1415.09, 3055.54, 1389.49, 3055.54)
+
+[node name="orb_lamp_middle_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2680.91, 3037.62, 2706.51, 3037.62, 2706.51, 3055.54, 2680.91, 3055.54)
+
+[node name="upright_bench_lower_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1394.73, 3146.9, 1442.04, 3146.9, 1442.04, 3351.63, 1394.73, 3351.63)
+
+[node name="upright_bench_lower_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2653.96, 3146.9, 2701.27, 3146.9, 2701.27, 3351.63, 2653.96, 3351.63)
+
+[node name="flower_hedge_outer_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(309.45, 3214.76, 639.06, 3214.76, 639.06, 3281.99, 309.45, 3281.99)
+
+[node name="flower_hedge_outer_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3456.94, 3214.76, 3786.55, 3214.76, 3786.55, 3281.99, 3456.94, 3281.99)
+
+[node name="tree_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(340.92, 3715.95, 489.4, 3715.95, 489.4, 3800.43, 340.92, 3800.43)
+
+[node name="tree_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3606.6, 3715.95, 3755.08, 3715.95, 3755.08, 3800.43, 3606.6, 3800.43)
+
+[node name="orb_lamp_south_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1799.68, 3557.23, 1825.28, 3557.23, 1825.28, 3575.15, 1799.68, 3575.15)
+
+[node name="orb_lamp_south_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2271.01, 3557.23, 2296.61, 3557.23, 2296.61, 3575.15, 2271.01, 3575.15)
+
+[node name="urn_south_outer_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(523.78, 3850.97, 549.38, 3850.97, 549.38, 3868.89, 523.78, 3868.89)
+
+[node name="urn_south_inner_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1241.75, 3850.97, 1267.35, 3850.97, 1267.35, 3868.89, 1241.75, 3868.89)
+
+[node name="urn_south_inner_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2828.65, 3850.97, 2854.25, 3850.97, 2854.25, 3868.89, 2828.65, 3868.89)
+
+[node name="urn_south_outer_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3551.31, 3850.97, 3576.91, 3850.97, 3576.91, 3868.89, 3551.31, 3868.89)
+
+[node name="flower_hedge_inner_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(851.88, 3805.76, 1181.49, 3805.76, 1181.49, 3872.99, 851.88, 3872.99)
+
+[node name="flower_hedge_inner_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2914.96, 3805.76, 3250.11, 3805.76, 3250.11, 3872.99, 2914.96, 3872.99)
+
+[node name="bench_south_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(599.68, 3822.88, 807.01, 3822.88, 807.01, 3868.89, 599.68, 3868.89)
+
+[node name="bench_south_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3290.98, 3822.88, 3508.38, 3822.88, 3508.38, 3868.89, 3290.98, 3868.89)
+
+[node name="banner_walk_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(175.03, 2843.36, 200.63, 2843.36, 200.63, 2861.28, 175.03, 2861.28)
+
+[node name="urn_garden_lower_left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(220.09, 3258.81, 245.69, 3258.81, 245.69, 3276.73, 220.09, 3276.73)
+
+[node name="urn_garden_lower_right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3850.31, 3258.81, 3875.91, 3258.81, 3875.91, 3276.73, 3850.31, 3276.73)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1689.6000000000001, 3929.6)
+
+[node name="capture" type="Marker2D" parent="Markers"]
+position = Vector2(2048.0, 622.08)
+
+[node name="amb_a" type="Marker2D" parent="Markers"]
+position = Vector2(1664.0, 640.0)
+
+[node name="amb_b" type="Marker2D" parent="Markers"]
+position = Vector2(2432.0, 640.0)
+
+[node name="amb_c" type="Marker2D" parent="Markers"]
+position = Vector2(2048.0, 902.4)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="from_entrance" type="Marker2D" parent="Markers"]
+position = Vector2(320, 2606)
+
+[node name="West" type="Area2D" parent="Exits"]
+position = Vector2(135, 2606)
+script = ExtResource("exit")
+target_level = "prison_entrance"
+target_spawn = "from_front"
+size = Vector2(100, 245)

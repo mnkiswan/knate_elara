@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Flowers.tscn" id="decor_Flowers"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
+[ext_resource type="Script" path="res://src/levels/level.gd" id="level"]
+[ext_resource type="Script" path="res://src/world/exit.gd" id="exit"]
+[ext_resource type="Texture2D" path="res://assets/levels/prison_entrance/bg.webp" id="art"]
+
+[node name="PrisonEntrance" type="Node2D"]
+script = ExtResource("level")
+level_id = "prison_entrance"
+bounds = Rect2(0, 0, 2017, 2600)
+music = "dungeon"
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Background" type="Sprite2D" parent="Ground"]
+texture = ExtResource("art")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(810, 1050)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1184, 1050)
+
+[node name="CourtFlowers3" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(565, 1250)
+
+[node name="CourtFlowers4" parent="World" instance=ExtResource("decor_Flowers")]
+position = Vector2(1560, 1245)
+
+[node name="CourtBench5" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(562, 1570)
+
+[node name="CourtLamp6" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(755, 1572)
+
+[node name="CourtLamp7" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1355, 1355)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Facade" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 2020, 0, 2020, 823, 1414, 823, 1414, 990, 1110, 990, 1110, 941, 884, 941, 884, 990, 603, 990, 603, 838, 0, 838)
+
+[node name="West" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 800, 233, 800, 233, 1810, 0, 1810)
+
+[node name="South" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 1740, 2020, 1740, 2020, 2600, 0, 2600)
+
+[node name="East" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1940, 820, 2020, 820, 2020, 1329, 1940, 1329)
+
+[node name="EastStop" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2017, 1300, 2060, 1300, 2060, 1770, 2017, 1770)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1000, 1490)
+
+[node name="from_vault" type="Marker2D" parent="Markers"]
+position = Vector2(1000, 1130)
+
+[node name="from_front" type="Marker2D" parent="Markers"]
+position = Vector2(1830, 1490)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="North" type="Area2D" parent="Exits"]
+position = Vector2(997, 978)
+script = ExtResource("exit")
+target_level = "vault"
+target_spawn = "from_entrance"
+size = Vector2(210, 92)
+required_flag = "prison_escaped"
+locked_message = "The prison gate is barred from inside."
+
+[node name="East" type="Area2D" parent="Exits"]
+position = Vector2(1980, 1490)
+script = ExtResource("exit")
+target_level = "castle_front"
+target_spawn = "from_entrance"
+size = Vector2(95, 315)

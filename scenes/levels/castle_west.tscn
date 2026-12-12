@@ -1,5 +1,13 @@
-[gd_scene load_steps=128 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/world/castle_seal.gd" id="seal"]
+[ext_resource type="Script" path="res://src/world/seal_door.gd" id="seal_door"]
+[ext_resource type="Texture2D" path="res://assets/levels/castle_puzzles/sword.png" id="portrait"]
+
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Planter.tscn" id="decor_Planter"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_west/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -389,8 +397,51 @@ z_index = -100
 texture = ExtResource("2_r")
 centered = false
 
+[node name="FloorSeal" type="Node2D" parent="Ground"]
+position = Vector2(900, 803)
+script = ExtResource("seal")
+symbol = "sword"
+sheet = ExtResource("portrait")
+
+[node name="SealDoor" type="Node2D" parent="."]
+position = Vector2(880, 204)
+script = ExtResource("seal_door")
+door_size = Vector2(320, 192)
+region = Rect2(59, 129, 689, 412)
+destination = "castle_sword1"
+
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(652, 372)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(1148, 372)
+
+[node name="CourtBench3" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(435, 384)
+
+[node name="CourtBench4" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1365, 384)
+
+[node name="CourtPlanter5" parent="World" instance=ExtResource("decor_Planter")]
+position = Vector2(262, 384)
+
+[node name="CourtPlanter6" parent="World" instance=ExtResource("decor_Planter")]
+position = Vector2(1538, 384)
+
+[node name="CourtBench7" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(514, 1295)
+
+[node name="CourtBench8" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1286, 1295)
+
+[node name="CourtLamp9" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(307, 1295)
+
+[node name="CourtLamp10" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(1493, 1295)
 
 [node name="Markers" type="Node2D" parent="."]
 
@@ -898,31 +949,31 @@ position = Vector2(900.0, 1565.86)
 position = Vector2(900.0, 789.0)
 
 [node name="from_castle_training" type="Marker2D" parent="Markers"]
-position = Vector2(180.0, 886.11)
+position = Vector2(180.0, 780)
 
 [node name="To_castle_training" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(84.0, 886.11)
+position = Vector2(84.0, 780)
 size = Vector2(94,94)
 target_level = "castle_training"
 target_spawn = "from_castle_west"
 
 [node name="from_castle_middle" type="Marker2D" parent="Markers"]
-position = Vector2(1620.0, 886.11)
+position = Vector2(1620.0, 780)
 
 [node name="To_castle_middle" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(1716.0, 886.11)
+position = Vector2(1716.0, 780)
 size = Vector2(94,94)
 target_level = "castle_middle"
 target_spawn = "from_castle_west"
 
 [node name="from_castle_sword1" type="Marker2D" parent="Markers"]
-position = Vector2(804.0, 157.8)
+position = Vector2(880, 468)
 
 [node name="To_castle_sword1" type="Area2D" parent="Exits"]
 script = ExtResource("3_r")
-position = Vector2(900.0, 157.8)
+position = Vector2(880, 322)
 size = Vector2(94,94)
 target_level = "castle_sword1"
 target_spawn = "from_castle_west"

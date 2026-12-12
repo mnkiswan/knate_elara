@@ -44,7 +44,7 @@ func scan() -> void:
 			exits[id]["forward"] = [ids[i+1], "start"]
 	exits.snow_castle_front.service_way = ["snow_service", "start"]
 	exits.snow_assault.departure = ["snow_ending", "start"]
-	for pair in [["prologue","clearing"], ["grounds","prison"], ["throne","ending"], ["ending","snow_valley"]]:
+	for pair in [["prologue","clearing"], ["castle_front","prison"], ["throne","ending"], ["ending","snow_valley"]]:
 		story[pair[0]]["Chapter transition"] = [pair[1], "start"]
 	for day: Dictionary in preload("res://src/levels/life.gd").DAYS.values():
 		story.home[day.season + " outing"] = [day.level,"start"]

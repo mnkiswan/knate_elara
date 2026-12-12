@@ -1,5 +1,6 @@
-[gd_scene load_steps=156 format=3]
+[gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/castle_prison_east/ground.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -475,6 +476,12 @@ centered = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtBench1" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(555, 1132)
+
+[node name="CourtBench2" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1364, 265)
 
 [node name="Markers" type="Node2D" parent="."]
 

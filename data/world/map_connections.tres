@@ -20,23 +20,43 @@ links = {
 "castle_east/Passage4": ["castle_bow1", "door_Passage2"],
 "castle_east/ThroneDoor": [],
 "castle_east/To_castle_bow1": [],
+"castle_front/Grounds": ["grounds", "door_Courtyard"],
+"castle_front/Passage1": ["grounds", "door_Passage2"],
+"castle_front/Passage2": ["throne", "door_Passage3"],
+"castle_spear1/Passage1": ["castle_spear2", "door_Passage1"],
+"castle_spear1/To_castle_spear2": [],
+"castle_spear2/Passage1": ["castle_spear1", "door_Passage1"],
+"castle_spear2/To_castle_spear1": [],
+"castle_sword1/Passage1": ["castle_sword2", "door_Passage1"],
+"castle_sword1/Passage2": ["castle_sword2", "door_Passage2"],
+"castle_sword1/Passage3": [],
+"castle_sword1/Passage4": [],
+"castle_sword1/To_castle_sword2": [],
+"castle_sword2/Passage1": ["castle_sword1", "door_Passage1"],
+"castle_sword2/Passage2": ["castle_sword1", "door_Passage2"],
+"castle_sword2/To_castle_sword1": [],
 "castle_training/Passage1": ["castle_east", "door_Passage1"],
 "castle_training/Passage2": ["castle_east", "door_Passage2"],
 "castle_training/Passage3": ["throne", "door_Passage1"],
 "castle_training/Passage4": ["throne", "door_Passage2"],
 "castle_training/To_castle_west": [],
 "castle_training/To_vault": [],
-"castle_west/To_castle_training": [],
+"castle_west/To_castle_training": ["prison_hall", "from_west"],
+"grounds/Courtyard": ["castle_front", "door_Grounds"],
 "grounds/Passage1": ["path", "door_Passage1"],
+"grounds/Passage2": ["castle_front", "door_Passage1"],
 "path/Passage1": ["grounds", "door_Passage1"],
 "prison/Passage1": ["vault", "door_Passage1"],
+"prison_hall/Passage1": [],
+"prison_hall/Passage2": [],
 "snow_assault/Passage1": ["snow_assembly", "door_Passage1"],
 "snow_assault/Passage2": ["snow_rebel_town", "door_Passage1"],
 "snow_assembly/Passage1": ["snow_assault", "door_Passage1"],
 "snow_rebel_town/Passage1": ["snow_assault", "door_Passage2"],
 "throne/Passage1": ["castle_training", "door_Passage3"],
 "throne/Passage2": ["castle_training", "door_Passage4"],
-"vault/North": [],
+"throne/Passage3": ["castle_front", "door_Passage2"],
+"vault/North": ["prison_hall", "from_vault"],
 "vault/Passage1": ["prison", "door_Passage1"],
 "village/South": []
 }
@@ -57,6 +77,27 @@ doors = {
 "Passage3": Vector2(0.9719984, 0.30311072),
 "Passage4": Vector2(0.9564977, 0.30101714)
 },
+"castle_front": {
+"Grounds": Vector2(0.4125, 0.959375),
+"Passage1": Vector2(0.5773878, 0.9730167),
+"Passage2": Vector2(0.9943294, 0.6239075)
+},
+"castle_spear1": {
+"Passage1": Vector2(0.50830597, 0.9544092)
+},
+"castle_spear2": {
+"Passage1": Vector2(0.5003669, 0.22387071)
+},
+"castle_sword1": {
+"Passage1": Vector2(0.42230427, 0.18460175),
+"Passage2": Vector2(0.57649034, 0.18460175),
+"Passage3": Vector2(0.53231823, 0.43892178),
+"Passage4": Vector2(0.28808597, 0.6141522)
+},
+"castle_sword2": {
+"Passage1": Vector2(0.4688471, 0.97665983),
+"Passage2": Vector2(0.5273807, 0.97311234)
+},
 "castle_training": {
 "Passage1": Vector2(0.4709712, 0.18900168),
 "Passage2": Vector2(0.5175821, 0.19054231),
@@ -64,13 +105,19 @@ doors = {
 "Passage4": Vector2(0.5190207, 0.9208511)
 },
 "grounds": {
-"Passage1": Vector2(0.046269897, 0.26049805)
+"Courtyard": Vector2(0.532533, 0.112305),
+"Passage1": Vector2(0.046269897, 0.26049805),
+"Passage2": Vector2(0.5010581, 0.10174093)
 },
 "path": {
 "Passage1": Vector2(0.9547119, 0.2784376)
 },
 "prison": {
 "Passage1": Vector2(0.95820975, 0.53382427)
+},
+"prison_hall": {
+"Passage1": Vector2(0.60112745, 0.47400582),
+"Passage2": Vector2(0.46226102, 0.5951955)
 },
 "snow_assault": {
 "Passage1": Vector2(0.639727, 0.785431),
@@ -84,7 +131,8 @@ doors = {
 },
 "throne": {
 "Passage1": Vector2(0.4559775, 0.28450269),
-"Passage2": Vector2(0.5047054, 0.27580127)
+"Passage2": Vector2(0.5047054, 0.27580127),
+"Passage3": Vector2(0.02939362, 0.5647741)
 },
 "vault": {
 "Passage1": Vector2(0.047299545, 0.5777392)

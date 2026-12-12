@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Bench.tscn" id="decor_Bench"]
 [ext_resource type="Script" path="res://src/levels/castle_prison.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/prison/bg_0_0_0.webp" id="2_r"]
 [ext_resource type="Script" path="res://src/world/exit.gd" id="3_r"]
@@ -30,6 +31,12 @@ scale = Vector2(1.0, 1.0)
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="CourtBench1" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1150, 337)
+
+[node name="CourtBench2" parent="World" instance=ExtResource("decor_Bench")]
+position = Vector2(1200, 1436)
+
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 0
@@ -46,7 +53,7 @@ position = Vector2(2060, 1420)
 [node name="bars" type="Marker2D" parent="Markers"]
 position = Vector2(2192, 1205)
 
-[node name="swordsman" type="Marker2D" parent="Markers"]
+[node name="thorn_entry" type="Marker2D" parent="Markers"]
 position = Vector2(2280, 1390)
 
 [node name="guard" type="Marker2D" parent="Markers"]

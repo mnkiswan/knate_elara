@@ -11,9 +11,11 @@ var _shot_time := 0.0
 
 
 func _ready() -> void:
-	add_child(Motion.make_sprite(sheet, body_height))
+	if sheet:
+		add_child(Motion.make_sprite(sheet, body_height))
 	super._ready()
-	Motion.new().install(self, 3)
+	if sheet:
+		Motion.new().install(self, 3)
 
 
 func _tick(delta: float) -> void:
@@ -34,7 +36,7 @@ func _tick(delta: float) -> void:
 	if shot_state == ShotState.AIM:
 		if is_instance_valid(_target) and not _target.get("dead"):
 			set_facing(_target.global_position - global_position)
-			play_anim("windup")
+			play_anim("windup" if sheet else "idle")
 			if _shot_time <= 0.0:
 				_fire(_target.global_position - global_position)
 		else:
@@ -46,14 +48,14 @@ func _tick(delta: float) -> void:
 func _attack() -> void:
 	shot_state = ShotState.AIM
 	_shot_time = 0.33
-	play_anim("windup", true)
+	play_anim("windup" if sheet else "idle", true)
 
 
 func _fire(aim: Vector2) -> void:
 	shot_state = ShotState.RECOVER
 	_shot_time = 0.45
 	_atk_cd = attack_cooldown
-	play_anim("attack", true)
+	play_anim("attack" if sheet else "run", true)
 	var arrow := Projectile.new()
 	arrow.team = 0
 	arrow.speed = 940.0

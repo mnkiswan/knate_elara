@@ -30,8 +30,11 @@ const LEVELS := {
 	"village": "res://scenes/levels/treefolk_village.tscn",
 	# Episode I · Castle Thornhold
 	"path": "res://scenes/levels/thornwood_path.tscn",
+	"castle_front": "res://scenes/levels/castle_front.tscn",
 	"grounds": "res://scenes/levels/castle_grounds.tscn",
 	"prison": "res://scenes/levels/castle_prison.tscn",
+	"prison_hall": "res://scenes/levels/prison_hall.tscn",
+	"prison_entrance": "res://scenes/levels/prison_entrance.tscn",
 	"vault": "res://scenes/levels/castle_vault.tscn",
 	"castle_prison_east": "res://scenes/levels/castle_prison_east.tscn",
 	"castle_training": "res://scenes/levels/castle_training.tscn",
@@ -113,8 +116,11 @@ const LEVEL_NAMES := {
 	"village": "Willowmere Market",
 	"home": "Elara's Glade",
 	"path": "Thornwood Path",
+	"castle_front": "Castle Front",
 	"grounds": "Castle Thornhold",
 	"prison": "Thornhold Dungeon",
+	"prison_hall": "Prison Hall",
+	"prison_entrance": "Prison Entrance",
 	"vault": "Dungeon Crossroads",
 	"throne": "Throne of the Forest King",
 	"snow_pass": "Frostveil Pass",
@@ -346,16 +352,48 @@ func start_snow_realm(continue_story := false) -> void:
 
 var map_connections = preload("res://data/world/map_connections.tres")
 
+const SEAL_ROUTES := {
+	"castle_west": "castle_sword1",
+	"castle_middle": "castle_spear1",
+	"castle_east": "castle_bow1",
+}
+
+
+const PASSAGE_SEALS := {
+	"castle_sword1": "seal_sword",
+	"castle_spear1": "seal_spear",
+	"castle_bow1": "seal_bow",
+}
+
+
+func seal_message(room: String) -> String:
+	var passage: String = SEAL_ROUTES[room]
+	if flag(PASSAGE_SEALS[passage]):
+		return "The %s is open." % LEVEL_NAMES[passage]
+	return "Restore the floor portrait in %s to open this door." % LEVEL_NAMES[room]
+
+
+func _sealed(room: String, route: Array) -> bool:
+	if room not in SEAL_ROUTES or route.size() != 2 or SEAL_ROUTES[room] != route[0]:
+		return false
+	return not flag(PASSAGE_SEALS[route[0]])
+
+
 func use_door(room: String, door: String, target: String, arrival := "start", fade := 0.6) -> void:
 	var route: Array = map_connections.route(room, door, target, arrival)
 	if route.size() != 2 or not LEVELS.has(route[0]):
 		UI.toast("This door is closed.")
+		return
+	if _sealed(room, route):
+		UI.toast(seal_message(room))
 		return
 	goto_level(route[0], route[1], fade)
 
 
 func door_prompt(room: String, door: String, target: String, arrival: String) -> String:
 	var route: Array = map_connections.route(room, door, target, arrival)
+	if _sealed(room, route):
+		return "Sealed door"
 	return "Travel to " + str(LEVEL_NAMES.get(route[0], route[0])) if route.size() == 2 else "Closed door"
 
 

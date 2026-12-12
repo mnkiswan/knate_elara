@@ -27,9 +27,11 @@ func _setup() -> void:
 		plates.append(p)
 	for m in ["block_a", "block_b", "block_c"]:
 		var b := PushBlock.new()
+		b.locked = true
 		b.texture = load("res://assets/props/crystal_block.png")
 		b.position = marker(m)
 		world.add_child(b)
+		b.set_physics_process(false) # Contact and timing are handled by the player's stance.
 		blocks.append(b)
 	var stone := Node2D.new()
 	stone.position = marker("reset")
@@ -66,7 +68,7 @@ func _start() -> void:
 		await Director.begin()
 		await Director.say([
 			"guard: Intruder in the crossroads! Seal the throne doors!",
-			"knate/determined: Bony, you're up!",
+			"knate/determined: You'll have to get past me first!",
 		])
 		await Director.end()
 		spawn("thornguard", marker("g1")).set("aggro_range", 2000.0)
@@ -84,7 +86,12 @@ func _start() -> void:
 	await Director.end()
 	Game.set_objective(marker("plate_b"))
 	Quests.start("pylons", "The Rune Seal", "Push the three crystal pylons onto the glowing rune plates.", 3)
-	UI.toast("Walk into a pylon to push it. Stuck? Use the spiral stone to reset.", ThemeBuilder.GOLD)
+	for b in blocks:
+		b.locked = false
+	var stance := preload("res://src/world/crystal_push.gd").new()
+	stance.plates = plates
+	player.add_child(stance)
+	UI.toast("Hold movement against a crystal to push it. Use the spiral stone to reset.", ThemeBuilder.GOLD)
 
 
 ## Thorn rises through the old roots under the castle (Tree-Folk can travel
@@ -102,10 +109,8 @@ func _thorn_arrives() -> void:
 	player.face(thorn)
 	await Director.wait(0.5)
 	await Director.say([
-		"knate/shock: Thorn?! How did you get in here?",
-		"thorn: Through the roots. Tree-Folk can go anywhere the stone is old enough — and this castle is [i]very[/i] old.",
-		"thorn: Corvin said you'd gone in the front door. Of course you did.",
-		"knate/grin: It's worked out so far. Mostly.",
+		"knate/grin: You made it! I was starting to think I'd have to break you out.",
+		"thorn: The patrol's still chasing my footprints. I left them going round in circles.",
 		"knate/worried: There's a prisoner in the cells — Rook. Brannoch's brother. And others.",
 		"thorn: Rook?! Brannoch's been lighting a candle for him every night. Leave them to me. I'll take them out the way I came.",
 		"thorn: You go finish this. And Knate — bring her home.",
@@ -127,6 +132,8 @@ func _check() -> void:
 		Quests.set_progress("pylons", n)
 	if n >= 3:
 		_solved = true
+		for b in blocks:
+			b.locked = true
 		_reset_it.set_enabled(false)
 		_open_door()
 

@@ -1,5 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Lamp.tscn" id="decor_Lamp"]
+[ext_resource type="PackedScene" path="res://assets/props/castle_front/placeable/Standard.tscn" id="decor_Standard"]
 [ext_resource type="Script" path="res://src/levels/castle_grounds.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/grounds/bg_0_0_0.webp" id="2_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/grounds/bg_0_1_0.webp" id="3_r"]
@@ -36,6 +38,18 @@ scale = Vector2(1.0, 1.0)
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="CourtStandard1" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(2465, 534)
+
+[node name="CourtStandard2" parent="World" instance=ExtResource("decor_Standard")]
+position = Vector2(3155, 534)
+
+[node name="CourtLamp3" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(2630, 528)
+
+[node name="CourtLamp4" parent="World" instance=ExtResource("decor_Lamp")]
+position = Vector2(2990, 528)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 1

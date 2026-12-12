@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snow_archer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/dead_archer/dead_archer_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 23
+
+[node name="DeadArcher" type="CharacterBody2D"]
+script = ExtResource("1")
+
+display_name = "Dead Archer"
+move_speed = 390.0
+body_height = 174.0
+attack_range = 575.0
+attack_damage = 4
+attack_cooldown = 0.78
+engage_range = 780.0
+lifetime = 16.0
+follow_distance = 165.0
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("feet")
+
+[node name="Sprite" parent="." instance=ExtResource("2")]

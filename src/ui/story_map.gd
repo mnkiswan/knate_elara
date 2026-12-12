@@ -6,7 +6,7 @@ const Campaign = preload("res://src/levels/snow_campaign_layout.gd")
 const HEARTWOOD := {
 	"prologue": Vector2(.10,.22), "clearing": Vector2(.29,.22), "falls": Vector2(.50,.22),
 	"maze": Vector2(.71,.22), "village": Vector2(.90,.22), "home": Vector2(.90,.50),
-	"path": Vector2(.71,.50), "grounds": Vector2(.50,.50), "prison": Vector2(.29,.50),
+	"path": Vector2(.71,.50), "grounds": Vector2(.50,.50), "castle_front": Vector2(.31,.50), "prison": Vector2(.10,.50),
 	"vault": Vector2(.29,.80), "throne": Vector2(.50,.80), "ending": Vector2(.71,.80), "snow_pass": Vector2(.91,.80),
 }
 const FROSTVEIL := {
@@ -16,7 +16,8 @@ const FROSTVEIL := {
 	"ending": Vector2(.12,.44),
 }
 const THORNHOLD := {
-	"path": Vector2(.11,.67), "grounds": Vector2(.29,.67), "prison": Vector2(.49,.67),
+	"prison_hall": Vector2(.67,.14), "prison_entrance": Vector2(.48,.33),
+	"path": Vector2(.11,.67), "grounds": Vector2(.29,.67), "castle_front": Vector2(.29,.33), "prison": Vector2(.49,.67),
 	"vault": Vector2(.67,.39), "throne": Vector2(.86,.22), "ending": Vector2(.86,.67),
 }
 const SNOW_CASTLE := {
@@ -38,7 +39,7 @@ const CAMPAIGN_CASTLE := {
 	"snow_basement": Vector2(.69,.35), "snow_supply_vault": Vector2(.89,.35), "snow_throne_room": Vector2(.89,.12), "snow_assembly": Vector2(.89,.70),
 }
 const HEARTWOOD_ROAD := ["prologue", "clearing", "falls", "maze", "village", "home", "path",
-	"grounds", "prison", "vault", "throne", "ending"]
+	"grounds", "castle_front", "prison", "vault", "throne", "ending"]
 const LABELS := {"prologue": "Aldermere Keep",
 	"ending": "Beyond Thornhold", "snow_entry": "Entry Hall", "snow_first": "First Hall",
 	"snow_main": "Main Hall", "snow_library": "Library", "snow_lab": "Laboratory",
@@ -159,6 +160,8 @@ func _show_map(view: String) -> void:
 
 
 func _heartwood_roads() -> void:
+	if _points.has("prison_hall"):
+		_roads.append_array([["castle_front","prison_entrance"], ["prison_entrance","vault"], ["vault","prison_hall"]])
 	for i in range(1, HEARTWOOD_ROAD.size()):
 		_roads.append([HEARTWOOD_ROAD[i - 1], HEARTWOOD_ROAD[i]])
 

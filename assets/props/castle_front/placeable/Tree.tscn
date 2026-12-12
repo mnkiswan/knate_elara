@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/tree_left.png" id="art"]
+
+[sub_resource type="RectangleShape2D" id="base"]
+size = Vector2(82, 44)
+
+[node name="Tree" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+scale = Vector2(0.34, 0.34)
+offset = Vector2(0, -363.8235)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22.0)
+shape = SubResource("base")

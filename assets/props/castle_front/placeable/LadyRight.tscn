@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/castle_front/statue_right.png" id="art"]
+
+[sub_resource type="RectangleShape2D" id="base"]
+size = Vector2(132, 47)
+
+[node name="LadyRight" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+scale = Vector2(0.47, 0.47)
+offset = Vector2(0, -320.4894)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23.5)
+shape = SubResource("base")
