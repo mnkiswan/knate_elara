@@ -53,8 +53,9 @@ jobs:
       - name: Configure GitHub Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        # GitHub Pages must be enabled once in repository Settings → Pages.
+        # The workflow token can deploy an existing Pages site, but cannot
+        # always create/enable the site through the REST API.
 
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
