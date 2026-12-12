@@ -116,14 +116,14 @@ const FLOWER_ICONS := ["flower_pink", "flower_blue", "flower_gold"]
 
 ## Music, ambience loop and drifting particles per map.
 const MOOD := {
-	"forest_bridge": ["forest", "brook_amb", "motes,petals"],
-	"forest_farm": ["forest", "brook_amb", "motes,leaves"],
-	"forest_lake": ["forest", "brook_amb", "motes"],
-	"forest_south": ["forest", "meadow_amb", "motes,leaves"],
-	"forest_bank": ["forest", "meadow_amb", "motes,leaves"],
-	"forest_crossroads": ["village", "meadow_amb", "motes,petals"],
-	"forest_east": ["village", "meadow_amb", "motes,leaves"],
-	"forest_bend": ["village", "market_amb", "motes"],
+	"forest_bridge": ["heartwood", "brook_amb", "motes,petals"],
+	"forest_farm": ["farm", "brook_amb", "motes,leaves"],
+	"forest_lake": ["lake", "brook_amb", "motes"],
+	"forest_south": ["heartwood", "meadow_amb", "motes,leaves"],
+	"forest_bank": ["heartwood", "meadow_amb", "motes,leaves"],
+	"forest_crossroads": ["treefolk", "meadow_amb", "motes,petals"],
+	"forest_east": ["treefolk", "meadow_amb", "motes,leaves"],
+	"forest_bend": ["treefolk", "market_amb", "motes"],
 	"village": ["", "market_amb", ""],
 	"home": ["", "meadow_amb", ""],
 	"falls": ["", "brook_amb", ""],

@@ -522,7 +522,7 @@ size = Vector2(1500, 24)
 [node name="castle_training" type="Node2D" unique_id=1646541081]
 script = ExtResource("1_r")
 level_id = "castle_training"
-music = "dungeon"
+music = "castle"
 bounds = Rect2(0, 0, 1500, 1800)
 
 [node name="Ground" type="Node2D" parent="." unique_id=2102747627]

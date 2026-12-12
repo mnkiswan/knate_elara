@@ -40,7 +40,7 @@ level_id = "snow_crypt"
 bounds = Rect2(0, 0, 2800, 2049.38608)
 camera_zoom = 0.9
 show_banner = false
-music = "dungeon"
+music = "frost_crypt"
 tint = Color(0.7373, 0.8039, 0.8824, 1)
 
 [node name="Ground" type="Node2D" parent="."]

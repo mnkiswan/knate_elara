@@ -304,7 +304,7 @@ func _show_storyboard_page(play_sound := true) -> void:
 	if frame < 3:
 		Audio.play_music("grimoire", 0.82, -17.0)
 	else:
-		Audio.play_music("dungeon", 0.27, -17.0)
+		Audio.play_music("chase", 0.27, -17.0)
 	# The palace is under attack from the night page on.
 	_siege_db = [-60.0, -60.0, -60.0, -11.0, -13.0, -18.0][frame]
 	if not play_sound or frame == previous_frame:
@@ -358,7 +358,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _basement_chase() -> Array[Enemy]:
 	var entrance := marker("start")
 	var run_speed := player.move_speed
-	Audio.play_music("dungeon", 0.4, -17.0)
+	Audio.play_music("chase", 0.4, -17.0)
 	# Keep the cue continuous from the illustrated stairwell to the live shot.
 	Audio.duck_music(-23.0, 0.18)
 	UI.letterbox(true, 0.20)
@@ -730,7 +730,7 @@ func _begin_defense() -> void:
 	_charging = true
 	player.basement_melee = true
 	_spawn_t = 1.0
-	Audio.play_music("battle", 0.8, -5.0)
+	Audio.play_music("siege", 0.8, -5.0)
 	Audio.sfx("magic_charge", -4.0)
 
 
@@ -886,7 +886,7 @@ func _finale() -> void:
 		if e is Actor and not e.dead:
 			e.die()
 	await Director.begin()
-	Audio.play_music("grimoire", 2.0)
+	Audio.play_music("lament", 2.0)
 	for g in glows:
 		create_tween().tween_property(g, "modulate:a", 1.0, 0.6)
 	var stone := marker("circle")

@@ -314,7 +314,7 @@ const ERRANDS := {
 
 
 static func _market(lvl: Level) -> void:
-	Audio.play_music("village", 0.6)
+	Audio.play_music("treefolk", 0.6)
 	await Director.begin()
 	await Director.say([
 		"elara/happy: Market day! Smell that — fresh bread, sap-candy, river-mint…",

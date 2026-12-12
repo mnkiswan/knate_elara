@@ -457,7 +457,7 @@ size = Vector2(1636.0, 24.0)
 script = ExtResource("1_r")
 level_id = "castle_sword1"
 bounds = Rect2(0,0,1636,1800)
-music = "dungeon"
+music = "castle"
 
 [node name="Ground" type="Node2D" parent="."]
 z_index = -100

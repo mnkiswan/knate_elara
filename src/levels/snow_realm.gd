@@ -126,11 +126,11 @@ func _default_room() -> String:
 
 
 func _configure_room(path: String) -> void:
-	music = "journey" if level_id in ["snow_pass","snow_cabin","snow_workers","snow_mill","snow_gate"] else "dungeon"
+	music = "snow_trail" if level_id in ["snow_pass","snow_cabin","snow_workers","snow_mill","snow_gate"] else "frost_crypt"
 	if path.begins_with("maps/") and not path.ends_with("_concept") or level_id in ["snow_cabin","snow_workers"]:
 		ambient_fx = "snow"
 	if level_id == "snow_hamlet":
-		music = "village"
+		music = "snow_town"
 
 
 func _room_markers(spec: Array) -> void:

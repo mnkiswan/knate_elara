@@ -28,7 +28,7 @@ func _ready() -> void:
 	%Quit.visible = not OS.has_feature("web")
 	%EpisodeOne.grab_focus()
 	Audio.play_ambience("")
-	Audio.play_music("title", 1.0)
+	Audio.play_music("theme_title", 1.0)
 	UI.fade_in(0.45)
 
 

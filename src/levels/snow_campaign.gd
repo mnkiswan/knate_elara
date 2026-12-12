@@ -409,7 +409,7 @@ func _raid_won() -> void:
 	_raid_running = false
 	_track_foes = false
 	UI.hide_boss_bar()
-	Audio.play_music("village", 1.0)
+	Audio.play_music("snow_town", 1.0)
 	await Director.begin()
 	await Director.say([
 		"narrator: The last Collector runs for the trees. The granary still stands.",
@@ -928,7 +928,7 @@ func _assault() -> void:
 	if _done():
 		_finish_assault()
 		return
-	Audio.play_music("village")
+	Audio.play_music("snow_town")
 	_npc("02", "Frostia", _point("Frostia"), "", _start_assault)
 	_npc("05", "Supply Carrier", _point("SupplyCarrier"), "The medicine goes to the west alley when the bell rings.")
 	_npc("09", "Refugee Elder", _point("RefugeeElder"), "I can carry a sack to the gate, if I have a clear road.")

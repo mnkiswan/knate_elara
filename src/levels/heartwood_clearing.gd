@@ -207,7 +207,7 @@ func _realm_fall() -> void:
 	camera.zoom = Vector2.ONE
 	camera.global_position = marker("elara_meet")
 	camera.reset_smoothing()
-	Audio.play_music("forest", 2.0)
+	Audio.play_music("heartwood", 2.0)
 	await UI.fade_in(1.0)
 	await Director.end()
 

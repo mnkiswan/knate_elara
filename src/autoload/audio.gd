@@ -71,6 +71,8 @@ func play_music(track: String, fade := 1.5, volume_db := 0.0) -> void:
 			(stream as AudioStreamOggVorbis).loop = true
 		elif stream is AudioStreamWAV:
 			(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		elif stream is AudioStreamMP3:
+			(stream as AudioStreamMP3).loop = true
 		new_p.stream = stream
 		new_p.volume_db = -40.0
 		new_p.play()

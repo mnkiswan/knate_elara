@@ -41,7 +41,7 @@ func _ready() -> void:
 	fx.position = Vector2(960, 540)
 	add_child(fx)
 	FX.ambient("spirits", fx)
-	Audio.play_music("title", 2.0)
+	Audio.play_music("theme_title", 2.0)
 	UI.fade_in(1.5)
 	_run(art)
 

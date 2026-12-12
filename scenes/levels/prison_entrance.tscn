@@ -12,7 +12,7 @@
 script = ExtResource("level")
 level_id = "prison_entrance"
 bounds = Rect2(0, 0, 2017, 2600)
-music = "dungeon"
+music = "castle"
 
 [node name="Ground" type="Node2D" parent="."]
 z_index = -100

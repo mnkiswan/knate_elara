@@ -10,7 +10,7 @@ level_id = "snow_throne_room"
 bounds = Rect2(0, 0, 3300, 3035.74219)
 camera_zoom = 0.9
 show_banner = false
-music = "dungeon"
+music = "frozen_hall"
 
 [node name="Ground" type="Node2D" parent="."]
 

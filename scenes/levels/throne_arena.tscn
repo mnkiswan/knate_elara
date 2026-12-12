@@ -17,7 +17,7 @@
 [node name="ThroneArena" type="Node2D"]
 script = ExtResource("1_r")
 level_id = "throne"
-music = "boss"
+music = "colossus"
 bounds = Rect2(0, 0, 4130, 4193)
 tint = Color(0.8, 0.78, 0.92, 1)
 ambient_fx = "embers,spirits"
