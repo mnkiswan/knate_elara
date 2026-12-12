@@ -109,8 +109,11 @@ func _ready() -> void:
 
 	# Trigger cycling is shared by summoner characters. This test level uses
 	# Elara, so enable the Grimoire capability on the test player and bind two
-	# Castle-book souls. The current level is Episode I, not the Snow campaign.
+	# Castle-book souls. Bind the initial selection as well as both alternatives,
+	# so forward and backward cycling are tested from a valid selected soul.
+	# The current level is Episode I, not the Snow campaign.
 	p.set("can_summon", true)
+	Game.set_flag("bound_dead_swordsman", true)
 	Game.set_flag("bound_dead_archer", true)
 	Game.set_flag("bound_dead_spearman", true)
 	Game.set_flag("castle_summon", "dead_swordsman")
@@ -124,7 +127,7 @@ func _ready() -> void:
 	await _frames(3)
 	_axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	await _frames(3)
-	_check(Game.flag("castle_summon") == "dead_swordsman", "LT picks the previous soul (%s)" % Game.flag("snow_summon"))
+	_check(Game.flag("castle_summon") == "dead_swordsman", "LT picks the previous soul (%s)" % Game.flag("castle_summon"))
 
 	# Start opens the pause menu with focus on a button; B closes it.
 	await _tap(JOY_BUTTON_START)
