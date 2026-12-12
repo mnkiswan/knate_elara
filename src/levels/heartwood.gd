@@ -242,6 +242,7 @@ static func populate(lvl: Level) -> void:
 			_pop_falls(lvl)
 		"maze":
 			_pop_maze(lvl)
+	ForestEvents.populate(lvl)
 
 
 ## Async story for maps without a script of their own (scenes 4–12).
@@ -375,6 +376,10 @@ static func folk(lvl: Level, role: String, id: String, name_: String, pos: Vecto
 	var r := Resident.make(role, 0, name_, lines, barks).with_folk(id)
 	for k in opts:
 		r.set(k, opts[k])
+	r.custom_talk = true
+	r.talked.connect(func(n: NPC) -> void:
+		if not n.has_meta("story"):
+			Jobs.resident_talk(n))
 	lvl.add_actor(r, pos if opts.get("in_water", false) else snap(lvl, pos))
 	return r
 
@@ -613,7 +618,7 @@ static func _pop_farm(lvl: Level) -> void:
 		_barks(["Straight rows, straight rows…", "Honey cake, honey cake!"], ["…"]), {"radius": 260.0})
 	var bramble := folk(lvl, "work", "gardener_bramble", "Gardener Bramble", Vector2(1800, 3150), [],
 		_barks(["Seedlings by the path, if you're offering…", "Basil! You missed a weed!"], []), {"radius": 120.0})
-	bramble.custom_talk = true
+	bramble.set_meta("story", true)
 	bramble.talked.connect(func(_n: NPC) -> void: _talk_bramble())
 	critters(lvl, "bird", Rect2(1700, 2100, 900, 1500), 5, true)
 	critters(lvl, "bird", Rect2(500, 400, 1200, 300), 3, true)
@@ -626,6 +631,8 @@ static func _pop_farm(lvl: Level) -> void:
 	decor(lvl, "hay", snap(lvl, Vector2(2950, 1900), 30), 1.0)
 	decor(lvl, "barrel", snap(lvl, Vector2(2200, 3500), 30), 0.8)
 	decor(lvl, "hay_small", snap(lvl, Vector2(1700, 3550), 30), 1.0)
+	if Jobs.active("fav_rake") and not Game.flag("rake_done"):
+		_leaf_piles(lvl)
 	if Quests.is_done("farm_help"):
 		for p in _mound_spots():
 			art(lvl, "mound_planted", snap(lvl, p, 20), 1.0)
@@ -649,6 +656,37 @@ static func _pop_farm(lvl: Level) -> void:
 			Quests.progress("farm_help"))
 	if not Quests.quest_completed.is_connected(_on_farm):
 		Quests.quest_completed.connect(_on_farm)
+
+
+static func _leaf_piles(lvl: Level) -> void:
+	var left := [0]
+	for p in [Vector2(2500, 2500), Vector2(2650, 2850), Vector2(2450, 3200), Vector2(2200, 3350)]:
+		var spot := snap(lvl, p, 30)
+		var pile := Node2D.new()
+		pile.position = spot
+		lvl.world.add_child(pile)
+		for k in 7:
+			var leaf := Sprite2D.new()
+			leaf.texture = FX.soft_tex()
+			leaf.modulate = [Color(0.85, 0.5, 0.2), Color(0.75, 0.6, 0.2), Color(0.6, 0.35, 0.15)][k % 3]
+			leaf.scale = Vector2(0.35, 0.22)
+			leaf.position = Vector2(randf_range(-40, 40), randf_range(-24, 4))
+			pile.add_child(leaf)
+		left[0] += 1
+		var it := Interactable.new()
+		it.prompt = "Rake the leaves"
+		it.prompt_height = 70.0
+		it.radius = 120.0
+		it.one_shot = true
+		pile.add_child(it)
+		it.interacted.connect(func(_b: Node) -> void:
+			Audio.sfx("rustle", -2.0)
+			FX.dust(spot, Color(0.8, 0.5, 0.2, 0.8), 12)
+			pile.queue_free()
+			left[0] -= 1
+			UI.toast("Leaves raked: %d of 4" % (4 - left[0]))
+			if left[0] == 0:
+				Jobs.mark("rake_done"))
 
 
 static func _mound_spots() -> Array:
@@ -764,6 +802,8 @@ static func _pop_south(lvl: Level) -> void:
 
 
 static func _talk_thorn() -> void:
+	if Game.flag("met_thorn") and await Jobs.on_talk("thorn", "Thorn"):
+		return
 	if Game.flag("met_thorn"):
 		await Director.say(["thorn: The goose is behind you. …Kidding. Probably."])
 		return
@@ -881,6 +921,8 @@ static func _pop_crossroads(lvl: Level) -> void:
 
 
 static func _talk_elder() -> void:
+	if Game.flag("met_elder") and await Jobs.on_talk("willowbark", "Elder Willowbark"):
+		return
 	if Game.flag("met_elder"):
 		await Director.say(["elder: The book will speak when it is ready, child. Until then — eat, rest, live."])
 		return
@@ -921,7 +963,7 @@ static func _pop_east(lvl: Level) -> void:
 	child(lvl, true, "Sorrel", Vector2(5100, 1700), ["villager: I'm sweeping leaves for Mum. It's a job that never ends. That's what Mum likes about it. I don't."],
 		_barks(["Swish, swish.", "Leaves, leaves, leaves."], ["Even the leaves won't settle."]), {"radius": 300.0, "role": "wander"})
 	var moss := child(lvl, true, "Daisy", Vector2(3950, 1300), [], _barks(["Hens! HENS! Come back here!"], ["Keep the doors shut tonight."]), {"role": "idle"})
-	moss.custom_talk = true
+	moss.set_meta("story", true)
 	moss.talked.connect(func(_n: NPC) -> void: _talk_moss(lvl))
 	if Game.flag("abducted"):
 		critters(lvl, "chicken", Rect2(3700, 1250, 500, 250), 3, true)
@@ -993,7 +1035,7 @@ static func _pop_bend(lvl: Level) -> void:
 	child(lvl, false, "Twig", Vector2(1350, 3500), ["villager: Market's that way. Try Hazel's honey bread, it's the best thing in the whole world."],
 		_barks(["Market's open!", "Honey bread! Honey bread!"], ["Mum says don't go near the castle road."]), {"radius": 300.0})
 	var tilly := child(lvl, false, "Burdock", Vector2(800, 2700), [], _barks(["My ball…", "It went over the fence…"], ["…"]), {"role": "idle"})
-	tilly.custom_talk = true
+	tilly.set_meta("story", true)
 	tilly.talked.connect(func(_n: NPC) -> void: _talk_burdock(lvl))
 	if not Quests.is_done("ball") and not Game.flag("abducted"):
 		var ball := glow_item(lvl, "ball", Vector2(2500, 2600), "", "", "Pick up ball")
@@ -1015,6 +1057,7 @@ static func _talk_burdock(_lvl: Level) -> void:
 			"knate/happy: Thanks, Burdock.",
 		])
 		Game.add_item("coin")
+		Game.add_coins(5)
 		return
 	await say_as("Burdock", [
 		"villager: I kicked my ball really high and it went over the houses. Somewhere east.",
@@ -1030,6 +1073,7 @@ static func _talk_burdock(_lvl: Level) -> void:
 # ======================================================================
 static func _pop_village(lvl: Level) -> void:
 	Market.populate(lvl, _sad())
+	Jobs.notice_board(lvl, Vector2(2330, 2600))
 	critters(lvl, "bird", Rect2(500, 1600, 3000, 1400), 8, true)
 	critters(lvl, "butterfly", Rect2(200, 400, 3600, 3300), 8)
 	critters(lvl, "chicken", Rect2(300, 2800, 900, 500), 3, true)
@@ -1086,9 +1130,14 @@ static func market(lvl: Level) -> void:
 			"elara/default: Everyone in the Heartwood comes here. You've met half the colony already. Now the other half will meet YOU.",
 			"knate/worried: They're all staring.",
 			"elara/laugh: You're purple, Knate. Wave!",
-			"elara/default: Home is down the south road. Let's go cook!",
+			"elara/default: Here, this is our purse. Twenty coins: spend them on anything you like, as long as it's food.",
+			"elara/thinking: And the notice board by the empty stall always has paid work if we run short. Folk here pay well for a helping hand.",
+			"knate/grin: A prince with a job. Grandfather would faint.",
+			"elara/default: Home is down the south road whenever you're ready. Let's look around first!",
 		])
 		await Director.end()
+		Game.add_coins(20)
+		UI.toast("The purse: 20 coins. Press I (or LB) to open your Satchel.")
 		advance("tour_market")
 	var south := lvl.get_node_or_null("Exits/South")
 	if south:
@@ -1101,6 +1150,7 @@ static func market(lvl: Level) -> void:
 # Older maps: just life
 # ======================================================================
 static func _pop_home(lvl: Level) -> void:
+	HomeLife.decorate(lvl)
 	critters(lvl, "butterfly", Rect2(800, 900, 2700, 1600), 8)
 	critters(lvl, "bee", Rect2(900, 950, 600, 1500), 4)
 	critters(lvl, "bird", Rect2(900, 2200, 2400, 700), 4, true)

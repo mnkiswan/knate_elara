@@ -37,6 +37,8 @@ Open **Map Flow → Regions** and select the region. Double-click a map to edit 
 | Story routes | `src/autoload/game.gd` | Keep level IDs stable for saves and portals. |
 | Forest and castle | `scenes/levels/` and `src/levels/` | Edit scene geometry and the matching story scripts. |
 | Snow Region | `scenes/levels/snow/` and `src/levels/snow_campaign.gd` | Edit the LayoutPoints markers and quest conditions. Scene order lives in `src/levels/snow_campaign_layout.gd`. |
+| Heartwood people | `src/levels/heartwood.gd`, `src/world/market.gd` | Farmers, gardeners, children and the Elder are animated folk (`assets/characters/folk/`, cut by `tools/story/folk_sprites.py`). The nine painted portraits are the market's merchants only: their stalls, signs, wares and lines are in `Market.MERCHANTS`. |
+| Daily life | `src/world/items.gd`, `jobs.gd`, `forest_events.gd`, `home_life.gd` | Items (names, prices, whose bag), gigs and favours, forest forage and events, cooking, gifts and home upgrades. Item icons: `tools/story/item_icons.py`. Satchel: I / LB / Bag button. |
 | Snow Realm characters | `scenes/actors/snow_realm/*.tscn` | Each character scene sets its directional sheet, movement speed, and routine. Citizens run `snow_citizen.gd`; enemies and the archer run their combat controllers. `snow_motion.gd` drives the procedural pose clips from the directional art. |
 | Snow Realm effects | `src/fx/snow_effects.gd` | Gold pulses mark clues and supplies. Colored circles mark royal strikes, frost attacks, and Isolde’s ward. The two shader files retain their upstream author, CC0 license, and source in their headers. |
 
@@ -54,6 +56,7 @@ godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/aim_assist_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/snake_test.tscn
+godot --headless --fixed-fps 60 --path . res://tests/daily_life_test.tscn
 ```
 
 The Windows preset builds one self-contained `KnateElara.exe` (x86-64, game data embedded). Export it with **Project → Export → Windows Desktop**, or `godot --headless --export-release "Windows Desktop" build/windows/KnateElara.exe`.

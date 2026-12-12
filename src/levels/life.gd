@@ -111,6 +111,7 @@ static func home(lvl: Level) -> void:
 		await Director.end()
 	Quests.start("life_out", d.season + " — " + d.title, "Set out for " + d.place + " (garden gate).")
 	_make_gate(lvl, d)
+	HomeLife.open(lvl)
 
 
 static func _make_gate(lvl: Level, d: Dictionary) -> void:
@@ -210,6 +211,7 @@ static func _evening(lvl: Level, elara: Actor, knate: Actor) -> void:
 	var next := day() + 1
 	await UI.fade_out(1.0)
 	await UI.narrate(_passage_lines(day()), 2.0)
+	Jobs.new_day()
 	if next > LAST_DAY:
 		Game.set_flag("life_over")
 		Quests.complete("seasons")
