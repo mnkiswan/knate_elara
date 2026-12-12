@@ -51,6 +51,7 @@ godot --headless --path . res://tests/flask_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
+godot --headless --fixed-fps 60 --path . res://tests/aim_assist_test.tscn
 godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 ```
 
