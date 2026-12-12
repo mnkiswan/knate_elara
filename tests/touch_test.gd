@@ -9,6 +9,13 @@ var fails := 0
 
 
 func _ready() -> void:
+	var profile := "KnateTouchTest" + str(Time.get_ticks_usec())
+	ProjectSettings.set_setting("application/config/custom_user_dir_name", profile)
+	if not OS.get_user_data_dir().ends_with(profile):
+		printerr("FAIL could not isolate touch-test save directory")
+		get_tree().quit(1)
+		return
+	DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir())
 	if get_tree().current_scene == self:
 		# Survive level changes: run from a copy parented to the root.
 		var d := Node.new()
@@ -142,4 +149,4 @@ func _run() -> void:
 		await get_tree().create_timer(0.35).timeout
 	_check(UI.dialogue._text.text != before, "tapping advances dialogue")
 	printerr("TOUCH TEST DONE fails=", fails)
-	get_tree().quit()
+	get_tree().quit(1 if fails > 0 else 0)

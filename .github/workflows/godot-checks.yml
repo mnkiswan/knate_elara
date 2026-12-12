@@ -1,0 +1,51 @@
+name: Godot checks
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headless-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Install Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+
+      - name: Import project assets
+        run: godot --headless --editor --path . --quit
+
+      - name: Run gameplay and save-flow tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/flow_test.tscn
+
+      - name: Run flask inventory tests
+        run: godot --headless --path . res://tests/flask_test.tscn
+
+      - name: Run opening story tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
+
+      - name: Run Heartwood campaign tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
+
+      - name: Run gamepad tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
+
+      - name: Run touchscreen tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
+
+      - name: Run Frostveil campaign tests
+        run: godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn

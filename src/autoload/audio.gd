@@ -13,6 +13,7 @@ var _current_music := ""
 var _music_level := 0.0
 var _music_fades: Dictionary = {}
 var _current_amb := ""
+var _ambience_fade: Tween
 var _pool: Array[AudioStreamPlayer] = []
 var _pool_2d: Array[AudioStreamPlayer2D] = []
 var _cache := {}
@@ -123,19 +124,24 @@ func _fade_music_player(player: AudioStreamPlayer, volume_db: float, time: float
 func play_ambience(track: String, volume_db := 0.0) -> void:
 	if track == _current_amb:
 		return
-	_current_amb = track
-	if track == "":
-		create_tween().tween_property(_ambience, "volume_db", -40.0, 1.0).finished.connect(_ambience.stop)
+	var s := _load(MUSIC_DIR + track) if track != "" else null
+	if track != "" and s == null:
 		return
-	var s := _load(MUSIC_DIR + track)
-	if s == null:
+	_current_amb = track
+	if _ambience_fade and _ambience_fade.is_valid():
+		_ambience_fade.kill()
+	if track == "":
+		_ambience_fade = create_tween().set_ignore_time_scale(true)
+		_ambience_fade.tween_property(_ambience, "volume_db", -40.0, 1.0)
+		_ambience_fade.tween_callback(_ambience.stop)
 		return
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = true
 	_ambience.stream = s
 	_ambience.volume_db = -40.0
 	_ambience.play()
-	create_tween().tween_property(_ambience, "volume_db", volume_db, 2.0)
+	_ambience_fade = create_tween().set_ignore_time_scale(true)
+	_ambience_fade.tween_property(_ambience, "volume_db", volume_db, 2.0)
 
 
 # ---------------------------------------------------------------- sfx
