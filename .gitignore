@@ -7,3 +7,7 @@ build/
 *.import~
 .DS_Store
 Thumbs.db
+
+# Python asset pipeline
+__pycache__/
+*.py[cod]
