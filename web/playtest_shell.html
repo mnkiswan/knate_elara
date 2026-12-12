@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#130e18">
+  <title>Knate &amp; Elara — Browser Playtest</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #130e18;
+      color: #f7eddf;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #130e18;
+    }
+    body { min-height: 100%; }
+    #canvas {
+      display: block;
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      outline: 0;
+      background: #130e18;
+      touch-action: none;
+    }
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(109, 70, 105, .34), transparent 58%),
+        linear-gradient(145deg, #100b14, #241827 58%, #100b14);
+    }
+    #gate.hidden { display: none; }
+    .card {
+      width: min(560px, 100%);
+      padding: clamp(28px, 5vw, 52px);
+      text-align: center;
+      border: 1px solid rgba(221, 184, 125, .42);
+      border-radius: 22px;
+      background: rgba(22, 15, 26, .94);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .42);
+    }
+    .kicker {
+      margin: 0 0 16px;
+      color: #d8b77f;
+      font: 700 11px/1.5 system-ui, sans-serif;
+      letter-spacing: .22em;
+    }
+    h1 {
+      margin: 0;
+      color: #f7eddf;
+      font-size: clamp(38px, 7vw, 62px);
+      font-weight: 500;
+      line-height: 1.04;
+    }
+    .intro {
+      max-width: 390px;
+      margin: 18px auto 26px;
+      color: #d7cbd8;
+      font: 15px/1.65 system-ui, sans-serif;
+    }
+    button {
+      min-width: 210px;
+      min-height: 54px;
+      padding: 13px 24px;
+      border: 1px solid #e5c58e;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e6c994, #c69b5f);
+      color: #211522;
+      font: 700 15px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status {
+      min-height: 24px;
+      margin: 18px 0 0;
+      color: #b8aaba;
+      font: 12px/1.5 system-ui, sans-serif;
+    }
+    progress {
+      display: block;
+      width: min(320px, 100%);
+      height: 8px;
+      margin: 16px auto 0;
+      accent-color: #d8b77f;
+    }
+    progress[hidden] { display: none; }
+    .feedback {
+      display: inline-block;
+      margin-top: 18px;
+      color: #e2c38e;
+      font: 13px system-ui, sans-serif;
+      text-decoration-color: rgba(226, 195, 142, .55);
+      text-underline-offset: 4px;
+    }
+    .hint {
+      margin: 22px 0 0;
+      color: #8f8294;
+      font: 11px/1.5 system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Knate and Elara game"></canvas>
+
+  <section id="gate" role="dialog" aria-modal="true" aria-labelledby="game-title">
+    <div class="card">
+      <p class="kicker">EARLY ACCESS · PUBLIC PLAYTEST</p>
+      <h1 id="game-title">Knate &amp; Elara</h1>
+      <p class="intro">An illustrated fantasy adventure. Play an early build and help us make the journey better.</p>
+      <button id="play" type="button">Play in browser</button>
+      <progress id="progress" value="0" max="1" hidden></progress>
+      <p id="status" role="status">Best experienced in Chrome, Edge or Firefox on desktop.</p>
+      <a class="feedback" href="https://github.com/mnkiswan/knate_elara/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug or share feedback</a>
+      <p class="hint">Your progress is stored in this browser. Private browsing may not keep saves.</p>
+    </div>
+  </section>
+
+  <script src="$GODOT_URL"></script>
+  <script>
+    (() => {
+      const gate = document.getElementById("gate");
+      const button = document.getElementById("play");
+      const status = document.getElementById("status");
+      const progress = document.getElementById("progress");
+      const canvas = document.getElementById("canvas");
+      const engine = new Engine($GODOT_CONFIG);
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        button.textContent = "Loading adventure…";
+        status.textContent = "Preparing the game…";
+        progress.hidden = false;
+
+        try {
+          await engine.startGame({
+            canvas,
+            onProgress(current, total) {
+              if (total > 0) {
+                progress.value = current / total;
+                status.textContent = "Loading " + Math.round(current / total * 100) + "%";
+              } else {
+                status.textContent = "Loading game files…";
+              }
+            },
+            onPrintError(message) {
+              console.error(message);
+            }
+          });
+          gate.classList.add("hidden");
+          canvas.focus({ preventScroll: true });
+        } catch (error) {
+          console.error(error);
+          button.disabled = false;
+          button.textContent = "Try again";
+          status.textContent = "The game could not start. Try Chrome or Firefox, then report the issue if it continues.";
+          progress.hidden = true;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
