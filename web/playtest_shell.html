@@ -106,6 +106,20 @@
       text-decoration-color: rgba(226, 195, 142, .55);
       text-underline-offset: 4px;
     }
+    #fullscreen {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      min-width: 0;
+      min-height: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: .82;
+    }
+    #fullscreen:hover, #fullscreen:focus-visible { opacity: 1; }
+    #fullscreen[hidden] { display: none; }
     .hint {
       margin: 22px 0 0;
       color: #8f8294;
@@ -115,6 +129,8 @@
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Knate and Elara game"></canvas>
+
+  <button id="fullscreen" type="button" hidden>Full screen</button>
 
   <section id="gate" role="dialog" aria-modal="true" aria-labelledby="game-title">
     <div class="card">
@@ -137,9 +153,40 @@
       const status = document.getElementById("status");
       const progress = document.getElementById("progress");
       const canvas = document.getElementById("canvas");
+      const fullscreenButton = document.getElementById("fullscreen");
       const engine = new Engine($GODOT_CONFIG);
+      let started = false;
+
+      const isFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const fullscreenSupported = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+      // Browsers only allow full screen from a click or key press, so this
+      // must run inside the click handler, before anything is awaited.
+      function enterFullscreen() {
+        const root = document.documentElement;
+        try {
+          const request = root.requestFullscreen
+            ? root.requestFullscreen({ navigationUI: "hide" })
+            : root.webkitRequestFullscreen && root.webkitRequestFullscreen();
+          if (request && request.catch) request.catch(() => {});
+        } catch (error) {
+          // Full screen is optional: the canvas already fills the window.
+        }
+      }
+
+      function refreshFullscreenButton() {
+        fullscreenButton.hidden = !started || !fullscreenSupported || isFullscreen();
+      }
+
+      document.addEventListener("fullscreenchange", refreshFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", refreshFullscreenButton);
+      fullscreenButton.addEventListener("click", () => {
+        enterFullscreen();
+        canvas.focus({ preventScroll: true });
+      });
 
       button.addEventListener("click", async () => {
+        enterFullscreen();
         button.disabled = true;
         button.textContent = "Loading adventure…";
         status.textContent = "Preparing the game…";
@@ -161,6 +208,8 @@
             }
           });
           gate.classList.add("hidden");
+          started = true;
+          refreshFullscreenButton();
           canvas.focus({ preventScroll: true });
         } catch (error) {
           console.error(error);
