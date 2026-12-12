@@ -2635,7 +2635,7 @@ position = Vector2(4085, 760)
 script = ExtResource("4_r")
 target_level = "forest_bridge"
 enabled = false
-locked_message = "Elara: Six berries — then we head home through the market."
+locked_message = "Elara: Six berries first — then I'll show you around Willowmere!"
 size = Vector2(140, 420)
 
 [node name="from_2_1" type="Marker2D" parent="Markers"]

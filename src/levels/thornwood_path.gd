@@ -33,7 +33,7 @@ func _start() -> void:
 		Game.set_flag("path_intro")
 		await Director.begin()
 		await Director.say([
-			"knate/determined: East. Through the Thornwood, to the castle.",
+			"knate/determined: The castle road. Through the Thornwood, to Thornhold.",
 			"knate/worried: …It's so quiet without her chattering.",
 		])
 		await Director.end()

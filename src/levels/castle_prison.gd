@@ -92,6 +92,7 @@ func _start() -> void:
 	await Director.wait(0.6)
 	await Director.say([
 		"knate/worried: They took my sword. I can't even get out of this cell.",
+		"knate/angry: Hey! DRAEGON! You overgrown hedge! Open this door and fight me!",
 		"knate/worried: Elara… I'm sorry.",
 	])
 	var entry := marker("thorn_entry")

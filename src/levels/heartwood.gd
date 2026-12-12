@@ -77,7 +77,7 @@ const INTROS := {
 	],
 	"forest_east": [
 		"elara/default: The Eastern Road. Half the colony lives along here.",
-		"elara/thinking: My glade is out past the west end, by the farm. We'll go home after the market.",
+		"elara/thinking: My glade is down the south road, past the market. We'll go home after the market.",
 	],
 	"forest_bend": [
 		"elara/happy: Market Approach — smell that? Fresh bread and sap-candy.",
@@ -504,7 +504,7 @@ static func _pop_bridge(lvl: Level) -> void:
 	critters(lvl, "rabbit", Rect2(1800, 300, 1800, 600), 2, true)
 	for p in [Vector2(1300, 1700), Vector2(2900, 1650), Vector2(600, 2250), Vector2(3600, 3850), Vector2(1550, 3500)]:
 		decor(lvl, ["flower_pink", "flower_yellow", "lavender", "flower_blue"].pick_random(), snap(lvl, p, 20), 1.0, true)
-	resident(lvl, "work", 7, "Gardener Lirael", Vector2(2700, 700),
+	resident(lvl, "work", 7, "Gardener Marigold", Vector2(2700, 700),
 		["villager: Careful where you step, child. Every one of these flowers is somebody's birthday.",
 		"villager: Elara's is the loud orange one. Ha! Suits her."],
 		_barks(["Water the roots, not the petals…", "Lovely morning for blooming.", "Shoo, bees. Not that one."],
@@ -513,7 +513,7 @@ static func _pop_bridge(lvl: Level) -> void:
 		["villager: Fish aren't biting. They never bite when Elara's around — they know she'll cook them.",
 		"villager: My brother Rook used to fish here with me. Before he took the castle road. Never came back."],
 		_barks(["Bite, you little rascals…", "Hm. Nothing."], ["Rook… and now the girl too."]))
-	resident(lvl, "wander", 3, "Tilly's cousin Bram", Vector2(1800, 1800), ["villager: Race you to the bridge! …No? Boring."],
+	resident(lvl, "wander", 3, "Tilly's cousin Nettle", Vector2(1800, 1800), ["villager: Race you to the bridge! …No? Boring."],
 		["Ha! Can't catch me!", "Wheee!"], {"size": 0.78, "radius": 320.0, "role": "play"})
 	if Game.flag("tour_started") and not Game.flag("tour_flowers"):
 		var spots := [Vector2(2250, 430), Vector2(3350, 760), Vector2(620, 880)]
@@ -634,12 +634,12 @@ static func _pop_lake(lvl: Level) -> void:
 	critters(lvl, "bee", Rect2(600, 2000, 2400, 1500), 4)
 	critters(lvl, "rabbit", Rect2(400, 2200, 3200, 1400), 4, true)
 	critters(lvl, "bird", Rect2(500, 1000, 1500, 900), 4, true)
-	resident(lvl, "wander", 0, "Pip the Fruiter", Vector2(1600, 3300),
+	resident(lvl, "wander", 0, "Orchard-keeper Tamsin", Vector2(1600, 3300),
 		["villager: Mangoes on the left, bananas in the middle, coconuts on the right. Mind your head under the palm!",
 		"villager: Shake gently. Trees remember who's rude to them."],
 		_barks(["Ripe today, gone tomorrow!", "Who's been nibbling my mangoes? …Rabbits."], ["Saved a mango for Elara. Habit."]),
 		{"tool": "basket", "radius": 300.0})
-	resident(lvl, "sit", 6, "Corvin", Vector2(3000, 2600), ["villager: I come to the dock to think. Today I'm thinking about lunch."],
+	resident(lvl, "sit", 6, "Daydreamer Wade", Vector2(3000, 2600), ["villager: I come to the dock to think. Today I'm thinking about lunch."],
 		_barks(["Mm. Peaceful.", "The ducks are plotting something."], ["The water's cold today."]))
 	resident(lvl, "sit", 2, "Fisher Reed", Vector2(3150, 2350), ["villager: Best fishing spot in the Heartwood, this dock. Don't tell anyone. …Too late, you're here."],
 		_barks(["Shh. Fish listening.", "Got one! …No. Weed."], ["Not a nibble all day."]))
@@ -745,7 +745,7 @@ static func _pop_bank(lvl: Level) -> void:
 		{"tool": "spear", "patrol": [snap(lvl, Vector2(3300, 1650)), snap(lvl, Vector2(3800, 1800)), snap(lvl, Vector2(3300, 1950))]})
 	resident(lvl, "idle", 6, "Rootwarden Ash", Vector2(3850, 1500), guard_lines,
 		_barks(["Spear's sharp. Eyes sharper.", "Colony gate, east."], ["If those dead things come back…"]), {"tool": "spear"})
-	resident(lvl, "sit", 7, "Sage Lirael", Vector2(1500, 1650),
+	resident(lvl, "sit", 7, "Sage Yarrow", Vector2(1500, 1650),
 		["villager: The Statues are older than the Elder. Older than the colony. Some say they were here before the forest.",
 		"villager: Leave something you love. They'll remember you for it."],
 		_barks(["Water, Land, Forest…", "Breathe with the trees, little ones."], ["The candles won't stay lit."]))
@@ -882,8 +882,8 @@ static func _pop_east(lvl: Level) -> void:
 	critters(lvl, "fish", Rect2(5650, 1990, 460, 160), 2)
 	resident(lvl, "work", 2, "Woodcutter Oak", Vector2(2600, 1450), ["villager: Fallen branches only. Cut a living tree in Willowmere and the whole colony stops talking to you."],
 		_barks(["Thwack!", "Good dry wood, this."], ["Splitting wood keeps the mind quiet."]), {"tool": "hoe", "radius": 80.0})
-	resident(lvl, "wander", 8, "Weaver Saffi", Vector2(5100, 1700), ["villager: I'm weaving a cloak with moonlit vines. Purple suits you, by the way."],
-		_barks(["Over, under, over…", "Lovely thread today."], ["I'll weave her a cloak for when she's home."]), {"radius": 420.0})
+	resident(lvl, "wander", 8, "Dyer Saffi", Vector2(5100, 1700), ["villager: I dye thread with moonlit vines. Purple suits you, by the way."],
+		_barks(["Stir, dip, wring…", "Lovely colour today."], ["I'll dye her something bright for when she's home."]), {"radius": 420.0})
 	resident(lvl, "work", 7, "Old Sorrel", Vector2(6300, 1450), ["villager: Sweeping leaves off the path is a job that never ends. That's what I like about it."],
 		_barks(["Swish, swish.", "Leaves, leaves, leaves."], ["Even the leaves won't settle."]), {"tool": "broom", "radius": 140.0})
 	resident(lvl, "play", 3, "Fennel", Vector2(3300, 1750), ["villager: Do you have a sword? Can I hold it? Can I hold the book? Can I—"],
@@ -1034,8 +1034,8 @@ static func _pop_village(lvl: Level) -> void:
 		_barks(["Two coins? For THAT?", "Mm, smells good."], ["Did you hear? The cook was taken."]), {"radius": 500.0})
 	resident(lvl, "play", 3, "Little Wick", Vector2(1900, 3200), ["villager: I'm not lost. The market is lost. I'm right here."],
 		_barks(["Hehe!", "Catch me!"], ["…"]), {"size": 0.72, "radius": 400.0})
-	resident(lvl, "patrol", 6, "Rootwarden Bryn", Vector2(700, 3700), ["villager: South road leads to the glades. North road to the colony. Nobody takes the east road."],
-		_barks(["Market's open. Behave.", "All quiet."], ["Eyes on the east road."]),
+	resident(lvl, "patrol", 6, "Rootwarden Bryn", Vector2(700, 3700), ["villager: South road leads to the glades and the old castle road. North road to the colony. Nobody goes as far as the castle."],
+		_barks(["Market's open. Behave.", "All quiet."], ["Eyes on the castle road."]),
 		{"tool": "spear", "patrol": [snap(lvl, Vector2(500, 3600)), snap(lvl, Vector2(1100, 3750)), snap(lvl, Vector2(700, 3300))]})
 
 

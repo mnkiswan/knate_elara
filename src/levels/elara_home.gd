@@ -247,7 +247,7 @@ func _bedtime() -> void:
 	Audio.play_music("hearth", 1.0)
 	await UI.narrate([
 		"Knate curled up on " + str(chosen[0]) + ", under a roof of living leaves.",
-		"For the first time since the night of fire, he did not dream of it.",
+		"For the first time since the night of the portal, he did not dream of it.",
 	], 2.0)
 	Life.begin()
 	Game.goto_level("home", "start", 0.05)
@@ -278,7 +278,7 @@ func _final_evening() -> void:
 		"Days became weeks. Weeks became seasons.",
 		"Knate stopped searching the sky for a way home.",
 		"He learned the name of every tree in the Heartwood… and the tune Elara hummed while she cooked.",
-		"For the first time since the night of fire, he was happy.",
+		"For the first time since the night of the portal, he was happy.",
 	], 2.0)
 	await _abduction()
 
@@ -332,7 +332,7 @@ func _abduction() -> void:
 		pairs.append([soldiers[i], targets[i]])
 	await Director.walk_all(pairs, 260.0)
 	await Director.say([
-		"mortis: …The cook. The master hungers for her cooking.",
+		"mortis: …The cook. My master hungers for her cooking.",
 		"elara/shock: W-who are you?! Get out of my garden!",
 		"mortis: Take her.",
 		"knate/angry: ELARA! Get behind me!",
@@ -375,7 +375,7 @@ func _abduction() -> void:
 	FX.dust(buddy.global_position, Color(0.5, 0.5, 0.6, 0.7), 14)
 	await Director.say([
 		"elara/cry: KNATE!",
-		"mortis: The boy is nothing. Bring the girl to the Dead Lands.",
+		"mortis: The boy is nothing. Bring the girl to my master in the Dead Lands.",
 	])
 	# Soldiers and Elara vanish in black smoke
 	for s in soldiers:
@@ -418,7 +418,7 @@ func _abduction() -> void:
 		"thorn: They say he steals the finest cooks in every realm and drags them to the Dead Lands. Nobody comes back.",
 		"knate/determined: Then I'll be the first to bring someone back.",
 		"thorn: The Dead Lands lie beyond the forest, past the Frostveil snows and the Shattered Sea.",
-		"thorn: And the only road east runs through Castle Thornhold — the Forest King's castle. Draegon serves Mortis now.",
+		"thorn: And the only road there runs south from the market, through Castle Thornhold — the Forest King's castle. Draegon serves Mortis now.",
 		"knate/angry: I don't care who he serves.",
 		"thorn: …You really mean it. Then take these. Elara brewed them this morning — from the berries you two picked.",
 		"narrator: Thorn presses two corked flasks into Knate's hands. They smell of bramble-berries and wild honey.",
@@ -429,9 +429,9 @@ func _abduction() -> void:
 	])
 	# Thorn's gift opens a third flask slot, so both flasks fit beside Elara's.
 	Game.add_flask_slot()
-	Game.add_item("water", 2)
+	var gained := Game.add_item("water", 2)
 	Audio.sfx("pickup")
-	UI.toast("Got 2× Sweet Fresh Water (%d/%d flasks) — press " % [Game.item_count("water"), Game.flask_slots()] + UI.key_label("drink") + " to drink and restore 3 hearts.", ThemeBuilder.LEAF)
+	UI.toast("Got %d× Sweet Fresh Water (%d/%d flasks) — press " % [gained, Game.item_count("water"), Game.flask_slots()] + UI.key_label("drink") + " to drink and restore 3 hearts.", ThemeBuilder.LEAF)
 	await Director.end()
 	Game.set_flag("abducted")
 	Game.set_flag("has_sword")

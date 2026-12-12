@@ -468,7 +468,7 @@ func _refresh_hints() -> void:
 		if player.available_souls().size() > 1:
 			items.append(["grimoire_next", "Soul"])
 	if player and player.get("character_id") == "knate" and Game.item_count("water") > 0:
-		items.append(["drink", "Sweet Water %d/%d" % [Game.item_count("water"), Game.flask_slots()]])
+		items.append(["drink", "Sweet Fresh Water %d/%d" % [Game.item_count("water"), Game.flask_slots()]])
 	items.append(["pause", "Menu"])
 	for it in items:
 		var h := HBoxContainer.new()

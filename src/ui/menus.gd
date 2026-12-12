@@ -136,7 +136,7 @@ static func controls(on_close: Callable) -> Control:
 		["Interact / Talk", "E / F", "A / Cross"],
 		["Summon bound soul", "Q / L", "Y / Triangle"],
 		["Choose soul", "1 / 2 / 3", "RT / LT"],
-		["Drink Sweet Water", "R", "RB / R1"],
+		["Drink Sweet Fresh Water", "R", "RB / R1"],
 		["Story map", "M", "View / Share"],
 		["Advance dialogue", "E / Space / Enter / Click", "A / Cross"],
 		["Skip line", "Tab", "LB / L1"],
