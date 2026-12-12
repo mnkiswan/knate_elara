@@ -69,6 +69,19 @@ func _build_map_button() -> void:
 	_map_button.pressed.connect(func() -> void: UI.toggle_story_map())
 	_map_button.tooltip_text = "Map · M / View"
 	_map_button.focus_mode = FOCUS_NONE
+	var bag := Button.new()
+	bag.text = "Bag"
+	add_child(bag)
+	bag.set_anchors_preset(PRESET_CENTER_TOP)
+	bag.offset_left = 76
+	bag.offset_right = 204
+	bag.offset_top = 25
+	bag.offset_bottom = 86
+	bag.pressed.connect(func() -> void: UI.toggle_satchel())
+	bag.tooltip_text = "Satchel · I / LB"
+	bag.focus_mode = FOCUS_NONE
+	Game.level_loaded.connect(func(_l: Node) -> void:
+		bag.visible = not (Game.current_level_id.begins_with("snow_") or Game.current_level_id == "prologue"))
 
 
 func story_map_button_at(point: Vector2) -> bool:

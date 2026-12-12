@@ -2,8 +2,11 @@ class_name Resident
 extends NPC
 ## A Tree-Folk villager going about their day: farmers hoe, shopkeepers call
 ## out their wares, Rootwardens patrol, children chase each other, elders sit.
-## Built from the painted villager sheet so any map can be populated in code:
-##   Resident.make("farmer", 0, "Bramble", ["Rain's coming."])
+## Built in code so any map can be populated:
+##   Resident.make("work", 0, "Hollis", ["Rain's coming."]).with_folk("farmer_hollis")
+## `folk` names an animated character in assets/characters/folk/ (farmers,
+## gardeners, children, the Elder). The nine painted portraits on the villager
+## sheet (`look`) are the market merchants: only Merchant uses them.
 ## Talking to them plays `lines`; walking near them makes them speak a short
 ## bark over their head now and then.
 
@@ -28,6 +31,11 @@ const LOOKS := [
 @export var radius := 220.0
 @export var barks: PackedStringArray = []
 @export var tool := ""   ## "hoe" | "spear" | "basket" | "broom" | ""
+## Animated folk character (assets/characters/folk/<folk>/); overrides `look`.
+@export var folk := ""
+## A scene with an AnimatedSprite2D root to use as the body (e.g. the Rootwarden armour).
+@export var sprite_scene := ""
+@export var sprite_scale := 1.0
 var patrol: Array = []   ## world points for "patrol"
 
 var home := Vector2.ZERO
@@ -41,6 +49,14 @@ var _tool_node: Node2D
 var _patrol_i := 0
 var _stuck := 0.0
 var _base_scale := Vector2.ONE
+
+
+const FOLK_DIR := "res://assets/characters/folk/"
+
+
+func with_folk(id: String) -> Resident:
+	folk = id
+	return self
 
 
 static func make(role_: String, look_: int, name_: String, lines_: Array = [], barks_: Array = []) -> Resident:
@@ -60,7 +76,23 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if get_node_or_null("Body") == null:
+	if (folk != "" or sprite_scene != "") and get_node_or_null("Sprite") == null:
+		var path := sprite_scene if sprite_scene != "" else FOLK_DIR + folk + "/" + folk + "_sprite.tscn"
+		var spr := (load(path) as PackedScene).instantiate() as AnimatedSprite2D
+		spr.name = "Sprite"
+		spr.scale = Vector2.ONE * size * sprite_scale
+		spr.modulate = look_tint
+		add_child(spr)
+		var feet := CollisionShape2D.new()
+		var c := CircleShape2D.new()
+		c.radius = 22.0 * size
+		feet.shape = c
+		feet.position = Vector2(0, -6)
+		add_child(feet)
+		var fr := spr.sprite_frames.get_frame_texture("idle_down", 0) if spr.sprite_frames.has_animation("idle_down") else null
+		if fr:
+			body_height = fr.get_height() * 0.92 * size * sprite_scale
+	elif get_node_or_null("Body") == null and get_node_or_null("Sprite") == null:
 		var l: Array = LOOKS[clampi(look, 0, LOOKS.size() - 1)]
 		var body := Sprite2D.new()
 		body.name = "Body"
@@ -82,7 +114,7 @@ func _ready() -> void:
 	if role == "play":
 		move_speed = 210.0
 	super._ready()
-	_base_scale = _body.scale
+	_base_scale = _body.scale if _body else Vector2.ONE
 	home = global_position
 	_goal = home
 	_wait = randf_range(0.5, 3.0)
@@ -189,8 +221,8 @@ func _working(delta: float) -> void:
 	_work += delta
 	if _work > 1.3:
 		_work = 0.0
-		if tool == "hoe":
-			FX.dust(global_position + Vector2(40 * signf(_body.scale.x) * -1.0, 0), Color(0.55, 0.4, 0.25, 0.7))
+		if tool == "hoe" or folk.begins_with("gardener"):
+			FX.dust(global_position + Vector2(40 * (-1.0 if facing.x < 0.0 else 1.0), 0), Color(0.55, 0.4, 0.25, 0.7))
 			if Game.player and global_position.distance_to((Game.player as Node2D).global_position) < 700.0:
 				Audio.sfx_at("hoe_thunk", global_position, -14.0)
 		if randf() < 0.12:
@@ -202,7 +234,15 @@ func _working(delta: float) -> void:
 
 
 func _face_x(dx: float) -> void:
-	if absf(dx) < 1.0 or _body == null:
+	if absf(dx) < 1.0:
+		return
+	if sprite:
+		if move_input.length() > 0.1:
+			set_facing(move_input)
+		else:
+			set_facing(Vector2(signf(dx), 0.4))
+		return
+	if _body == null:
 		return
 	_body.flip_h = dx < 0.0
 	if _tool_node:
@@ -211,9 +251,17 @@ func _face_x(dx: float) -> void:
 
 
 func _animate(delta: float) -> void:
+	var moving := velocity.length() > 20.0
+	if sprite:
+		if moving:
+			play_anim("run", false, 1.4 if role == "play" else 1.0)
+		elif role == "work" and has_anim("work_down"):
+			play_anim("work")
+		else:
+			play_anim("idle")
+		return
 	if _body == null:
 		return
-	var moving := velocity.length() > 20.0
 	if moving:
 		_waddle += delta * (16.0 if role == "play" else 10.0)
 		_body.rotation = sin(_waddle) * 0.07

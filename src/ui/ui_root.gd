@@ -353,6 +353,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_story_map()
 		get_viewport().set_input_as_handled()
 		return
+	if event.is_action_pressed("satchel") and not is_instance_valid(_satchel) and not menu_open():
+		toggle_satchel()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause"):
 		if _defeat_root:
 			return
@@ -361,6 +365,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif Game.level and not Game.transitioning and get_tree().current_scene and get_tree().current_scene.has_method("fx_parent"):
 			open_pause()
 		get_viewport().set_input_as_handled()
+
+
+var _satchel: Control = null
+
+
+## Knate's and Elara's bags, the purse and their jobs (I / LB / Bag button).
+func toggle_satchel() -> void:
+	if is_instance_valid(_satchel):
+		_satchel.queue_free()
+		_satchel = null
+		get_tree().paused = false
+		Audio.sfx("ui_back", -6.0)
+		return
+	if Game.transitioning or Director.busy or not is_instance_valid(Game.player) or Game.player.dead or get_tree().paused:
+		return
+	if Game.current_level_id.begins_with("snow_") or Game.current_level_id == "prologue":
+		return
+	_satchel = preload("res://src/ui/satchel.gd").new()
+	_satchel.closed.connect(toggle_satchel)
+	_modal_layer.add_child(_satchel)
+	get_tree().paused = true
+	Audio.sfx("ui_open", -4.0)
 
 
 func toggle_story_map() -> void:

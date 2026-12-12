@@ -4,6 +4,7 @@ extends Node
 
 signal flag_changed(flag: String, value: Variant)
 signal inventory_changed(item: String, amount: int)
+signal coins_changed(coins: int)
 signal level_loaded(level: Node)
 signal necro_changed(value: float, max_value: float)
 
@@ -179,6 +180,10 @@ const FLASK_REFILL_LEVELS := [
 
 var flags := {}
 var inventory := {}
+## Whose bag each kind of item is in: item -> "knate" | "elara" (see Items).
+var holders := {}
+## The household purse, shared by Knate and Elara.
+var coins := 0
 var room_preview := false
 var current_level_id := ""
 var next_spawn := "start"
@@ -224,9 +229,44 @@ func flag(flag_name: String, default: Variant = false) -> Variant:
 func add_item(item: String, amount := 1) -> int:
 	if item == FLASK_ITEM:
 		return add_flasks(amount)
+	if not holders.has(item):
+		holders[item] = Items.default_owner(item)
 	inventory[item] = inventory.get(item, 0) + amount
 	inventory_changed.emit(item, inventory[item])
 	return amount
+
+
+## Who carries this item ("knate" or "elara").
+func holder(item: String) -> String:
+	return str(holders.get(item, Items.default_owner(item)))
+
+
+## The item ids in one person's bag, in a stable order.
+func bag(who: String) -> Array:
+	var out := []
+	for k in Items.DB.keys() + inventory.keys():
+		if not k in out and item_count(k) > 0 and holder(k) == who:
+			out.append(k)
+	return out
+
+
+## Hand an item kind over to the other person's bag.
+func give_item(item: String, to: String) -> void:
+	holders[item] = to
+	inventory_changed.emit(item, item_count(item))
+
+
+func add_coins(amount: int) -> void:
+	coins = maxi(0, coins + amount)
+	coins_changed.emit(coins)
+
+
+func spend_coins(amount: int) -> bool:
+	if amount > coins:
+		return false
+	coins -= amount
+	coins_changed.emit(coins)
+	return true
 
 
 func item_count(item: String) -> int:
@@ -353,6 +393,8 @@ func _reset_progress() -> void:
 	room_preview = false
 	flags.clear()
 	inventory.clear()
+	holders.clear()
+	coins = 0
 	play_time = 0.0
 	necro = 0.0
 	deaths = 0
@@ -523,6 +565,8 @@ func save_game() -> void:
 		"spawn": next_spawn,
 		"flags": flags,
 		"inventory": inventory,
+		"holders": holders,
+		"coins": coins,
 		"quests": Quests.serialize(),
 		"play_time": play_time,
 		"necro": necro,
@@ -550,6 +594,8 @@ func load_game(episode_two := false, legacy_snow := false) -> bool:
 	inventory = data.get("inventory", {})
 	for k in inventory.keys():
 		inventory[k] = int(inventory[k])
+	holders = data.get("holders", {})
+	coins = int(data.get("coins", 0))
 	if flags.has(FLASK_SLOTS_FLAG):
 		flags[FLASK_SLOTS_FLAG] = int(flags[FLASK_SLOTS_FLAG])
 	_migrate_flasks()

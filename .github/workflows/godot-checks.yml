@@ -44,6 +44,9 @@ jobs:
       - name: Run Heartwood campaign tests
         run: godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 
+      - name: Run daily life tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/daily_life_test.tscn
+
       - name: Run gamepad tests
         run: godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
 

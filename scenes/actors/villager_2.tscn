@@ -8,7 +8,7 @@ radius = 24
 
 [node name="Villager2" type="CharacterBody2D"]
 script = ExtResource("1")
-display_name = "Fenwick"
+display_name = "Seedsman Fenwick"
 body_height = 170.0
 lines = PackedStringArray("villager: Elara's cooking? Best in Willowmere. Don't tell my wife.")
 

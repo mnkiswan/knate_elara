@@ -159,6 +159,11 @@ func _reward() -> void:
 	var heart: PackedScene = load("res://scenes/world/heart_pickup.tscn")
 	for k in 2:
 		Game.level.add_actor(heart.instantiate(), Heartwood.snap(Game.level, global_position + Vector2(-70 + 140 * k, 90), 20.0))
+	# Loot for the market: scales always, a fang now and then.
+	Game.add_item("snake_scale", 1 + waves.size() / 2)
+	if randf() < 0.35:
+		Game.add_item("snake_fang")
+	Jobs.nest_cleared(nest_id)
 	Audio.sfx("quest_done", -4.0)
 	UI.banner("Nest cleared!", "Flasks refilled" if refilled > 0 else "The burrow falls quiet… for now")
 	cleared.emit()

@@ -21,6 +21,9 @@ func _start() -> void:
 	if Life.active():
 		await Life.home(self)
 		return
+	if Life.resting():
+		await Life.free_home(self)
+		return
 	if Game.flag("life_over"):
 		await _final_evening()
 		return
@@ -249,7 +252,7 @@ func _bedtime() -> void:
 		"Knate curled up on " + str(chosen[0]) + ", under a roof of living leaves.",
 		"For the first time since the night of the portal, he did not dream of it.",
 	], 2.0)
-	Life.begin()
+	Life.rest()
 	Game.goto_level("home", "start", 0.05)
 
 

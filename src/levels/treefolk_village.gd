@@ -3,8 +3,12 @@ extends Level
 
 
 func _setup() -> void:
-	if Game.flag("tour_started"):
-		# Since the Heartwood tour, the Elder and Thorn are met at their own homes.
+	if not Game.flag("met_elder") and not Game.flag("abducted") and not Life.active():
+		# An Episode I save from before the tour: walk the tour instead.
+		Heartwood.begin_tour()
+	if true:
+		# The Elder lives under his tree in the Crossroads garden and Thorn with
+		# his animals; the market belongs to its nine merchants.
 		for n in ["World/Elder", "World/Thorn"]:
 			var node := get_node_or_null(n)
 			if node:

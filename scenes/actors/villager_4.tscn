@@ -8,7 +8,7 @@ radius = 24
 
 [node name="Villager4" type="CharacterBody2D"]
 script = ExtResource("1")
-display_name = "Little Poppy"
+display_name = "Grocer Poppy"
 body_height = 170.0
 lines = PackedStringArray("villager: Are you lost? Everyone who comes from the Clearing looks lost.")
 
