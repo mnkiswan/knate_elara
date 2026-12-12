@@ -8,11 +8,16 @@ const T = preload("res://src/ui/theme_builder.gd")
 var player: Node = null
 var _portrait: TextureRect
 var _health_display: Control
-var _map_button: Button
+var _map_button: TextureButton
 var _necro_box: Control
 var _necro_bar: ProgressBar
 var _necro_label: Label
-var _quest_box: VBoxContainer
+var _quest_box: Control   # the quest panel (kept under this name for test tools)
+var _quest_panel: QuestPanel
+var _corner: HBoxContainer
+var _coins: HBoxContainer
+var _coin_label: Label
+var _bag_button: TextureButton
 var _prompt: PanelContainer
 var _prompt_label: Label
 var _prompt_key: Control
@@ -46,7 +51,6 @@ func _ready() -> void:
 	_build_hints()
 	_build_arrow()
 	_build_map_button()
-	Quests.quest_updated.connect(func(_id: String) -> void: _refresh_quests())
 	Quests.quest_completed.connect(_on_quest_completed)
 	Quests.quest_started.connect(_on_quest_started)
 	Game.necro_changed.connect(_on_necro)
@@ -57,31 +61,81 @@ func _ready() -> void:
 
 
 # ----------------------------------------------------------------- status
+## Top right: the purse, then the Map and Bag buttons (the game's own round
+## button art), with the quest panel underneath.
 func _build_map_button() -> void:
-	_map_button = Button.new()
-	_map_button.text = "Map"
-	add_child(_map_button)
-	_map_button.set_anchors_preset(PRESET_CENTER_TOP)
-	_map_button.offset_left = -64
-	_map_button.offset_right = 64
-	_map_button.offset_top = 25
-	_map_button.offset_bottom = 86
+	_corner = HBoxContainer.new()
+	_corner.add_theme_constant_override("separation", 10)
+	_corner.alignment = BoxContainer.ALIGNMENT_END
+	_corner.anchor_left = 1.0
+	_corner.anchor_right = 1.0
+	_corner.offset_left = -560
+	_corner.offset_right = -34
+	_corner.offset_top = 22
+	_corner.offset_bottom = 110
+	_corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_corner)
+	_coins = HBoxContainer.new()
+	_coins.add_theme_constant_override("separation", 6)
+	_coins.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var coin := TextureRect.new()
+	coin.texture = load("res://assets/props/heartwood/coin.png")
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin.custom_minimum_size = Vector2(40, 40)
+	_coins.add_child(coin)
+	_coin_label = T.label("0", 28, T.GOLD, T.sans_bold, 6)
+	_coins.add_child(_coin_label)
+	_corner.add_child(_coins)
+	var spacer := Control.new()
+	spacer.custom_minimum_size.x = 8
+	_corner.add_child(spacer)
+	_map_button = _round_button("res://assets/ui/btn_map.png", "Map", "Map · " + UI.key_label("map"))
 	_map_button.pressed.connect(func() -> void: UI.toggle_story_map())
-	_map_button.tooltip_text = "Map · M / View"
-	_map_button.focus_mode = FOCUS_NONE
-	var bag := Button.new()
-	bag.text = "Bag"
-	add_child(bag)
-	bag.set_anchors_preset(PRESET_CENTER_TOP)
-	bag.offset_left = 76
-	bag.offset_right = 204
-	bag.offset_top = 25
-	bag.offset_bottom = 86
-	bag.pressed.connect(func() -> void: UI.toggle_satchel())
-	bag.tooltip_text = "Satchel · I / LB"
-	bag.focus_mode = FOCUS_NONE
-	Game.level_loaded.connect(func(_l: Node) -> void:
-		bag.visible = not (Game.current_level_id.begins_with("snow_") or Game.current_level_id == "prologue"))
+	_corner.add_child(_map_button)
+	_bag_button = _round_button("res://assets/ui/btn_bag.png", "Bag", "Satchel · " + UI.key_label("satchel"))
+	_bag_button.pressed.connect(func() -> void: UI.toggle_satchel())
+	_corner.add_child(_bag_button)
+	Game.level_loaded.connect(func(_l: Node) -> void: _refresh_corner())
+	Game.coins_changed.connect(func(_c: int) -> void: _refresh_corner())
+	Game.flag_changed.connect(func(f: String, _v: Variant) -> void:
+		if f == "tour_market":
+			_refresh_corner())
+
+
+func _round_button(icon: String, caption: String, tip: String) -> TextureButton:
+	var b := TextureButton.new()
+	b.texture_normal = load(icon)
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(84, 84)
+	b.tooltip_text = tip
+	b.focus_mode = FOCUS_NONE
+	b.mouse_entered.connect(func() -> void: b.create_tween().tween_property(b, "scale", Vector2(1.08, 1.08), 0.1))
+	b.mouse_exited.connect(func() -> void: b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.1))
+	b.resized.connect(func() -> void: b.pivot_offset = b.size / 2.0)
+	var cap := T.label(caption, 17, T.INK, T.sans_bold, 6)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.set_anchors_preset(PRESET_CENTER_BOTTOM)
+	cap.offset_left = -50
+	cap.offset_right = 50
+	cap.offset_top = -10
+	cap.offset_bottom = 14
+	b.add_child(cap)
+	return b
+
+
+func _refresh_corner() -> void:
+	var lvl := Game.current_level_id
+	var outdoors_life := not (lvl.begins_with("snow_") or lvl == "prologue")
+	_bag_button.visible = outdoors_life
+	_coins.visible = outdoors_life and (Game.coins > 0 or Game.flag("tour_market"))
+	_coin_label.text = str(Game.coins)
+	# On phones the pause button sits in the top-right corner: make room for it.
+	var touch: bool = UI.touch_mode() and Settings.show_touch_controls
+	_corner.offset_right = -215.0 if touch else -34.0
+	_quest_panel.offset_right = _corner.offset_right
+	_quest_panel.refresh()
 
 
 func story_map_button_at(point: Vector2) -> bool:
@@ -157,41 +211,19 @@ func _on_necro(v: float, m: float) -> void:
 
 # ----------------------------------------------------------------- quests
 func _build_quests() -> void:
-	_quest_box = VBoxContainer.new()
-	_quest_box.anchor_left = 1.0
-	_quest_box.anchor_right = 1.0
-	_quest_box.offset_left = -560
-	_quest_box.offset_right = -36
-	_quest_box.offset_top = 36
-	_quest_box.add_theme_constant_override("separation", 10)
-	add_child(_quest_box)
+	_quest_panel = QuestPanel.new()
+	_quest_panel.anchor_left = 1.0
+	_quest_panel.anchor_right = 1.0
+	_quest_panel.offset_left = -QuestPanel.WIDTH - 34
+	_quest_panel.offset_right = -34
+	_quest_panel.offset_top = 124
+	_quest_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_quest_panel)
+	_quest_box = _quest_panel
 
 
 func _refresh_quests() -> void:
-	for c in _quest_box.get_children():
-		c.queue_free()
-	for id in Quests.active():
-		var q: Dictionary = Quests.quests[id]
-		var pc := PanelContainer.new()
-		var sb := T.panel(Color(0.08, 0.03, 0.12, 0.72), Color(0.6, 0.48, 0.3, 0.7), 14, 1, 10)
-		sb.content_margin_left = 20
-		sb.content_margin_right = 20
-		sb.content_margin_top = 10
-		sb.content_margin_bottom = 12
-		pc.add_theme_stylebox_override("panel", sb)
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 2)
-		pc.add_child(v)
-		var title := T.label("•  " + q.title, 25, T.GOLD, T.serif)
-		v.add_child(title)
-		var txt := q.text as String
-		if q.target > 0:
-			txt += "   %d / %d" % [q.progress, q.target]
-		var body := T.label(txt, 22, T.INK)
-		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		body.custom_minimum_size = Vector2(480, 0)
-		v.add_child(body)
-		_quest_box.add_child(pc)
+	_quest_panel.refresh()
 
 
 func _on_quest_started(id: String) -> void:
@@ -493,4 +525,5 @@ func _refresh_hints() -> void:
 
 func refresh_hints() -> void:
 	_refresh_hints()
+	_refresh_corner()
 	_refresh_necro_visibility()
