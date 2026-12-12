@@ -1,6 +1,7 @@
 extends Node
 ## Developer tool: renders a whole level with walls, exits and markers drawn on top.
 ##   godot --path . --resolution 2048x2048 res://tests/tools/overview.tscn -- level=forest_farm out=/tmp/x.png
+## Add rect=x,y,w,h to frame one part of the map, plain=1 to skip the overlay.
 
 var lvl: Node2D
 
@@ -75,6 +76,12 @@ func _ready() -> void:
 	var vp := get_viewport().get_visible_rect().size
 	cam.zoom = Vector2.ONE * minf(vp.x / size.x, vp.y / size.y)
 	cam.global_position = level.bounds.get_center()
+	if args.has("rect"):
+		# Frame one part of the map: rect=x,y,w,h (world px).
+		var r := str(args.rect).split(",")
+		var area := Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
+		cam.zoom = Vector2.ONE * minf(vp.x / area.size.x, vp.y / area.size.y)
+		cam.global_position = area.get_center()
 	cam.offset = Vector2.ZERO
 	var ov := Overlay.new()
 	ov.level = level

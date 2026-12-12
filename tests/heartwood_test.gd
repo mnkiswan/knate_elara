@@ -148,6 +148,7 @@ func _ready() -> void:
 		var people: Array = get_tree().get_nodes_in_group("residents")
 		_check(people.size() >= 3 and people.filter(func(r): return _reachable(reach, r.global_position)).size() >= 3, "%s has people you can walk up to (%d)" % [m[0], people.size()])
 		_check(get_tree().get_nodes_in_group("critters").size() >= 10, "%s has animals and insects" % m[0])
+		_check(people.all(func(r): return r.folk != ""), "%s: nobody wears a merchant's face" % m[0])
 	# Farm seedlings and lake fruit can all be done.
 	await _goto("forest_farm", "from_4_1")
 	for it in get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Plant seedling"):
@@ -172,6 +173,14 @@ func _ready() -> void:
 	_check(Game.level.get_node_or_null("World/Elder") == null, "the Elder is at his own tree, not the market")
 	var talkers: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.get_parent() is NPC)
 	_check(talkers.size() >= 9, "market stalls have shopkeepers to talk to")
+	var merchants: Array = get_tree().get_nodes_in_group("merchants")
+	var shop_names := {}
+	for m in merchants:
+		shop_names[m.display_name] = true
+	_check(merchants.size() == 9 and shop_names.size() == 9, "nine merchants, each with their own name (%d)" % merchants.size())
+	reach = _reach()
+	_check(merchants.all(func(m): return _reachable(reach, m.global_position)), "every merchant can be walked up to at their stall")
+	_check(get_tree().get_nodes_in_group("residents").all(func(r): return r.folk != ""), "market visitors are not merchant look-alikes")
 	var south: Node = Game.level.get_node("Exits/South")
 	_check(south.enabled and south.target_level == "home", "the south road leads home")
 	_check(Game.objective != null, "the arrow points the way home")

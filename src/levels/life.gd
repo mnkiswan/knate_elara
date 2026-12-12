@@ -147,10 +147,10 @@ static func _morning_lines(n: int) -> Array:
 				"elara/excited: Up, up, sleepy-head! It's market day in Willowmere.",
 				"knate/annoyed: The sun isn't even properly up yet…",
 				"elara/laugh: The Tree-Folk rise with the sap. You'll get used to it.",
-				"elara/default: I need three errands done: honey cakes to Granny Fern, apples from Pip, and Weaver Wynne has something for you.",
+				"elara/default: I need three errands done: honey cakes to Old Fern, apples from Pip, and Weaver Wynne has something for you.",
 				"knate/thinking: For me?",
 				"elara/flustered: W-well, you can't keep walking around in that scorched old hoodie forever. Go on — I'll come along.",
-				"elara/thinking: Oh — and if Granny Fern starts on her gossip, don't believe a word. She says a cook went missing over in Oakhollow.",
+				"elara/thinking: Oh — and if Old Fern starts on his gossip, don't believe a word. He says a cook went missing over in Oakhollow.",
 				"knate/worried: Missing?",
 				"elara/default: Cooks wander off to marry bakers all the time. It's just a story.",
 			]
@@ -223,7 +223,7 @@ static func _evening_lines(n: int) -> Array:
 	match n:
 		1:
 			return [
-				"narrator: Supper: Pip's apples baked with Granny Fern's honey.",
+				"narrator: Supper: Pip's apples baked with Old Fern's honey.",
 				"elara/thinking: Knate… you never talk about where you came from. Before the sky spat you out.",
 				"knate/worried: …There was a castle. Aldermere. My grandfather was the king.",
 				"elara/shock: A real king? So you're a prince?!",
@@ -319,10 +319,10 @@ static func _market(lvl: Level) -> void:
 	await Director.say([
 		"elara/happy: Market day! Smell that — fresh bread, sap-candy, river-mint…",
 		"knate/grin: You're drooling.",
-		"elara/annoyed: I am NOT. Errands, Knate. Granny Fern, Pip, and Weaver Wynne.",
+		"elara/annoyed: I am NOT. Errands, Knate. Old Fern, Pip, and Weaver Wynne.",
 	])
 	await Director.end()
-	Quests.start("life_errands", "Market Day", "Run Elara's errands: Granny Fern, Pip and Weaver Wynne.", 3)
+	Quests.start("life_errands", "Market Day", "Run Elara's errands: Old Fern, Pip and Weaver Wynne.", 3)
 	for node_name in ERRANDS:
 		var npc := lvl.get_node_or_null("World/" + node_name) as NPC
 		if npc == null:
@@ -363,7 +363,7 @@ static func _errand(lvl: Level, npc: NPC, id: String) -> void:
 				"villager: Elara's honey cakes! Oh, bless that girl.",
 				"villager: And you must be the sky-boy she's been cooking for every night. Hm-hm-hm.",
 				"knate/worried: She— it's not— we just live in the same— it's a big tree!",
-				"elara/laugh: Granny Fern, stop teasing him.",
+				"elara/laugh: Old Fern, stop teasing him.",
 				"villager: Teasing? I'm 900 years old, dear. I'm simply observing.",
 			])
 		"pip":

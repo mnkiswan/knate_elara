@@ -8,7 +8,7 @@ radius = 24
 
 [node name="Villager6" type="CharacterBody2D"]
 script = ExtResource("1")
-display_name = "Granny Fern"
+display_name = "Old Fern"
 body_height = 170.0
 lines = PackedStringArray("villager: Eat well, little ones. Bad winds blow from the Dead Lands lately.")
 
