@@ -64,7 +64,7 @@ level_id = "snow_rebel_town"
 bounds = Rect2(0, 0, 4950, 2040.32258)
 camera_zoom = 0.9
 show_banner = false
-music = "village"
+music = "snow_town"
 ambient_fx = "snow"
 
 [node name="Ground" type="Node2D" parent="."]

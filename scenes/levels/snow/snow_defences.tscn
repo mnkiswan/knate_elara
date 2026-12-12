@@ -54,7 +54,7 @@ level_id = "snow_defences"
 bounds = Rect2(0, 0, 3900, 1607.52688)
 camera_zoom = 0.9
 show_banner = false
-music = "journey"
+music = "snow_trail"
 ambient_fx = "snow"
 
 [node name="Ground" type="Node2D" parent="."]

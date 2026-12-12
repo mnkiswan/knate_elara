@@ -19,7 +19,7 @@
 [node name="TreefolkVillage" type="Node2D" unique_id=1328155041]
 script = ExtResource("1_r")
 level_id = "village"
-music = "village"
+music = "treefolk"
 ambience = "forest_amb"
 bounds = Rect2(-4, 19, 4096, 4096)
 ambient_fx = "motes"

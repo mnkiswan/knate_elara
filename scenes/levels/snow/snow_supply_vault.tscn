@@ -82,7 +82,7 @@ level_id = "snow_supply_vault"
 bounds = Rect2(0, 0, 3150, 2227.65867)
 camera_zoom = 0.9
 show_banner = false
-music = "dungeon"
+music = "frost_crypt"
 
 [node name="Ground" type="Node2D" parent="."]
 

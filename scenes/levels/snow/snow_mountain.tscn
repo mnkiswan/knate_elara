@@ -64,7 +64,7 @@ level_id = "snow_mountain"
 bounds = Rect2(0, 0, 5000, 2060.9319)
 camera_zoom = 0.9
 show_banner = false
-music = "journey"
+music = "snow_trail"
 ambient_fx = "snow"
 
 [node name="Ground" type="Node2D" parent="."]

@@ -62,7 +62,7 @@ level_id = "snow_longhouse"
 bounds = Rect2(0, 0, 1750, 2106.39441)
 camera_zoom = 0.9
 show_banner = false
-music = "village"
+music = "snow_town"
 tint = Color(0.9294, 0.7961, 0.702, 1)
 
 [node name="Ground" type="Node2D" parent="."]

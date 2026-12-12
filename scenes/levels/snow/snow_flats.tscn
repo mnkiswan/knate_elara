@@ -50,7 +50,7 @@ level_id = "snow_flats"
 bounds = Rect2(0, 0, 4200, 952.150558)
 camera_zoom = 1.134274396969896
 show_banner = false
-music = "journey"
+music = "snow_trail"
 ambient_fx = "snow"
 tint = Color(0.7373, 0.8039, 0.8824, 1)
 

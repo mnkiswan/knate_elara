@@ -38,7 +38,7 @@ level_id = "snow_rebel_gate"
 bounds = Rect2(0, 0, 4950, 2040.32258)
 camera_zoom = 0.9
 show_banner = false
-music = "journey"
+music = "snow_trail"
 ambient_fx = "snow"
 
 [node name="Ground" type="Node2D" parent="."]

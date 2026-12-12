@@ -12,7 +12,7 @@
 [node name="BerryMaze" type="Node2D" unique_id=28972912]
 script = ExtResource("1_r")
 level_id = "maze"
-music = "forest"
+music = "heartwood"
 ambience = "forest_amb"
 ambient_fx = "motes,leaves"
 player_character = "elara"

@@ -8,7 +8,7 @@
 [node name="ForestScene7" type="Node2D" unique_id=962521808]
 script = ExtResource("1_r")
 level_id = "forest_south"
-music = "forest"
+music = "heartwood"
 ambience = "forest_amb"
 player_character = "elara"
 companion = "knate"

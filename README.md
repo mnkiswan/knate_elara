@@ -63,5 +63,8 @@ GitHub Actions runs the headless import and test suite on pushes to `main` / `co
 ## Art notes
 
 Episode I uses the project's original asset pack. Episode II combines the artist's
-Snow Castle room bases and prop atlas with Snow Realm environment and character concepts. Music
-and sound effects use the project's existing score and SFX.
+Snow Castle room bases and prop atlas with Snow Realm environment and character concepts. Sound
+effects and the hearth, grimoire, journey and boss cues use the project's own score. Area music
+for the title, prologue chase, Heartwood, castle and the Frostveil snow realm comes from CC0 and
+CC-BY tracks on OpenGameArt.org; `assets/audio/music/SOURCES.tsv` lists each track's author, page,
+licence and attribution, and the credits screen names them.

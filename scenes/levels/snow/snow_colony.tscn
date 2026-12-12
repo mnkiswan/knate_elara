@@ -50,7 +50,7 @@ level_id = "snow_colony"
 bounds = Rect2(0, 0, 1780, 4066.30229)
 camera_zoom = 0.9
 show_banner = false
-music = "journey"
+music = "snow_trail"
 ambient_fx = "snow"
 
 [node name="Ground" type="Node2D" parent="."]

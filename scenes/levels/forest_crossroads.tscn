@@ -13,7 +13,7 @@
 script = ExtResource("1_r")
 level_id = "forest_crossroads"
 bounds = Rect2(0, 0, 10435, 4096)
-music = "forest"
+music = "heartwood"
 ambience = "forest_amb"
 player_character = "elara"
 companion = "knate"
