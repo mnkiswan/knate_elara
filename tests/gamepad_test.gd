@@ -119,7 +119,7 @@ func _ready() -> void:
 	await _frames(3)
 	_axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await _frames(3)
-	_check(Game.flag("castle_summon") == "dead_archer", "RT picks the next soul (%s)" % Game.flag("snow_summon"))
+	_check(Game.flag("castle_summon") == "dead_archer", "RT picks the next soul (%s)" % Game.flag("castle_summon"))
 	_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
 	await _frames(3)
 	_axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
