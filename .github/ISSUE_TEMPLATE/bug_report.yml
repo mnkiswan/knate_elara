@@ -1,0 +1,50 @@
+name: Playtest bug report
+description: Report a problem you found while playing Knate & Elara in your browser.
+title: "[Playtest] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping test Knate & Elara. Please include enough detail for us to reproduce the issue.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: Include browser version and operating system if possible.
+      placeholder: Chrome on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Title screen
+        - Prologue
+        - Episode I — Fate of the Fight
+        - Episode II — Frostveil Peaks
+        - Settings or controls
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened?
+      description: Tell us what you were doing immediately before the issue.
+      placeholder: Step by step, what did you do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or extra details
+      description: You can attach screenshots after creating the issue.
+    validations:
+      required: false

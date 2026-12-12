@@ -8,6 +8,24 @@ Open `project.godot` in Godot 4.7.2 and press **F5**. Choose an episode to start
 
 On Windows, checkpoints live under `%APPDATA%/KnateElaraGame`. Episode I uses `savegame.json` and Episode II uses `frostveil_campaign.json`. Earlier Snow Realm saves in `episode2.json` are available from the Episode II menu.
 
+## Browser playtest
+
+A browser build can be exported locally with:
+
+```
+godot --headless --path . --export-release "Web Playtest" build/web/index.html
+```
+
+The **Browser playtest** GitHub Actions workflow builds the Web version on pull requests and manual runs, then publishes it automatically whenever a commit reaches `main`.
+
+Once GitHub Pages is enabled for this repository (Settings → Pages → Build and deployment → Source → **GitHub Actions**) and the workflow has completed successfully, the public playtest link will be:
+
+**https://mnkiswan.github.io/knate_elara/**
+
+The browser build is single-threaded so it can run on standard HTTPS hosting without special cross-origin headers. Start the game with the page's **Play in browser** button; this also allows the browser to enable game audio. Start with desktop Chrome, Edge or Firefox. Mobile-browser support needs a separate device smoke test. Browser saves are stored locally in that browser; private browsing may not retain them.
+
+Use the **Report a bug or share feedback** link on the playtest page to submit a structured report.
+
 ## Editing the campaign
 
 Open **Map Flow → Regions** and select the region. Double-click a map to edit its scene. Dragging changes its position on the board. **Connect levels** links two walkable points for travel in both directions. Use **Cut links** to reveal all connections in a region and click a highlighted line to cut it. Right-clicking a visible line works too. Paired doors disconnect both ways. In **Portal Links**, right-click a wire to cut only that direction. Grey story transitions are locked. **Undo** restores a cut. The board layout is stored in `addons/map_flow/region_layout.cfg` and door overrides in `data/world/map_connections.tres`.
