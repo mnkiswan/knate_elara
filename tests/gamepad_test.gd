@@ -107,21 +107,24 @@ func _ready() -> void:
 	_axis(JOY_AXIS_LEFT_X, 0.0)
 	_check(p.global_position.x - start.x > 60.0, "the left stick moves the player (dx=%.0f)" % (p.global_position.x - start.x))
 
-	# Triggers step through the bound souls.
-	Game.set_flag("snow_archer_bound", true)
-	Game.set_flag("snow_shield_bound", true)
-	Game.set_flag("snow_summon", "dead_swordsman")
+	# Trigger cycling is shared by summoner characters. This test level uses
+	# Elara, so enable the Grimoire capability on the test player and bind two
+	# Castle-book souls. The current level is Episode I, not the Snow campaign.
+	p.set("can_summon", true)
+	Game.set_flag("bound_dead_archer", true)
+	Game.set_flag("bound_dead_spearman", true)
+	Game.set_flag("castle_summon", "dead_swordsman")
 	await _frames(2)
 	_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
 	await _frames(3)
 	_axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await _frames(3)
-	_check(Game.flag("snow_summon") == "dead_archer", "RT picks the next soul (%s)" % Game.flag("snow_summon"))
+	_check(Game.flag("castle_summon") == "dead_archer", "RT picks the next soul (%s)" % Game.flag("snow_summon"))
 	_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
 	await _frames(3)
 	_axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	await _frames(3)
-	_check(Game.flag("snow_summon") == "dead_swordsman", "LT picks the previous soul (%s)" % Game.flag("snow_summon"))
+	_check(Game.flag("castle_summon") == "dead_swordsman", "LT picks the previous soul (%s)" % Game.flag("snow_summon"))
 
 	# Start opens the pause menu with focus on a button; B closes it.
 	await _tap(JOY_BUTTON_START)
