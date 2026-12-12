@@ -59,12 +59,12 @@ func _run(art: TextureRect) -> void:
 	v.add_child(T.label("Your journey so far", 54, T.GOLD, T.serif, 10))
 	v.add_child(T.label("Time played:  %d:%02d" % [secs / 60, secs % 60], 32, T.INK))
 	v.add_child(T.label("Times fallen:  %d" % Game.deaths, 32, T.INK))
-	v.add_child(T.label("Souls bound to the Grimoire:  %d  (+1 sealed page)" % (2 if snow else 1), 32, T.INK))
+	v.add_child(T.label("Souls bound to the Grimoire:  %d  (+1 sealed page)" % _souls_bound(snow), 32, T.INK))
 	var sp := Control.new()
 	sp.custom_minimum_size = Vector2(0, 40)
 	v.add_child(sp)
 	v.add_child(T.label("NEXT — THE SHATTERED SEA" if snow else "NEXT — EPISODE II", 28, T.GOLD, T.sans_bold, 8))
-	var ending := "The hamlet has grain for tonight and seed for the spring.\nAt the foot of the peaks, a boat waits on the dark water." if snow else "In Willowmere, Rook is home with his brother.\nBeyond Thornhold, a trail of pink blossoms leads up into the Frostveil Peaks.\nSomewhere past the snow and the Shattered Sea, Elara is still cooking —\nand counting the days."
+	var ending := "Rebel Town has grain for tonight and seed for the spring.\nAt the foot of the peaks, a boat waits on the dark water." if snow else "In Willowmere, Rook is home with his brother.\nBeyond Thornhold, a trail of pink blossoms leads up into the Frostveil Peaks.\nSomewhere past the snow and the Shattered Sea, Elara is still cooking —\nand counting the days."
 	var teaser := T.label(ending, 30, T.MUTED, T.serif_italic)
 	v.add_child(teaser)
 	var sp2 := Control.new()
@@ -85,6 +85,18 @@ func _run(art: TextureRect) -> void:
 	v.modulate.a = 0.0
 	create_tween().tween_property(v, "modulate:a", 1.0, 1.2)
 	b.grab_focus()
+
+
+## Counts the pages the Grimoire actually holds at the end of each episode.
+func _souls_bound(snow: bool) -> int:
+	if snow:
+		# Episode II's book: the Swordsman from Elara's garden, then Elsin and Runa.
+		return 1 + int(bool(Game.flag("snow_archer_bound"))) + int(bool(Game.flag("snow_shield_bound")))
+	var count := 0
+	for kind in ["dead_swordsman", "dead_archer", "dead_spearman"]:
+		if Game.flag("bound_" + kind):
+			count += 1
+	return count
 
 
 func _roll() -> void:

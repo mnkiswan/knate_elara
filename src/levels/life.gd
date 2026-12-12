@@ -140,16 +140,16 @@ static func _morning_lines(n: int) -> Array:
 					"narrator: Morning. Knate is not on " + bed + ". Knate is on the floor, wrapped in every blanket in the house.",
 					"elara/shock: Knate! Why are you on the FLOOR?",
 					"knate/annoyed: …I started on " + bed + ". I don't know what happened.",
-					"elara/laugh: Princes. Breakfast is in the garden, sleepy-head. Honey bread, still warm.",
+					"elara/laugh: Sky-boys. Breakfast is in the garden, sleepy-head. Honey bread, still warm.",
 				]
 			return floor_joke + [
 				"narrator: Morning in the Heartwood. Birdsong, and the smell of something baking.",
 				"elara/excited: Up, up, sleepy-head! It's market day in Willowmere.",
 				"knate/annoyed: The sun isn't even properly up yet…",
 				"elara/laugh: The Tree-Folk rise with the sap. You'll get used to it.",
-				"elara/default: I need three errands done: honey cakes to Granny Fern, apples from Pip, and Weaver Ysolde has something for you.",
+				"elara/default: I need three errands done: honey cakes to Granny Fern, apples from Pip, and Weaver Wynne has something for you.",
 				"knate/thinking: For me?",
-				"elara/flustered: W-well, you can't keep walking around in that burnt prince-cloak forever. Go on — I'll come along.",
+				"elara/flustered: W-well, you can't keep walking around in that scorched old hoodie forever. Go on — I'll come along.",
 				"elara/thinking: Oh — and if Granny Fern starts on her gossip, don't believe a word. She says a cook went missing over in Oakhollow.",
 				"knate/worried: Missing?",
 				"elara/default: Cooks wander off to marry bakers all the time. It's just a story.",
@@ -162,7 +162,7 @@ static func _morning_lines(n: int) -> Array:
 				"elara/laugh: You've caught exactly zero fish in your entire life.",
 				"knate/annoyed: …I've watched you catch plenty. That's basically practice.",
 				"elara/bliss: Then watch closely, Knate-from-nowhere. Loser cooks dinner!",
-				"elara/worried: …Be kind to Brannoch if he's at the falls. His brother Rook took the castle road in spring and never came home.",
+				"elara/worried: …Be kind to Brannoch if he's at the falls. His brother Rook took the castle road last spring and never came home.",
 				"knate/thinking: The castle road. Draegon's castle?",
 				"elara/default: Nobody says that name out loud. Come on — fish don't wait.",
 			]
@@ -185,7 +185,7 @@ static func _morning_lines(n: int) -> Array:
 				"knate/worried: In this cold? Where?",
 				"elara/thinking: You'll see. Just follow me — for once.",
 				"knate/happy: I always follow you.",
-				"elara/flustered: …Wear the cloak. Ysolde will cry if you freeze in it.",
+				"elara/flustered: …Wear the cloak. Wynne will cry if you freeze in it.",
 			]
 	return []
 
@@ -319,10 +319,10 @@ static func _market(lvl: Level) -> void:
 	await Director.say([
 		"elara/happy: Market day! Smell that — fresh bread, sap-candy, river-mint…",
 		"knate/grin: You're drooling.",
-		"elara/annoyed: I am NOT. Errands, Knate. Granny Fern, Pip, and Weaver Ysolde.",
+		"elara/annoyed: I am NOT. Errands, Knate. Granny Fern, Pip, and Weaver Wynne.",
 	])
 	await Director.end()
-	Quests.start("life_errands", "Market Day", "Run Elara's errands: Granny Fern, Pip and Weaver Ysolde.", 3)
+	Quests.start("life_errands", "Market Day", "Run Elara's errands: Granny Fern, Pip and Weaver Wynne.", 3)
 	for node_name in ERRANDS:
 		var npc := lvl.get_node_or_null("World/" + node_name) as NPC
 		if npc == null:
@@ -377,10 +377,10 @@ static func _errand(lvl: Level, npc: NPC, id: String) -> void:
 		"ysolde":
 			await _say_as(npc.display_name, [
 				"villager: There he is. Arms out, boy. Let's see if my measurements were right.",
-				"narrator: Ysolde shakes out a cloak of soft green leaf-silk, stitched with tiny silver vines.",
+				"narrator: Wynne shakes out a cloak of soft green leaf-silk, stitched with tiny silver vines.",
 				"knate/shock: This is for me?",
 				"villager: Elara asked for it two moons ago. She chose the colour herself.",
-				"elara/flustered: Ysolde! You weren't supposed to tell him that!",
+				"elara/flustered: Wynne! You weren't supposed to tell him that!",
 				"knate/happy: …Thank you. Both of you.",
 			])
 			Game.add_item("leaf_cloak")
@@ -501,7 +501,7 @@ static func _walk(lvl: Level) -> void:
 	elara.face(knate)
 	await Director.pan(spot + Vector2(0, -60), 1.4, 1.1)
 	await Director.say([
-		"elara/default: You were lying right here. Purple cloak, a sword with a skull on it, and a book with nothing inside.",
+		"elara/default: You were lying right here. Purple hoodie, a sword with a skull on it, and a book with nothing inside.",
 		"elara/laugh: I thought you were dead. Then you snored.",
 		"knate/annoyed: I do NOT snore.",
 		"elara/happy: You do. Every night. The whole tree hears it.",

@@ -801,7 +801,7 @@ position = Vector2(690, 4050)
 script = ExtResource("4_r")
 target_level = "home"
 enabled = false
-locked_message = "Elara: The Elder will want to meet you first, Knate."
+locked_message = "Elara: Not yet, Knate — say hello to the market first!"
 size = Vector2(320, 140)
 
 [node name="Trail12_1" type="Area2D" parent="Exits" unique_id=1910120066]

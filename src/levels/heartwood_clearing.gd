@@ -277,7 +277,7 @@ func _elara_arrives() -> void:
 func _on_sword() -> void:
 	looked["sword"] = true
 	await Director.say([
-		"narrator: A sword of dark steel. A tiny grinning skull is carved into its pommel, its eye-sockets glinting violet.",
+		"narrator: A sword of dark steel. A tiny grinning skull was carved into its pommel, its eye-sockets glinting violet.",
 		"elara/annoyed: Skulls. Lovely. Whoever forged this had a gloomy sense of humour. I'll hold on to it for him.",
 	])
 	_pick_up(sword)
@@ -288,8 +288,8 @@ func _on_book() -> void:
 	looked["book"] = true
 	Audio.sfx("book")
 	await Director.say([
-		"narrator: A heavy purple tome, bound in something that is not quite leather. A skull stares from the cover.",
-		"narrator: Elara opens it. Every page is empty… yet the paper feels warm, like it is breathing.",
+		"narrator: A heavy purple tome, bound in something that was not quite leather. A skull stared from the cover.",
+		"narrator: Elara opened it. Every page was empty… yet the paper felt warm, like it was breathing.",
 		"elara/worried: Empty. But it hums. I don't like it… and I can't stop looking at it.",
 	])
 	_pick_up(book)
@@ -352,7 +352,7 @@ func _on_wake(_by: Node) -> void:
 		"elara/default: I'm Elara.",
 		"knate/default: …Knate.",
 		"elara/happy: Well, Knate-from-the-sky, nobody should be sad on an empty stomach. Come with me!",
-		"narrator: She takes his hand and pulls him to his feet before he can argue.",
+		"narrator: She took his hand and pulled him to his feet before he could argue.",
 		"elara/excited: I'll cook you something wonderful. But first we need fish from the Whispering Falls.",
 		"knate/annoyed: You're… very bossy for a stranger.",
 		"elara/laugh: And you're very gloomy for a boy with such fancy hair. Keep that sword close. The snakes here bite.",

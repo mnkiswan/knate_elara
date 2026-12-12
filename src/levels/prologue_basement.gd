@@ -902,7 +902,7 @@ func _finale() -> void:
 		"narrator: Knate grabbed his hand.",
 		"knate/worried: Grandpa?",
 		"king: You are not ready to be king.",
-		"knate/shock: But I am a king.",
+		"knate/shock: But I'm going to be king.",
 		"narrator: His grandfather smiled sadly.",
 		"king: Being a king isn't about wearing a crown.",
 		"narrator: The soldiers were getting closer. Grandpa held Knate by the shoulders.",

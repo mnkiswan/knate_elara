@@ -4,7 +4,8 @@ extends RefCounted
 ## ["h", text] = heading, ["", text] = entry.
 
 const LINES := [
-	["h", "Knate & Elara — Episode I: Fate of the Fight"],
+	["h", "Knate & Elara"],
+	["", "Episode I: Fate of the Fight · Episode II: Frostveil Peaks"],
 	["", "Original story, characters, world & hand-painted art"],
 	["", "The Knate & Elara team"],
 	["h", "Game Design & Programming"],

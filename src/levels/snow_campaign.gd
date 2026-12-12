@@ -145,12 +145,25 @@ func _valley() -> void:
 
 
 func _valley_clue() -> void:
+	if not Game.flag("knate_joined"):
+		# Started from the title: a short recap of Episode I.
+		await Director.say([
+			"narrator: Knate was a prince who fell out of his own world into the Heartwood, with a sword and a book of empty pages.",
+			"narrator: Elara of the Tree-Folk took him in. Then Mortis, king of the dead, sent his soldiers to take her. She is the finest cook in any realm.",
+			"narrator: Knate followed her trail of pink blossoms through Castle Thornhold and up into the Frostveil Peaks.",
+		])
 	await Director.say([
 		"narrator: A small pink blossom is frozen in clear ice beneath the hanging clothes — still in flower.",
 		"knate: Another one. She’s been dropping them since Thornhold. She picks them off her own shoulders so I can follow.",
 		"narrator: The clothes on the black branches belong to the dead. Here, people hang what their loved ones wore, so the wind still knows their names.",
 		"narrator: Convoy tracks that never melt cross the river and climb the pass.",
 	])
+	if Game.flag("bound_dead_spearman") or Game.flag("bound_dead_archer"):
+		# Episode II uses its own set of souls; say why the castle pages fall silent.
+		await Director.say([
+			"narrator: The Grimoire lies cold in Knate's bag. The castle pages have frosted over. Only the Swordsman from Elara's garden still answers.",
+			"knate: The others are sleeping through this cold. Up here I'll have to earn new friends.",
+		])
 	_set_enabled("ribbon", false)
 	_complete("Follow Elara’s tracks into the mountains.")
 
@@ -293,8 +306,7 @@ func _ask_boatman() -> void:
 	await Director.say([
 		"icetusk: Mortis took Elara aboard my boat. I couldn’t stop him. Frostia sent a scout after them, but the castle watch took her.",
 		"icetusk: My father’s name is on that writ too. Bram. He cooked for this whole town. They took him on the same convoy.",
-		"knate: Then we want the same thing.",
-		"knate: Then we need to get the scout out.",
+		"knate: Then we want the same thing. First, we get the scout out.",
 		"icetusk: The assembly is deciding whether to risk the raid. Bring the writ. They need to see why we can’t wait.",
 		"icetusk: But not tonight. You can barely stand. There’s a bed at my place, and a bowl of something hot.",
 	])
@@ -428,7 +440,7 @@ func _agree_raid() -> void:
 	await Director.pan(_p(_point("Frostia")), 0.55)
 	await Director.say([
 		"frostia: That book in your bag. You raise the dead with it. Here we hang our dead in the trees so they can rest.",
-		"knate: The Grimoire only keeps souls that fall to me. I don’t dig anyone up.",
+		"knate: The Grimoire only keeps souls that choose to come with me. I don’t dig anyone up.",
 		"frostia: …Then prove it. The writ names our grain, our medicine, and Icetusk’s boat. They keep all of it under the service hall.",
 		"frostia: The castle has seed grain too. With seed I can cook the old way, food that can wake the workers from the Queen’s fruit.",
 		"frostia: …My sister Runa was the Queen’s shield captain. She refused to hand over the cooks. She went into that castle two winters ago and never came out.",
@@ -527,7 +539,7 @@ func _bind_elsin() -> void:
 	await Director.say([
 		"elsin: I was the west-road captain. Isolde ordered me to burn the settlers’ winter stores. I turned my bow on her patrol instead.",
 		"knate: Frostia sent me. The watch has her scout. Can you help me reach the castle?",
-		"elsin: You carry a grave-book. It cannot keep a soul that has not fallen to its keeper.",
+		"elsin: You carry a grave-book. It cannot keep a soul that has not chosen its keeper.",
 		"elsin: So. Draw your sword, boy. Beat me, and my bow is yours.",
 	])
 	Game.set_flag("campaign_elsin_trial")
@@ -897,7 +909,7 @@ func _ride_chute() -> void:
 	_set_enabled("chute", false)
 	await _sled_escape()
 	set_tint(Color("#f4ece0"), 1.0)
-	_complete("You made it out. Bring the sacks to Assembly Square.")
+	_complete("You made it out with the last sacks from the vault. Catch up with Frostia’s carts at Assembly Square.")
 
 
 ## The escape down the ice chute (src/ui/sled_run.gd).

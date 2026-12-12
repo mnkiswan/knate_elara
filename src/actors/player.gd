@@ -455,7 +455,18 @@ func _select_soul(kind: String) -> void:
 		UI.toast("This soul is not bound to the Grimoire yet.")
 		return
 	Game.set_flag(_selection_key(), kind)
-	UI.toast("Grimoire: " + kind.capitalize())
+	UI.toast("Grimoire: " + soul_name(kind))
+
+
+## The name shown for a soul. In Episode II the archer and shield pages belong
+## to Captain Elsin and Captain Runa, not the castle's nameless dead.
+func soul_name(kind: String) -> String:
+	if _snow_book():
+		if kind == "dead_archer" and Game.flag("snow_grimoire_elsin"):
+			return "Captain Elsin"
+		if kind == "dead_shieldmaiden":
+			return "Captain Runa"
+	return kind.capitalize()
 
 func _cycle_soul(step: int) -> void:
 	var souls := available_souls()
