@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/characters/snake/snake_sprite.tscn" id="2"]
+[ext_resource type="Script" path="res://src/actors/snake_speed.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/snake_speed/snake_speed_sprite.tscn" id="2"]
 
 [sub_resource type="CircleShape2D" id="feet"]
 radius = 28
@@ -9,23 +9,19 @@ radius = 28
 [node name="Snake" type="CharacterBody2D"]
 script = ExtResource("1")
 display_name = "Dart Viper"
-max_hp = 4
-move_speed = 430.0
-body_height = 90.0
-hurt_radius = 46.0
+max_hp = 3
+move_speed = 470.0
+body_height = 80.0
+hurt_radius = 44.0
 attack_range = 150.0
 attack_damage = 1
-windup_time = 0.3
-lunge_speed = 720.0
-strike_radius = 80.0
-strike_reach = 80.0
+windup_time = 0.5
+attack_cooldown = 1.6
 aggro_range = 650.0
-shadow_size = Vector2(120, 26)
+shadow_size = Vector2(110, 22)
 attack_sfx = "snake_hiss"
 
 [node name="Sprite" parent="." instance=ExtResource("2")]
-modulate = Color(1.0, 0.85, 0.55, 1)
-scale = Vector2(0.85, 0.85)
 
 [node name="Feet" type="CollisionShape2D" parent="."]
 position = Vector2(0, -6)

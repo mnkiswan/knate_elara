@@ -114,6 +114,28 @@ const DECOR := {
 
 const FLOWER_ICONS := ["flower_pink", "flower_blue", "flower_gold"]
 
+## Optional snake fights: one nest per forest map, off the story path. Nothing
+## attacks until the player chooses to disturb it (see SnakeNest). Each map
+## leans on one kind of snake; the later maps mix them.
+const NESTS := {
+	"forest_bridge": {"pos": Vector2(2816, 1730), "name": "Meadow Nest",
+		"waves": [["basic", "basic"], ["basic", "basic", "speed"], ["basic", "spitter", "basic"]]},
+	"forest_farm": {"pos": Vector2(2200, 1270), "name": "Paddy Nest",
+		"waves": [["speed", "speed"], ["basic", "speed", "speed"], ["speed", "speed", "tank"]]},
+	"forest_lake": {"pos": Vector2(1950, 760), "name": "Lakeshore Nest",
+		"waves": [["spitter", "basic"], ["spitter", "spitter", "basic"], ["spitter", "spitter", "tank"]]},
+	"forest_south": {"pos": Vector2(1540, 2290), "name": "Sandy Burrows",
+		"waves": [["ambush", "basic"], ["ambush", "ambush"], ["ambush", "ambush", "speed", "basic"]]},
+	"forest_bank": {"pos": Vector2(2970, 1690), "name": "Riverbank Nest",
+		"waves": [["tank"], ["tank", "basic", "basic"], ["tank", "tank", "spitter"]]},
+	"forest_crossroads": {"pos": Vector2(6450, 1720), "name": "Park Nest",
+		"waves": [["basic", "speed", "spitter"], ["ambush", "tank", "basic"], ["speed", "speed", "spitter", "ambush"]]},
+	"forest_east": {"pos": Vector2(2640, 1240), "name": "Roadside Nest",
+		"waves": [["ambush", "spitter", "speed"], ["tank", "speed", "spitter"], ["tank", "ambush", "ambush", "spitter", "speed"]]},
+	"forest_bend": {"pos": Vector2(2270, 2860), "name": "Market Nest",
+		"waves": [["basic", "basic", "basic", "speed"], ["spitter", "spitter", "ambush"], ["tank", "tank", "speed", "speed"]]},
+}
+
 ## Music, ambience loop and drifting particles per map.
 const MOOD := {
 	"forest_bridge": ["heartwood", "brook_amb", "motes,petals"],
@@ -186,6 +208,8 @@ static func populate(lvl: Level) -> void:
 		for ex in _exits_to(lvl, "home"):
 			ex.set("required_flag", "tour_market")
 			ex.set("locked_message", "Elara: Market first, then home. You haven't met half of Willowmere yet!")
+	if NESTS.has(lvl.level_id):
+		snake_nest(lvl)
 	match lvl.level_id:
 		"forest_bridge":
 			_pop_bridge(lvl)
@@ -470,6 +494,17 @@ static func candle(lvl: Level, pos: Vector2) -> Node2D:
 	t.tween_property(flame, "scale", Vector2(0.18, 0.36), 0.18 + randf() * 0.1)
 	t.tween_property(flame, "scale", Vector2(0.24, 0.3), 0.22 + randf() * 0.1)
 	n.queue_redraw()
+	return n
+
+
+static func snake_nest(lvl: Level) -> SnakeNest:
+	var d: Dictionary = NESTS[lvl.level_id]
+	var n := SnakeNest.new()
+	n.nest_id = lvl.level_id
+	n.nest_name = d.name
+	n.waves = d.waves
+	n.position = snap(lvl, d.pos, 90.0)
+	lvl.world.add_child(n)
 	return n
 
 

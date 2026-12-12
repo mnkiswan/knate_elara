@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://src/actors/enemy.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/characters/snake/snake_sprite.tscn" id="2"]
+[ext_resource type="Script" path="res://src/actors/snake.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/snake_basic/snake_basic_sprite.tscn" id="2"]
 
 [sub_resource type="CircleShape2D" id="feet"]
 radius = 28
@@ -19,6 +19,7 @@ windup_time = 0.42
 lunge_speed = 560.0
 strike_radius = 80.0
 strike_reach = 80.0
+combo_chance = 0.35
 shadow_size = Vector2(120, 26)
 attack_sfx = "snake_hiss"
 

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/actors/snake_ambush.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/snake_ambush/snake_ambush_sprite.tscn" id="2"]
+
+[sub_resource type="CircleShape2D" id="feet"]
+radius = 28
+
+[node name="Snake" type="CharacterBody2D"]
+script = ExtResource("1")
+display_name = "Ember Adder"
+max_hp = 6
+move_speed = 270.0
+body_height = 90.0
+hurt_radius = 46.0
+attack_range = 140.0
+attack_damage = 1
+windup_time = 0.38
+lunge_speed = 600.0
+strike_radius = 80.0
+strike_reach = 80.0
+aggro_range = 560.0
+combo_chance = 0.2
+burrow_speed = 300.0
+drop_heart_chance = 0.3
+shadow_size = Vector2(120, 26)
+attack_sfx = "snake_hiss"
+
+[node name="Sprite" parent="." instance=ExtResource("2")]
+
+[node name="Feet" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("feet")
