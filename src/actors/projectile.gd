@@ -11,6 +11,10 @@ var art_rotation := PI * 0.5
 var art_spin := 0.0
 var glow_opacity := 0.45
 var wall_grace := 0.15
+## Height the art flies above the ground. When set, walls are tested along the
+## ground line below the projectile instead of with its body, matching how
+## actors collide with the world in this top-down view.
+var ground_lift := 0.0
 var impact_color := Color(0.8, 0.5, 1.0)
 
 var velocity := Vector2.ZERO
@@ -51,7 +55,8 @@ func _ready() -> void:
 	monitorable = false
 	collision_layer = 0
 	collision_mask = Combat.LAYER_PLAYER_HURT if team == 1 else Combat.LAYER_ENEMY_HURT
-	collision_mask |= Combat.LAYER_WORLD
+	if ground_lift <= 0.0:
+		collision_mask |= Combat.LAYER_WORLD
 	area_entered.connect(_on_area)
 	body_entered.connect(_on_body)
 	z_index = 20
@@ -63,11 +68,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if wall_grace <= 0.0:
 		# Sweep the flight path so a fast stick cannot cross a thin wall between ticks.
-		var query := PhysicsRayQueryParameters2D.create(global_position, global_position + velocity * delta, Combat.LAYER_WORLD | Combat.LAYER_BLOCK)
+		var ground := Vector2(0, ground_lift)
+		var query := PhysicsRayQueryParameters2D.create(global_position + ground, global_position + ground + velocity * delta, Combat.LAYER_WORLD | Combat.LAYER_BLOCK)
 		query.hit_from_inside = true
 		var obstacle := get_world_2d().direct_space_state.intersect_ray(query)
 		if not obstacle.is_empty():
-			global_position = obstacle.position
+			global_position = obstacle.position - ground
 			_on_body(obstacle.collider)
 			return
 	position += velocity * delta

@@ -84,6 +84,47 @@ static func nearest_enemy_of(actor: Node2D, max_range := 99999.0) -> Node2D:
 	return best
 
 
+## Aim assist: the opposing actor a shot should lock onto. Picks the nearest
+## living, visible target within range that has a clear ground path (so a
+## shot is never wasted into a wall). A held direction prefers targets on
+## that side, so the player can still choose between two foes.
+static func aim_target(actor: Node2D, max_range: float, prefer := Vector2.ZERO) -> Node2D:
+	var team: int = actor.get("team")
+	var group := "enemies" if team == 0 else "player_team"
+	var want := prefer.normalized() if prefer.length() > 0.2 else Vector2.ZERO
+	var best: Node2D = null
+	var best_score := INF
+	for n in actor.get_tree().get_nodes_in_group(group):
+		var target := n as Node2D
+		if target == null or target == actor or not is_instance_valid(target):
+			continue
+		if target.get("dead") or target.get("hidden_ambush") or not target.is_visible_in_tree():
+			continue
+		var to := target.global_position - actor.global_position
+		var d := to.length()
+		if d > max_range or not clear_world_path(actor, actor.global_position, target.global_position):
+			continue
+		var score := d
+		if want != Vector2.ZERO and d > 1.0:
+			score *= 1.0 + (1.0 - want.dot(to / d)) * 0.75
+		if score < best_score:
+			best_score = score
+			best = target
+	return best
+
+
+## Where a projectile from `origin` must fly to meet `target`'s hurtbox,
+## leading a moving target a little.
+static func aim_point(target: Node2D, origin: Vector2, projectile_speed: float) -> Vector2:
+	var height: float = target.get("body_height") if target.get("body_height") != null else 100.0
+	var point := target.global_position + Vector2(0, -height * 0.45)
+	var body := target as CharacterBody2D
+	if body and projectile_speed > 0.0:
+		var lead := body.velocity * (origin.distance_to(point) / projectile_speed)
+		point += lead.limit_length(140.0)
+	return point
+
+
 static func dir_name(v: Vector2) -> String:
 	if absf(v.x) > absf(v.y) * 1.05:
 		return "right" if v.x > 0 else "left"

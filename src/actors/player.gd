@@ -28,6 +28,7 @@ var state := State.MOVE
 var controls_enabled := true
 var armed := true
 var close_range_assist := 0.0
+var aim_assist := true   ## Elara's sticks lock onto the nearest foe
 var basement_melee := false
 var basement_breakable_aim := false
 var combo := 0
@@ -41,6 +42,7 @@ var _focus: Node = null
 var _step_frame := -1
 var _summon: Node = null
 var _attack_names: Array[String] = []
+var _aim_target: Node2D = null
 
 
 func _ready() -> void:
@@ -129,6 +131,8 @@ func _start_attack(index: int) -> void:
 		var redirect := _basement_attack_direction(aim)
 		if redirect != Vector2.ZERO:
 			set_facing(redirect)
+	elif throws_sticks and aim_assist:
+		_lock_aim(aim)
 	elif aim == Vector2.ZERO and close_range_assist > 0.0 and UI.touch_mode():
 		var nearby := Combat.nearest_enemy_of(self, close_range_assist)
 		if nearby:
@@ -140,6 +144,16 @@ func _start_attack(index: int) -> void:
 	play_anim(_attack_names[index], true, tempo)
 	Audio.sfx("swing", -2.0, 0.08, 1.0 + index * 0.06)
 	attacked.emit(index)
+
+
+## Elara turns to the nearest foe she can hit (keyboard, pad and touch alike):
+## the throw then flies straight at it, however she was facing.
+func _lock_aim(held: Vector2) -> void:
+	_aim_target = Combat.aim_target(self, STICK_RANGE + 40.0, held)
+	if _aim_target == null:
+		return
+	set_facing(_aim_target.global_position - global_position)
+	FX.ring(_aim_target.global_position + Vector2(0, -8), 58.0, Color(1.0, 0.86, 0.5, 0.75), 0.22, 0.6)
 
 
 func _clicked_basement_prop() -> Vector2:
@@ -254,9 +268,20 @@ func _throw_stick(damage: int) -> void:
 	stick.glow_opacity = 0.0
 	stick.wall_grace = 0.0
 	stick.impact_color = Color(1.0, 0.81, 0.47)
+	# Walls are tested along the ground under the stick, the same line the
+	# lock-on checks, so a bush behind Elara's head can't eat the throw.
+	stick.ground_lift = body_height * 0.32
 	Game.level.add_fx(stick)
 	var origin := global_position + Vector2(0, -body_height * 0.32)
-	stick.setup(origin, facing, STICK_TEXTURE, Color.WHITE, 0.85)
+	var dir := facing
+	if is_instance_valid(_aim_target) and not _aim_target.get("dead") and not _aim_target.get("hidden_ambush"):
+		dir = Combat.aim_point(_aim_target, origin, STICK_SPEED) - origin
+		if dir.length() < 1.0:
+			dir = facing
+		else:
+			set_facing(dir)
+	_aim_target = null
+	stick.setup(origin, dir, STICK_TEXTURE, Color.WHITE, 0.85)
 
 
 func _on_anim_finished() -> void:
