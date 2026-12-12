@@ -44,6 +44,9 @@ jobs:
       - name: Run gamepad tests
         run: godot --headless --fixed-fps 60 --path . res://tests/gamepad_test.tscn
 
+      - name: Run aim assist tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/aim_assist_test.tscn
+
       - name: Run touchscreen tests
         run: godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
 
