@@ -113,9 +113,21 @@ static func _restless_nest(lvl: Level, key: String) -> void:
 
 
 static func _lost_child(lvl: Level, pos: Vector2, key: String, rng: RandomNumberGenerator) -> void:
-	var names := [["Nettle", false], ["Bluebell", true], ["Pippin", false], ["Moss-Bean", true], ["Wick", false]]
-	var pick: Array = names[rng.randi() % names.size()]
-	var kid := Heartwood.child(lvl, pick[1], pick[0], pos, [], ["Mum…?", "Which way is home?"], {"role": "idle"})
+	var state := "colony_lost_" + lvl.level_id
+	var who := str(Game.flag(state, ""))
+	if not Game.flag(key + "_missing"):
+		var names := ["Nettle", "Bluebell", "Pippin", "Moss-Bean", "Little Wick", "Lark", "Twig", "Reed", "Bud", "Little Moth", "Tilly"]
+		for n in lvl.world.get_children():
+			if n is Resident:
+				names.erase(n.display_name)
+		names = names.filter(func(person): return not preload("res://src/world/colony.gd").missing(person))
+		if names.is_empty():
+			return
+		who = names[rng.randi() % names.size()]
+		Game.set_flag(state, who)
+		Game.set_flag(key + "_missing")
+		Game.set_flag("colony_away_" + who, [Jobs.day(), key])
+	var kid := Heartwood.child(lvl, false, who, pos, [], ["Mum…?", "Which way is home?"], {"role": "idle"})
 	kid.set_meta("story", true)
 	kid.custom_talk = true
 	Game.set_objective(null)
@@ -124,7 +136,7 @@ static func _lost_child(lvl: Level, pos: Vector2, key: String, rng: RandomNumber
 		if Game.flag(key):
 			return
 		Game.set_flag(key)
-		await Jobs._say(str(pick[0]), [
+		await Jobs._say(who, [
 			"villager: I followed a butterfly and then there were more butterflies and then I didn't know where I was…",
 			"elara/default: Hey, hey. It's all right. Your mum's at the market, isn't she? The road goes straight there.",
 			"knate/grin: And if any butterflies try anything, I've got a sword.",

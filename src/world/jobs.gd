@@ -240,7 +240,7 @@ static func resident_talk(npc: NPC) -> void:
 	var who := str(npc.display_name).split(" ")[-1].to_lower()
 	if await on_talk(who, npc.display_name):
 		return
-	await _say(npc.display_name, Array(npc.lines))
+	await _say(npc.display_name, preload("res://src/world/colony.gd").story(npc.display_name, Array(npc.lines)))
 
 
 # ============================================================ listing

@@ -24,6 +24,7 @@ extends RefCounted
 
 const ART := "res://assets/props/heartwood/"
 ## Maps this module populates.
+const Colony := preload("res://src/world/colony.gd")
 const MAPS := ["forest_bridge", "forest_farm", "forest_lake", "forest_south", "forest_bank",
 	"forest_crossroads", "forest_east", "forest_bend", "village", "home", "clearing", "falls", "maze"]
 const LEVELS_DIR := "res://assets/levels/"
@@ -242,6 +243,7 @@ static func populate(lvl: Level) -> void:
 			_pop_falls(lvl)
 		"maze":
 			_pop_maze(lvl)
+	Colony.populate(lvl)
 	ForestEvents.populate(lvl)
 
 
@@ -384,14 +386,11 @@ static func folk(lvl: Level, role: String, id: String, name_: String, pos: Vecto
 	return r
 
 
-## Tints so the colony's children don't all look like twins.
-const KID_TINTS := [Color.WHITE, Color(1.0, 0.93, 0.85), Color(0.9, 0.96, 1.0), Color(1.0, 0.9, 0.95), Color(0.93, 1.0, 0.9)]
-
-
-static func child(lvl: Level, girl: bool, name_: String, pos: Vector2, lines: Array = [], barks: Array = [], opts := {}) -> Resident:
-	var o := {"radius": 360.0, "look_tint": KID_TINTS[absi(name_.hash()) % KID_TINTS.size()]}
-	o.merge(opts, true)
-	return folk(lvl, str(o.get("role", "play")), "child_girl" if girl else "child_boy", name_, pos, lines, barks, o)
+static func child(lvl: Level, _girl: bool, name_: String, pos: Vector2, lines: Array = [], barks: Array = [], opts := {}) -> Resident:
+	var kid := Colony.child(name_, str(opts.get("role", "play")), lines, barks)
+	kid.radius = float(opts.get("radius", 360.0))
+	lvl.add_actor(kid, snap(lvl, pos))
+	return kid
 
 
 static func critters(lvl: Level, kind: String, area: Rect2, count: int, ground := false) -> void:
@@ -531,7 +530,7 @@ static func snake_nest(lvl: Level) -> SnakeNest:
 
 static func say_as(npc_name: String, lines: Array) -> void:
 	UI.dialogue.name_override["villager"] = npc_name
-	await Director.say(lines)
+	await Director.say(Colony.story(npc_name, lines) if lines.size() == 1 else lines)
 	UI.dialogue.name_override.erase("villager")
 
 
@@ -552,9 +551,6 @@ static func _pop_bridge(lvl: Level) -> void:
 	critters(lvl, "bee", Rect2(60, 60, 900, 1300), 4)
 	critters(lvl, "dragonfly", Rect2(300, 2650, 1300, 1200), 3)
 	critters(lvl, "dragonfly", Rect2(2800, 2400, 1200, 900), 3)
-	critters(lvl, "fish", Rect2(350, 2700, 1200, 1100), 5)
-	critters(lvl, "fish", Rect2(2900, 2400, 1000, 800), 4)
-	critters(lvl, "duck", Rect2(3000, 2450, 900, 700), 3)
 	critters(lvl, "frog", Rect2(400, 2380, 1250, 120), 3, true)
 	critters(lvl, "bird", Rect2(300, 1650, 3500, 550), 6, true)
 	critters(lvl, "rabbit", Rect2(1800, 300, 1800, 600), 2, true)
@@ -627,7 +623,6 @@ static func _pop_farm(lvl: Level) -> void:
 	critters(lvl, "dragonfly", Rect2(450, 2400, 1250, 1200), 3)
 	critters(lvl, "dragonfly", Rect2(2600, 500, 1400, 1000), 3)
 	critters(lvl, "frog", Rect2(300, 1880, 3600, 60), 4, true)
-	critters(lvl, "fish", Rect2(250, 1830, 3700, 120), 4)
 	decor(lvl, "hay", snap(lvl, Vector2(2950, 1900), 30), 1.0)
 	decor(lvl, "barrel", snap(lvl, Vector2(2200, 3500), 30), 0.8)
 	decor(lvl, "hay_small", snap(lvl, Vector2(1700, 3550), 30), 1.0)
@@ -723,9 +718,6 @@ static func _on_farm(id: String) -> void:
 # 6 · Lakeside Dock — fruit grove
 # ======================================================================
 static func _pop_lake(lvl: Level) -> void:
-	critters(lvl, "duck", Rect2(2300, 1450, 1300, 750), 4)
-	critters(lvl, "fish", Rect2(2300, 1450, 1300, 850), 5)
-	critters(lvl, "fish", Rect2(420, 2950, 700, 250), 2)
 	critters(lvl, "dragonfly", Rect2(2200, 1300, 1600, 1200), 4)
 	critters(lvl, "frog", Rect2(2200, 2450, 1500, 80), 3, true)
 	critters(lvl, "butterfly", Rect2(300, 2000, 3400, 1700), 10)
@@ -782,8 +774,6 @@ static func _pop_south(lvl: Level) -> void:
 	critters(lvl, "bird", Rect2(1200, 1100, 1300, 1600), 5, true)
 	critters(lvl, "butterfly", Rect2(600, 300, 3000, 2000), 8)
 	critters(lvl, "bee", Rect2(3000, 2300, 900, 400), 3)
-	critters(lvl, "duck", Rect2(80, 150, 800, 700), 2)
-	critters(lvl, "fish", Rect2(80, 150, 900, 800), 3)
 	for p in [Vector2(1900, 3000), Vector2(1700, 3300)]:
 		decor(lvl, "hay", snap(lvl, p, 30), 1.0)
 	child(lvl, true, "Lark", Vector2(1200, 3200),
@@ -805,7 +795,7 @@ static func _talk_thorn() -> void:
 	if Game.flag("met_thorn") and await Jobs.on_talk("thorn", "Thorn"):
 		return
 	if Game.flag("met_thorn"):
-		await Director.say(["thorn: The goose is behind you. …Kidding. Probably."])
+		await Director.say(Colony.story("Thorn", ["thorn: The goose is behind you. …Kidding. Probably."], "thorn"))
 		return
 	await Director.begin()
 	await Director.say([
@@ -902,7 +892,6 @@ static func _pop_crossroads(lvl: Level) -> void:
 	critters(lvl, "bird", Rect2(1200, 2200, 8500, 650), 10, true)
 	critters(lvl, "bird", Rect2(5800, 1500, 3800, 600), 4, true)
 	critters(lvl, "rabbit", Rect2(5800, 1400, 3800, 700), 2, true)
-	critters(lvl, "fish", Rect2(5350, 2380, 380, 180), 3)
 	var kid_barks := _barks(["Tag! You're it!", "No fair!", "Higher! Push me higher!", "Hahaha!"], ["Mum says stay inside today…", "Where did Elara go?"])
 	child(lvl, true, "Tilly", Vector2(1000, 1000), ["villager: Are you really from the sky? Can you fly? Can you fly ME?"], kid_barks, {"radius": 380.0})
 	child(lvl, false, "Pippin", Vector2(1300, 1200), ["villager: I'm the fastest Tree-Folk alive. Probably. Nobody's checked."], kid_barks, {"radius": 380.0})
@@ -924,7 +913,7 @@ static func _talk_elder() -> void:
 	if Game.flag("met_elder") and await Jobs.on_talk("willowbark", "Elder Willowbark"):
 		return
 	if Game.flag("met_elder"):
-		await Director.say(["elder: The book will speak when it is ready, child. Until then — eat, rest, live."])
+		await Director.say(Colony.story("Elder Willowbark", ["elder: The book will speak when it is ready, child. Until then — eat, rest, live."], "elder"))
 		return
 	if tour_on() and not Game.flag("tour_offering"):
 		await Director.say(["elder: Hm? Ah — the Statues first, little one. Manners, even for the old."])
@@ -957,7 +946,6 @@ static func _pop_east(lvl: Level) -> void:
 	critters(lvl, "butterfly", Rect2(1200, 1800, 4000, 500), 8)
 	critters(lvl, "bee", Rect2(1300, 1900, 3800, 300), 4)
 	critters(lvl, "bird", Rect2(500, 1550, 6000, 350), 7, true)
-	critters(lvl, "fish", Rect2(5650, 1990, 460, 160), 2)
 	child(lvl, false, "Fennel", Vector2(3300, 1750), ["villager: Do you have a sword? Can I hold it? Can I hold the book? Can I—"],
 		_barks(["Bet you can't catch me!", "Ha!"], ["…"]), {"radius": 420.0})
 	child(lvl, true, "Sorrel", Vector2(5100, 1700), ["villager: I'm sweeping leaves for Mum. It's a job that never ends. That's what Mum likes about it. I don't."],
@@ -1025,7 +1013,6 @@ static func _pop_bend(lvl: Level) -> void:
 	critters(lvl, "butterfly", Rect2(200, 300, 2500, 3500), 10)
 	critters(lvl, "bird", Rect2(1100, 200, 500, 3500), 6, true)
 	critters(lvl, "bird", Rect2(400, 2600, 1100, 400), 3, true)
-	critters(lvl, "fish", Rect2(620, 2990, 260, 160), 2)
 	critters(lvl, "chicken", Rect2(1700, 1650, 600, 300), 3, true)
 	# Empty stalls on the approach: the merchants themselves work in the market.
 	decor(lvl, "stall_fruit", Vector2(600, 1350), 0.55)
@@ -1071,8 +1058,34 @@ static func _talk_burdock(_lvl: Level) -> void:
 # ======================================================================
 # 13 · Willowmere Market
 # ======================================================================
+static func _market_neighbor(lvl: Level, row: int, who: String, pos: Vector2, day: String, worried: String, calls: Array) -> void:
+	var neighbor := preload("res://src/actors/market_villager.gd").new()
+	neighbor.custom_talk = true
+	neighbor.talked.connect(Jobs.resident_talk)
+	neighbor.look = row
+	neighbor.display_name = who
+	neighbor.role = "wander"
+	neighbor.radius = [105.0, 80.0, 230.0][row]
+	neighbor.move_speed = [82.0, 64.0, 124.0][row]
+	neighbor.lines = PackedStringArray(["villager: " + (worried if _sad() else day)])
+	neighbor.barks = PackedStringArray([calls[1] if _sad() else calls[0]])
+	lvl.add_actor(neighbor, snap(lvl, pos, 48))
+
+
 static func _pop_village(lvl: Level) -> void:
 	Market.populate(lvl, _sad())
+	_market_neighbor(lvl, 0, "Mabli", Vector2(1620, 2070),
+		"See the little bite in that apple? A squirrel tries one from every basket. I reckon he's checking my prices.",
+		"Elara always took the bruised apples for her pies. I've set a basket aside for her.",
+		["Mind the squirrel!", "I'll keep these for her."])
+	_market_neighbor(lvl, 1, "Ollo", Vector2(2530, 1840),
+		"See a ripple by the bank? Cast there. Wait for the bite before you pull. I learned that after a whole summer of catching reeds.",
+		"I've been down to the river twice today. If she crosses, someone on my boat will see her.",
+		["Patience, little fish.", "Eyes on the river."])
+	_market_neighbor(lvl, 2, "Perrin", Vector2(2050, 1690),
+		"Someone sent a letter to ‘the house with the green roof’. Have you seen this village? I'll be out till supper.",
+		"Every courier on the forest road has her description. I'll bring word the moment we hear anything.",
+		["Letters! Parcels!", "Any word from the road?"])
 	Jobs.notice_board(lvl, Vector2(2330, 2600))
 	critters(lvl, "bird", Rect2(500, 1600, 3000, 1400), 8, true)
 	critters(lvl, "butterfly", Rect2(200, 400, 3600, 3300), 8)
@@ -1154,7 +1167,6 @@ static func _pop_home(lvl: Level) -> void:
 	critters(lvl, "butterfly", Rect2(800, 900, 2700, 1600), 8)
 	critters(lvl, "bee", Rect2(900, 950, 600, 1500), 4)
 	critters(lvl, "bird", Rect2(900, 2200, 2400, 700), 4, true)
-	critters(lvl, "duck", Rect2(250, 3450, 1300, 150), 2)
 	critters(lvl, "frog", Rect2(300, 3380, 1300, 50), 2, true)
 
 

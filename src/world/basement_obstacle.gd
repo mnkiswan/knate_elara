@@ -33,30 +33,10 @@ func cursor_over(point: Vector2) -> bool:
 
 
 func _draw() -> void:
-	var h := width * 0.5
-	draw_rect(Rect2(-h - 11.0, -depth * 0.25, width + 22.0, depth * 0.84), Color("#0d101c88"))
-	if breakable:
-		var cap := PackedVector2Array([Vector2(-h, -87), Vector2(-h + 18, -111), Vector2(h - 17, -111), Vector2(h, -87)])
-		draw_colored_polygon(cap, Color("#9b734f"))
-		draw_rect(Rect2(-h, -87, width, 104), Color("#583c31"))
-		draw_rect(Rect2(-h + 6, -81, width - 12, 91), Color("#785338"))
-		for y in [-61.0, -34.0, -7.0]:
-			draw_line(Vector2(-h + 7.0, y), Vector2(h - 7.0, y), Color("#4b312a"), 4.0)
-		draw_line(Vector2(-h + 11, 8), Vector2(h - 11, -76), Color("#b18859"), 15.0, true)
-		draw_line(Vector2(-h, -84), Vector2(h, -84), Color("#d7a96d"), 4.0, true)
-		draw_rect(Rect2(-h, -88, width, 105), Color("#2a2130"), false, 5.0)
-	else:
-		var slabs := maxi(2, roundi(width / 116.0))
-		for i in range(slabs):
-			var left := -h + width * i / slabs
-			var right := -h + width * (i + 1) / slabs
-			var top := -71.0 - (i * 17 % 38)
-			var stone := PackedVector2Array([Vector2(left, 14), Vector2(left + 8, top + 31),
-				Vector2(left + 29, top), Vector2(right - 17, top + 9), Vector2(right, 17)])
-			draw_colored_polygon(stone, Color("#4c495e") if i % 2 == 0 else Color("#3e414f"))
-			draw_polyline(stone, Color("#292838"), 5.0, true)
-			draw_line(stone[1], stone[2], Color("#7e7588"), 4.0, true)
-			draw_line(stone[2], stone[3], Color("#7e7588"), 4.0, true)
+	var art := preload("res://assets/props/crate.png") if breakable else preload("res://assets/props/rubble.png")
+	var height := 132.0 if breakable else 110.0
+	draw_texture_rect(FX.soft_tex(), Rect2(-width * 0.75, -depth * 0.6, width * 1.5, depth * 1.4), false, Color(0,0,0,0.5))
+	draw_texture_rect(art, Rect2(-width * 0.5, 18.0 - height, width, height), false)
 
 
 func hit(_source: Node) -> void:
@@ -83,4 +63,3 @@ func hit(_source: Node) -> void:
 		t.chain().tween_callback(wood.queue_free)
 	broken.emit(global_position)
 	queue_free()
-

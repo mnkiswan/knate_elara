@@ -8,7 +8,8 @@ const SHADER := preload("res://shaders/foliage_sway.gdshader")
 ## Prop-sheet sizes of tall flowers, lavender, reeds and flower clumps.
 const PLANT_SIZES := [Vector2(109, 205), Vector2(109, 206), Vector2(111, 205), Vector2(56, 91),
 	Vector2(59, 85), Vector2(69, 79), Vector2(81, 70), Vector2(90, 61), Vector2(55, 55), Vector2(35, 53),
-	Vector2(41, 48), Vector2(44, 56), Vector2(32, 42), Vector2(67, 45)]
+	Vector2(41, 48), Vector2(44, 56), Vector2(32, 42), Vector2(67, 45), Vector2(105, 80), Vector2(208, 78),
+	Vector2(80, 67), Vector2(152, 133)]
 
 
 static func sway(s: Sprite2D, strength := -1.0) -> void:
@@ -30,11 +31,22 @@ static func wake_level(lvl: Node) -> int:
 	var world := lvl.get_node_or_null("World")
 	if world == null:
 		return 0
+	var canopy := ShaderMaterial.new()
+	canopy.shader = preload("res://shaders/heartwood_seasons.gdshader")
+	canopy.set_shader_parameter("season", 0)
+	canopy.set_shader_parameter("breeze", true)
 	for c in world.get_children():
 		var s := c as Sprite2D
-		if s == null or not s.region_enabled or s.material != null:
+		if s == null or not s.texture:
 			continue
-		if s.region_rect.size in PLANT_SIZES:
+		var tree := s.texture.resource_path.get_file().begins_with("tree_")
+		if s.material is ShaderMaterial and s.material.shader == preload("res://shaders/heartwood_seasons.gdshader"):
+			s.material.set_shader_parameter("breeze", true)
+		elif s.material != null:
+			continue
+		elif tree or (s.region_enabled and s.region_rect.size in PLANT_SIZES):
 			sway(s)
 			n += 1
+		elif s.region_enabled and s.region_rect.size.y > 95:
+			s.material = canopy
 	return n

@@ -33,14 +33,14 @@ const MERCHANTS := {
 		"barks": ["Spices from the far side!", "A pinch for luck!", "Cinnamon bark, fresh cut!"],
 		"sad": ["Nobody's buying spice for a feast."]},
 	"Villager4": {"name": "Grocer Poppy", "shop": "Poppy's Greengrocer", "id": "poppy",
-		"sells": ["carrot", "cabbage", "tomato", "egg", "mushroom"], "buys": ["produce", "forage"],
+		"sells": ["rice", "carrot", "cabbage", "tomato", "egg", "mushroom"], "buys": ["produce", "forage"],
 		"stall": Vector2(990, 1400), "sign": Vector2(840, 870),
 		"lines": ["villager: Roots, greens, beans and the fattest turnips in Willowmere. Grown by Hollis and Wren, sold by me!",
 			"villager: Don't tell Pip, but vegetables are better than fruit. *wink*"],
 		"barks": ["Turnips! Carrots! Beans!", "Greens for the pot!", "Straight from the Forest Farm!"],
 		"sad": ["The carrots look sad too."]},
 	"Villager5": {"name": "Baker Hazel", "shop": "Hazel's Bakehouse & Smokehouse", "id": "hazel",
-		"sells": ["honey_bread", "acorn_bun", "honey_cake", "sausage"], "buys": ["food"],
+		"sells": ["flour", "honey_bread", "acorn_bun", "honey_cake", "sausage"], "buys": ["food"],
 		"stall": Vector2(1780, 3420), "sign": Vector2(1608, 2890),
 		"lines": ["villager: Honey bread, acorn buns, and sausages from my smokehouse. I'm up before the birds, dear, every single day.",
 			"villager: Elara used to come by for the burnt ends. Said they were the best part."],
@@ -186,9 +186,10 @@ static func talk(_npc: NPC, node_name: String) -> void:
 	UI.dialogue.name_override["villager"] = d.name
 	if not Game.flag("met_" + who):
 		Game.set_flag("met_" + who)
-		await Director.say(d.lines)
+		await Director.say(preload("res://src/world/colony.gd").story(d.name, d.lines))
 	else:
-		await Director.say(["villager: " + str((d.sad if Game.flag("abducted") else d.barks).pick_random())])
+		var line := "villager: " + str((d.sad if Game.flag("abducted") else d.barks).pick_random())
+		await Director.say(preload("res://src/world/colony.gd").story(d.name, [line]))
 	UI.dialogue.name_override.erase("villager")
 	await open_shop(d)
 

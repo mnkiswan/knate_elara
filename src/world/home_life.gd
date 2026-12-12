@@ -6,6 +6,14 @@ extends RefCounted
 ## Open on free days and Seasons mornings (Life.free_home / Life.home call open()).
 
 const RECIPES := {
+	"porridge": {"need": [[["rice"], 1], [["cinnamon"], 1]],
+		"lines": ["elara/bliss: Smell that? Mum always let me draw the spiral on top."]},
+	"pilaf": {"need": [[["rice"], 1], [["mushroom"], 1], [["carrot", "veg"], 1]],
+		"lines": ["knate/grin: Listen. The rice is crackling!", "elara/laugh: Good. The crispy bits are mine."]},
+	"berry_tart": {"need": [[["flour"], 1], [["berries", "plum"], 2]],
+		"lines": ["knate/happy: I made the lattice look like our garden fence.", "elara/happy: Even the crooked part!"]},
+	"curry": {"need": [[["rice"], 1], [["fish", "trout", "perch"], 1], [["ember_root"], 1]],
+		"lines": ["knate/shock: Water. Please.", "elara/laugh: I did say half a root!"]},
 	"veg_stew": {"need": [[["carrot"], 1], [["cabbage", "tomato"], 1], [["sap_salt"], 1]],
 		"lines": ["elara/bliss: Carrots, cabbage, a pinch of sap-salt… and you stirred! It's perfect.",
 			"knate/grin: I stirred SO well."]},
@@ -43,7 +51,6 @@ static func open(lvl: Level) -> void:
 		Jobs.take("home_cook")
 	if not Jobs.active("home_plant") and not Jobs.done("home_plant"):
 		Jobs.take("home_plant")
-	_spot(lvl, lvl.marker("cook") + Vector2(150, 40), "Cook together", func() -> void: cook_menu())
 	_spot(lvl, lvl.marker("table") + Vector2(0, 90), "Give a gift", func() -> void: gift_menu())
 	for item in UPGRADES:
 		var u: Dictionary = UPGRADES[item]
@@ -102,11 +109,29 @@ static func _upgrade(lvl: Level, item: String, it: Interactable) -> void:
 
 
 # ---------------------------------------------------------------- cooking
+static func stored(item: String) -> int:
+	return int(Game.flag("pantry_" + item, 0))
+
+
+static func move_stock(item: String, amount: int) -> bool:
+	# Positive quantities move into the cupboard. Negative quantities return to the bag.
+	if amount == 0 or amount > Game.item_count(item) or stored(item) + amount < 0:
+		return false
+	if amount > 0:
+		Game.remove_item(item, amount)
+	else:
+		Game.add_item(item, -amount)
+	Game.set_flag("pantry_" + item, stored(item) + amount)
+	return true
+
+
 static func can_cook(id: String) -> bool:
+	if not RECIPES.has(id):
+		return false
 	for part in RECIPES[id].need:
 		var have := 0
 		for item in part[0]:
-			have += Game.item_count(item)
+			have += Game.item_count(item) + stored(item)
 		if have < int(part[1]):
 			return false
 	return true
@@ -117,6 +142,11 @@ static func cook(id: String) -> bool:
 		return false
 	for part in RECIPES[id].need:
 		var left := int(part[1])
+		for item in part[0]:
+			var used := mini(left, stored(item))
+			if used:
+				Game.set_flag("pantry_" + item, stored(item) - used)
+				left -= used
 		for item in part[0]:
 			var take := mini(left, Game.item_count(item))
 			if take > 0:
@@ -135,47 +165,6 @@ static func _recipe_text(id: String) -> String:
 			names.append(Items.name_of(item).to_lower())
 		parts.append("%d× %s" % [int(part[1]), " or ".join(names)])
 	return ", ".join(parts)
-
-
-static func cook_menu() -> void:
-	if Director.busy:
-		return
-	var m := Menus.make_modal("Cook Together", 1100)
-	var root: Control = m[0]
-	var v: VBoxContainer = m[1]
-	var first: Button = null
-	for id in RECIPES:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
-		v.add_child(row)
-		var ic := TextureRect.new()
-		ic.texture = Items.icon(id)
-		ic.custom_minimum_size = Vector2(72, 72)
-		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		row.add_child(ic)
-		var tv := VBoxContainer.new()
-		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(tv)
-		tv.add_child(ThemeBuilder.label(Items.name_of(id), 30, ThemeBuilder.GOLD, ThemeBuilder.serif))
-		tv.add_child(ThemeBuilder.label(_recipe_text(id), 22, ThemeBuilder.MUTED))
-		var b := Menus.button("Cook", func() -> void:
-			root.queue_free()
-			root.get_tree().paused = false
-			if cook(id):
-				await Director.say(RECIPES[id].lines)
-				UI.toast("%s is in %s's bag." % [Items.name_of(id), Game.holder(id).capitalize()]))
-		b.custom_minimum_size = Vector2(200, 64)
-		b.disabled = not can_cook(id)
-		row.add_child(b)
-		if first == null and not b.disabled:
-			first = b
-	var back := Menus.button("Back", func() -> void:
-		root.queue_free()
-		root.get_tree().paused = false)
-	v.add_child(back)
-	UI.open_modal(root)
-	root.get_tree().paused = true
-	(first if first else back).grab_focus.call_deferred()
 
 
 # ------------------------------------------------------------------ gifts

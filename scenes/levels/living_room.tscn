@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/tree_home.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/levels/tree_home/living_room.png" id="2"]
+
+[node name="LivingRoom" type="Node2D"]
+script = ExtResource("1")
+level_id = "living_room"
+bounds = Rect2(0, 0, 2050, 1865)
+music = "hearth"
+player_character = "elara"
+companion = "knate"
+camera_zoom = 0.96
+show_banner = false
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Painting" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(1040,1440)
+
+[node name="stairs" type="Marker2D" parent="Markers"]
+position = Vector2(340,990)
+
+[node name="morning" type="Marker2D" parent="Markers"]
+position = Vector2(914,807)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(125, 370, 517, 370, 517, 852, 550, 852, 550, 475, 1025, 418, 1300, 425, 1510, 480, 1740, 610, 1940, 806, 1940, 1300, 1770, 1440, 1480, 1550, 1175, 1620, 1175, 1750, 900, 1750, 900, 1620, 540, 1550, 292, 1440, 125, 1290, 125, 370)
+
+[node name="Bed" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(601, 415, 855, 415, 855, 771, 601, 771)
+
+[node name="Stool" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(898, 518, 980, 518, 980, 583, 898, 583)
+
+[node name="Trunk" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1516, 480, 1616, 480, 1616, 786, 1516, 786)
+
+[node name="Table" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1290, 1060, 1350, 1060, 1350, 997, 1600, 997, 1600, 1060, 1670, 1060, 1670, 1260, 1600, 1260, 1600, 1310, 1350, 1310, 1350, 1260, 1290, 1260)
+
+[node name="Left" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(115, 947, 186, 947, 186, 1245, 115, 1245)
+
+[node name="Right" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1880, 947, 1960, 947, 1960, 1245, 1880, 1245)
+
+[node name="PlantL" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(780, 1510, 870, 1510, 870, 1610, 780, 1610)
+
+[node name="PlantR" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1190, 1510, 1270, 1510, 1270, 1610, 1190, 1610)

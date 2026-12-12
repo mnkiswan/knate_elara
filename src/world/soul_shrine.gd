@@ -191,18 +191,8 @@ func _draw() -> void:
 	draw_set_transform(book_pos + Vector2.DOWN * (1.0 - opening) * 60, 0, Vector2.ONE * minf(1, opening * 4))
 	var fold := clampf((opening - 0.35) / 0.65, 0, 1)
 	draw_texture_rect(FX.soft_tex(), Rect2(-155,-110,310,220), false, Color(VIOLET, 0.7))
-	# Two parchment leaves unfold from the spine.
-	for side in [-1,1]:
-		draw_set_transform(book_pos + Vector2.DOWN * (1.0 - opening) * 60, 0, Vector2(side * maxf(fold,0.001),1))
-		var leaf := PackedVector2Array([Vector2(0,-36),Vector2(22,-44),Vector2(63,-40),Vector2(69,37),Vector2(24,35),Vector2(0,42)])
-		draw_colored_polygon(leaf, Color("f3cb92"))
-		draw_colored_polygon(PackedVector2Array([Vector2(0,-36),Vector2(22,-44),Vector2(24,35),Vector2(0,42)]),Color("d6a66b"))
-		draw_polyline(leaf, Color("24122e"), 8, true)
-		draw_polyline(leaf, Color("753261"), 5, true)
-		draw_line(Vector2(9,-27),Vector2(54,-30),Color("9f5941"),3,true)
-		for row in 5:
-			draw_line(Vector2(10,-19+row*10),Vector2([52,46,55,51,33][row],-23+row*10),Color("633740"),1.7,true)
-		draw_line(Vector2(0,-36),Vector2(0,42),Color("743955"),2)
+	if fold > 0:
+		draw_texture_rect(preload("res://assets/props/grimoire_open.png"), Rect2(-76 * fold,-52,152 * fold,104), false)
 	draw_set_transform(book_pos + Vector2.DOWN * (1.0 - opening) * 60)
 	if fold < 1:
 		var width := 90 * (1.0 - fold)

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/tree_home.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/levels/tree_home/kitchen.png" id="2"]
+
+[node name="Kitchen" type="Node2D"]
+script = ExtResource("1")
+level_id = "kitchen"
+bounds = Rect2(0, 0, 2237, 1865)
+music = "hearth"
+player_character = "elara"
+companion = "knate"
+camera_zoom = 0.96
+show_banner = false
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Painting" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(550,605)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(155, 440, 1375, 440, 1375, 330, 2070, 330, 2070, 1590, 155, 1590, 155, 440)
+
+[node name="Steps" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(150, 712, 480, 712, 480, 958, 150, 958)
+
+[node name="Dining" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(286, 1070, 668, 1070, 668, 1300, 586, 1300, 586, 1360, 344, 1360, 344, 1300, 286, 1300)
+
+[node name="Counter" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1375, 320, 1507, 320, 1507, 800, 1654, 800, 1654, 1012, 1375, 1012)
+
+[node name="Oven" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1505, 320, 1815, 320, 1815, 495, 1505, 495)
+
+[node name="Cupboard" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1916, 320, 2090, 320, 2090, 913, 1916, 913)
+
+[node name="Bench" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(333, 1530, 664, 1530, 664, 1620, 333, 1620)
+
+[node name="Seat" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1565, 1530, 1890, 1530, 1890, 1620, 1565, 1620)

@@ -1,14 +1,39 @@
 shader_type canvas_item;
 
 uniform int season = 1;
+uniform bool breeze = false;
+uniform vec2 water_extent = vec2(0.0);
+uniform sampler2D depth_map : filter_linear, repeat_disable;
 varying vec2 world_position;
+varying vec4 tint;
+
+float foliage(vec3 c) {
+	return smoothstep(0.025, 0.115, c.g - max(c.r * 0.95, c.b * 1.06));
+}
 
 void vertex() {
+	tint = COLOR;
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 void fragment() {
-	vec4 painted = COLOR;
+	vec4 painted = texture(TEXTURE, UV);
+	vec2 p = world_position;
+	float depth = 0.0;
+	if (water_extent.x > 0.0) {
+		depth = texture(depth_map, p / water_extent).r;
+	}
+	if (breeze && depth < 0.1) {
+		float leaves = foliage(painted.rgb) * (1.0 - smoothstep(0.52, 0.84, painted.g));
+		if (leaves > 0.0) {
+			float gust = sin(TIME * 1.65 - p.x * 0.009 + p.y * 0.005);
+			float rustle = sin(3.5 * TIME - p.x * 0.031 + sin(p.y * 0.046));
+			vec2 shift = vec2(4.3 * gust + 1.6 * rustle, 1.4 * rustle + gust);
+			vec4 moving = texture(TEXTURE, UV + TEXTURE_PIXEL_SIZE * shift * leaves);
+			painted.rgb = mix(painted.rgb, moving.rgb, foliage(moving.rgb) * moving.a);
+			painted.rgb *= 1.0 + (gust * 0.046 + rustle * 0.023) * leaves;
+		}
+	}
 	vec3 base = painted.rgb;
 	float light = dot(base, vec3(0.24, 0.62, 0.14));
 	float plants = smoothstep(0.005, 0.13, base.g - max(base.r * 0.89, base.b * 1.07));
@@ -39,5 +64,16 @@ void fragment() {
 			(1.0 - water * 0.72);
 		result = mix(base * vec3(0.78, 0.88, 1.03), frost, coverage * (0.64 + plants * 0.36));
 	}
-	COLOR = vec4(result, painted.a);
+	if (depth > 0.08) {
+		float t = TIME;
+		float a = sin(p.y * 0.115 + t * 1.9 + 1.4 * sin(p.x * 0.033 - t));
+		float b = sin(p.y * 0.16 - t * 2.4 + sin(p.x * 0.049 + t * 0.73));
+		float wave = 0.5 * (a + b);
+		float glint = smoothstep(0.87, 1.0, wave);
+		float rim = (1.0 - smoothstep(0.44, 0.98, depth)) * (0.5 + 0.5 * a);
+		vec3 lake = result * vec3(0.85, 0.96, 1.0) + vec3(0.025,0.048,0.055) * wave;
+		lake = mix(lake, vec3(0.83, 0.99, 1.0), glint * 0.49 + rim * 0.28);
+		result = mix(result, lake, smoothstep(0.08, 0.57, depth));
+	}
+	COLOR = vec4(result, painted.a) * tint;
 }

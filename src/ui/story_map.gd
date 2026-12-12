@@ -48,7 +48,7 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	theme = T.get_theme()
-	_current = Game.current_level_id
+	_current = "home" if Game.current_level_id in ["living_room", "kitchen"] else Game.current_level_id
 	_plank = load(MAP_DIR + "plank.png")
 	_pin = load("res://assets/ui/btn_pause.png")
 	if is_instance_valid(Game.player):

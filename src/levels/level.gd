@@ -60,7 +60,9 @@ func _ready() -> void:
 	_setup()
 	if level_id in Heartwood.MAPS:
 		Heartwood.populate(self)
+	if level_id in Heartwood.MAPS or level_id in ["grounds", "path", "snow_valley", "snow_cabin", "snow_mill"]:
 		Foliage.wake_level(self)
+		preload("res://src/world/living_water.gd").new().install(self)
 	UI.hud_visible(player != null)
 	if player:
 		UI.bind_player(player)

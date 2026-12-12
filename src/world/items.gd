@@ -13,6 +13,12 @@ extends RefCounted
 const ICONS := "res://assets/props/heartwood/"
 
 const DB := {
+	"rice": {"name": "Paddy rice", "kind": "produce", "price": 3, "owner": "elara", "desc": "Milled grain from Wren's paddies."},
+	"flour": {"name": "Wheat flour", "kind": "produce", "price": 4, "owner": "knate", "desc": "Stone-ground flour for a flaky pie crust."},
+	"porridge": {"name": "Cinnamon rice", "kind": "food", "price": 0, "heal": 4, "owner": "elara", "desc": "Sweet, warm rice with a swirl of cinnamon."},
+	"pilaf": {"name": "Woodland pilaf", "kind": "food", "price": 0, "heal": 5, "owner": "knate", "desc": "Rice with woodland mushrooms and carrots."},
+	"berry_tart": {"name": "Bramble tart", "kind": "food", "price": 0, "heal": 5, "owner": "elara", "desc": "A buttery lattice over a wild berry filling."},
+	"curry": {"name": "Ember fish curry", "kind": "food", "price": 0, "heal": 7, "owner": "knate", "desc": "A fiery bowl of river fish over rice."},
 	# --- produce (Pip, Poppy) --------------------------------------------
 	"apple": {"name": "Red apple", "kind": "produce", "price": 3, "owner": "elara", "heal": 1,
 		"desc": "Pip's reddest. Crunchy enough to wake the whole house."},
@@ -137,7 +143,24 @@ static func name_of(id: String) -> String:
 	return str(info(id).name)
 
 
+const HOUSE_ICONS := ["rice", "flour", "porridge", "pilaf", "berry_tart", "curry"]
+
+
+static func house_icon(index: int) -> AtlasTexture:
+	var tex := AtlasTexture.new()
+	tex.atlas = preload("res://assets/levels/tree_home/house_goods.png")
+	var row := floori(index / 4.0)
+	var x := [0, 315, 623, 934, 1254]
+	var y := [0, 311, 621, 943, 1254]
+	var col := index % 4
+	tex.region = Rect2(x[col], y[row], x[col+1]-x[col], y[row+1]-y[row])
+	tex.filter_clip = true
+	return tex
+
+
 static func icon(id: String) -> Texture2D:
+	if id in HOUSE_ICONS:
+		return house_icon(HOUSE_ICONS.find(id))
 	var f: String = ICON_FILE.get(id, id)
 	var p := ICONS + f + ".png"
 	if ResourceLoader.exists(p):

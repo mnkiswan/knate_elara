@@ -41,28 +41,9 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var dirt := PackedVector2Array()
-	for i in 24:
-		var a := TAU * i / 24.0
-		dirt.append(Vector2(cos(a) * 92.0, sin(a) * 34.0 - maxf(0.0, -sin(a)) * 16.0))
-	draw_colored_polygon(dirt, Color(0.38, 0.27, 0.17))
-	var hole := PackedVector2Array()
-	for i in 18:
-		var a := TAU * i / 18.0
-		hole.append(Vector2(-8 + cos(a) * 38.0, -14 + sin(a) * 15.0))
-	draw_colored_polygon(hole, Color(0.1, 0.06, 0.05))
 	var shake := sin(_wobble * 30.0) * 2.0 if _wobble > 0.0 else 0.0
-	for e in [Vector2(46, -10), Vector2(60, 2), Vector2(32, 6)]:
-		var egg := PackedVector2Array()
-		for i in 12:
-			var a := TAU * i / 12.0
-			egg.append(e + Vector2(shake, 0) + Vector2(cos(a) * 11.0, sin(a) * 14.0))
-		draw_colored_polygon(egg, Color(0.93, 0.9, 0.78))
-		draw_circle(e + Vector2(shake - 3, -4), 2.5, Color(0.55, 0.7, 0.4))
-	for g in [Vector2(-86, -6), Vector2(-70, 14), Vector2(84, -14), Vector2(-40, 26), Vector2(18, 28)]:
-		for k in 3:
-			var tip: Vector2 = g + Vector2((k - 1) * 9.0 + sin(_wobble * 8.0 + k) * 3.0, -34.0 - k * 6.0)
-			draw_line(g + Vector2((k - 1) * 5.0, 0), tip, Color(0.3, 0.55, 0.22), 4.0)
+	draw_texture_rect(preload("res://assets/props/burrow.png"), Rect2(-96,-80,192,114), false)
+	draw_texture_rect(preload("res://assets/props/eggs.png"), Rect2(22 + shake,-28,58,44), false)
 
 
 func _process(delta: float) -> void:

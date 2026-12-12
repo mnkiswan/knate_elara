@@ -313,7 +313,7 @@ static func _passage_lines(n: int) -> Array:
 
 
 # ===================================================================== FREE DAYS
-const BED_SPOT := Vector2(3300, 1800)
+
 
 
 static func free_home(lvl: Level) -> void:
@@ -341,7 +341,6 @@ static func free_home(lvl: Level) -> void:
 			await Director.say(_free_morning_lines(today, nxt))
 		await Director.end()
 	HomeLife.open(lvl)
-	_bed(lvl)
 	_season_gate(lvl, nxt)
 
 
@@ -375,29 +374,6 @@ static func _free_morning_lines(today: int, nxt: Dictionary) -> Array:
 	var lines: Array = openers[today % openers.size()].duplicate()
 	lines.append("elara/default: Whenever you're ready, %s waits at the garden gate: %s." % [nxt.season, nxt.title])
 	return lines
-
-
-## A bed for free days: sleep, and a new day starts at home.
-static func _bed(lvl: Level) -> void:
-	var n := Node2D.new()
-	n.position = Heartwood.snap(lvl, BED_SPOT, 24.0)
-	lvl.world.add_child(n)
-	var it := Interactable.new()
-	it.prompt = "Sleep until tomorrow"
-	it.prompt_height = 110.0
-	it.radius = 170.0
-	it.one_shot = true
-	n.add_child(it)
-	it.interacted.connect(func(_b: Node) -> void: sleep(lvl))
-
-
-static func sleep(lvl: Level) -> void:
-	Game.set_objective(null)
-	await UI.fade_out(1.0)
-	await UI.narrate(["The fire burns low. The Heartwood sleeps."], 1.4)
-	Jobs.new_day()
-	if lvl.is_inside_tree():
-		Game.goto_level("home", "start", 0.05)
 
 
 ## The garden gate starts the next season, only when you choose it.

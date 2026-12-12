@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	body.speed_scale = 0.72 if block.is_sliding() else 0.0
 	body.skew = direction.x * (0.06 + 0.12 * effort + 0.02 * stride)
 	body.scale.y = rest_pose.get_scale().y * (1.0 - 0.14 * effort + 0.025 * stride)
-	body.position = rest_pose.origin + direction * (5.0 * effort) + Vector2(0, 2.0 * stride)
+	body.position = rest_pose.origin + Vector2(-direction.x * 19.0, direction.y * 5.0) * effort + Vector2(0, 2.0 * stride)
 
 
 func _release() -> void:
@@ -97,7 +97,7 @@ func _draw() -> void:
 		return
 	# The rear view already shows the shoulders and the sword across his back.
 	if direction.x != 0:
-		_arm(Vector2(2, -39), Vector2(27, -32), Vector2(49, -49), direction.x)
+		_arm(Vector2(-13, -39), Vector2(16, -31), Vector2(49, -49), direction.x)
 	elif direction == Vector2.DOWN:
 		for side in [-1, 1]:
 			_arm(Vector2(42, -43), Vector2(47, -25), Vector2(32, -16), side)

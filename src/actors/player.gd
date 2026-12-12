@@ -331,7 +331,12 @@ func _update_focus() -> void:
 			if not n.get("enabled"):
 				continue
 			var d := global_position.distance_to((n as Node2D).global_position)
-			if d < float(n.get("radius")) and d < best_d:
+			if d >= float(n.get("radius")):
+				continue
+			# Free fishing yields to conversations, pickups and exits on the bank.
+			if n.is_in_group("bank_fishing"):
+				d += 10000.0
+			if d < best_d:
 				best = n
 				best_d = d
 	if best != _focus:

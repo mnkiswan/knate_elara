@@ -10,6 +10,8 @@ uniform float phase = 0.0;
 
 void vertex() {
 	float up = clamp((base - VERTEX.y) / height, 0.0, 1.0);
-	float w = sin(TIME * speed + phase) + 0.35 * sin(TIME * speed * 2.3 + phase * 1.7);
+	vec2 p = MODEL_MATRIX[3].xy;
+	float gust = sin(TIME * 1.65 - p.x * 0.009 + p.y * 0.005);
+	float w = 0.78 * gust + 0.42 * sin(TIME * speed + phase) + 0.35 * sin(TIME * speed * 2.3 + phase * 1.7);
 	VERTEX.x += w * strength * up * up;
 }

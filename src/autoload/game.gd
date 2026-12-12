@@ -14,6 +14,8 @@ const CAMPAIGN_SAVE_PATH := "user://frostveil_campaign.json"
 
 ## Stable level IDs are shared by checkpoints and Map Flow.
 const LEVELS := {
+	"living_room": "res://scenes/levels/living_room.tscn",
+	"kitchen": "res://scenes/levels/kitchen.tscn",
 	# Episode I · Aldermere and Heartwood
 	"prologue": "res://scenes/levels/prologue_basement.tscn",
 	"clearing": "res://scenes/levels/heartwood_clearing.tscn",
@@ -91,6 +93,8 @@ const LEVELS := {
 	"snow_chapel": "res://scenes/levels/snow_realm.tscn",
 }
 const LEVEL_NAMES := {
+	"living_room": "Elara's Living Room",
+	"kitchen": "Elara's Kitchen",
 	"castle_prison_east": "East Prison",
 	"castle_training": "Training Hall",
 	"castle_west": "West Hall",

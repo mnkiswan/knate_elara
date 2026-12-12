@@ -13,6 +13,12 @@ func _party() -> Array:
 	return ["elara", "knate"]
 
 
+func _setup() -> void:
+	if Game.flag("abducted") or Life.resting() or (Life.active() and Life.step() != "evening"):
+		HomeLife._spot(self, marker("door"), "Enter home", func() -> void:
+			Game.goto_level("living_room", "start", 0.4))
+
+
 func _start() -> void:
 	if Game.flag("abducted"):
 		set_exit("East", true)
