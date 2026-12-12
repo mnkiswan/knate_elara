@@ -149,7 +149,7 @@ static func _family_for(device: int) -> String:
 
 
 func key_label(action: String) -> String:
-	const KEY := {"attack": "J", "dash": "SPACE", "interact": "E", "summon": "Q", "pause": "ESC", "advance": "E", "skip": "TAB", "drink": "R", "grimoire_next": "1-3", "map": "M"}
+	const KEY := {"attack": "J", "dash": "SPACE", "interact": "E", "summon": "Q", "pause": "ESC", "advance": "E", "skip": "TAB", "drink": "R", "grimoire_next": "1-3", "map": "M", "satchel": "I"}
 	if not using_gamepad:
 		return KEY.get(action, action.to_upper())
 	# Godot names pad buttons by position (bottom/right/left/top), so only the label changes.
@@ -158,7 +158,7 @@ func key_label(action: String) -> String:
 		"playstation": ["CROSS", "CIRCLE", "SQUARE", "TRIANGLE", "L1", "R1", "R2", "OPTIONS", "SHARE"],
 		"nintendo": ["B", "A", "Y", "X", "L", "R", "ZR", "+", "-"],
 	}
-	const SLOT := {"interact": 0, "advance": 0, "dash": 1, "attack": 2, "summon": 3, "skip": 4, "drink": 5, "grimoire_next": 6, "pause": 7, "map": 8}
+	const SLOT := {"interact": 0, "advance": 0, "dash": 1, "attack": 2, "summon": 3, "skip": 4, "drink": 5, "grimoire_next": 6, "pause": 7, "map": 8, "satchel": 4}
 	if not SLOT.has(action):
 		return action.to_upper()
 	return FACES[pad_family][SLOT[action]]
@@ -397,7 +397,10 @@ func toggle_story_map() -> void:
 		return
 	if Game.transitioning or Director.busy or not is_instance_valid(Game.player) or Game.player.dead or get_tree().paused:
 		return
-	_story_map = preload("res://src/ui/story_map.gd").new()
+	# The first Snow Realm (old saves) has no painted map: it keeps the route diagram.
+	var legacy := Game.current_level_id in preload("res://src/levels/snow_layouts.gd").ROOMS \
+		and not Game.current_level_id in preload("res://src/levels/snow_campaign_layout.gd").SITES
+	_story_map = (preload("res://src/ui/route_map.gd") if legacy else preload("res://src/ui/story_map.gd")).new()
 	_story_map.closed.connect(toggle_story_map)
 	_modal_layer.add_child(_story_map)
 	get_tree().paused = true
