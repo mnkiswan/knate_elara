@@ -10,8 +10,14 @@ extends RefCounted
 ##
 ## State lives in Game flags so it saves and survives Continue:
 ##   life_day  1..4   which season
-##   life_step "morning" | "out" | "evening"
+##   life_step "morning" | "out" | "evening" | "rest"
 ##   life_over true once all four seasons are done
+##
+## Open roam: the Seasons never start on their own. After the first night,
+## and again after each season's evening, Knate and Elara are "resting": free
+## days at home and around the Heartwood (jobs, market, forest events) for as
+## long as you like. Sleeping at home starts a new day; the season gate at
+## the garden starts the next season when you choose.
 
 const DAYS := {
 	1: {"season": "Spring", "title": "Market Day", "level": "village", "lead": "knate",
@@ -29,7 +35,17 @@ const DUSK_TINT := Color(1.0, 0.72, 0.55)
 
 
 static func active() -> bool:
-	return int(Game.flag("life_day", 0)) >= 1 and not Game.flag("life_over") and not Game.flag("abducted")
+	return int(Game.flag("life_day", 0)) >= 1 and step() != "rest" and not Game.flag("life_over") and not Game.flag("abducted")
+
+
+## Free days: after the first night, between seasons, until you choose to go on.
+static func resting() -> bool:
+	return str(Game.flag("first_bed", "")) != "" and not active() and not Game.flag("life_over") and not Game.flag("abducted")
+
+
+## The season the gate will start next (1..4).
+static func next_season() -> int:
+	return clampi(day(), 1, LAST_DAY)
 
 
 static func day() -> int:
@@ -50,11 +66,21 @@ static func party() -> Array:
 	return [lead, "elara" if lead == "knate" else "knate"]
 
 
-## Called once, right after the first dinner.
+## Called right after the first dinner: free days until you choose a season.
+static func rest() -> void:
+	Game.set_flag("life_step", "rest")
+	Quests.start("roam", "Life in the Heartwood", "Live day to day: jobs, the market, the forest. When you're ready, begin the next season at the garden gate.", 0, false)
+
+
+## The player chose to go on: the next season's morning starts.
 static func begin() -> void:
-	Game.set_flag("life_day", 1)
+	var n := next_season()
+	Quests.complete("roam")
+	Game.set_flag("life_day", n)
 	Game.set_flag("life_step", "morning")
 	Quests.start("seasons", "Seasons in the Heartwood", "Live with Elara through the seasons.", LAST_DAY)
+	if n > 1:
+		Quests.set_progress("seasons", n - 1)
 
 
 static func _say_as(npc_name: String, lines: Array) -> void:
@@ -136,7 +162,7 @@ static func _morning_lines(n: int) -> Array:
 		1:
 			var bed := str(Game.flag("first_bed", ""))
 			var floor_joke := []
-			if bed != "":
+			if bed != "" and not Game.flag("roam_intro"):
 				floor_joke = [
 					"narrator: Morning. Knate is not on " + bed + ". Knate is on the floor, wrapped in every blanket in the house.",
 					"elara/shock: Knate! Why are you on the FLOOR?",
@@ -217,7 +243,7 @@ static func _evening(lvl: Level, elara: Actor, knate: Actor) -> void:
 		Quests.complete("seasons")
 	else:
 		Game.set_flag("life_day", next)
-		Game.set_flag("life_step", "morning")
+		rest()
 	Game.goto_level("home", "start", 0.05)
 
 
@@ -284,6 +310,112 @@ static func _passage_lines(n: int) -> Array:
 		4:
 			return ["Winter melted. The seasons turned again… and again."]
 	return []
+
+
+# ===================================================================== FREE DAYS
+const BED_SPOT := Vector2(3300, 1800)
+
+
+static func free_home(lvl: Level) -> void:
+	var nxt: Dictionary = DAYS[next_season()]
+	lvl.set_tint(MORNING_TINT, 0.01)
+	lvl.set_exit("East", true, false)
+	rest()
+	var today := Jobs.day()
+	if not Game.flag("roam_morning_%d" % today):
+		Game.set_flag("roam_morning_%d" % today)
+		if lvl.player and lvl.buddy:
+			lvl.player.global_position = lvl.marker("cook") + Vector2(40, 60)
+			lvl.buddy.global_position = lvl.marker("cook") + Vector2(-90, 90)
+			_reset_trail(lvl)
+			lvl.camera.snap_to_target()
+		Audio.play_music("hearth", 0.5)
+		await Director.begin()
+		if lvl.player and lvl.buddy:
+			lvl.player.face(lvl.buddy)
+			lvl.buddy.face(lvl.player)
+		if not Game.flag("roam_intro"):
+			Game.set_flag("roam_intro")
+			await Director.say(_free_intro_lines())
+		else:
+			await Director.say(_free_morning_lines(today, nxt))
+		await Director.end()
+	HomeLife.open(lvl)
+	_bed(lvl)
+	_season_gate(lvl, nxt)
+
+
+static func _free_intro_lines() -> Array:
+	var lines := []
+	var bed := str(Game.flag("first_bed", ""))
+	if bed != "":
+		lines = [
+			"narrator: Morning. Knate is not on " + bed + ". Knate is on the floor, wrapped in every blanket in the house.",
+			"elara/shock: Knate! Why are you on the FLOOR?",
+			"knate/annoyed: …I started on " + bed + ". I don't know what happened.",
+			"elara/laugh: Sky-boys. Breakfast is in the garden, sleepy-head. Honey bread, still warm.",
+		]
+	return lines + [
+		"elara/default: So. You live here now. Nobody's going to tell you what to do with your day.",
+		"knate/thinking: …Not even you?",
+		"elara/laugh: Especially not me. Well — mostly not me.",
+		"elara/happy: The notice board in Willowmere always has work. The farmers and gardeners need hands. The forest has things to find.",
+		"elara/default: Sleep at home when you're tired, and a new day starts. And when you're ready for something bigger…",
+		"elara/excited: …meet me at the garden gate. Spring market day is coming, and I have plans for you.",
+	]
+
+
+static func _free_morning_lines(today: int, nxt: Dictionary) -> Array:
+	var openers := [
+		["elara/happy: Morning, sleepy-head. What shall we do today?", "knate/grin: Something that pays. I saw Baker Hazel eyeing my arms."],
+		["elara/default: Tea's on the stove. The board in town will have new jobs by now.", "knate/default: And the forest will have new mushrooms."],
+		["narrator: A slow morning. Birdsong, warm bread, nowhere to be.", "elara/bliss: I could get used to days like this."],
+		["elara/thinking: Thorn says the forest is restless today. Be careful out there.", "knate/determined: I'm always careful.", "elara/laugh: You're NEVER careful."],
+	]
+	var lines: Array = openers[today % openers.size()].duplicate()
+	lines.append("elara/default: Whenever you're ready, %s waits at the garden gate: %s." % [nxt.season, nxt.title])
+	return lines
+
+
+## A bed for free days: sleep, and a new day starts at home.
+static func _bed(lvl: Level) -> void:
+	var n := Node2D.new()
+	n.position = Heartwood.snap(lvl, BED_SPOT, 24.0)
+	lvl.world.add_child(n)
+	var it := Interactable.new()
+	it.prompt = "Sleep until tomorrow"
+	it.prompt_height = 110.0
+	it.radius = 170.0
+	it.one_shot = true
+	n.add_child(it)
+	it.interacted.connect(func(_b: Node) -> void: sleep(lvl))
+
+
+static func sleep(lvl: Level) -> void:
+	Game.set_objective(null)
+	await UI.fade_out(1.0)
+	await UI.narrate(["The fire burns low. The Heartwood sleeps."], 1.4)
+	Jobs.new_day()
+	if lvl.is_inside_tree():
+		Game.goto_level("home", "start", 0.05)
+
+
+## The garden gate starts the next season, only when you choose it.
+static func _season_gate(lvl: Level, nxt: Dictionary) -> void:
+	var gate := Node2D.new()
+	gate.position = lvl.marker("gate")
+	var it := Interactable.new()
+	it.prompt = "Begin %s: %s (story)" % [nxt.season, nxt.title]
+	it.prompt_height = 110.0
+	it.radius = 150.0
+	it.one_shot = true
+	gate.add_child(it)
+	lvl.world.add_child(gate)
+	gate.add_to_group("season_gate")
+	it.interacted.connect(func(_b: Node) -> void:
+		begin()
+		Game.set_objective(null)
+		Game.goto_level("home", "start", 0.8))
 
 
 # ===================================================================== OUTINGS

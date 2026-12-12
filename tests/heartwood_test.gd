@@ -210,11 +210,42 @@ func _ready() -> void:
 	_check(beds.size() == 3 and beds.all(func(i): return _reachable(reach, i.global_position)), "three places to sleep, all reachable")
 	await _interact(beds[0])
 	n = 0
+	while not Life.resting() and n < 3000:
+		await get_tree().physics_frame
+		n += 1
+	_check(Life.resting() and Life.day() == 0 and str(Game.flag("first_bed", "")) != "", "sleeping starts free days, not the seasons")
+	_check(Life._free_intro_lines()[1].contains("FLOOR"), "Elara finds him on the floor in the morning")
+	n = 0
+	while get_tree().get_nodes_in_group("season_gate").is_empty() and n < 6000:
+		await get_tree().physics_frame
+		n += 1
+	await _idle(6000)
+	_check(Game.level.level_id == "home" and get_tree().get_nodes_in_group("season_gate").size() == 1, "the garden gate offers the next season")
+	var east: Node = Game.level.get_node("Exits/East")
+	_check(east.enabled, "on free days the east road is open too")
+	# Sleep: a new day, still free.
+	var day0 := Jobs.day()
+	var sleep_spot: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Sleep until tomorrow")
+	_check(sleep_spot.size() == 1 and _reachable(_reach(), sleep_spot[0].global_position), "there is a bed for free days")
+	if sleep_spot.size() == 1:
+		await _interact(sleep_spot[0])
+	n = 0
+	while Jobs.day() == day0 and n < 3000:
+		await get_tree().physics_frame
+		n += 1
+	_check(Jobs.day() == day0 + 1 and Life.resting(), "sleeping on a free day starts a new free day")
+	n = 0
+	while get_tree().get_nodes_in_group("season_gate").is_empty() and n < 6000:
+		await get_tree().physics_frame
+		n += 1
+	await _idle(6000)
+	var gate: Node = get_tree().get_nodes_in_group("season_gate")[0]
+	await _interact(gate.get_child(0))
+	n = 0
 	while Life.day() < 1 and n < 3000:
 		await get_tree().physics_frame
 		n += 1
-	_check(Life.day() == 1 and str(Game.flag("first_bed", "")) != "", "sleeping starts the seasons (Day 1)")
-	_check(Life._morning_lines(1)[1].contains("FLOOR"), "Elara finds him on the floor in the morning")
+	_check(Life.day() == 1 and Life.active() and Life.step() == "morning", "the gate starts Spring when you choose")
 
 	printerr("heartwood_test: %d failure(s)" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

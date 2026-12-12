@@ -3,7 +3,7 @@ extends RefCounted
 ## Living together at Elara's glade: cook a meal from what's in your bags,
 ## give each other gifts, and slowly make the glade a home (a sapling from
 ## the Elder, flowers in the window boxes, oil for the lantern).
-## Open on the Seasons mornings, before setting out (Life.home calls open()).
+## Open on free days and Seasons mornings (Life.free_home / Life.home call open()).
 
 const RECIPES := {
 	"veg_stew": {"need": [[["carrot"], 1], [["cabbage", "tomato"], 1], [["sap_salt"], 1]],
