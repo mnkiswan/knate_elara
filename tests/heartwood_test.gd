@@ -113,12 +113,21 @@ func _ready() -> void:
 	_check(get_tree().get_nodes_in_group("residents").size() >= 3, "the garden has people")
 	var picks := []
 	for it in get_tree().get_nodes_in_group("interactables"):
-		if it.prompt == "Pick flower" and it.enabled:
+		if it.is_in_group("prayer_picks") and it.enabled:
 			picks.append(it)
 	_check(picks.size() >= 3, "at least three mature flowers to pick")
 	_check(picks.all(func(p): return _reachable(reach, p.global_position)), "every flower can be reached")
-	for p in picks.slice(0, 3):
-		await _interact(p)
+	await _interact(picks[0])
+	_check(not Game.level.world.get_node("Prop57").visible, "picked stem leaves the flower bed")
+	await _goto("forest_bridge")
+	_check(not Game.level.world.get_node("Prop57").visible, "picked stem stays absent on re-entry")
+	Game.play_time += 120.0
+	await _goto("forest_bridge")
+	_check(Game.level.world.get_node("Prop57").visible, "picked flower regrows")
+	picks = get_tree().get_nodes_in_group("interactables").filter(func(it): return it.is_in_group("prayer_picks") and it.enabled)
+	_check(picks.size() == 2 and picks.all(func(p): return p.get_meta("bloom") != "sky_bloom"), "only yellow and green remain after picking blue")
+	await _interact(picks.back())
+	await _interact(picks.front())
 	_check(Game.item_count("flower") == 3 and picks.all(func(p): return not p.enabled), "only three prayer flowers can be taken")
 	await _idle()
 	_check(Game.flag("tour_flowers") and Heartwood.next_stop().flag == "met_thorn", "flowers picked → next stop is Thorn")
@@ -140,8 +149,10 @@ func _ready() -> void:
 	var shrine: Node2D = Game.level.get_meta("poi_tour_offering")
 	_check(shrine != null and _reachable(reach, shrine.global_position), "the Statues can be reached")
 	var plots := get_tree().get_nodes_in_group("prayer_plots")
-	_check(plots.size() == 3 and plots.all(func(p): return _reachable(reach, p.global_position)), "all three planting spots are reachable")
+	_check(plots.size() == 3 and plots.all(func(p): return p.global_position.y < 1080 and reach.keys().any(func(cell): return (Vector2(cell) * 64 + Vector2(32, 32)).distance_to(p.global_position) < p.radius)), "all three planting spots are reachable on the flower terrace")
 	await _interact(plots[2])
+	_check(Game.flag("prayer_planted", {}).get("statue_forest") == "leaf_bloom", "Forest takes green even when blue was picked first")
+	_check(Game.flag("prayer_bouquet") == ["sky_bloom", "sun_bloom"], "only the green offering was consumed")
 	_check(Game.item_count("flower") == 2 and not Game.flag("tour_offering"), "first transplant uses one flower")
 	await _goto("forest_bank", "from_4_1")
 	_check(get_tree().get_nodes_in_group("prayer_flowers").size() == 1, "first flower survives revisiting the bank")
@@ -149,6 +160,15 @@ func _ready() -> void:
 		await _interact(plot)
 	_check(get_tree().get_nodes_in_group("prayer_flowers").size() == 3, "one living flower per statue")
 	_check(Game.flag("tour_offering") and Game.item_count("flower") == 0, "the flowers are left at the Statues")
+
+	_check(Game.flag("prayer_planted") == {"statue_water":"sky_bloom", "statue_land":"sun_bloom", "statue_forest":"leaf_bloom"}, "each guardian receives its color")
+	var memories := get_tree().get_nodes_in_group("guardian_memories")
+	_check(memories.size() == 3, "all three guardians remember their offerings")
+	if memories.size() == 3:
+		var before: Vector2 = Game.camera.zoom
+		await _interact(memories[0])
+		_check(Game.camera.follow and Game.camera.zoom.is_equal_approx(before), "listening restores the camera")
+		_check(Game.item_count("flower") == 0 and get_tree().get_nodes_in_group("prayer_flowers").size() == 3, "listening preserves offerings")
 
 	# 9 · Crossroads: Elder Willowbark.
 	await _goto("forest_crossroads", "from_8_1")
@@ -178,12 +198,34 @@ func _ready() -> void:
 	await _idle()
 	_check(Quests.is_done("farm_help") and Game.item_count("veg") == 1, "planting four seedlings earns Bramble's carrots")
 	await _goto("forest_lake", "from_5_1")
-	for it in get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Shake tree"):
+	var grove := get_tree().get_nodes_in_group("grove_trees")
+	_check(grove.size() == 18 and grove.all(func(tree): return tree.texture == Heartwood.PLANTS and tree.region_enabled), "all 18 grove trees use the original plant sheet")
+	reach = _reach()
+	var shakes := get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Shake tree")
+	_check(shakes.size() == 18 and shakes.all(func(i): return _reachable(reach, i.global_position)), "all harvest sites accessible")
+	var bread := Game.item_count("honey_bread")
+	for index in [0, 1, 6, 12]:
+		var it = shakes[index]
+		var tree = it.get_parent().tree
+		var ripe: Rect2 = tree.region_rect
 		await _interact(it)
+		_check(tree.region_rect != ripe and not it.enabled, "fruit disappears on shake")
+		await _frames(38)
 		for f in get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt.begins_with("Pick up")):
 			await _interact(f)
-	await _idle()
+		await _idle()
+		if index == 1:
+			_check(Quests.quests.fruit.progress == 1, "two mangoes count as one fruit type")
+	_check(Game.item_count("honey_bread") == bread + 1, "one picnic prize for three types")
 	_check(Quests.is_done("fruit") and Game.item_count("coconut") == 1, "the grove gives a mango, a banana and a coconut")
+	await _interact(shakes[2])
+	await _goto("forest_lake", "from_5_1")
+	_check(get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Shake tree").size() == 13, "picked trees stay bare on return")
+	_check(get_tree().get_nodes_in_group("interactables").any(func(i): return i.prompt == "Pick up mango"), "missed fruit remains on return")
+	Game.set_flag("hw_day", Jobs.day() + 1)
+	await _goto("forest_lake", "from_5_1")
+	_check(get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Shake tree").size() == 18, "fruit regrows after a night")
+	Game.set_flag("hw_day", Jobs.day() - 1)
 	# Farm → home is locked until the market.
 	await _goto("forest_farm", "from_4_1")
 	var home_exit = Heartwood._exits_to(Game.level, "home")[0]

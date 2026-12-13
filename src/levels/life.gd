@@ -294,7 +294,7 @@ static func _evening_lines(n: int) -> Array:
 				"knate/happy: Not anymore. I think I stopped the night you laughed at my fish.",
 				"elara/bliss: …Good.",
 				"narrator: In Knate's bag, the purple book lies very still. Its pages are still empty. For now.",
-				"narrator: Far off, at the Three Statues, the offering candles go out one by one — though there is no wind.",
+				"narrator: Far off, at the Three Statues, the prayer flowers close their petals one by one.",
 			]
 	return []
 

@@ -31,6 +31,7 @@ var facing := Vector2.DOWN
 var dir_name := "down"
 var knock := Vector2.ZERO
 var iframes := 0.0
+var _hurt_blink := false
 var stun := 0.0
 var dead := false
 var scripted := false          ## true while a cutscene drives this actor
@@ -119,10 +120,9 @@ func _physics_process(delta: float) -> void:
 	_interp_last = global_position
 	if iframes > 0.0:
 		iframes -= delta
-		if sprite and iframes <= 0.0:
-			sprite.visible = true
-		elif sprite and hurt_iframes > 0.0 and team == Team.PLAYER:
-			sprite.visible = int(iframes * 20.0) % 2 == 0
+		if _hurt_blink and sprite:
+			sprite.visible = iframes <= 0.0 or int(iframes * 20.0) % 2 == 0
+			_hurt_blink = iframes > 0.0
 	if stun > 0.0:
 		stun -= delta
 	knock = knock.move_toward(Vector2.ZERO, 2600.0 * delta)
@@ -213,6 +213,7 @@ func take_hit(hit: Combat.Hit) -> bool:
 	stun = hit.stun * (1.0 - knockback_resist * 0.7)
 	if hurt_iframes > 0.0:
 		iframes = hurt_iframes
+		_hurt_blink = team == Team.PLAYER
 	flash(Color(1, 1, 1), 0.16)
 	var center := global_position + Vector2(0, -body_height * 0.5)
 	FX.hit_spark(center + hit.direction * 10.0, Color(1.0, 0.85, 0.55) if team == Team.ENEMY else Color(1.0, 0.4, 0.4), hit.heavy)

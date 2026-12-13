@@ -12,6 +12,9 @@ signal choice_made(index: int)
 const T = preload("res://src/ui/theme_builder.gd")
 
 const SPEAKERS := {
+	"water": {"name": "Water", "color": Color("62d9ff"), "side": "left", "pitch": 1.2},
+	"mountain": {"name": "Mountain", "color": Color("ffbe58"), "side": "left", "pitch": 0.65},
+	"forest": {"name": "Forest", "color": Color("78ed99"), "side": "left", "pitch": 0.95},
 	"knate": {"name": "Knate", "color": Color(0.72, 0.6, 1.0), "side": "right", "pitch": 1.0},
 	"elara": {"name": "Elara", "color": Color(0.6, 0.92, 0.5), "side": "left", "pitch": 1.35},
 	"king": {"name": "King Aldric", "color": Color(0.85, 0.75, 1.0), "side": "left", "pitch": 0.75},

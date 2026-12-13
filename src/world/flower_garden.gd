@@ -9,7 +9,7 @@ const FLOWERS := ["flower_pink", "lavender", "flower_yellow", "flower_blue", "fl
 const BLOOM_SECONDS := 48.0
 const AWAY_SECONDS := 10.0
 # Established plants in the painted garden. Other stems remain for the bees.
-const MATURE := ["Prop183", "Prop262", "Prop57"]
+const MATURE := ["Prop57", "Prop183", "Prop246"]
 var picks: Array[Interactable] = []
 var level: Level
 var growing := {}
@@ -21,10 +21,13 @@ func setup(lvl: Level, basil: Resident, bramble: Resident) -> void:
 	level = lvl
 	name = "FlowerGarden"
 	lvl.add_child(self)
+	Heartwood.arrange_flowers(lvl, false)
+	if not Game.flag("tour_flowers"):
+		Heartwood.prayer_bouquet()
 	for path in MATURE:
 		var stem := lvl.world.get_node(path) as Sprite2D
-		var foot := stem.position + stem.offset + Vector2(0, stem.region_rect.size.y * 0.5 - 27)
-		var kind: String = Heartwood.PRAYER_BLOOMS[MATURE.find(path)]
+		var foot := stem.position + stem.offset + Vector2(0, stem.region_rect.size.y * 0.5 - 4)
+		var kind: String = stem.get_meta("bloom")
 		_offer(stem, foot, path, kind, 180.0)
 	_assign(basil, 0)
 	_assign(bramble, 1)
@@ -108,7 +111,7 @@ func _update_bed(id: int, animate: bool) -> void:
 	soil[id].scale = Vector2(0.88, 0.85)
 	growing.erase(id)
 	if id < 6:
-		var kind: String = Heartwood.PRAYER_BLOOMS[id % 3]
+		var kind: String = Heartwood.PRAYER_BLOOMS[0] # Both gardeners tend the west (blue) border.
 		var foot: Vector2 = bed.spot + Vector2.UP * 10
 		var stem := Heartwood.decor(level, kind, foot, 0.68, true)
 		_offer(stem, foot, "border_%d" % id, kind, 140.0)
@@ -122,27 +125,36 @@ func _update_bed(id: int, animate: bool) -> void:
 			blossom.create_tween().set_trans(Tween.TRANS_SINE).tween_property(blossom, "scale", Vector2.ONE * size, 0.8).set_delay(i * 0.15)
 
 
+func _regrow(stem: Sprite2D, foot: Vector2, source: String) -> void:
+	var stamp: Array = Game.flag("picked_" + source)
+	var young := Heartwood.art(level, "seedling", foot, 0.85)
+	stem.hide()
+	if Jobs.day() == int(stamp[1]):
+		var left := BLOOM_SECONDS - (Game.play_time - float(stamp[0]))
+		if left > 0:
+			var regrow := stem.create_tween()
+			regrow.tween_interval(left)
+			regrow.tween_callback(young.queue_free)
+			regrow.tween_callback(stem.show)
+			return
+	young.queue_free()
+	stem.show()
+	return
+
+
 func _offer(stem: Sprite2D, foot: Vector2, source: String, kind: String, height: float) -> void:
-	var picked: Array = Game.flag("prayer_sources", [])
-	if source in picked:
-		var stamp: Array = Game.flag("picked_" + source)
-		var young := Heartwood.art(level, "seedling", foot, 0.85)
-		stem.hide()
-		if Jobs.day() == int(stamp[1]):
-			var left := BLOOM_SECONDS - (Game.play_time - float(stamp[0]))
-			if left > 0:
-				var regrow := stem.create_tween()
-				regrow.tween_interval(left)
-				regrow.tween_callback(young.queue_free)
-				regrow.tween_callback(stem.show)
-				return
-		young.queue_free()
-		stem.show()
+	if source in Game.flag("prayer_sources", []) and (Game.flag("tour_flowers") or kind in Game.flag("prayer_bouquet", [])):
+		_regrow(stem, foot, source)
 		return
 	if not Game.flag("tour_started") or Game.flag("tour_flowers") or Game.item_count("flower") >= 3:
 		return
 	var it := Interactable.new()
-	it.prompt = "Pick flower"
+	if kind in Game.flag("prayer_bouquet", []):
+		it.free()
+		return
+	it.set_meta("bloom", kind)
+	it.prompt = "Pick %s flower" % Heartwood.PRAYER_COLORS[Heartwood.PRAYER_BLOOMS.find(kind)]
+	it.add_to_group("prayer_picks")
 	it.radius = 175.0
 	it.position = foot
 	it.prompt_height = height
@@ -158,17 +170,16 @@ func _offer(stem: Sprite2D, foot: Vector2, source: String, kind: String, height:
 		Game.set_flag("prayer_sources", sources)
 		Game.set_flag("picked_" + source, [Game.play_time, Jobs.day()])
 		var bouquet: Array = Game.flag("prayer_bouquet", [])
-		# Preserve the count from saves made with the old floating pickups.
-		while bouquet.size() < Game.item_count("flower"):
-			bouquet.append(Heartwood.PRAYER_BLOOMS[bouquet.size()])
 		bouquet.append(kind)
 		Game.set_flag("prayer_bouquet", bouquet)
 		Game.add_item("flower")
 		Audio.sfx("rustle", -5.0)
 		FX.hit_spark(foot + Vector2.UP * (height - 35), Color(1, 0.9, 0.6))
-		it.set_enabled(false)
-		picks.erase(it)
-		_offer(stem, foot, source, kind, height)
+		for other in picks.duplicate():
+			if other.get_meta("bloom") == kind:
+				other.set_enabled(false)
+				picks.erase(other)
+		_regrow(stem, foot, source)
 		if Game.item_count("flower") >= 3:
 			for other in picks:
 				other.set_enabled(false)

@@ -312,11 +312,11 @@ func _start_dash() -> void:
 func _state_dash(delta: float) -> void:
 	_dash_t -= delta
 	velocity = _dash_dir * dash_speed
-	move_and_slide()
 	_ghost_t -= delta
 	if _ghost_t <= 0.0 and sprite:
 		_ghost_t = 0.03
-		FX.ghost(sprite)
+		FX.ghost(sprite, Color(0.65, 0.5, 1.0, 0.25), 0.085)
+	move_and_slide()
 	if _dash_t <= 0.0:
 		velocity = _input_vector() * move_speed
 		state = State.MOVE

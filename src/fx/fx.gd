@@ -259,6 +259,9 @@ static func ghost(sprite: AnimatedSprite2D, color := Color(0.65, 0.5, 1.0, 0.55)
 		return
 	var tex := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	var g := Sprite2D.new()
+	# A snapshot never moves. Interpolating its first frame from the FX
+	# layer's origin would draw a distant copy of the actor for one frame.
+	g.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	g.texture = tex
 	g.centered = sprite.centered
 	g.offset = sprite.offset

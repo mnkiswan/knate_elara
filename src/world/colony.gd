@@ -8,9 +8,9 @@ const QUEST_KIDS := ["Daisy", "Burdock"]
 
 static func child(who: String, role: String, lines: Array, calls: Array) -> Resident:
 	var kid := Child.new()
-	kid.look = Stories.CHILDREN.find(who)
+	kid.look = Stories.RESIDENTS.find(who)
 	kid.display_name = who
-	kid.role = role
+	kid.role = "wander" if role == "play" and who not in Stories.CHILDREN else role
 	kid.lines = PackedStringArray(lines)
 	kid.barks = PackedStringArray(calls)
 	kid.custom_talk = true
@@ -47,7 +47,7 @@ static func story(who: String, original: Array, speaker := "villager") -> Array:
 # Pick the day's locations once on map entry. Nobody vanishes during a conversation.
 # One of three groups takes a break at home. Quest givers stay at their posts.
 static func resting(who: String) -> bool:
-	var index := Stories.CHILDREN.find(who)
+	var index := Stories.RESIDENTS.find(who)
 	if index < 0 and who in NEIGHBORS:
 		index = 21 + NEIGHBORS.find(who)
 	if index < 0 or who in QUEST_KIDS:

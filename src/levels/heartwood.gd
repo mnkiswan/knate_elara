@@ -33,7 +33,7 @@ const LEVELS_DIR := "res://assets/levels/"
 ## The guided route, in order. A stop is done when its flag is set.
 const STOPS := [
 	{"flag": "tour_flowers", "level": "forest_bridge",
-		"text": "Pick three flowers in the garden by the River Bridge."},
+		"text": "Pick one blue, one yellow and one green flower at River Bridge."},
 	{"flag": "met_thorn", "level": "forest_south",
 		"text": "Visit Thorn and his animals, south of the River Bridge."},
 	{"flag": "tour_offering", "level": "forest_bank",
@@ -54,7 +54,7 @@ const INTROS := {
 		"elara/default: Basil and Bramble grew these gardens together. Every Tree-Folk child gets a flower planted in these gardens the day they're born.",
 		"knate/thinking: Which one is yours?",
 		"elara/flustered: …The loud orange one. Don't laugh.",
-		"elara/default: See the little lights? Those flowers are ready to move. Take just three, roots and all.",
+		"elara/default: Follow the little lights from left to right. Blue for Water, yellow for Mountain, green for Forest. Take one of each, roots and all.",
 		"knate/thinking: And the rest?",
 		"elara/happy: The bees get those. We'll plant ours at the Three Statues when we pray.",
 	],
@@ -75,7 +75,7 @@ const INTROS := {
 	],
 	"forest_bank": [
 		"elara/default: The East Riverbank. This is where the colony begins.",
-		"elara/thinking: And those are the Three Statues. Water, Land and Forest — the three things that keep us alive.",
+		"elara/thinking: And those are the Three Statues. Water, Mountain and Forest. Plant a flower at their feet and listen.",
 	],
 	"forest_crossroads": [
 		"elara/happy: The Crossroads park. The children play here all day long.",
@@ -95,9 +95,9 @@ const INTROS := {
 
 ## Pieces of the painted prop sheets that can be reused as extra foliage/decor.
 const DECOR := {
-	"sun_bloom": ["forest_bridge", Rect2(0, 0, 109, 206)],
-	"leaf_bloom": ["forest_bridge", Rect2(113, 0, 111, 205)],
-	"sky_bloom": ["forest_bridge", Rect2(228, 0, 109, 205)],
+	"sun_bloom": ["prayer", Rect2(209, 174, 114, 186)],
+	"leaf_bloom": ["prayer", Rect2(377, 174, 114, 186)],
+	"sky_bloom": ["prayer", Rect2(29, 174, 114, 186)],
 	"lavender": ["forest_bridge", Rect2(497, 0, 56, 91)],
 	"flower_pink": ["forest_bridge", Rect2(729, 0, 69, 79)],
 	"flower_yellow": ["forest_bridge", Rect2(1131, 0, 81, 70)],
@@ -123,7 +123,46 @@ const DECOR := {
 	"crate_table": ["village", Rect2(2797, 812, 628, 238)],
 }
 
-const PRAYER_BLOOMS := ["sun_bloom", "leaf_bloom", "sky_bloom"]
+const Guardian := preload("res://src/world/guardian.gd")
+const PRAYER_BLOOMS := ["sky_bloom", "sun_bloom", "leaf_bloom"]
+const PRAYER_COLORS := ["blue", "yellow", "green"]
+const SHRINES := ["statue_water", "statue_land", "statue_forest"]
+const PLANTS := preload("res://assets/props/heartwood/prayer_plants.png")
+const BEDS := preload("res://assets/props/heartwood/prayer_beds.png")
+
+
+static func arrange_flowers(lvl: Level, bank: bool) -> void:
+	# Retain the original foot and depth sorting of every tall map flower.
+	for node in lvl.world.get_children():
+		var stem := node as Sprite2D
+		if not stem or not stem.region_enabled or not stem.name.begins_with("Prop"):
+			continue
+		var rect := stem.region_rect
+		if rect.size not in [Vector2(109, 206), Vector2(111, 205), Vector2(109, 205)]:
+			continue
+		var x := stem.position.x
+		var section := int(x >= (2000 if bank else 1450)) + int(x >= (2350 if bank else 3000))
+		var kind: String = PRAYER_BLOOMS[section]
+		var bottom := stem.offset.y + rect.size.y * 0.5 - 27
+		stem.texture = PLANTS
+		stem.region_rect = DECOR[kind][1]
+		stem.offset.y = bottom - stem.region_rect.size.y * 0.5 + 4
+		stem.set_meta("bloom", kind)
+
+
+static func prayer_bouquet() -> Array:
+	# Older saves may contain duplicate colors or only a generic flower count.
+	var count := mini(3, Game.item_count("flower"))
+	var planted: Dictionary = Game.flag("prayer_planted", {})
+	var kept := []
+	var saved: Array = Game.flag("prayer_bouquet", [])
+	for kind in saved + PRAYER_BLOOMS:
+		if kept.size() >= count:
+			break
+		if kind in PRAYER_BLOOMS and not kept.has(kind) and not planted.has(SHRINES[PRAYER_BLOOMS.find(kind)]):
+			kept.append(kind)
+	Game.set_flag("prayer_bouquet", kept)
+	return kept
 
 ## Optional snake fights: one nest per forest map, off the story path. Nothing
 ## attacks until the player chooses to disturb it (see SnakeNest). Each map
@@ -269,10 +308,10 @@ static func start(lvl: Level) -> void:
 	match id:
 		"forest_bridge":
 			if not Quests.is_active("flowers") and not Game.flag("tour_flowers"):
-				Quests.start("flowers", "Flowers for the Statues", "Pick three marked flowers in the bridge gardens.", 3)
+				Quests.start("flowers", "Flowers for the Statues", "Pick one blue, one yellow and one green flower.", 3)
 		"forest_lake":
 			if not Quests.is_active("fruit") and not Quests.is_done("fruit"):
-				Quests.start("fruit", "Fruit for Dinner", "Optional: shake a mango, a banana and a coconut loose in the grove.", 3)
+				Quests.start("fruit", "Fruit for Dinner", "Collect a mango, a banana and a coconut. Try the pond and lakeshore.", 3)
 	guide(lvl)
 
 
@@ -418,7 +457,7 @@ static func _sheet(level_dir: String) -> Texture2D:
 static func decor(lvl: Level, name_: String, pos: Vector2, scale := 1.0, sway := false, flip := false) -> Sprite2D:
 	var d: Array = DECOR[name_]
 	var s := Sprite2D.new()
-	s.texture = _sheet(d[0])
+	s.texture = PLANTS if d[0] == "prayer" else _sheet(d[0])
 	s.region_enabled = true
 	s.region_rect = d[1]
 	s.offset = Vector2(0, -(d[1] as Rect2).size.y * 0.5 + 4)
@@ -561,7 +600,7 @@ static func _pop_bridge(lvl: Level) -> void:
 		decor(lvl, ["flower_pink", "flower_yellow", "lavender", "flower_blue"].pick_random(), snap(lvl, p, 20), 1.0, true)
 	child(lvl, false, "Nettle", Vector2(1800, 1800), ["villager: Race you to the bridge! …No? Boring."],
 		_barks(["Ha! Can't catch me!", "Wheee!"], ["Mum says no running today."]))
-	child(lvl, true, "Bluebell", Vector2(2500, 1000), ["villager: Elara's flower is the loud orange one. Mine's the blue one. It's better."],
+	child(lvl, true, "Bluebell", Vector2(2500, 1000), ["villager: Elara's flower is the golden one. Mine's the blue one. It's better."],
 		_barks(["One, two, three flowers…", "Don't step on the lavender!"], ["Even the flowers have gone quiet."]), {"radius": 260.0})
 	child(lvl, false, "Bud", Vector2(2300, 2350), ["villager: I'm watching the fish. That one's called Gerald. That one's also called Gerald."],
 		_barks(["Hi, Gerald!", "Fishies!"], ["The fish are hiding today."]), {"role": "sit"})
@@ -603,8 +642,8 @@ static func _pop_farm(lvl: Level) -> void:
 			"villager: Hollis plants, I count. If I didn't count, he'd plant the whole forest."]]]:
 		var fr := folk(lvl, "work", f[0], f[1], f[2], f[3], rice, {"radius": 0.0, "in_water": true})
 		fr.interact.radius = 300.0
-	child(lvl, false, "Rowan", Vector2(2400, 3150), ["villager: Bramble says if I plant straight rows I get honey cake. My rows are VERY straight."],
-		_barks(["Straight rows, straight rows…", "Honey cake, honey cake!"], ["…"]), {"radius": 260.0})
+	child(lvl, false, "Rowan", Vector2(2400, 3150), ["villager: I leave a gap every fourth row. Saves my back when the beans are ready."],
+		_barks(["Mind the beans!", "A little more soil…"], ["…"]), {"radius": 260.0})
 	critters(lvl, "bird", Rect2(1700, 2100, 900, 1500), 5, true)
 	critters(lvl, "bird", Rect2(500, 400, 1200, 300), 3, true)
 	critters(lvl, "chicken", Rect2(2700, 1650, 1200, 250), 5, true)
@@ -732,6 +771,15 @@ static func _on_farm(id: String) -> void:
 # ======================================================================
 # 6 · Lakeside Dock — fruit grove
 # ======================================================================
+const LakeTree := preload("res://src/world/lake_tree.gd")
+# Index within each species is its save ID. Append new trees at the end.
+const GROVE := {
+	"mango": [Vector2(900,2250), Vector2(760,910), Vector2(1360,690), Vector2(520,2720), Vector2(1810,1930), Vector2(2450,3720)],
+	"banana": [Vector2(2000,3150), Vector2(1250,1070), Vector2(2700,680), Vector2(1430,2460), Vector2(670,3710), Vector2(3560,2820)],
+	"coconut": [Vector2(3300,3200), Vector2(3200,1050), Vector2(2270,1280), Vector2(1010,2840), Vector2(2580,2670), Vector2(3020,3710)],
+}
+
+
 static func _pop_lake(lvl: Level) -> void:
 	critters(lvl, "dragonfly", Rect2(2200, 1300, 1600, 1200), 4)
 	critters(lvl, "frog", Rect2(2200, 2450, 1500, 80), 3, true)
@@ -743,28 +791,20 @@ static func _pop_lake(lvl: Level) -> void:
 		_barks(["Bunny!", "Come back, bunny!"], ["…"]), {"radius": 360.0})
 	child(lvl, false, "Reed", Vector2(3000, 2600), ["villager: Best fishing spot in the Heartwood, this dock. Don't tell anyone. …Too late, you're here."],
 		_barks(["Shh. Fish listening.", "Got one! …No. Weed."], ["Not a nibble all day."]), {"role": "sit"})
-	child(lvl, true, "Minnow", Vector2(1700, 3300), ["villager: Mangoes on the left, bananas in the middle, coconuts on the right. Shake gently! Trees remember who's rude."],
-		_barks(["Ripe today, gone tomorrow!", "Who's been nibbling the mangoes? …Rabbits."], ["Saved a mango for Elara. Habit."]), {"radius": 300.0})
-	var trees := [["tree_mango", Vector2(900, 2250), "mango"], ["tree_banana", Vector2(2000, 3150), "banana"], ["tree_coconut", Vector2(3300, 3200), "coconut"]]
-	for tr in trees:
-		var pos := snap(lvl, tr[1], 50)
-		art(lvl, tr[0], pos, 1.0, 34.0)
-		if Quests.is_done("fruit") or Game.flag("fruit_" + str(tr[2])):
-			continue
-		var it := Interactable.new()
-		it.prompt = "Shake tree"
-		it.prompt_height = 240.0
-		it.radius = 170.0
-		it.one_shot = true
-		it.position = pos + Vector2(0, 30)
-		lvl.world.add_child(it)
-		var fruit: String = tr[2]
-		it.interacted.connect(func(_by: Node) -> void:
-			Game.set_flag("fruit_" + fruit)
-			Audio.sfx("rustle")
-			Game.shake(0.15)
-			glow_item(lvl, fruit, pos + Vector2(randf_range(-60, 60), 70), "fruit", fruit, "Pick up " + fruit))
-	if not Quests.quest_completed.is_connected(_on_fruit):
+	child(lvl, true, "Minnow", Vector2(1700, 3300), ["villager: Picnic rules! Gather a mango, a banana and a coconut in one day and I'll bring the honey bread."],
+		_barks(["Three kinds for a picnic!", "Who's been nibbling the mangoes? …Rabbits."], ["Saved a mango for Elara. Habit."]), {"radius": 300.0})
+	# Older saves marked a species when shaken, even if its drop was lost.
+	if not Game.flag("lake_harvest_v2"):
+		var credit := int(Quests.quests.get("fruit", {}).get("progress", 0))
+		for kind in GROVE:
+			if Game.flag("fruit_" + kind):
+				Game.set_flag("fruit_" + kind, credit > 0)
+				credit -= 1
+		Game.set_flag("lake_harvest_v2")
+	for kind in GROVE:
+		for i in GROVE[kind].size():
+			LakeTree.new().setup(lvl, kind, i, GROVE[kind][i])
+	if not Quests.is_done("fruit") and not Quests.quest_completed.is_connected(_on_fruit):
 		Quests.quest_completed.connect(_on_fruit)
 
 
@@ -837,38 +877,52 @@ static func _pop_bank(lvl: Level) -> void:
 	critters(lvl, "bird", Rect2(400, 1450, 3300, 500), 5, true)
 	critters(lvl, "rabbit", Rect2(600, 1500, 2800, 500), 2, true)
 	critters(lvl, "firefly", Rect2(300, 1300, 3600, 800), 4)
-	var base := Vector2(2150, 1500)
-	var names := ["statue_water", "statue_land", "statue_forest"]
+	var base := (lvl.world.get_node("statue_land") as Sprite2D).position
+	arrange_flowers(lvl, true)
+	var names := SHRINES
 	var planted: Dictionary = Game.flag("prayer_planted", {})
 	for i in 3:
-		var p := snap(lvl, base + Vector2((i - 1) * 260, abs(i - 1) * 30.0), 40)
-		art(lvl, names[i], p, 0.85, 40.0)
-		candle(lvl, p + Vector2(-50, 20))
-		candle(lvl, p + Vector2(48, 24))
-		var foot := p + Vector2(0, 97)
-		if Game.flag("tour_offering") or planted.has(names[i]):
-			_shrine_flower(lvl, foot, planted.get(names[i], PRAYER_BLOOMS[i]))
+		var p := (lvl.world.get_node(names[i]) as Sprite2D).position
+		var foot := Vector2(p.x, 1068)
+		var bed := Sprite2D.new()
+		bed.texture = BEDS
+		bed.region_enabled = true
+		bed.region_rect = Rect2(30 + i * 512, 645, 452, 270)
+		bed.scale = Vector2.ONE * 0.27
+		bed.position = foot + Vector2.UP * 22
+		bed.z_index = 3
+		lvl.world.add_child(bed)
+		var guardian := Guardian.new()
+		lvl.world.add_child(guardian)
+		guardian.setup(names[i], p, Game.flag("tour_offering") or planted.has(names[i]))
+		if guardian.awake:
+			if planted.has(names[i]):
+				planted[names[i]] = PRAYER_BLOOMS[i]
+			guardian.enable_replay(foot)
+			_shrine_flower(lvl, foot, PRAYER_BLOOMS[i])
 			continue
 		var it := Interactable.new()
-		it.prompt = "Plant prayer flower"
+		it.prompt = "Plant %s flower · %s" % [PRAYER_COLORS[i], guardian.title]
+		it.highlight = false
 		it.prompt_height = 100.0
-		it.radius = 148.0
+		it.radius = 123.0
 		it.position = foot
 		lvl.world.add_child(it)
 		it.add_to_group("prayer_plots")
 		if not lvl.has_meta("poi_tour_offering"):
 			lvl.set_meta("poi_tour_offering", it)
-		it.interacted.connect(func(_by: Node) -> void: _offering(lvl, it, names[i], base))
+		it.interacted.connect(func(_by: Node) -> void: _offering(lvl, it, guardian, base))
 
 
 static func _shrine_flower(lvl: Level, foot: Vector2, kind: String) -> Sprite2D:
-	art(lvl, "mound", foot - Vector2(0, 12), 0.7)
-	var stem := decor(lvl, kind, foot, 0.55, true)
+	var stem := decor(lvl, kind, foot + Vector2.UP * 29, 0.47, true)
+	stem.z_index = 4
 	stem.add_to_group("prayer_flowers")
 	return stem
 
 
-static func _offering(lvl: Level, it: Interactable, statue: String, base: Vector2) -> void:
+static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Vector2) -> void:
+	var statue := guardian.key
 	if not Game.flag("tour_flowers"):
 		await Director.say(["elara/default: We need flowers first — the gardens by the River Bridge are full of them."])
 		return
@@ -878,17 +932,26 @@ static func _offering(lvl: Level, it: Interactable, statue: String, base: Vector
 	var planted: Dictionary = Game.flag("prayer_planted", {})
 	if planted.has(statue) or Game.item_count("flower") == 0:
 		return
+	var kind: String = PRAYER_BLOOMS[SHRINES.find(statue)]
+	var bouquet := prayer_bouquet()
+	if not bouquet.has(kind):
+		UI.toast("Bring a %s flower." % PRAYER_COLORS[SHRINES.find(statue)])
+		return
 	it.set_enabled(false)
-	var bouquet: Array = Game.flag("prayer_bouquet", PRAYER_BLOOMS)
-	var kind: String = bouquet[planted.size()]
+	bouquet.erase(kind)
+	Game.set_flag("prayer_bouquet", bouquet)
 	planted[statue] = kind
 	Game.set_flag("prayer_planted", planted)
 	Game.remove_item("flower", 1)
 	var bloom := _shrine_flower(lvl, it.position, kind)
 	bloom.scale = Vector2.ONE * 0.15
-	bloom.create_tween().set_trans(Tween.TRANS_SINE).tween_property(bloom, "scale", Vector2.ONE * 0.55, 0.45)
+	bloom.create_tween().set_trans(Tween.TRANS_SINE).tween_property(bloom, "scale", Vector2.ONE * 0.47, 0.45)
 	Audio.sfx("rustle", -4.0)
+	await Director.begin()
+	await guardian.tell()
+	guardian.enable_replay(it.position)
 	if planted.size() < 3:
+		await Director.end()
 		UI.toast("Prayer flowers planted · %d/3" % planted.size())
 		for plot in lvl.get_tree().get_nodes_in_group("prayer_plots"):
 			if plot.enabled:
@@ -896,9 +959,13 @@ static func _offering(lvl: Level, it: Interactable, statue: String, base: Vector
 				guide(lvl)
 				break
 		return
-	await Director.begin()
+	await Director.pan(base + Vector2.UP * 72, 0.55)
+	lvl.get_tree().call_group("river_guardians", "resonate")
 	await Director.say([
-		"narrator: Knate pats the last handful of earth around the roots. Elara folds her hands.",
+		"knate/thinking: Did Linn ever come back here?",
+		"elara/default: Every spring. She planted a flower for each of the three who brought her home.",
+		"elara/happy: My mother used to let me carry them. All the way from the bridge.",
+		"narrator: Elara folds her hands.",
 		"elara/default: For those who walked here before us. May you hear the river and feel the sun.",
 		"knate/thinking: Can I say a name, too?",
 		"elara/default: Of course. I'll stay with you.",
@@ -906,16 +973,14 @@ static func _offering(lvl: Level, it: Interactable, statue: String, base: Vector
 	])
 	Audio.sfx("chime", -6.0)
 	await Director.wait(0.6)
-	# The candles gutter, though there is no wind: the first hint that the dead are listening.
-	for c in lvl.world.get_children():
-		if c is Node2D and c.get_child_count() > 0 and c.get_child(0) is Sprite2D and (c.get_child(0) as Sprite2D).material is CanvasItemMaterial and c.position.distance_to(base) < 400:
-			var f := c.get_child(0) as Sprite2D
-			var t := f.create_tween()
-			t.tween_property(f, "modulate:a", 0.15, 0.25)
-			t.tween_property(f, "modulate:a", 0.9, 0.8)
+	# The flowers bow together in still air at the sound of the name.
+	for flower in lvl.get_tree().get_nodes_in_group("prayer_flowers"):
+		var t := flower.create_tween().set_trans(Tween.TRANS_SINE)
+		t.tween_property(flower, "rotation", 0.44, 0.45)
+		t.tween_property(flower, "rotation", 0.0, 0.85)
 	Audio.sfx("whoosh", -10.0)
 	await Director.say([
-		"narrator: Every candle gutters at once, though there is no wind.",
+		"narrator: All three flowers bow toward Knate. The grass around them is perfectly still.",
 		"knate/shock: …Did you see that?",
 		"elara/thinking: …The river breathes sometimes. Come on. The Elder's park is just east.",
 	])
@@ -936,8 +1001,8 @@ static func _pop_crossroads(lvl: Level) -> void:
 	child(lvl, true, "Tilly", Vector2(1000, 1000), ["villager: Are you really from the sky? Can you fly? Can you fly ME?"], kid_barks, {"radius": 380.0})
 	child(lvl, false, "Pippin", Vector2(1300, 1200), ["villager: I'm the fastest Tree-Folk alive. Probably. Nobody's checked."], kid_barks, {"radius": 380.0})
 	child(lvl, true, "Moss-Bean", Vector2(800, 1300), ["villager: The seesaw is MINE today. It's in the rules. I made the rules."], kid_barks, {"radius": 380.0})
-	child(lvl, false, "Thistle", Vector2(4200, 1100), ["villager: Grandpa says the Elder saw the stars fall the night you came. He said a wound opened in the sky. Did it hurt?"],
-		_barks(["Hedge maze! Hedge maze!", "I know a secret way through."], ["Nobody's laughing in the park today."]), {"radius": 300.0})
+	child(lvl, false, "Thistle", Vector2(4200, 1100), ["villager: I chart the stars with my grandfather, Willowbark. The night you fell, we both saw a gap in the sky."],
+		_barks(["One star missing…", "Where did I put that chart?"], ["Nobody's laughing in the park today."]), {"radius": 300.0})
 	for p in [Vector2(2400, 3300), Vector2(4700, 3300), Vector2(7000, 3300), Vector2(9200, 3300)]:
 		decor(lvl, ["flower_pink", "flower_yellow", "lavender"].pick_random(), snap(lvl, p, 20), 1.0, true)
 	if Game.flag("abducted"):
@@ -971,7 +1036,7 @@ static func _talk_elder() -> void:
 		"elder: Then it has chosen. Keep it close. Keep it secret. And Knate…",
 		"elder: …whatever world you came from, the Tree-Folk welcome you. You are home, if you wish it.",
 		"knate/cry: …Thank you.",
-		"elder: The candles at the Statues flickered just now. I felt it in my roots. Be gentle with your offerings, Elara.",
+		"elder: The flowers at the Statues bowed just now. I felt it in my roots. Be gentle with your offerings, Elara.",
 		"elara/thinking: …Yes, Elder.",
 		"elara/bliss: See? I told you nobody here bites. Well. Except the snakes. Now — the market!",
 	])
@@ -986,9 +1051,9 @@ static func _pop_east(lvl: Level) -> void:
 	critters(lvl, "butterfly", Rect2(1200, 1800, 4000, 500), 8)
 	critters(lvl, "bee", Rect2(1300, 1900, 3800, 300), 4)
 	critters(lvl, "bird", Rect2(500, 1550, 6000, 350), 7, true)
-	child(lvl, false, "Fennel", Vector2(3300, 1750), ["villager: Do you have a sword? Can I hold it? Can I hold the book? Can I—"],
-		_barks(["Bet you can't catch me!", "Ha!"], ["…"]), {"radius": 420.0})
-	child(lvl, true, "Sorrel", Vector2(5100, 1700), ["villager: I'm sweeping leaves for Mum. It's a job that never ends. That's what Mum likes about it. I don't."],
+	child(lvl, false, "Fennel", Vector2(3300, 1750), ["villager: See the grain in this offcut? That's the bend I need for a rake handle."],
+		_barks(["Measure twice…", "That should fit."], ["…"]), {"radius": 420.0})
+	child(lvl, true, "Sorrel", Vector2(5100, 1700), ["villager: I sweep this lane at sunrise. By noon the trees have had the last word."],
 		_barks(["Swish, swish.", "Leaves, leaves, leaves."], ["Even the leaves won't settle."]), {"radius": 300.0, "role": "wander"})
 	var moss := child(lvl, true, "Daisy", Vector2(3950, 1300), [], _barks(["Hens! HENS! Come back here!"], ["Keep the doors shut tonight."]), {"role": "idle"})
 	moss.set_meta("story", true)
@@ -1060,7 +1125,7 @@ static func _pop_bend(lvl: Level) -> void:
 	child(lvl, true, "Pebble", Vector2(1300, 900), ["villager: I'm the colony postman. Well, post-girl. Nobody sends letters, so mostly I just run."],
 		_barks(["Post! Post for the market!", "Out of the way, important running!"], ["No letters from the castle road. Never are."]), {"radius": 600.0})
 	child(lvl, false, "Twig", Vector2(1350, 3500), ["villager: Market's that way. Try Hazel's honey bread, it's the best thing in the whole world."],
-		_barks(["Market's open!", "Honey bread! Honey bread!"], ["Mum says don't go near the castle road."]), {"radius": 300.0})
+		_barks(["Market's open!", "Honey bread! Honey bread!"], ["I'm keeping off the castle road."]), {"radius": 300.0})
 	var tilly := child(lvl, false, "Burdock", Vector2(800, 2700), [], _barks(["My ball…", "It went over the fence…"], ["…"]), {"role": "idle"})
 	tilly.set_meta("story", true)
 	tilly.talked.connect(func(_n: NPC) -> void: _talk_burdock(lvl))
@@ -1132,7 +1197,7 @@ static func _pop_village(lvl: Level) -> void:
 	critters(lvl, "chicken", Rect2(300, 2800, 900, 500), 3, true)
 	child(lvl, false, "Little Wick", Vector2(1900, 3200), ["villager: I'm not lost. The market is lost. I'm right here."],
 		_barks(["Hehe!", "Catch me!"], ["…"]), {"radius": 400.0})
-	child(lvl, true, "Juniper", Vector2(2900, 2900), ["villager: Mum gave me one coin for a bun. Hazel gave me two buns. I think she likes me."],
+	child(lvl, true, "Juniper", Vector2(2900, 2900), ["villager: I'm on the last bread run. Twig's been saving a warm loaf for us."],
 		_barks(["Two buns!", "Mm, smells good."], ["Did you hear? The cook was taken."]), {"radius": 450.0})
 
 

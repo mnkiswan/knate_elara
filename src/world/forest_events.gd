@@ -116,7 +116,9 @@ static func _lost_child(lvl: Level, pos: Vector2, key: String, rng: RandomNumber
 	var state := "colony_lost_" + lvl.level_id
 	var who := str(Game.flag(state, ""))
 	if not Game.flag(key + "_missing"):
-		var names := ["Nettle", "Bluebell", "Pippin", "Moss-Bean", "Little Wick", "Lark", "Twig", "Reed", "Bud", "Little Moth", "Tilly"]
+		var names := preload("res://src/world/colony_stories.gd").CHILDREN.duplicate()
+		for quest_kid in preload("res://src/world/colony.gd").QUEST_KIDS:
+			names.erase(quest_kid)
 		for n in lvl.world.get_children():
 			if n is Resident:
 				names.erase(n.display_name)
