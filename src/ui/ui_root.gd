@@ -432,6 +432,11 @@ func open_pause() -> void:
 	v.add_child(Menus.button("Restart from checkpoint", func() -> void:
 		close_pause()
 		Game.respawn()))
+	if Game._can_resume_here():
+		v.add_child(Menus.button("Save Game", func() -> void:
+			var saved := Game.save_game()
+			close_pause()
+			toast("Game saved" if saved else "Could not save progress.")))
 	v.add_child(Menus.button("Quit to title", func() -> void:
 		close_pause()
 		Game.goto_title()))

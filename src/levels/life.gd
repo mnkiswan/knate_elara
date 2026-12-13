@@ -276,7 +276,7 @@ static func _evening_lines(n: int) -> Array:
 			]
 		3:
 			return [
-				"narrator: That night the berries simmered with wild honey while the fire crackled low.",
+				"narrator: That night the cherries simmered with wild honey while the fire crackled low.",
 				"knate/thinking: Elara — that tune you always hum while you cook. What is it?",
 				"elara/flustered: You noticed that? It's an old Tree-Folk song. My mother sang it to the seedlings.",
 				"elara/default: It's about a tree that waits a hundred years for a bird to land on it. When the bird finally comes, it stays.",
@@ -359,7 +359,7 @@ static func _free_intro_lines() -> Array:
 		"knate/thinking: …Not even you?",
 		"elara/laugh: Especially not me. Well — mostly not me.",
 		"elara/happy: The notice board in Willowmere always has work. The farmers and gardeners need hands. The forest has things to find.",
-		"elara/default: Sleep at home when you're tired, and a new day starts. And when you're ready for something bigger…",
+		"elara/default: Come inside to sleep. The bed is downstairs, and the pantry and stove are up the stairs on the left. And when you're ready for something bigger…",
 		"elara/excited: …meet me at the garden gate. Spring market day is coming, and I have plans for you.",
 	]
 
@@ -548,40 +548,25 @@ static func _guide_fish(lvl: Level) -> void:
 
 # --- Autumn: Harvest in the Bramble Maze (Knate leads) -----------------------
 static func _harvest(lvl: Level) -> void:
+	if not Quests.is_done("life_berries") and not Quests.is_active("life_berries"):
+		Quests.start("life_berries", "The Harvest", "Pick six handfuls of cherries for the winter jar.", 6)
+		await Director.begin()
+		await Director.say([
+			"elara/happy: Six handfuls for the winter jar. Lead the way, Sir Knate.",
+			"knate/grin: Watch your step. I know a shortcut through your row.",
+			"elara/shock: Through my row? You'd better mean around it."
+		])
+		await Director.end()
+	if not Quests.is_done("life_berries"):
+		await lvl.harvest_finished
 	await Director.begin()
 	await Director.say([
-		"elara/happy: Six handfuls should be enough for the whole winter jar. Lead the way, Sir Knate.",
-		"knate/determined: Follow me. I know this maze now.",
-	])
-	await Director.end()
-	var bushes := []
-	for b in lvl.get_tree().get_nodes_in_group("bushes"):
-		b.set("quest_id", "life_berries")
-		bushes.append(b)
-	Quests.start("life_berries", "The Harvest", "Gather bramble-berries in the maze.", 6)
-	var said_lost := false
-	while not Quests.is_done("life_berries"):
-		for b in bushes:
-			if is_instance_valid(b) and int(b.get("berries")) > 0:
-				Game.set_objective((b as Node2D).global_position)
-				break
-		await lvl.get_tree().create_timer(0.5, false).timeout
-		if not said_lost and Quests.is_active("life_berries") and int(Quests.quests["life_berries"].progress) >= 3:
-			said_lost = true
-			await Director.say([
-				"elara/thinking: Knate… have we passed this hedge before?",
-				"knate/worried: …No.",
-				"elara/laugh: You're carrying the baskets.",
-			])
-	await Director.begin()
-	await Director.say([
-		"knate/default: Here. I saved this one for you.",
-		"narrator: He holds out a single bramble-berry — the biggest, darkest, most perfect one in the maze.",
-		"elara/shock: You… went through every bush for this?",
-		"knate/grin: Every single one. Twice, apparently.",
-		"elara/bliss: …It's the best one I've ever had.",
-		"knate/laugh: You haven't even eaten it yet.",
-		"elara/flustered: I don't need to! Baskets. Home. Now.",
+		"knate/default: Here. I saved this pair for you.",
+		"narrator: Two dark cherries hang from a single stem. Elara twists one free and presses it into Knate's palm.",
+		"knate/happy: I thought you wanted the biggest ones.",
+		"elara/bliss: I do. But I like sharing them with you more." if int(Game.flag("closeness", 0)) >= 3 else "elara/happy: We used to split the first pair at home. It's good luck.",
+		"knate/grin: Same time next autumn?",
+		"elara/happy: Save me a pair."
 	])
 	await Director.end()
 	await _go_home(lvl)

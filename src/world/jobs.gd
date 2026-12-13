@@ -63,7 +63,7 @@ const DB := {
 		"done": ["elder: Mmm. Bitter, warm, and brought with kindness. The best kind of tea.",
 			"elder: Take this sapling. Every Tree-Folk home grows one. Plant it at your glade, and it will remember you."]},
 	"fav_rake": {"tag": "Favour", "from": "basil", "to": "basil", "title": "Rake the Garden Beds",
-		"text": "Gardener Basil's back is sore. Rake the 4 leaf piles off the garden beds at the Forest Farm.",
+		"text": "Gardener Basil's back is sore. Rake the 4 leaf piles in the west flower garden at River Bridge.",
 		"flag": "rake_done", "gift": {"honey_jar": 1},
 		"offer": ["villager: Oof. My back. Bramble says I rake like an old badger.", "villager: There are four piles of leaves on the beds. If you young ones raked them up, I'd owe you a jar of our honey."],
 		"done": ["villager: Clean beds! Bramble, come and see. …She says it's adequate. That's high praise. Honey's yours."]},
@@ -74,7 +74,7 @@ const DB := {
 		"done": ["villager: A proper river fish! You'll make a fisherman yet, sky-boy. Hooks are yours."]},
 	# --- home ------------------------------------------------------------
 	"home_cook": {"tag": "Home", "from": "elara", "to": "", "title": "Cook Together",
-		"text": "Use the cooking pot at Elara's glade to make a meal from your bags. Recipes: vegetable stew, fish pie, fruit salad, honey pancakes.",
+		"text": "Enter Elara's home and take the left stairs to the kitchen. Cook any meal using pantry supplies or your bags.",
 		"flag": "cooked_today", "daily": true},
 	"home_plant": {"tag": "Home", "from": "elara", "to": "", "title": "Make the Glade a Home",
 		"text": "Plant a sapling, fill the window boxes with flower seeds, and keep the lantern in oil. Each one changes the glade.",

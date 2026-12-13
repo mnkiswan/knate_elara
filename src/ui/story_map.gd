@@ -18,7 +18,7 @@ const TITLES := {"heartwood": "The Heartwood", "thornhold": "Castle Thornhold",
 ## Who you bring a job to -> where they live.
 const PLACES := {"hazel": "village", "fern": "village", "poppy": "village", "wynne": "village",
 	"yarrow": "village", "gill": "village", "fenwick": "village", "tansy": "village", "pip": "village",
-	"hollis": "forest_farm", "wren": "forest_farm", "basil": "forest_farm", "bramble": "forest_farm",
+	"hollis": "forest_farm", "wren": "forest_farm", "basil": "forest_bridge", "bramble": "forest_bridge",
 	"thorn": "forest_south", "willowbark": "forest_crossroads", "elara": "home"}
 ## Shorter names so labels fit their picture.
 const SHORT := {"forest_crossroads": "Crossroads", "village": "Willowmere", "home": "Elara's Glade",
@@ -49,6 +49,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	theme = T.get_theme()
 	_current = "home" if Game.current_level_id in ["living_room", "kitchen"] else Game.current_level_id
+	if _current == "thorn_home":
+		_current = "forest_south"
 	_plank = load(MAP_DIR + "plank.png")
 	_pin = load("res://assets/ui/btn_pause.png")
 	if is_instance_valid(Game.player):

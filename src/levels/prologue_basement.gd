@@ -137,11 +137,46 @@ func _spawn_king() -> void:
 	king.face(Vector2.DOWN)
 
 
+var _resume := {}
+
+
+func record_journey(pos: Dictionary) -> void:
+	pos.phase = "defense" if _charging else "chase"
+	pos.king_x = king.global_position.x
+	pos.king_y = king.global_position.y
+	pos.king_hp = king.hp
+	pos.charge = charge
+	pos.wave = _wave
+	pos.lane = _crate_lane_x
+	pos.broken = []
+	for i in range(1, 4):
+		var crate := world.get_node_or_null("EscapeCrate%d" % i)
+		if not crate or not crate.visible:
+			pos.broken.append(i)
+
+
+func restore_journey(pos: Dictionary) -> void:
+	if pos.has("phase"):
+		_resume = pos
+		king.global_position = Vector2(pos.king_x, pos.king_y)
+		king.hp = clampi(int(pos.king_hp), 1, king.max_hp)
+
+
 func _start() -> void:
+	if not _resume.is_empty():
+		_palace_backdrop.queue_free()
+		if _resume.phase == "defense":
+			_begin_defense()
+			charge = float(_resume.charge)
+			_wave = int(_resume.wave)
+			_bark_i = int(charge / 0.18)
+			_resume = {}
+			return
 	player.set_controls(false)
 	UI.hud_visible(false)
 	await Director.begin(false)
-	await _palace_story()
+	if _resume.is_empty():
+		await _palace_story()
 	var pursuers := await _basement_chase()
 	Game.set_flag("prologue_intro")
 	await _chamber_scene()
@@ -150,6 +185,7 @@ func _start() -> void:
 	player.set_controls(true)
 	UI.toast("Attack: J / X    Dash: Space / B", ThemeBuilder.GOLD)
 	_begin_defense()
+	Game.save_game()
 	if not pursuers.is_empty():
 		_spawn_t = 4.0
 	for i in pursuers.size():
@@ -245,7 +281,7 @@ func _palace_story() -> void:
 		])
 	else:
 		_story_atlas = atlas
-		_story_page = 0
+		_story_page = clampi(int(Game.flag("palace_page", 0)), 0, STORY_PAGES.size() - 1)
 		_story_active = true
 		_show_storyboard_page(false)
 		await storyboard_finished
@@ -341,6 +377,8 @@ func _step_storyboard(direction: int) -> void:
 		storyboard_finished.emit()
 		return
 	_story_page = next
+	Game.set_flag("palace_page", next)
+	Game.save_game()
 	_show_storyboard_page(direction > 0)
 
 
@@ -359,23 +397,34 @@ func _basement_chase() -> Array[Enemy]:
 	var entrance := marker("start")
 	var run_speed := player.move_speed
 	Audio.play_music("chase", 0.4, -17.0)
-	# Keep the cue continuous from the illustrated stairwell to the live shot.
-	Audio.duck_music(-23.0, 0.18)
-	UI.letterbox(true, 0.20)
-	Audio.sfx("step", -9.0, 0.0, 0.84)
-	player.face(Vector2.DOWN)
-	await Director.wait(0.25)
-	Audio.sfx("slam", -12.0, 0.0, 0.82)
-	Director.shake(0.28)
-	player.face(Vector2.UP)
-	king.face(Vector2.UP)
-	Audio.set_music_level(-15.0, 0.65)
-	# Match the motion in the illustration: both are already moving when control arrives.
-	var knate_path := player.global_position + Vector2(0, -142)
-	var aldric_path := king.global_position + Vector2(0, -144)
-	camera.pan_to(knate_path + Vector2(38, -125), 0.37, camera_zoom)
-	await Director.walk_all([[player, [knate_path]], [king, [aldric_path]]], 380.0)
+	if _resume.is_empty():
+		# Keep the cue continuous from the illustrated stairwell to the live shot.
+		Audio.duck_music(-23.0, 0.18)
+		UI.letterbox(true, 0.20)
+		Audio.sfx("step", -9.0, 0.0, 0.84)
+		player.face(Vector2.DOWN)
+		await Director.wait(0.25)
+		Audio.sfx("slam", -12.0, 0.0, 0.82)
+		Director.shake(0.28)
+		player.face(Vector2.UP)
+		king.face(Vector2.UP)
+		Audio.set_music_level(-15.0, 0.65)
+		# Match the motion in the illustration: both are already moving when control arrives.
+		var knate_path := player.global_position + Vector2(0, -142)
+		var aldric_path := king.global_position + Vector2(0, -144)
+		camera.pan_to(knate_path + Vector2(38, -125), 0.37, camera_zoom)
+		await Director.walk_all([[player, [knate_path]], [king, [aldric_path]]], 380.0)
 	_build_run_obstacles(entrance.x)
+	if not _resume.is_empty():
+		_crate_lane_x = float(_resume.lane)
+		_crate_lane_open = _crate_lane_x != 0.0
+		for i in _resume.broken:
+			var crate := world.get_node_or_null("EscapeCrate%d" % int(i))
+			if crate:
+				crate.queue_free()
+		if player.global_position.y < entrance.y - 385.0:
+			_spawn_pursuers(player.global_position + Vector2(0, 600))
+		_resume = {}
 	var king_layer := king.collision_layer
 	king.collision_layer = Combat.LAYER_ALLY
 	king.set_physics_process(false)
@@ -387,6 +436,7 @@ func _basement_chase() -> Array[Enemy]:
 	UI.hud_visible(true)
 	Quests.start("basement_escape", "Follow Grandpa", "Grandpa: This way! Hold W or Up to run deeper.", 0, false)
 	_escape_running = true
+	Game.save_game()
 	await basement_escape_finished
 	_escape_running = false
 	_siege_db = -60.0

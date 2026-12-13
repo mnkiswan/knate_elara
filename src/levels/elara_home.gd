@@ -264,7 +264,9 @@ func _bedtime() -> void:
 
 ## The first dinner uses whatever the tour gathered (storyboard scenes 5, 6, 11).
 func _dinner_lines() -> Array:
-	var lines := ["River-fish, crisped over applewood. Bramble-berries simmered with wild honey."]
+	var lines := ["River-fish, crisped over applewood. Wild cherries simmered with honey."]
+	if Game.flag("maze_honey"):
+		lines.append("On Knate's napkin, the beekeeper's label. Underneath, in Elara's hand, “He still can't point to the entrance.”")
 	if Game.item_count("veg") > 0:
 		lines.append("Bramble's first carrots, roasted sweet in the coals.")
 	if Game.item_count("egg") > 0:

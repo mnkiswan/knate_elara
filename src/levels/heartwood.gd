@@ -3,7 +3,7 @@ extends RefCounted
 ## The Heartwood after the Bramble Maze: storyboard scenes 4–13.
 ##
 ##   4  River Bridge      — the flower garden. Pick flowers for the statues.
-##   5  Forest Farm       — farmers planting. Optional: help plant seedlings.
+##   5  Forest Farm       — Hollis and Wren planting rice.
 ##   6  Lakeside Dock     — fruit grove. Optional: mango, banana, coconut.
 ##   7  Sandy Approach    — Thorn's home and the animals. Meet Thorn.
 ##   8  East Riverbank    — colony entrance, the Three Statues. Leave the flowers.
@@ -15,7 +15,7 @@ extends RefCounted
 ## Every map is populated here in code (farmers, gardeners, children, the
 ## Elder, the market's merchants, animals, insects, extra foliage), so the
 ## painted scenes stay exactly as the Map Flow board exports them.
-## Who is who: the two farmer couples work the Forest Farm, the nine merchants
+## Who is who: Hollis and Wren work the Forest Farm, the nine merchants
 ## keep their own stalls in Willowmere Market (see Market), the children play
 ## all over the colony, and Elder Willowbark lives under his tree in the
 ## Crossroads garden. Only the merchants use the painted villager portraits.
@@ -25,6 +25,7 @@ extends RefCounted
 const ART := "res://assets/props/heartwood/"
 ## Maps this module populates.
 const Colony := preload("res://src/world/colony.gd")
+const SEEDLING_HINT := "Optional: plant four seedlings in the west flower garden at River Bridge."
 const MAPS := ["forest_bridge", "forest_farm", "forest_lake", "forest_south", "forest_bank",
 	"forest_crossroads", "forest_east", "forest_bend", "village", "home", "clearing", "falls", "maze"]
 const LEVELS_DIR := "res://assets/levels/"
@@ -36,7 +37,7 @@ const STOPS := [
 	{"flag": "met_thorn", "level": "forest_south",
 		"text": "Visit Thorn and his animals, south of the River Bridge."},
 	{"flag": "tour_offering", "level": "forest_bank",
-		"text": "Leave the flowers at the Three Statues on the East Riverbank."},
+		"text": "Plant one flower before each statue on the East Riverbank."},
 	{"flag": "met_elder", "level": "forest_crossroads",
 		"text": "Meet Elder Willowbark at his tree in the Crossroads park."},
 	{"flag": "tour_market", "level": "village",
@@ -50,15 +51,16 @@ const STOPS := [
 const INTROS := {
 	"forest_bridge": [
 		"elara/happy: The River Bridge! Mind the planks, the third one squeaks.",
-		"elara/default: Every Tree-Folk child gets a flower planted in these gardens the day they're born.",
+		"elara/default: Basil and Bramble grew these gardens together. Every Tree-Folk child gets a flower planted in these gardens the day they're born.",
 		"knate/thinking: Which one is yours?",
 		"elara/flustered: …The loud orange one. Don't laugh.",
-		"elara/default: Pick three flowers for me? We'll leave them at the Three Statues on the way. It's tradition for a newcomer.",
+		"elara/default: See the little lights? Those flowers are ready to move. Take just three, roots and all.",
+		"knate/thinking: And the rest?",
+		"elara/happy: The bees get those. We'll plant ours at the Three Statues when we pray.",
 	],
 	"forest_farm": [
 		"elara/happy: The farm! Rice in the wet fields, roots in the dry ones.",
-		"elara/default: Two couples keep it. Hollis and Wren plant the rice, Bramble and Basil keep the garden beds.",
-		"elara/thinking: Bramble will never ask for help. But she'll never say no to it either.",
+		"elara/default: Hollis and Wren plant the rice together. Wren can spot a crooked row from the other side of the river.",
 	],
 	"forest_lake": [
 		"elara/excited: Lakeside! The fruit grove is just past the dock — mangoes, bananas, coconuts…",
@@ -93,6 +95,9 @@ const INTROS := {
 
 ## Pieces of the painted prop sheets that can be reused as extra foliage/decor.
 const DECOR := {
+	"sun_bloom": ["forest_bridge", Rect2(0, 0, 109, 206)],
+	"leaf_bloom": ["forest_bridge", Rect2(113, 0, 111, 205)],
+	"sky_bloom": ["forest_bridge", Rect2(228, 0, 109, 205)],
 	"lavender": ["forest_bridge", Rect2(497, 0, 56, 91)],
 	"flower_pink": ["forest_bridge", Rect2(729, 0, 69, 79)],
 	"flower_yellow": ["forest_bridge", Rect2(1131, 0, 81, 70)],
@@ -118,7 +123,7 @@ const DECOR := {
 	"crate_table": ["village", Rect2(2797, 812, 628, 238)],
 }
 
-const FLOWER_ICONS := ["flower_pink", "flower_blue", "flower_gold"]
+const PRAYER_BLOOMS := ["sun_bloom", "leaf_bloom", "sky_bloom"]
 
 ## Optional snake fights: one nest per forest map, off the story path. Nothing
 ## attacks until the player chooses to disturb it (see SnakeNest). Each map
@@ -264,10 +269,7 @@ static func start(lvl: Level) -> void:
 	match id:
 		"forest_bridge":
 			if not Quests.is_active("flowers") and not Game.flag("tour_flowers"):
-				Quests.start("flowers", "Flowers for the Statues", "Pick three flowers in the bridge gardens.", 3)
-		"forest_farm":
-			if not Quests.is_active("farm_help") and not Quests.is_done("farm_help"):
-				Quests.start("farm_help", "Bramble's Seedlings", "Optional: plant the four seedlings on the farm.", 4)
+				Quests.start("flowers", "Flowers for the Statues", "Pick three marked flowers in the bridge gardens.", 3)
 		"forest_lake":
 			if not Quests.is_active("fruit") and not Quests.is_done("fruit"):
 				Quests.start("fruit", "Fruit for Dinner", "Optional: shake a mango, a banana and a coconut loose in the grove.", 3)
@@ -546,6 +548,7 @@ static func _barks(day: Array, sad: Array) -> Array:
 # 4 · River Bridge — flower garden
 # ======================================================================
 static func _pop_bridge(lvl: Level) -> void:
+	_west_garden(lvl)
 	critters(lvl, "butterfly", Rect2(80, 80, 3900, 1300), 12)
 	critters(lvl, "bee", Rect2(1500, 60, 2500, 500), 6)
 	critters(lvl, "bee", Rect2(60, 60, 900, 1300), 4)
@@ -563,10 +566,6 @@ static func _pop_bridge(lvl: Level) -> void:
 	child(lvl, false, "Bud", Vector2(2300, 2350), ["villager: I'm watching the fish. That one's called Gerald. That one's also called Gerald."],
 		_barks(["Hi, Gerald!", "Fishies!"], ["The fish are hiding today."]), {"role": "sit"})
 	if Game.flag("tour_started") and not Game.flag("tour_flowers"):
-		var spots := [Vector2(2250, 430), Vector2(3350, 760), Vector2(620, 880)]
-		for i in spots.size():
-			glow_item(lvl, FLOWER_ICONS[i], spots[i], "flowers", "flower", "Pick flower")
-		lvl.set_meta("poi_tour_flowers", _poi(lvl, spots[0]))
 		if not Quests.quest_completed.is_connected(_on_flowers):
 			Quests.quest_completed.connect(_on_flowers)
 
@@ -583,14 +582,14 @@ static func _on_flowers(id: String) -> void:
 		return
 	Quests.quest_completed.disconnect(_on_flowers)
 	await Director.say([
-		"elara/bliss: Perfect. The Statues will love those.",
+		"elara/bliss: That's three. Keep the roots wrapped in this damp cloth.",
 		"elara/default: Thorn lives just south of the bridge — let's say hello on the way. Then the riverbank.",
 	])
 	advance("tour_flowers")
 
 
 # ======================================================================
-# 5 · Forest Farm — farmers at work, optional seedlings
+# 5 · Forest Farm — farmers at work
 # ======================================================================
 static func _pop_farm(lvl: Level) -> void:
 	# Rice farmers, husband and wife, knee-deep in the planted paddy.
@@ -604,18 +603,8 @@ static func _pop_farm(lvl: Level) -> void:
 			"villager: Hollis plants, I count. If I didn't count, he'd plant the whole forest."]]]:
 		var fr := folk(lvl, "work", f[0], f[1], f[2], f[3], rice, {"radius": 0.0, "in_water": true})
 		fr.interact.radius = 300.0
-	# Gardeners, also a couple: they keep the dry beds, the paths and the seedlings.
-	var beds := _barks(["Rake, rake, rake…", "Weeds again. Always weeds.", "Lovely soil this year."],
-		["Keep the beds tidy for when she's back."])
-	folk(lvl, "work", "gardener_basil", "Gardener Basil", Vector2(2350, 2700),
-		["villager: Bramble's the brains, I'm the rake. Forty years married and that's never changed.",
-		"villager: Seedlings go in the mounds by the path. Gentle hands, sky-boy."], beds, {"radius": 140.0})
 	child(lvl, false, "Rowan", Vector2(2400, 3150), ["villager: Bramble says if I plant straight rows I get honey cake. My rows are VERY straight."],
 		_barks(["Straight rows, straight rows…", "Honey cake, honey cake!"], ["…"]), {"radius": 260.0})
-	var bramble := folk(lvl, "work", "gardener_bramble", "Gardener Bramble", Vector2(1800, 3150), [],
-		_barks(["Seedlings by the path, if you're offering…", "Basil! You missed a weed!"], []), {"radius": 120.0})
-	bramble.set_meta("story", true)
-	bramble.talked.connect(func(_n: NPC) -> void: _talk_bramble())
 	critters(lvl, "bird", Rect2(1700, 2100, 900, 1500), 5, true)
 	critters(lvl, "bird", Rect2(500, 400, 1200, 300), 3, true)
 	critters(lvl, "chicken", Rect2(2700, 1650, 1200, 250), 5, true)
@@ -626,15 +615,40 @@ static func _pop_farm(lvl: Level) -> void:
 	decor(lvl, "hay", snap(lvl, Vector2(2950, 1900), 30), 1.0)
 	decor(lvl, "barrel", snap(lvl, Vector2(2200, 3500), 30), 0.8)
 	decor(lvl, "hay_small", snap(lvl, Vector2(1700, 3550), 30), 1.0)
+
+
+static func _west_garden(lvl: Level) -> void:
+	# Gardeners, also a couple: they keep the dry beds, the paths and the seedlings.
+	var beds := _barks(["Mind the marigolds…", "Weeds again. Always weeds.", "The lavender's full of bees."],
+		["Keep the beds tidy for when she's back."])
+	var basil := folk(lvl, "work", "gardener_basil", "Gardener Basil", Vector2(725, 610),
+		["villager: Bramble's the brains, I'm the rake. Forty years married and that's never changed.",
+		"villager: The little mounds along the flowers are for Bramble's seedlings. Gentle hands, sky-boy."], beds, {"radius": 60.0})
+	var bramble := folk(lvl, "work", "gardener_bramble", "Gardener Bramble", Vector2(305, 905), [],
+		_barks(["A little water for the seedlings…", "Basil! You missed a weed!"], []), {"radius": 55.0})
+	bramble.set_meta("story", true)
+	bramble.talked.connect(func(_n: NPC) -> void: _talk_bramble())
+
 	if Jobs.active("fav_rake") and not Game.flag("rake_done"):
 		_leaf_piles(lvl)
-	if Quests.is_done("farm_help"):
-		for p in _mound_spots():
-			art(lvl, "mound_planted", snap(lvl, p, 20), 1.0)
-		return
-	for p in _mound_spots():
-		var spot := snap(lvl, p, 20)
-		var m := art(lvl, "mound", spot, 1.0)
+	else:
+		var on_job := func(id: String) -> void:
+			if id == "fav_rake":
+				_leaf_piles(lvl)
+		Quests.quest_started.connect(on_job)
+		lvl.tree_exiting.connect(Quests.quest_started.disconnect.bind(on_job), CONNECT_ONE_SHOT)
+	var garden := preload("res://src/world/flower_garden.gd").new()
+	garden.setup(lvl, basil, bramble)
+	# Older saves recorded only a count. New saves remember the exact spots.
+	var planted := int(Quests.quests.get("farm_help", {}).get("progress", 0))
+	var filled := int(Game.flag("west_seedlings", (1 << planted) - 1))
+	var spots := _mound_spots()
+	for i in spots.size():
+		var spot := snap(lvl, spots[i], 20)
+		garden.prepare(6 + i, spot)
+		if (filled & (1 << i)) != 0 or Quests.is_done("farm_help"):
+			garden.plant(6 + i, spot, Game.play_time, Jobs.day())
+			continue
 		var it := Interactable.new()
 		it.prompt = "Plant seedling"
 		it.prompt_height = 80.0
@@ -644,8 +658,9 @@ static func _pop_farm(lvl: Level) -> void:
 		lvl.world.add_child(it)
 		it.interacted.connect(func(_by: Node) -> void:
 			if not Quests.is_active("farm_help"):
-				Quests.start("farm_help", "Bramble's Seedlings", "Optional: plant the four seedlings on the farm.", 4)
-			m.texture = load(ART + "mound_planted.png")
+				Quests.start("farm_help", "Bramble's Seedlings", SEEDLING_HINT, 4)
+			Game.set_flag("west_seedlings", int(Game.flag("west_seedlings", filled)) | (1 << i))
+			garden.plant(6 + i, spot, Game.play_time, Jobs.day())
 			Audio.sfx("rustle", -4.0)
 			FX.dust(spot, Color(0.55, 0.4, 0.25, 0.7), 10)
 			Quests.progress("farm_help"))
@@ -655,7 +670,7 @@ static func _pop_farm(lvl: Level) -> void:
 
 static func _leaf_piles(lvl: Level) -> void:
 	var left := [0]
-	for p in [Vector2(2500, 2500), Vector2(2650, 2850), Vector2(2450, 3200), Vector2(2200, 3350)]:
+	for p in [Vector2(245, 660), Vector2(470, 710), Vector2(776, 880), Vector2(420, 1080)]:
 		var spot := snap(lvl, p, 30)
 		var pile := Node2D.new()
 		pile.position = spot
@@ -685,7 +700,7 @@ static func _leaf_piles(lvl: Level) -> void:
 
 
 static func _mound_spots() -> Array:
-	return [Vector2(1900, 2600), Vector2(2150, 2600), Vector2(1900, 2820), Vector2(2150, 2820)]
+	return [Vector2(305, 510), Vector2(505, 510), Vector2(620, 1080), Vector2(820, 1080)]
 
 
 static func _talk_bramble() -> void:
@@ -694,12 +709,12 @@ static func _talk_bramble() -> void:
 		return
 	await say_as("Gardener Bramble", [
 		"villager: Elara! And this must be the boy from the sky. Everyone's talking.",
-		"villager: Don't suppose you've got hands free? Four seedlings by the path, waiting for the ground.",
+		"villager: Don't suppose you've got hands free? Four seedlings need planting along the top and bottom flower beds.",
 		"elara/happy: We'd love to! Right, Knate?",
 		"knate/grin: How hard can it be?",
 	])
 	if not Quests.is_active("farm_help"):
-		Quests.start("farm_help", "Bramble's Seedlings", "Optional: plant the four seedlings on the farm.", 4)
+		Quests.start("farm_help", "Bramble's Seedlings", SEEDLING_HINT, 4)
 
 
 static func _on_farm(id: String) -> void:
@@ -786,7 +801,7 @@ static func _pop_south(lvl: Level) -> void:
 		return
 	var thorn: NPC = load("res://scenes/actors/thorn_npc.tscn").instantiate()
 	thorn.custom_talk = true
-	lvl.add_actor(thorn, snap(lvl, Vector2(2620, 2080)))
+	lvl.add_actor(thorn, snap(lvl, Vector2(2340, 2080)))
 	thorn.talked.connect(func(_n: NPC) -> void: _talk_thorn())
 	lvl.set_meta("poi_met_thorn", thorn)
 
@@ -824,51 +839,76 @@ static func _pop_bank(lvl: Level) -> void:
 	critters(lvl, "firefly", Rect2(300, 1300, 3600, 800), 4)
 	var base := Vector2(2150, 1500)
 	var names := ["statue_water", "statue_land", "statue_forest"]
-	var middle: Node2D
+	var planted: Dictionary = Game.flag("prayer_planted", {})
 	for i in 3:
-		var p := snap(lvl, base + Vector2((i - 1) * 260, -abs(i - 1) * -30.0), 40)
-		var s := art(lvl, names[i], p, 0.85, 40.0)
+		var p := snap(lvl, base + Vector2((i - 1) * 260, abs(i - 1) * 30.0), 40)
+		art(lvl, names[i], p, 0.85, 40.0)
 		candle(lvl, p + Vector2(-50, 20))
 		candle(lvl, p + Vector2(48, 24))
-		if i == 1:
-			middle = s
-	if Game.flag("tour_offering"):
-		for i in 3:
-			art(lvl, FLOWER_ICONS[i], middle.position + Vector2((i - 1) * 22, -50), 0.7)
-		return
-	var it := Interactable.new()
-	it.prompt = "Leave flowers"
-	it.prompt_height = 260.0
-	it.radius = 190.0
-	it.position = middle.position + Vector2(0, 40)
-	lvl.world.add_child(it)
-	lvl.set_meta("poi_tour_offering", it)
-	it.interacted.connect(func(_by: Node) -> void: _offering(lvl, it, middle))
+		var foot := p + Vector2(0, 97)
+		if Game.flag("tour_offering") or planted.has(names[i]):
+			_shrine_flower(lvl, foot, planted.get(names[i], PRAYER_BLOOMS[i]))
+			continue
+		var it := Interactable.new()
+		it.prompt = "Plant prayer flower"
+		it.prompt_height = 100.0
+		it.radius = 148.0
+		it.position = foot
+		lvl.world.add_child(it)
+		it.add_to_group("prayer_plots")
+		if not lvl.has_meta("poi_tour_offering"):
+			lvl.set_meta("poi_tour_offering", it)
+		it.interacted.connect(func(_by: Node) -> void: _offering(lvl, it, names[i], base))
 
 
-static func _offering(lvl: Level, it: Interactable, statue: Node2D) -> void:
+static func _shrine_flower(lvl: Level, foot: Vector2, kind: String) -> Sprite2D:
+	art(lvl, "mound", foot - Vector2(0, 12), 0.7)
+	var stem := decor(lvl, kind, foot, 0.55, true)
+	stem.add_to_group("prayer_flowers")
+	return stem
+
+
+static func _offering(lvl: Level, it: Interactable, statue: String, base: Vector2) -> void:
 	if not Game.flag("tour_flowers"):
 		await Director.say(["elara/default: We need flowers first — the gardens by the River Bridge are full of them."])
 		return
 	if not Game.flag("met_thorn"):
 		await Director.say(["elara/thinking: Hmm… Thorn would never forgive me if we did the Statues without him meeting you. He's just south of the bridge."])
 		return
+	var planted: Dictionary = Game.flag("prayer_planted", {})
+	if planted.has(statue) or Game.item_count("flower") == 0:
+		return
 	it.set_enabled(false)
+	var bouquet: Array = Game.flag("prayer_bouquet", PRAYER_BLOOMS)
+	var kind: String = bouquet[planted.size()]
+	planted[statue] = kind
+	Game.set_flag("prayer_planted", planted)
+	Game.remove_item("flower", 1)
+	var bloom := _shrine_flower(lvl, it.position, kind)
+	bloom.scale = Vector2.ONE * 0.15
+	bloom.create_tween().set_trans(Tween.TRANS_SINE).tween_property(bloom, "scale", Vector2.ONE * 0.55, 0.45)
+	Audio.sfx("rustle", -4.0)
+	if planted.size() < 3:
+		UI.toast("Prayer flowers planted · %d/3" % planted.size())
+		for plot in lvl.get_tree().get_nodes_in_group("prayer_plots"):
+			if plot.enabled:
+				lvl.set_meta("poi_tour_offering", plot)
+				guide(lvl)
+				break
+		return
 	await Director.begin()
 	await Director.say([
-		"narrator: Elara takes the three flowers and lays one at the foot of each statue.",
-		"elara/default: For the ones who came before. Every Tree-Folk leaves something. Flowers, a song… I usually leave a little of whatever I cooked.",
-		"knate/thinking: Do they ever eat it?",
-		"elara/laugh: Of course not, silly. The dead don't eat. They just like to be remembered.",
+		"narrator: Knate pats the last handful of earth around the roots. Elara folds her hands.",
+		"elara/default: For those who walked here before us. May you hear the river and feel the sun.",
+		"knate/thinking: Can I say a name, too?",
+		"elara/default: Of course. I'll stay with you.",
+		"narrator: For a little while, only the river speaks.",
 	])
-	for i in 3:
-		art(lvl, FLOWER_ICONS[i], statue.position + Vector2((i - 1) * 22, -50), 0.7)
-	Game.remove_item("flower", Game.item_count("flower"))
 	Audio.sfx("chime", -6.0)
 	await Director.wait(0.6)
 	# The candles gutter, though there is no wind: the first hint that the dead are listening.
 	for c in lvl.world.get_children():
-		if c is Node2D and c.get_child_count() > 0 and c.get_child(0) is Sprite2D and (c.get_child(0) as Sprite2D).material is CanvasItemMaterial and c.position.distance_to(statue.position) < 400:
+		if c is Node2D and c.get_child_count() > 0 and c.get_child(0) is Sprite2D and (c.get_child(0) as Sprite2D).material is CanvasItemMaterial and c.position.distance_to(base) < 400:
 			var f := c.get_child(0) as Sprite2D
 			var t := f.create_tween()
 			t.tween_property(f, "modulate:a", 0.15, 0.25)

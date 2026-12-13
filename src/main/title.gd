@@ -11,6 +11,15 @@ func _ready() -> void:
 	Director.reset()
 	Game.level = null
 	Game.player = null
+	var latest := Game.latest_save()
+	%Continue.disabled = latest.is_empty()
+	if not latest.is_empty():
+		%Continue.text = "Continue\n" + Game.describe_save(latest)
+		%Continue.add_theme_font_size_override("font_size", 26)
+	_wire(%Continue, func():
+		if not Game.continue_latest():
+			UI.toast("Could not open this save."))
+	_wire(%NewGame, _new_journey)
 	if Game.has_save():
 		%EpisodeOne.subtitle = "Continue · " + Game.save_summary()
 	if Game.has_save(true):
@@ -26,10 +35,35 @@ func _ready() -> void:
 	_wire(%Credits, _credits)
 	_wire(%Quit, get_tree().quit)
 	%Quit.visible = not OS.has_feature("web")
-	%EpisodeOne.grab_focus()
+	if %Continue.disabled:
+		%NewGame.grab_focus()
+	else:
+		%Continue.grab_focus()
 	Audio.play_ambience("")
 	Audio.play_music("theme_title", 1.0)
 	UI.fade_in(0.45)
+
+
+func _new_journey() -> void:
+	if Game.latest_save().is_empty():
+		Game.new_game(true, true)
+		return
+	var modal := Menus.make_modal("Start a new game?", 820)
+	var root: Control = modal[0]
+	var body: VBoxContainer = modal[1]
+	var note := T.label("Start at the palace. This replaces your prologue progress now and your episode saves as you reach each episode.", 26, T.MUTED)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(note)
+	var cancel := Menus.button("Cancel", func():
+		root.queue_free()
+		%NewGame.grab_focus())
+	body.add_child(cancel)
+	body.add_child(Menus.button("Start New Game", func():
+		root.queue_free()
+		Game.new_game(true, true)))
+	UI.open_modal(root)
+	cancel.grab_focus()
 
 
 func _tint_prologue() -> void:
@@ -84,13 +118,13 @@ func _choose_episode(snow: bool) -> void:
 ## The Prologue starts a full journey that carries on into Episode I and II.
 ## With an Episode I checkpoint on file, the player can still just replay it.
 func _choose_prologue() -> void:
-	if not Game.has_save():
+	if Game.latest_save().is_empty():
 		Game.new_game(true, true)
 		return
 	var modal := Menus.make_modal("Prologue", 840)
 	var root: Control = modal[0]
 	var body: VBoxContainer = modal[1]
-	var note := T.label("A new journey plays on into Episode I. Your Episode I checkpoint is replaced once Knate reaches the Heartwood.", 26, T.MUTED)
+	var note := T.label("A new journey replaces your prologue progress. Your Episode I checkpoint is replaced once Knate reaches the Heartwood.", 26, T.MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(note)

@@ -39,7 +39,7 @@ var _dash_cd := 0.0
 var _dash_dir := Vector2.ZERO
 var _ghost_t := 0.0
 var _focus: Node = null
-var _step_frame := -1
+var _steps := preload("res://src/world/footsteps.gd").new()
 var _summon: Node = null
 var _attack_names: Array[String] = []
 var _aim_target: Node2D = null
@@ -214,9 +214,9 @@ func _on_frame_changed() -> void:
 		_hit_done = true
 		_do_hit()
 	elif state == State.MOVE and sprite.animation.begins_with("run"):
-		if sprite.frame in [1, 3] and sprite.frame != _step_frame:
-			Audio.sfx("step", -16.0, 0.15)
-		_step_frame = sprite.frame
+		if sprite.frame in [1, 3] and Game.player == self and controls_enabled \
+				and not Director.busy and move_input != Vector2.ZERO:
+			_steps.land(self)
 
 
 func _do_hit() -> void:

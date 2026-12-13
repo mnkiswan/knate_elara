@@ -10,6 +10,9 @@ extends NPC
 ## Talking to them plays `lines`; walking near them makes them speak a short
 ## bark over their head now and then.
 
+signal work_stroke
+var work_site := Vector2.INF
+
 const SHEET := preload("res://assets/characters/villagers/villagers.png")
 ## The nine painted villagers on the sheet: region, scale.
 const LOOKS := [
@@ -218,6 +221,24 @@ func _patrol(delta: float) -> void:
 
 
 func _working(delta: float) -> void:
+	if work_site.is_finite():
+		if Director.busy:
+			return
+		var travel := work_site + Vector2(46, -29) - global_position
+		if travel.length() > 10.0:
+			move_input = travel.normalized() * 0.72
+			set_facing(move_input)
+			_work = 0.0
+			return
+		set_facing(Vector2.DOWN)
+		_work += delta
+		if _work >= 1.3:
+			_work = 0.0
+			if Game.player and global_position.distance_to(Game.player.global_position) < 700.0:
+				FX.dust(work_site, Color(0.55, 0.4, 0.25, 0.55), 4)
+				Audio.sfx_at("hoe_thunk", work_site, -17.0)
+			work_stroke.emit()
+		return
 	_work += delta
 	if _work > 1.3:
 		_work = 0.0

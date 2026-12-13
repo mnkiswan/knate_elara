@@ -42,14 +42,32 @@ offset_top = -470.0
 offset_right = 940.0
 offset_bottom = 470.0
 alignment = 1
-theme_override_constants/separation = 18
+theme_override_constants/separation = 14
 
 [node name="Logo" type="TextureRect" parent="Column"]
-custom_minimum_size = Vector2(800, 250)
+custom_minimum_size = Vector2(800, 194)
 layout_mode = 2
 texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Journey" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NewGame" type="Button" parent="Column/Journey"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(306, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "New Game"
+
+[node name="Continue" type="Button" parent="Column/Journey"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Continue"
 
 [node name="Prologue" type="Button" parent="Column"]
 unique_name_in_owner = true

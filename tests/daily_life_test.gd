@@ -169,18 +169,22 @@ func _ready() -> void:
 	for r in get_tree().get_nodes_in_group("residents"):
 		if r.display_name == "Farmer Wren":
 			wren = r
-		if r.display_name == "Gardener Basil":
-			basil = r
+		_check(not r.display_name.begins_with("Gardener "), "no gardener on farm")
 	wren.interact.interact(Game.player)
 	await _idle()
 	_check(Quests.is_done("gig_bread_run") and Game.item_count("parcel") == 0, "Wren takes Hazel's bread")
+	await _goto("forest_bridge")
+	for r in get_tree().get_nodes_in_group("residents"):
+		if r.display_name == "Gardener Basil":
+			basil = r
 	basil.interact.interact(Game.player)
 	await _idle()
 	_check(Quests.is_active("fav_rake"), "Basil asks for help raking")
-	await _goto("forest_farm", "from_4_1")
+	reach = _reach()
 	var piles := get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Rake the leaves")
 	_check(piles.size() == 4, "four leaf piles appear")
 	for p in piles:
+		_check(_reachable(reach, p.get_parent().global_position), "leaf pile reachable")
 		await _interact(p.get_parent())
 	_check(Game.flag("rake_done"), "raking them all finishes the job")
 	for r in get_tree().get_nodes_in_group("residents"):
@@ -188,6 +192,7 @@ func _ready() -> void:
 			r.interact.interact(Game.player)
 	await _idle()
 	_check(Quests.is_done("fav_rake") and Game.item_count("honey_jar") == 1, "Basil gives a jar of honey")
+	await _goto("forest_farm", "from_4_1")
 	var nest: SnakeNest = null
 	for n in Game.level.world.get_children():
 		if n is SnakeNest:

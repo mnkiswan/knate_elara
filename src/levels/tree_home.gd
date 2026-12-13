@@ -142,6 +142,7 @@ func sleep() -> void:
 	if choice != 0:
 		return
 	await Director.begin(false)
+	UI.hud_visible(false)
 	await UI.fade_out(0.35)
 	var old := player.position
 	player.hide()
@@ -149,7 +150,7 @@ func sleep() -> void:
 	# Reuse the painted blanket as a foreground layer over the sleeping character.
 	var sleeper := Sprite2D.new()
 	sleeper.texture = player.sprite.sprite_frames.get_frame_texture("idle_down", 0)
-	sleeper.position = Vector2(729, 558)
+	sleeper.position = Vector2(729, 529)
 	sleeper.scale = Vector2.ONE * 175.0 / sleeper.texture.get_height()
 	sleeper.rotation = -0.09
 	add_child(sleeper)
@@ -183,5 +184,6 @@ func sleep() -> void:
 	Game.next_spawn = "morning"
 	Game.save_game()
 	await UI.fade_in(0.65)
+	UI.hud_visible(true)
 	await Director.end()
 	UI.toast("Day %d • Good morning!" % Jobs.day() if overnight else "Rested and ready for the outing.")

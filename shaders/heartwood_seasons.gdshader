@@ -1,7 +1,9 @@
 shader_type canvas_item;
 
 uniform int season = 1;
-uniform bool breeze = false;
+uniform vec4 crown = vec4(0.0); // atlas pixels: left, top, width, leafy height
+uniform bool painted_crowns = false;
+uniform sampler2D canopy_mask : filter_linear, repeat_disable;
 uniform vec2 water_extent = vec2(0.0);
 uniform sampler2D depth_map : filter_linear, repeat_disable;
 varying vec2 world_position;
@@ -9,6 +11,12 @@ varying vec4 tint;
 
 float foliage(vec3 c) {
 	return smoothstep(0.025, 0.115, c.g - max(c.r * 0.95, c.b * 1.06));
+}
+
+// Carry the dark ink outline along with the leaf silhouette.
+float leaf_or_outline(vec4 c) {
+	float ink = 1.0 - smoothstep(0.05, 0.14, max(max(c.r, c.g), c.b));
+	return mix(1.0, max(foliage(c.rgb), ink), c.a);
 }
 
 void vertex() {
@@ -23,16 +31,37 @@ void fragment() {
 	if (water_extent.x > 0.0) {
 		depth = texture(depth_map, p / water_extent).r;
 	}
-	if (breeze && depth < 0.1) {
-		float leaves = foliage(painted.rgb) * (1.0 - smoothstep(0.52, 0.84, painted.g));
-		if (leaves > 0.0) {
-			float gust = sin(TIME * 1.65 - p.x * 0.009 + p.y * 0.005);
-			float rustle = sin(3.5 * TIME - p.x * 0.031 + sin(p.y * 0.046));
-			vec2 shift = vec2(4.3 * gust + 1.6 * rustle, 1.4 * rustle + gust);
-			vec4 moving = texture(TEXTURE, UV + TEXTURE_PIXEL_SIZE * shift * leaves);
-			painted.rgb = mix(painted.rgb, moving.rgb, foliage(moving.rgb) * moving.a);
-			painted.rgb *= 1.0 + (gust * 0.046 + rustle * 0.023) * leaves;
+	// World coordinates carry the same gust through adjacent trees and tile seams.
+	float weight = 0.0;
+	vec2 pixel = UV / TEXTURE_PIXEL_SIZE;
+	if (painted_crowns) {
+		weight = texture(canopy_mask, UV).r;
+	} else if (crown.w > 0.0) {
+		float down = (pixel.y - crown.y) / crown.w;
+		vec2 edge = min(pixel - crown.xy, crown.xy + crown.zw - pixel);
+		weight = (1.0 - smoothstep(0.22, 1.0, down)) * smoothstep(0.0, 19.0, min(edge.x, edge.y));
+	}
+	if (weight > 0.0 && depth < 0.01) {
+		float gust = sin(TIME * 1.48 - p.x * 0.005 + p.y * 0.002);
+		float ripple = sin(TIME * 2.1 - p.x * 0.016 + p.y * 0.012 + gust);
+		float rustle = sin(TIME * 3.7 - p.x * 0.047 + p.y * 0.031 + ripple);
+		vec2 offset = vec2(6.0 * gust + 2.5 * ripple + rustle, 1.6 * ripple + rustle);
+		float green = foliage(painted.rgb);
+		if (painted_crowns) {
+			// Only sample within the masked leaves. Never drag bark or grass along.
+			vec2 sample_uv = UV + TEXTURE_PIXEL_SIZE * offset * weight * green;
+			vec4 moving = texture(TEXTURE, sample_uv);
+			float inside = texture(canopy_mask, sample_uv).r * foliage(moving.rgb);
+			painted.rgb = mix(painted.rgb, moving.rgb, inside * green * weight);
+		} else {
+			// Allow the silhouette to move into transparent padding, never adjacent atlas art.
+			vec2 q = clamp(pixel + offset * weight * min(1.0, crown.z / 520.0),
+				crown.xy + vec2(0.5), crown.xy + crown.zw - vec2(0.5));
+			vec4 moving = texture(TEXTURE, q * TEXTURE_PIXEL_SIZE);
+			painted = mix(painted, moving, leaf_or_outline(painted) * leaf_or_outline(moving));
 		}
+		// A faint passing highlight keeps even flat areas of the crown alive.
+		painted.rgb *= 1.0 + weight * foliage(painted.rgb) * (0.034 * ripple + 0.018 * rustle);
 	}
 	vec3 base = painted.rgb;
 	float light = dot(base, vec3(0.24, 0.62, 0.14));

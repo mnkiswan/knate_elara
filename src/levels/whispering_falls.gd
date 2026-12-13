@@ -64,6 +64,6 @@ func _on_quest_done(id: String) -> void:
 	set_exit("East", true)
 	await Director.say([
 		"elara/bliss: Three beauties! That's the main course sorted.",
-		"elara/excited: Now dessert — wild bramble-berries grow in the maze to the east.",
+		"elara/excited: Now dessert — wild cherries grow in the maze to the east.",
 	])
-	Quests.start("berries", "Dinner, Part Two", "Gather bramble-berries in the hedge maze.", 6)
+	Quests.start("berries", "Dinner, Part Two", "Pick six handfuls of red cherries from the hedges.", 6)

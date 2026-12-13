@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/thorn_home.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/levels/thorn_home/FarmerHouse.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/levels/thorn_home/FarmerHouseAssets.png" id="3"]
+
+[node name="ThornHome" type="Node2D"]
+script = ExtResource("1")
+level_id = "thorn_home"
+bounds = Rect2(0, 0, 1861, 2240)
+music = "hearth"
+camera_zoom = 1.06
+player_character = "elara"
+companion = "knate"
+show_banner = false
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+
+[node name="Painting" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Chest" type="Sprite2D" parent="World"]
+position = Vector2(1676, 1159)
+offset = Vector2(0, -139)
+texture = ExtResource("3")
+region_enabled = true
+region_rect = Rect2(442, 312, 138, 278)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Markers"]
+position = Vector2(928, 1590)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Interior" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(85, 924, 210, 801, 347, 629, 724, 540, 1010, 550, 1380, 591, 1600, 696, 1764, 902, 1750, 1370, 1670, 1510, 1540, 1654, 1330, 1730, 1090, 1798, 1090, 1950, 766, 1950, 766, 1798, 450, 1720, 235, 1615, 115, 1420, 85, 1250, 85, 924)
+
+[node name="Bed" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(311, 541, 550, 541, 550, 925, 311, 925)
+
+[node name="Nightstand" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(580, 562, 744, 562, 744, 670, 667, 710, 585, 671)
+
+[node name="Table" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1220, 605, 1536, 595, 1536, 874, 1220, 860)
+
+[node name="Chest" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1618, 993, 1740, 993, 1740, 1153, 1618, 1153)
+
+[node name="Cupboard" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(87, 910, 210, 910, 210, 1160, 174, 1244, 87, 1244)
+
+[node name="Exits" type="Node2D" parent="."]

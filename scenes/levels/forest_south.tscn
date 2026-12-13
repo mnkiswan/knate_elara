@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvl53ieyx42yg"]
 
-[ext_resource type="Script" uid="uid://b6efbw33aye6o" path="res://src/levels/level.gd" id="1_r"]
+[ext_resource type="Script" path="res://src/levels/forest_south.gd" id="1_r"]
 [ext_resource type="Texture2D" uid="uid://dp8a324n11vny" path="res://assets/levels/forest_south/bg_0_0_0.webp" id="2_r"]
 [ext_resource type="Texture2D" uid="uid://b4yit3w3ak6tl" path="res://assets/levels/forest_south/props.png" id="3_r"]
 [ext_resource type="Script" uid="uid://j0vqsovl2ell" path="res://src/world/exit.gd" id="ForestExit"]
@@ -1127,6 +1127,13 @@ polygon = PackedVector2Array(2454, -44, 2459, -113, 3853, -111, 3846, -19, 3952,
 build_mode = 1
 polygon = PackedVector2Array(-4, -4, 4100, -4, 4100, 4100, -4, 4100)
 
+[node name="Balcony" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(2246, 1160, 2360, 1075, 2430, 1120, 2560, 1155, 2700, 1155, 2850, 1100, 2900, 1075, 3000, 1150, 2960, 1220, 2830, 1280, 2650, 1314, 2480, 1290, 2330, 1240, 2246, 1160)
+
+[node name="Roots" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2535, 1760, 2690, 1790, 2725, 1950, 2650, 2002, 2550, 1990, 2490, 1950)
+
 [node name="Markers" type="Node2D" parent="." unique_id=2079676076]
 
 [node name="start" type="Marker2D" parent="Markers" unique_id=686210981]
@@ -1134,6 +1141,12 @@ position = Vector2(3138, 200)
 
 [node name="from_4_1" type="Marker2D" parent="Markers" unique_id=1486733247]
 position = Vector2(3138, 200)
+
+[node name="porch" type="Marker2D" parent="Markers"]
+position = Vector2(2625, 1202)
+
+[node name="ladder" type="Marker2D" parent="Markers"]
+position = Vector2(2610, 2060)
 
 [node name="Exits" type="Node2D" parent="." unique_id=608417753]
 

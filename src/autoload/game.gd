@@ -14,6 +14,7 @@ const CAMPAIGN_SAVE_PATH := "user://frostveil_campaign.json"
 
 ## Stable level IDs are shared by checkpoints and Map Flow.
 const LEVELS := {
+	"thorn_home": "res://scenes/levels/thorn_home.tscn",
 	"living_room": "res://scenes/levels/living_room.tscn",
 	"kitchen": "res://scenes/levels/kitchen.tscn",
 	# Episode I · Aldermere and Heartwood
@@ -93,6 +94,7 @@ const LEVELS := {
 	"snow_chapel": "res://scenes/levels/snow_realm.tscn",
 }
 const LEVEL_NAMES := {
+	"thorn_home": "Thorn's Treehouse",
 	"living_room": "Elara's Living Room",
 	"kitchen": "Elara's Kitchen",
 	"castle_prison_east": "East Prison",
@@ -212,6 +214,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if level and not get_tree().paused:
 		play_time += delta
+		_autosave_time += delta
+		if _autosave_time >= 5.0 and _can_resume_here():
+			_autosave_time = 0.0
+			save_game()
 	if _hitstop_until > 0 and Time.get_ticks_msec() >= _hitstop_until:
 		_hitstop_until = 0
 		Engine.time_scale = 1.0
@@ -350,7 +356,7 @@ func spend_necro(amount: float) -> bool:
 
 
 # --------------------------------------------------------------- routing
-## While the Prologue plays, nothing is written to an episode slot.
+## A full journey has its own opening save. Standalone replays never write.
 var standalone_prologue := false
 ## A run started from the Prologue carries on into Episode I after the portal,
 ## then into Episode II from the Episode I ending.
@@ -392,6 +398,8 @@ func finish_prologue() -> void:
 
 
 func _reset_progress() -> void:
+	_pending_save = {}
+	_autosave_time = 0.0
 	standalone_prologue = false
 	prologue_continues = false
 	room_preview = false
@@ -494,7 +502,7 @@ func register_level(l: Node) -> void:
 	if not flag("map_seen_" + current_level_id) and LEVELS.has(current_level_id):
 		set_flag("map_seen_" + current_level_id)
 	var refilled := 0
-	if _refill_on_load or current_level_id in FLASK_REFILL_LEVELS:
+	if _refill_on_load or (_pending_save.is_empty() and current_level_id in FLASK_REFILL_LEVELS):
 		refilled = refill_flasks()
 	_refill_on_load = false
 	if refilled > 0:
@@ -508,6 +516,8 @@ func set_objective(pos) -> void:
 
 
 func goto_title() -> void:
+	if _can_resume_here():
+		save_game()
 	transitioning = true
 	await UI.fade_out(0.6)
 	Director.reset()
@@ -560,11 +570,81 @@ func has_save(episode_two := false, legacy_snow := false) -> bool:
 	return FileAccess.file_exists(_save_path(episode_two, legacy_snow))
 
 
-func save_game() -> void:
-	if room_preview or standalone_prologue:
+const JOURNEY_PATH := "user://palace_journey.json"
+var _pending_save := {}
+var _autosave_time := 0.0
+
+
+func _can_resume_here() -> bool:
+	return not transitioning and not room_preview and is_instance_valid(level) and level.checkpoint \
+		and is_instance_valid(player) and player.controls_enabled and not player.dead and player.hp > 0 \
+		and not Director.busy and not (standalone_prologue and not prologue_continues)
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		if is_inside_tree() and _can_resume_here():
+			save_game()
+
+
+func _read_save(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or (not LEVELS.has(data.get("level")) and data.get("level") != "realm_fall"):
+		return {}
+	for key in ["inventory", "holders", "flags", "quests", "position"]:
+		if not data.get(key, {}) is Dictionary:
+			return {}
+	return data
+
+
+func latest_save() -> Dictionary:
+	var newest := {}
+	var stamp := -1
+	for path in [SAVE_PATH, CAMPAIGN_SAVE_PATH, SNOW_SAVE_PATH, JOURNEY_PATH]:
+		var data := _read_save(path)
+		if data.is_empty():
+			continue
+		var time := int(data.get("saved_ms", FileAccess.get_modified_time(path) * 1000))
+		if time > stamp:
+			newest = data
+			stamp = time
+	return newest
+
+
+func continue_latest() -> bool:
+	return _load_data(latest_save())
+
+
+func restore_party(room: Level) -> void:
+	var pos: Dictionary = _pending_save.get("position", {})
+	_pending_save = {}
+	var lead := room.player
+	if not lead or pos.is_empty() or pos.get("character") != lead.character_id:
 		return
+	var point := Vector2(pos.x, pos.y)
+	if not point.is_finite() or not room.bounds.has_point(point):
+		return
+	lead.global_position = point
+	lead.face(Vector2(pos.dx, pos.dy))
+	lead.hp = clampi(int(pos.hp), 1, lead.max_hp)
+	lead.reset_physics_interpolation()
+	if room.buddy:
+		room.buddy.global_position = Vector2(pos.get("bx", point.x - 80), pos.get("by", point.y + 30))
+		room.buddy.hp = clampi(int(pos.get("bhp", room.buddy.max_hp)), 1, room.buddy.max_hp)
+		room.buddy.reset_trail()
+		room.buddy.reset_physics_interpolation()
+	if room.has_method("restore_journey"):
+		room.restore_journey(pos)
+
+
+func save_game() -> bool:
+	if room_preview or (standalone_prologue and not prologue_continues) or transitioning or not LEVELS.has(current_level_id) or not _pending_save.is_empty():
+		return false
 	var data := {
-		"version": 1,
+		"version": 2,
+		"saved_ms": int(Time.get_unix_time_from_system() * 1000),
 		"level": current_level_id,
 		"spawn": next_spawn,
 		"flags": flags,
@@ -577,23 +657,39 @@ func save_game() -> void:
 		"deaths": deaths,
 		"timestamp": Time.get_datetime_string_from_system(),
 	}
-	var route := SAVE_PATH
+	if _can_resume_here():
+		var pos := {"character": player.character_id, "x": player.global_position.x, "y": player.global_position.y,
+			"dx": player.facing.x, "dy": player.facing.y, "hp": player.hp}
+		if is_instance_valid(level.buddy):
+			pos.merge({"bx": level.buddy.global_position.x, "by": level.buddy.global_position.y, "bhp": level.buddy.hp})
+		if level.has_method("record_journey"):
+			level.record_journey(pos)
+		data.position = pos
+	var route := JOURNEY_PATH if current_level_id == "prologue" else SAVE_PATH
 	if current_level_id.begins_with("snow_"):
 		route = CAMPAIGN_SAVE_PATH if flag("snow_redesign") else SNOW_SAVE_PATH
-	var f := FileAccess.open(route, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data, "\t"))
+	# Replace only after a complete write, leaving the last save intact on failure.
+	var temp := route + ".tmp"
+	var f := FileAccess.open(temp, FileAccess.WRITE)
+	if not f:
+		return false
+	f.store_string(JSON.stringify(data))
+	f.flush()
+	var ok := f.get_error() == OK
+	f.close()
+	return ok and DirAccess.rename_absolute(temp, route) == OK
 
 
 func load_game(episode_two := false, legacy_snow := false) -> bool:
-	if not has_save(episode_two, legacy_snow):
+	return _load_data(_read_save(_save_path(episode_two, legacy_snow)))
+
+
+func _load_data(data: Dictionary) -> bool:
+	if transitioning or data.is_empty():
 		return false
-	var f := FileAccess.open(_save_path(episode_two, legacy_snow), FileAccess.READ)
-	if f == null:
-		return false
-	var data = JSON.parse_string(f.get_as_text())
-	if typeof(data) != TYPE_DICTIONARY:
-		return false
+	standalone_prologue = false
+	prologue_continues = false
+	_autosave_time = 0.0
 	flags = data.get("flags", {})
 	inventory = data.get("inventory", {})
 	for k in inventory.keys():
@@ -607,25 +703,34 @@ func load_game(episode_two := false, legacy_snow := false) -> bool:
 	necro = data.get("necro", 0.0)
 	deaths = int(data.get("deaths", 0))
 	Quests.deserialize(data.get("quests", {}))
+	# Older saves stored directions to the farm before the gardeners moved.
+	if Quests.is_active("farm_help"):
+		Quests.set_text("farm_help", Heartwood.SEEDLING_HINT)
+	if Quests.is_active("fav_rake"):
+		Quests.set_text("fav_rake", Jobs.DB["fav_rake"].text)
 	var saved_level: String = data.get("level", "prologue")
-	if not episode_two and saved_level in ["prologue", "realm_fall"]:
+	if saved_level == "realm_fall" or (saved_level == "prologue" and int(data.get("version", 1)) < 2):
 		# Earlier builds checkpointed the basement in the Episode I slot.
 		Quests.reset()
 		_start_heartwood()
 	else:
+		_pending_save = data
+		if saved_level == "prologue":
+			standalone_prologue = true
+			prologue_continues = true
 		goto_level(saved_level, data.get("spawn", "start"))
 	return true
 
 
 func save_summary(episode_two := false) -> String:
-	if not has_save(episode_two):
-		return ""
-	var f := FileAccess.open(_save_path(episode_two), FileAccess.READ)
-	var data = JSON.parse_string(f.get_as_text()) if f else null
-	if typeof(data) != TYPE_DICTIONARY:
+	return describe_save(_read_save(_save_path(episode_two)))
+
+
+func describe_save(data: Dictionary) -> String:
+	if data.is_empty():
 		return ""
 	var t := int(data.get("play_time", 0))
 	var location: String = data.get("level", "")
-	if not episode_two and location in ["prologue", "realm_fall"]:
+	if location in ["prologue", "realm_fall"] and int(data.get("version", 1)) < 2:
 		location = "clearing"
-	return "%s  ·  %02d:%02d" % [LEVEL_NAMES.get(location, "Unknown"), t / 60, t % 60]
+	return "%s  ·  %02d:%02d:%02d" % [LEVEL_NAMES.get(location, "Unknown"), t / 3600, (t / 60) % 60, t % 60]

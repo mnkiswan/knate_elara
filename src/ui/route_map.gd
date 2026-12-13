@@ -68,7 +68,9 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	theme = T.get_theme()
-	_current = Game.current_level_id
+	_current = "home" if Game.current_level_id in ["living_room", "kitchen"] else Game.current_level_id
+	if _current == "thorn_home":
+		_current = "forest_south"
 	_castle_snow = _current.begins_with("snow_")
 	_campaign = Campaign.SITES.has(_current) or bool(Game.flag("snow_redesign")) or not _castle_snow
 	var scrim := ColorRect.new()

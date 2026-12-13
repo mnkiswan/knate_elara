@@ -197,8 +197,8 @@ func _furnish(index: int) -> void:
 			return
 		Game.set_flag(key)
 		var places: Dictionary = Game.flag("home_decor", {}).duplicate()
-		var previous = places.find_key(index)
-		if previous != null:
+		var previous := _placed(places, index)
+		if not previous.is_empty():
 			places.erase(previous)
 		if previous != slot:
 			places[slot] = index
@@ -206,7 +206,15 @@ func _furnish(index: int) -> void:
 		_changed(), 230)
 	updates.append(func():
 		var places: Dictionary = Game.flag("home_decor", {})
-		var previous = places.find_key(index)
-		label.text = ("Placed on " + str(previous)) if previous != null else ("In storage" if Game.flag(key) else "Willowmere furnishings")
+		var previous := _placed(places, index)
+		label.text = ("Placed on " + str(previous)) if not previous.is_empty() else ("In storage" if Game.flag(key) else "Willowmere furnishings")
 		button.text = "Put away" if previous == slot else ("Place" if Game.flag(key) else "Buy • %d" % COST[index])
 		button.disabled = not Game.flag(key) and Game.coins < COST[index])
+
+
+static func _placed(places: Dictionary, index: int) -> String:
+	# JSON saves round-trip numeric indices as floats.
+	for key in places:
+		if int(places[key]) == index:
+			return key
+	return ""

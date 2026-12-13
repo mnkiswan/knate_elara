@@ -26,27 +26,60 @@ static func sway(s: Sprite2D, strength := -1.0) -> void:
 	s.material = m
 
 
+const SEASONS := preload("res://shaders/heartwood_seasons.gdshader")
+const MASKS := preload("res://data/canopy_cells.gd")
+# Fraction of each atlas sprite occupied by its crown, above branches and buildings.
+const CROWNS := {
+	Vector2(753, 808): 0.78, Vector2(701, 1010): 0.61, Vector2(1890, 2016): 0.63,
+	Vector2(697, 978): 0.47, Vector2(903, 947): 0.72, Vector2(856, 881): 0.67,
+	Vector2(867, 854): 0.50, Vector2(873, 766): 0.49, Vector2(1312, 1417): 0.22,
+	Vector2(288, 310): 0.85, Vector2(296, 304): 0.85, Vector2(296, 302): 0.85,
+	Vector2(249, 255): 0.80,
+}
+
+
 static func wake_level(lvl: Node) -> int:
 	var n := 0
 	var world := lvl.get_node_or_null("World")
-	if world == null:
+	if not world:
 		return 0
-	var canopy := ShaderMaterial.new()
-	canopy.shader = preload("res://shaders/heartwood_seasons.gdshader")
-	canopy.set_shader_parameter("season", 0)
-	canopy.set_shader_parameter("breeze", true)
+	var materials := {}
 	for c in world.get_children():
 		var s := c as Sprite2D
-		if s == null or not s.texture:
+		if not s or not s.texture:
 			continue
-		var tree := s.texture.resource_path.get_file().begins_with("tree_")
-		if s.material is ShaderMaterial and s.material.shader == preload("res://shaders/heartwood_seasons.gdshader"):
-			s.material.set_shader_parameter("breeze", true)
-		elif s.material != null:
+		if s.material and not (s.material is ShaderMaterial and s.material.shader == SEASONS):
 			continue
-		elif tree or (s.region_enabled and s.region_rect.size in PLANT_SIZES):
+		var rect := s.region_rect if s.region_enabled else Rect2(Vector2.ZERO, s.texture.get_size())
+		var height: float = CROWNS.get(rect.size, 0.0) if s.region_enabled else 0.0
+		if s.texture.resource_path.get_file().begins_with("tree_"):
+			height = 0.7
+		if height > 0.0:
+			var key := [s.texture, rect, s.material]
+			if not materials.has(key):
+				var mat := ShaderMaterial.new()
+				mat.shader = SEASONS
+				mat.set_shader_parameter("season", s.material.get_shader_parameter("season") if s.material else 0)
+				mat.set_shader_parameter("crown", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y * height))
+				materials[key] = mat
+			s.material = materials[key]
+			n += 1
+		elif s.region_enabled and rect.size in PLANT_SIZES and not s.material:
 			sway(s)
 			n += 1
-		elif s.region_enabled and s.region_rect.size.y > 95:
-			s.material = canopy
 	return n
+
+
+static func bind_painted_crowns(s: Sprite2D) -> void:
+	var path := s.texture.resource_path.trim_prefix("res://assets/levels/")
+	if not MASKS.MAPS.has(path):
+		return
+	var spec: Array = MASKS.MAPS[path]
+	var bytes := Marshalls.base64_to_raw(spec[2]).decompress(spec[0] * spec[1], FileAccess.COMPRESSION_DEFLATE)
+	var mask := Image.create_from_data(spec[0], spec[1], false, Image.FORMAT_R8, bytes)
+	if not s.material:
+		s.material = ShaderMaterial.new()
+		s.material.shader = SEASONS
+		s.material.set_shader_parameter("season", 0)
+	s.material.set_shader_parameter("canopy_mask", ImageTexture.create_from_image(mask))
+	s.material.set_shader_parameter("painted_crowns", true)

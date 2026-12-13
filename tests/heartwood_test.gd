@@ -51,6 +51,15 @@ func _reach() -> Dictionary:
 	return load("res://tests/tools/overview.gd").new()._flood(lvl)
 
 
+# The rice farmers stand in water. Check the actual talk radius from dry cells.
+func _can_talk(reach: Dictionary, resident: Resident) -> bool:
+	for cell in reach:
+		var point := Vector2(cell) * 64.0 + Vector2(32, 32)
+		if point.distance_to(resident.interact.global_position) <= resident.interact.radius:
+			return true
+	return false
+
+
 func _reachable(reach: Dictionary, p: Vector2) -> bool:
 	var c := Vector2i((p / 64.0).floor())
 	for dx in range(-2, 3):
@@ -104,12 +113,13 @@ func _ready() -> void:
 	_check(get_tree().get_nodes_in_group("residents").size() >= 3, "the garden has people")
 	var picks := []
 	for it in get_tree().get_nodes_in_group("interactables"):
-		if it.prompt == "Pick flower":
+		if it.prompt == "Pick flower" and it.enabled:
 			picks.append(it)
-	_check(picks.size() == 3, "three flowers to pick")
+	_check(picks.size() >= 3, "at least three mature flowers to pick")
 	_check(picks.all(func(p): return _reachable(reach, p.global_position)), "every flower can be reached")
-	for p in picks:
+	for p in picks.slice(0, 3):
 		await _interact(p)
+	_check(Game.item_count("flower") == 3 and picks.all(func(p): return not p.enabled), "only three prayer flowers can be taken")
 	await _idle()
 	_check(Game.flag("tour_flowers") and Heartwood.next_stop().flag == "met_thorn", "flowers picked → next stop is Thorn")
 	var south_exit = Heartwood._exits_to(Game.level, "forest_south")[0]
@@ -129,7 +139,15 @@ func _ready() -> void:
 	reach = _reach()
 	var shrine: Node2D = Game.level.get_meta("poi_tour_offering")
 	_check(shrine != null and _reachable(reach, shrine.global_position), "the Statues can be reached")
-	await _interact(shrine)
+	var plots := get_tree().get_nodes_in_group("prayer_plots")
+	_check(plots.size() == 3 and plots.all(func(p): return _reachable(reach, p.global_position)), "all three planting spots are reachable")
+	await _interact(plots[2])
+	_check(Game.item_count("flower") == 2 and not Game.flag("tour_offering"), "first transplant uses one flower")
+	await _goto("forest_bank", "from_4_1")
+	_check(get_tree().get_nodes_in_group("prayer_flowers").size() == 1, "first flower survives revisiting the bank")
+	for plot in get_tree().get_nodes_in_group("prayer_plots"):
+		await _interact(plot)
+	_check(get_tree().get_nodes_in_group("prayer_flowers").size() == 3, "one living flower per statue")
 	_check(Game.flag("tour_offering") and Game.item_count("flower") == 0, "the flowers are left at the Statues")
 
 	# 9 · Crossroads: Elder Willowbark.
@@ -146,12 +164,16 @@ func _ready() -> void:
 		await _goto(m[0], m[1])
 		reach = _reach()
 		var people: Array = get_tree().get_nodes_in_group("residents")
-		_check(people.size() >= 3 and people.filter(func(r): return _reachable(reach, r.global_position)).size() >= 3, "%s has people you can walk up to (%d)" % [m[0], people.size()])
+		_check(people.size() >= 3 and people.filter(func(r): return _can_talk(reach, r)).size() >= 3, "%s has people you can walk up to (%d)" % [m[0], people.size()])
 		_check(get_tree().get_nodes_in_group("critters").size() >= 10, "%s has animals and insects" % m[0])
 		_check(people.all(func(r): return r.folk != ""), "%s: nobody wears a merchant's face" % m[0])
-	# Farm seedlings and lake fruit can all be done.
-	await _goto("forest_farm", "from_4_1")
+	# The gardeners and their seedlings live in the small west garden.
+	await _goto("forest_bridge")
+	reach = _reach()
+	var gardeners := get_tree().get_nodes_in_group("residents").filter(func(r): return r.display_name.begins_with("Gardener "))
+	_check(gardeners.size() == 2 and gardeners.all(func(r): return r.global_position.x < 970 and _can_talk(reach, r)), "both gardeners are reachable in the west garden")
 	for it in get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Plant seedling"):
+		_check(_reachable(reach, it.global_position), "seedling reachable")
 		await _interact(it)
 	await _idle()
 	_check(Quests.is_done("farm_help") and Game.item_count("veg") == 1, "planting four seedlings earns Bramble's carrots")

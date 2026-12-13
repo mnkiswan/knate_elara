@@ -68,11 +68,11 @@ func install(lvl: Level) -> void:
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://shaders/heartwood_seasons.gdshader")
 		m.set_shader_parameter("season", Life.day() if s.material != null and Life.active() else 0)
-		m.set_shader_parameter("breeze", not snow)
 		if grid:
 			m.set_shader_parameter("depth_map", grid)
 			m.set_shader_parameter("water_extent", Vector2(depth.get_size()) * CELL)
 		s.material = m
+		Foliage.bind_painted_crowns(s)
 
 
 func _spray() -> void:

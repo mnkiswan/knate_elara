@@ -63,6 +63,11 @@ func _ready() -> void:
 	if level_id in Heartwood.MAPS or level_id in ["grounds", "path", "snow_valley", "snow_cabin", "snow_mill"]:
 		Foliage.wake_level(self)
 		preload("res://src/world/living_water.gd").new().install(self)
+	elif level_id == "castle_front":
+		for tile in $Ground.get_children():
+			if tile is Sprite2D and tile.texture:
+				Foliage.bind_painted_crowns(tile)
+	Game.restore_party(self)
 	UI.hud_visible(player != null)
 	if player:
 		UI.bind_player(player)
@@ -96,10 +101,11 @@ func _add_map_doors() -> void:
 
 func _apply_heartwood_season() -> void:
 	var season := Life.day()
-	var seasonal := ShaderMaterial.new()
-	seasonal.shader = preload("res://shaders/heartwood_seasons.gdshader")
-	seasonal.set_shader_parameter("season", season)
 	for layer_name in ["Ground", "GroundDecor", "World"]:
+		# Keep seasonal tint independent across layers.
+		var seasonal := ShaderMaterial.new()
+		seasonal.shader = preload("res://shaders/heartwood_seasons.gdshader")
+		seasonal.set_shader_parameter("season", season)
 		var layer := get_node_or_null(layer_name)
 		if layer:
 			for item in layer.get_children():
