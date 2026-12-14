@@ -1,6 +1,6 @@
 class_name QuestPanel
 extends PanelContainer
-## The quest panel: always on screen while playing, top right, on the game's
+## Collapsible tracker at the top right, on the game's
 ## own parchment (assets/ui/map/parchment.png, cut from dialogue_box.png).
 ## Story objectives come first, then daily-life jobs and favours with what
 ## they still need (item icons and counts) and who to bring them to.
@@ -14,6 +14,9 @@ const WIDTH := 440.0
 const MAX_JOBS := 3
 const MAX_JOBS_TOUCH := 2
 
+var _content: VBoxContainer
+var _close: Button
+var _reopen: Button
 var _list: VBoxContainer
 var _day: Label
 var _rows := {}   # quest id -> row, to flash the one that changed
@@ -30,7 +33,11 @@ func _ready() -> void:
 	sb.content_margin_top = 18
 	sb.content_margin_bottom = 20
 	add_theme_stylebox_override("panel", sb)
+	_reopen = _control_button("Quests  +", "Show quests", 21)
+	_reopen.hide()
+	add_child(_reopen)
 	var v := VBoxContainer.new()
+	_content = v
 	v.add_theme_constant_override("separation", 6)
 	add_child(v)
 	var head := HBoxContainer.new()
@@ -41,6 +48,8 @@ func _ready() -> void:
 	_day = T.label("", 18, INK_SOFT, T.sans_bold)
 	_day.size_flags_vertical = SIZE_SHRINK_CENTER
 	head.add_child(_day)
+	_close = _control_button("\u00d7", "Hide quests", 28)
+	head.add_child(_close)
 	var rule := ColorRect.new()
 	rule.color = Color(INK, 0.35)
 	rule.custom_minimum_size = Vector2(0, 2)
@@ -54,6 +63,42 @@ func _ready() -> void:
 		if f == "hw_day" or f.begins_with("job_done_") or f == "tour_market" or f == "abducted":
 			refresh())
 	refresh()
+
+
+func _control_button(caption: String, tip: String, font_size: int) -> Button:
+	var button := Button.new()
+	button.text = caption
+	button.tooltip_text = tip
+	button.focus_mode = FOCUS_NONE
+	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	button.custom_minimum_size = Vector2(44,44)
+	button.add_theme_font_override("font", T.sans_bold)
+	button.add_theme_font_size_override("font_size", font_size)
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var style := StyleBoxFlat.new()
+		style.set_corner_radius_all(12)
+		style.bg_color = Color(INK, 0.0 if state == "normal" else 0.18)
+		button.add_theme_stylebox_override(state, style)
+		button.add_theme_color_override("font_" + state + "_color", INK)
+	button.add_theme_color_override("font_color", INK)
+	button.pressed.connect(_toggle)
+	return button
+
+
+func _toggle() -> void:
+	var closing := _content.visible
+	_content.visible = not closing
+	_reopen.visible = closing
+	custom_minimum_size.x = 0 if closing else WIDTH
+	reset_size.call_deferred()
+
+
+func handle_touch(point: Vector2) -> bool:
+	var button := _close if _content.visible else _reopen
+	if not button.is_visible_in_tree() or not button.get_global_rect().has_point(point):
+		return false
+	_toggle()
+	return true
 
 
 func _on_updated(id: String) -> void:

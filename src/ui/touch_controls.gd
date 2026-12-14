@@ -180,6 +180,9 @@ func _input(event: InputEvent) -> void:
 				_stick_vec = Vector2.ZERO
 				_place_stick(_stick_home, _stick_home)
 		elif _can_play():
+			if UI.hud._quest_panel.handle_touch(e.position):
+				get_viewport().set_input_as_handled()
+				return
 			if UI.hud.story_map_button_at(e.position):
 				UI.toggle_story_map()
 				get_viewport().set_input_as_handled()

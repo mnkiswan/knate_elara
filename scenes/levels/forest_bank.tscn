@@ -29,9 +29,9 @@ centered = false
 y_sort_enabled = true
 
 [node name="statue_water" type="Sprite2D" parent="World" unique_id=1480445529]
-position = Vector2(1850, 1049)
-scale = Vector2(0.32, 0.32)
 texture_filter = 4
+position = Vector2(1850, 1008)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("guardians")
 offset = Vector2(0, -450)
 region_enabled = true
@@ -46,9 +46,9 @@ position = Vector2(0, -69)
 shape = SubResource("Pedestal")
 
 [node name="statue_land" type="Sprite2D" parent="World" unique_id=2103507082]
-position = Vector2(2150, 1027)
-scale = Vector2(0.32, 0.32)
 texture_filter = 4
+position = Vector2(2150, 980)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("guardians")
 offset = Vector2(0, -260)
 region_enabled = true
@@ -63,9 +63,9 @@ position = Vector2(0, -69)
 shape = SubResource("Pedestal")
 
 [node name="statue_forest" type="Sprite2D" parent="World" unique_id=385266470]
-position = Vector2(2450, 1049)
-scale = Vector2(0.32, 0.32)
 texture_filter = 4
+position = Vector2(2428, 1008)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("guardians")
 offset = Vector2(-12, -414)
 region_enabled = true

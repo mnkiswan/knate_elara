@@ -2,15 +2,8 @@ extends Level
 
 signal harvest_finished
 
-## Each group is a patch of hedge with a reachable picking face.
-const PATCHES := [
-	[20, 6], [18, 19, 26], [24, 25], [10, 13, 16], [30, 32, 145],
-	[148, 149, 154], [156, 162, 177], [166, 169, 170, 172],
-	[94, 99, 92], [77, 78, 79], [47, 48, 72], [86, 90, 91],
-	[109, 114, 104], [117, 118, 123], [143, 144], [124, 125],
-	[129, 130, 131, 136, 133]
-]
-const HOLLOW := Vector2(1730, 1940)
+const HOLLOW := Vector2(1975,2150)
+var run := preload("res://src/levels/orchard_run.gd").new()
 var fruit: Array[BerryBush] = []
 var quest := "berries"
 var hint_time := 0.0
@@ -28,29 +21,139 @@ func _setup() -> void:
 		Game.set_flag("orchard_picked", [])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(Game.flag("orchard_seed"))
-	for patch in PATCHES:
-		var hedge := world.get_node("Hedge%d" % patch[rng.randi_range(0, patch.size() - 1)]) as Sprite2D
-		var key := str(hedge.name)
-		if key in Game.flag("orchard_picked", []):
-			continue
+	var hedges := world.get_children().filter(func(n): return n.is_in_group("orchard_hedges"))
+	$Ground.add_child(run)
+	run.setup(self,quest,hedges)
+	# One ripe hedge in each populated patch, stable until the next harvest.
+	var patches := {}
+	for hedge in hedges:
+		var cell := Vector2i((hedge.position-run.ORIGIN)/run.STEP)
+		var patch := Vector2i(cell.x/3,cell.y/4)
+		if not patches.has(patch): patches[patch] = []
+		patches[patch].append(hedge)
+	var index := 0
+	for patch in patches.values():
+		var hedge: Sprite2D = patch[rng.randi_range(0,patch.size()-1)]
+		var key := "patch_%d" % index
+		index += 1
+		if key in Game.flag("orchard_picked",[]): continue
 		var crop_node := BerryBush.new()
 		hedge.add_child(crop_node)
 		crop_node.harvested.connect(_picked.bind(key))
 		fruit.append(crop_node)
 	_honey_trail()
-	# Colour-coded verges distinguish forks even when every hedge looks alike.
-	for fork in [[Vector2(1110, 3370), "flower_pink"], [Vector2(2120, 2680), "flower_blue"],
-			[Vector2(2190, 1500), "lavender"], [Vector2(2490, 1100), "flower_blue"],
-			[Vector2(3230, 810), "flower_pink"], [Vector2(3570, 2760), "lavender"]]:
-		for side in [-1, 1]:
-			for i in 3:
-				var p: Vector2 = fork[0] + Vector2(side * (163 + i * 31), 20 + sin(i * 3.9) * 35)
-				Heartwood.decor(self, fork[1], p, 0.64 + i * 0.13, true, side == 1)
+	_place_carvings()
+
+
+# Each entry stands alone. The five stumps can be read in any order.
+const CARVINGS := {
+	"viper": [Vector2i(0,12), "Thicket Viper", Color("82d36a"),
+		"The river took the low orchard last spring. We carried the hives uphill. A green viper came along in my boot.",
+		"It bit me twice. The second time was my fault. I went back for the boot.",
+		"knate/worried: Twice? I was going to step in after the first bite.",
+		"elara/happy: So was the beekeeper."],
+	"dart": [Vector2i(14,14), "Dart Viper", Color("ffce50"),
+		"Little E. put a hive at either end of this row. By dusk a yellow streak had worn a line between them.",
+		"When it lined up for another run, she stepped aside. Took us all evening to pick the splinters out of the hive.",
+		"knate/thinking: The dent's still here. Right at knee height.",
+		"elara/happy: You should've seen the look on that snake's face."],
+	"stone": [Vector2i(12,0), "Stonescale Serpent", Color("74b6ff"),
+		"The blue one struck the ground so hard the lids jumped clean off all five hives.",
+		"For a few breaths it lay quite still. Long enough for me to get the lids back on. Four of them, anyway.",
+		"knate/grin: What happened to the fifth?",
+		"elara/laugh: You're standing on it. We needed a step."],
+	"ember": [Vector2i(8,8), "Ember Adder", Color("ed6453"),
+		"Little E. heard a scratching under the roots. She lifted the hive just as an Ember Adder burst through the soil.",
+		"Now she walks the rows barefoot. Says the ground tells her first.",
+		"knate/worried: Please tell me I can keep my boots on.",
+		"elara/happy: Watch for the moving mound. When it stops, run."],
+	"venom": [Vector2i(0,4), "Venom Spitter", Color("fa8ab9"),
+		"The pink one spat once, twice, then three drops in a fan. A whole summer's clover went brown in three little circles.",
+		"The bees kept clear of those purple pools. I wish my left foot had shown the same good sense.",
+		"knate/thinking: How did he get home?",
+		"elara/laugh: I borrowed a wheelbarrow. He held the honey."],
+}
+
+
+func _place_carvings() -> void:
+	for key in CARVINGS:
+		var entry: Array = CARVINGS[key]
+		var stump := Sprite2D.new()
+		stump.texture = preload("res://assets/levels/maze/props.png")
+		stump.region_enabled = true
+		stump.region_rect = Rect2(520,0,113,76)
+		stump.offset.y = -32
+		add_actor(stump, run.point(entry[0]) + Vector2(0,-32))
+		var wax: Color = entry[2]
+		stump.draw.connect(func():
+			var at := Vector2(0,-53)
+			stump.draw_circle(at, 13, Color("432633"), true, -1, true)
+			stump.draw_circle(at, 11, wax, true, -1, true)
+			stump.draw_polyline(PackedVector2Array([at+Vector2(-5,-5),at+Vector2(4,-5),at+Vector2(-4,5),at+Vector2(5,5)]),Color("482332"),3,true))
+		var spot := Interactable.new()
+		spot.name = "Carving_" + key
+		spot.prompt_height = 125
+		spot.radius = 140
+		spot.prompt = ("Reread " if Game.flag("maze_read_"+key) else "Read ") + entry[1]
+		spot.interacted.connect(_read_carving.bind(key,spot))
+		stump.add_child(spot)
+
+
+func _read_carving(by: Node, key: String, spot: Interactable) -> void:
+	if Director.busy or by != player:
+		return
+	var entry: Array = CARVINGS[key]
+	var first: bool = not Game.flag("maze_read_"+key)
+	var lines := ["narrator: The beekeeper's carving  /  " + entry[1],
+		"narrator: " + entry[3], "narrator: " + entry[4]]
+	if first and buddy:
+		lines.append_array(entry.slice(5))
+	Audio.sfx("book")
+	await Director.say(lines)
+	Game.set_flag("maze_read_"+key)
+	spot.prompt = "Reread " + entry[1]
+	var count := 0
+	for id in CARVINGS:
+		if Game.flag("maze_read_"+id):
+			count += 1
+	if count == CARVINGS.size() and buddy and not Game.flag("maze_five_hives"):
+		var ending := [
+			"knate/thinking: Five carvings. Five hives. Elara... how many of them made it through the flood?",
+			"elara/default: All five. But the bees flew back down to the old orchard every morning.",
+			"elara/worried: I used to sit by the water and watch them looking for their trees.",
+			"knate/default: So you planted your row.",
+			"elara/happy: One cherry cutting every ten steps, from the river all the way up here.",
+			"knate/happy: You grew them a way home."
+		]
+		if Game.flag("maze_call","") == "whistle":
+			ending.append_array(["narrator: Knate whistles two notes. Elara answers before the second one can squeak.",
+				"elara/happy: Works for you, too."])
+		elif Game.flag("maze_call","") == "crown":
+			ending.append_array(["knate/grin: A road fit for a queen.",
+				"elara/laugh: Five queens, actually. One in each hive."])
+		await Director.say(ending)
+		Game.set_flag("maze_five_hives")
+	if first:
+		UI.toast("The beekeeper's carvings  %d / %d" % [count,CARVINGS.size()])
+	Game.save_game()
+
+
+func restore_journey(_pos: Dictionary) -> void:
+	# A legacy save may put the party inside a newly planted hedge.
+	for actor in [player,buddy]:
+		if not actor: continue
+		if actor.position.x < 660 and actor.position.y > 3380: continue
+		if actor.position.x > 3670 and actor.position.y < 860: continue
+		var safe := run.point(run.nearest(actor.position))
+		if actor.test_move(actor.global_transform, Vector2.ZERO, null, 0.08, true):
+			actor.position = safe
+			actor.reset_physics_interpolation()
+	if buddy: buddy.reset_trail()
 
 
 func _honey_trail() -> void:
 	# Paired yellow blooms mark a side path to the beekeeper's hollow.
-	var trail := [Vector2(885, 2680), Vector2(1110, 2425), Vector2(1310, 2175), Vector2(1530, 2050), HOLLOW]
+	var trail := [Vector2(1175,2350), Vector2(1375,2350), Vector2(1580,2350), Vector2(1780,2350), HOLLOW]
 	for p in trail:
 		Heartwood.decor(self, "flower_yellow", p, 0.82, true)
 		Heartwood.decor(self, "flower_yellow", p + Vector2(-44, 18), 0.55, true, true)
@@ -96,7 +199,8 @@ func _start() -> void:
 		await Life.outing(self)
 		return
 	if Quests.is_done(quest):
-		set_exit("East", true)
+		set_exit("East", true, false)
+		Game.set_objective(null)
 		Heartwood.begin_tour()
 		return
 	Quests.start(quest, "Dinner, Part Two", "Pick six handfuls of red cherries from the hedges.", 6)
@@ -109,7 +213,10 @@ func _start() -> void:
 			"elara/happy: It was little when I planted it.",
 			"knate/shock: You planted all this?",
 			"elara/laugh: Just my row. We grew it to keep the deer out. Works on boys from nowhere, too.",
-			"elara/default: Six handfuls of cherries for dessert. And if you see yellow flowers in twos, follow them. The beekeeper leaves surprises."
+			"elara/default: Six handfuls for dessert. Follow the pairs of yellow flowers if you fancy a little honey, too.",
+			"elara/happy: And look for the stumps with wax seals. The beekeeper carved a story into each one.",
+			"knate/worried: That green snake just took the same three turns we did.",
+			"elara/worried: Watch the soil. If it starts moving, the red one’s right under us. Those glowing flowers can shield us for a few seconds."
 		])
 		await Director.end()
 
@@ -143,12 +250,14 @@ func _picked(key: String) -> void:
 		if chat:
 			await _return_chat()
 		return
+	run.harvest()
 	hint_time = 0.0
 	Game.set_objective(null)
 	Quests.progress(quest)
 	var count := int(Quests.quests[quest].progress)
 	if not autumn and Quests.is_done(quest):
-		set_exit("East", true)
+		set_exit("East", true, false)
+		Game.set_objective(null)
 		Heartwood.begin_tour()
 	Game.save_game()
 	if autumn and Quests.is_done(quest):
@@ -168,7 +277,7 @@ func _picked(key: String) -> void:
 			"knate/happy: Just until I know somebody.",
 			"elara/happy: You know me.",
 			"knate/happy: …I do, don't I?",
-			"elara/default: Come on. East to the River Bridge. I'll show you the gardens first."
+			"elara/default: The bridge is just past the hedges. Last time I tried the straight path, I ended up right back here."
 		])
 	Game.save_game()
 

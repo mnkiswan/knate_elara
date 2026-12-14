@@ -369,5 +369,6 @@ func _on_death() -> void:
 	if randf() < drop_heart_chance:
 		var h: PackedScene = load("res://scenes/world/heart_pickup.tscn")
 		var p := h.instantiate()
-		Game.level.add_actor(p, global_position)
+		# A killing projectile can be inside area_entered. Wait for physics to finish.
+		Game.level.add_actor.call_deferred(p, global_position)
 	await super._on_death()
