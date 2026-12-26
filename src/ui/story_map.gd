@@ -86,6 +86,8 @@ func _ready() -> void:
 	_title.size_flags_horizontal = SIZE_EXPAND_FILL
 	header.add_child(_title)
 	for tab in TABS:
+		if Game.forest_demo() and tab[0] in ["frostveil","ice_castle"]:
+			continue
 		var b := Menus.button(tab[1], _show_map.bind(tab[0]))
 		b.custom_minimum_size.x = 150
 		_tab_buttons[tab[0]] = b
@@ -141,8 +143,8 @@ func _show_map(region: String) -> void:
 		(_tab_buttons[r] as Button).modulate = Color.WHITE if r == region else Color(1, 1, 1, 0.7)
 	var location: String = SHORT.get(_current, Game.LEVEL_NAMES.get(_current, _current.capitalize()))
 	var text := "You are here: " + location
-	if Life.active() and not _current.begins_with("snow_"):
-		text += "   ·   " + str(Life.info().season)
+	if Life.ongoing() and not _current.begins_with("snow_"):
+		text += "   ·   " + ("Day %d" % Life.day())
 	if not _points.has(_current):
 		text += "   ·   (this place is not on this page)" if region_of(_current) != region or _current in ["prologue", "ending"] else ""
 	_where.text = text

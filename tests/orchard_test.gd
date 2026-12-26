@@ -115,7 +115,8 @@ func _ready() -> void:
 	await frames(80)
 	check(Game.level.fruit.size()==14 and Game.level.get_node("Exits/East").enabled,"reentry keeps harvest and gate")
 	check(Game.level.world.find_child("Carving_dart",true,false).prompt.begins_with("Reread"),"carving progress on reentry")
-	Game.set_flag("life_day",3)
+	Life.start_calendar()
+	Game.set_flag("hw_day",20)
 	Game.set_flag("life_step","out")
 	Game.current_level_id=""
 	Game.goto_level("maze","start",0.01)
@@ -123,12 +124,12 @@ func _ready() -> void:
 	for j in 600:
 		if not Director.busy: break
 		await frames(1)
-	check(Game.level.fruit.size()==20 and Quests.is_active("life_berries"),"fresh autumn crop")
+	check(Game.level.fruit.size()==20 and Quests.is_active("life_berries"),"fresh Day 20 crop")
 	for i in 6:
 		Game.level.fruit[i]._inter.interact(Game.player)
 		await frames(5)
 		for j in 600:
 			if not Director.busy or Life.step()=="evening": break
 			await frames(1)
-	check(Quests.is_done("life_berries") and Life.step()=="evening","autumn harvest sends the party home")
+	check(Quests.is_done("life_berries") and Life.step()=="evening","Day 20 harvest sends the party home")
 	get_tree().quit(1 if failed else 0)

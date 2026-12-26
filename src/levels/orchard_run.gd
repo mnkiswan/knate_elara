@@ -52,7 +52,7 @@ func setup(room: Level, task: String, hedges: Array) -> void:
 		set_physics_process(false)
 		queue_redraw()
 		return
-	# Life.outing keeps the autumn story visit peaceful.
+	# Life.outing keeps the Day 20 visit peaceful.
 	if task == "berries":
 		for kind in SPAWNS:
 			level.spawn(SnakeNest.SCENES[kind], point(SPAWNS[kind]))

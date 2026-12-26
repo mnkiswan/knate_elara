@@ -4,6 +4,11 @@ extends Control
 const T = preload("res://src/ui/theme_builder.gd")
 
 
+func _enter_tree() -> void:
+	if not Game.forest_demo():
+		%EpisodeTwo.picture = load("res://assets/snow_realm/maps/gate.png")
+
+
 func _ready() -> void:
 	T.fonts()
 	UI.hud_visible(false)
@@ -11,10 +16,22 @@ func _ready() -> void:
 	Director.reset()
 	Game.level = null
 	Game.player = null
+	if Game.forest_demo():
+		%Prologue.hide()
+		%EpisodeOne.hide()
+		%EpisodeTwo.hide()
+		var badge := T.label("THE HEARTWOOD   /   PLAYABLE DEMO", 23, T.GOLD, T.sans_bold, 5)
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		$Column.add_child(badge)
+		$Column.move_child(badge, 1)
+		$Column.add_theme_constant_override("separation", 28)
+		%NewGame.text = "Begin Story"
 	var latest := Game.latest_save()
 	%Continue.disabled = latest.is_empty()
 	if not latest.is_empty():
 		%Continue.text = "Continue\n" + Game.describe_save(latest)
+		if Game.forest_demo() and latest.get("level") == "ending":
+			%Continue.text = "View Epilogue"
 		%Continue.add_theme_font_size_override("font_size", 26)
 	_wire(%Continue, func():
 		if not Game.continue_latest():
@@ -46,12 +63,12 @@ func _ready() -> void:
 
 func _new_journey() -> void:
 	if Game.latest_save().is_empty():
-		Game.new_game(true, true)
+		Game.new_game(true, true, true)
 		return
 	var modal := Menus.make_modal("Start a new game?", 820)
 	var root: Control = modal[0]
 	var body: VBoxContainer = modal[1]
-	var note := T.label("Start at the palace. This replaces your prologue progress now and your episode saves as you reach each episode.", 26, T.MUTED)
+	var note := T.label("Begin again in the palace basement? Your new journey will replace your current progress.", 26, T.MUTED)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(note)
@@ -61,7 +78,7 @@ func _new_journey() -> void:
 	body.add_child(cancel)
 	body.add_child(Menus.button("Start New Game", func():
 		root.queue_free()
-		Game.new_game(true, true)))
+		Game.new_game(true, true, true)))
 	UI.open_modal(root)
 	cancel.grab_focus()
 
@@ -166,18 +183,4 @@ func _start(snow: bool) -> void:
 
 
 func _credits() -> void:
-	var m := Menus.make_modal("Credits", 980)
-	var root: Control = m[0]
-	var v: VBoxContainer = m[1]
-	for line in Credits.LINES:
-		var l := T.label(line[1], 26 if line[0] == "" else 24, T.INK if line[0] == "" else T.MUTED, T.sans if line[0] == "" else T.sans_bold)
-		if line[0] == "h":
-			l = T.label(line[1], 26, T.GOLD, T.serif)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(l)
-	var back := Menus.button("Back", func() -> void:
-		root.queue_free()
-		%Credits.grab_focus())
-	v.add_child(back)
-	UI.open_modal(root)
-	back.grab_focus()
+	Credits.show_pages(get_viewport().gui_get_focus_owner())

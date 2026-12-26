@@ -76,6 +76,8 @@ var _story_caption: Label
 var _story_count: Label
 var _story_back: Button
 var _story_next: Button
+var _story_skip: Button
+var _story_skipped := false
 var _story_dissolve: Tween
 var _story_page := 0
 var _story_active := false
@@ -138,10 +140,23 @@ func _spawn_king() -> void:
 
 
 var _resume := {}
+var _training := false
+var _restarting := false
+var _duelist: Enemy
+var _lesson: Label
+var _lesson_box: PanelContainer
+var _lesson_tween: Tween
+var _defense_time := 0.0
+
 
 
 func record_journey(pos: Dictionary) -> void:
 	pos.phase = "defense" if _charging else "chase"
+	if is_instance_valid(_duelist) and not _duelist.dead:
+		pos.phase = "duel"
+		pos.enemy_hp = _duelist.hp
+		pos.enemy_x = _duelist.position.x
+		pos.enemy_y = _duelist.position.y
 	pos.king_x = king.global_position.x
 	pos.king_y = king.global_position.y
 	pos.king_hp = king.hp
@@ -163,8 +178,15 @@ func restore_journey(pos: Dictionary) -> void:
 
 
 func _start() -> void:
+	_training = Game.flag("basement_training")
+	if _training:
+		_build_lesson()
 	if not _resume.is_empty():
 		_palace_backdrop.queue_free()
+		if _training and _resume.phase == "duel":
+			_begin_duel()
+			_resume = {}
+			return
 		if _resume.phase == "defense":
 			_begin_defense()
 			charge = float(_resume.charge)
@@ -176,13 +198,25 @@ func _start() -> void:
 	UI.hud_visible(false)
 	await Director.begin(false)
 	if _resume.is_empty():
-		await _palace_story()
+		if _training and Game.flag("tutorial_retry"):
+			_palace_backdrop.queue_free()
+		else:
+			await _palace_story()
+			if _training and not _story_skipped:
+				await _tutorial_opening()
 	var pursuers := await _basement_chase()
 	Game.set_flag("prologue_intro")
 	await _chamber_scene()
 	await Director.end()
 	UI.hud_visible(true)
 	player.set_controls(true)
+	if _training:
+		# The first soldier breaks ranks. Reinforcements wait for a real win.
+		for soldier in pursuers:
+			soldier.queue_free()
+		_begin_duel()
+		Game.save_game()
+		return
 	UI.toast("Attack: J / X    Dash: Space / B", ThemeBuilder.GOLD)
 	_begin_defense()
 	Game.save_game()
@@ -190,6 +224,137 @@ func _start() -> void:
 		_spawn_t = 4.0
 	for i in pursuers.size():
 		_configure_guard(pursuers[i], i == 1, i)
+
+
+func _tutorial_opening() -> void:
+	UI.letterbox(true)
+	_siege_db = -16.0
+	Audio.sfx("boom", -5.0)
+	await Director.pan(_two_shot(player, king), 0.95, 1.30)
+	Director.shake(0.42)
+	UI.flash(Color(1.0,0.65,0.3,0.22), 0.45)
+	FX.dust(player.position + Vector2(100,-140), Color(0.74,0.61,0.5), 16)
+	king.face(player)
+	player.face(king)
+	await Director.say([
+		"knate/worried: Grandpa... why did you lock the door? Those are our guards.",
+		"king: Listen.",
+		"traitor: Break it down! The prince is in the basement!",
+		"king: Take my hand, Knate. We have one way out."
+	])
+
+
+func _build_lesson() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 11
+	add_child(layer)
+	_lesson_box = PanelContainer.new()
+	_lesson_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lesson_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_lesson_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_lesson_box.offset_top = 48
+	_lesson_box.add_theme_stylebox_override("panel", ThemeBuilder.panel(Color("1c1029ef"), ThemeBuilder.GOLD_DIM, 18, 2, 7))
+	layer.add_child(_lesson_box)
+	_lesson = ThemeBuilder.label("", 24, ThemeBuilder.INK, ThemeBuilder.sans_bold)
+	_lesson.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lesson_box.add_child(_lesson)
+	_lesson_box.hide()
+
+
+func _cue(text: String) -> void:
+	if _lesson.text == text:
+		return
+	_lesson.text = text
+	_lesson_box.show()
+	if _lesson_tween:
+		_lesson_tween.kill()
+	_lesson_tween = create_tween()
+	_lesson_tween.tween_property(_lesson_box, "modulate:a", 1.0, 0.18).from(0.3)
+
+
+func _teach(delta: float) -> void:
+	var touch := UI.touch_mode()
+	var move := "Drag the stick" if touch else ("Left stick" if UI.using_gamepad else "W / Up")
+	var dash := "Dash" if touch else UI.key_label("dash")
+	var attack := "Attack" if touch else UI.key_label("attack")
+	if _escape_running:
+		if _run_best_y > 8840:
+			_cue(move + "   /   Follow Grandpa")
+		elif _run_best_y > 8060:
+			_cue("Steer right around the fallen stones" if touch or UI.using_gamepad else "D / Right   /   Go around the rubble")
+		elif _run_best_y > 7100:
+			_cue(dash + "   /   Dash through the left gap")
+		elif not _crate_lane_open:
+			_cue(attack + "   /   Get close and break a crate")
+		else:
+			_cue(dash + "   /   Dash ahead to the ritual stone")
+	elif is_instance_valid(_duelist) and not _duelist.dead:
+		if _duelist.state == Enemy.S.WINDUP:
+			_cue(dash + "   /   Red flash! Dash out of reach")
+		elif _duelist.hp < _duelist.max_hp:
+			_cue(attack + "   /   Tap again during a swing to chain hits")
+		else:
+			_cue(attack + "   /   Move close and strike the squire")
+	elif _charging:
+		_defense_time += delta
+		if _defense_time < 5.0:
+			_cue("Protect Grandpa until the portal opens")
+		elif _defense_time < 10.0:
+			_cue("Hit a guard to draw him away from Grandpa")
+		elif _king_danger_hold > 0.0:
+			_cue("Grandpa is under attack!")
+		else:
+			_lesson_box.hide()
+			_lesson.text = ""
+
+
+func _begin_duel() -> void:
+	player.basement_melee = true
+	player.basement_breakable_aim = false
+	Quests.start("first_duel", "Hold the stairs", "Defeat the first soldier. Dash when he flashes red.")
+	var at := marker("defend")
+	if _resume.has("enemy_x"):
+		at = Vector2(_resume.enemy_x, _resume.enemy_y)
+	_duelist = spawn("squire", at) as Enemy
+	_duelist.max_hp = 5
+	_duelist.hp = clampi(int(_resume.get("enemy_hp", 5)),1,5)
+	_duelist.attack_damage = 1
+	_duelist.windup_time = 1.1
+	_duelist.aggro_range = 3000
+	_duelist.guard_interceptor = player
+	_duelist.guard_prefers_player = true
+	_duelist.target = player
+	_duelist.state = Enemy.S.CHASE
+	_duelist.died.connect(_duel_won, CONNECT_DEFERRED)
+	Game.set_objective(at)
+
+
+func _duel_won(_soldier: Actor) -> void:
+	if _restarting or player.dead:
+		return
+	_duelist = null
+	Quests.complete("first_duel")
+	_begin_defense()
+	_spawn_t = 2.5
+	Game.save_game()
+
+
+func restart_tutorial(reason: String) -> void:
+	if _restarting or Game.transitioning:
+		return
+	_restarting = true
+	_charging = false
+	_escape_running = false
+	player.set_controls(false)
+	player.invulnerable = true
+	if is_instance_valid(king):
+		king.invulnerable = true
+	_cue(reason)
+	UI.flash(Color(0.8,0.14,0.12,0.5), 0.45)
+	Audio.sfx("hit_armor", -6.0)
+	await get_tree().create_timer(1.25, false, false, true).timeout
+	Game.new_game(true, true, true)
+	Game.set_flag("tutorial_retry")
 
 
 func _setup_palace_backdrop() -> void:
@@ -212,6 +377,16 @@ func _setup_palace_backdrop() -> void:
 	_story_heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_story_heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(_story_heading)
+
+	_story_skip = Menus.button("Skip intro", _skip_storyboard)
+	_story_skip.focus_mode = Control.FOCUS_NONE
+	_story_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_story_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_story_skip.offset_right = -40
+	_story_skip.offset_left = -280
+	_story_skip.offset_top = 16
+	_story_skip.add_theme_font_size_override("font_size", 23)
+	page.add_child(_story_skip)
 
 	_story_stage = Control.new()
 	_story_stage.anchor_left = 0.058
@@ -283,13 +458,19 @@ func _palace_story() -> void:
 		_story_atlas = atlas
 		_story_page = clampi(int(Game.flag("palace_page", 0)), 0, STORY_PAGES.size() - 1)
 		_story_active = true
+		if not UI.touch_mode():
+			_story_skip.text = "Skip intro   [%s]" % UI.key_label("skip")
 		_show_storyboard_page(false)
 		await storyboard_finished
 	# Set the live shot before the last illustration dissolves.
 	camera.follow = false
 	camera.position_smoothing_enabled = false
-	camera.global_position = _two_shot(player, king)
-	camera.zoom = Vector2.ONE * 1.34
+	if _training and not _story_skipped:
+		camera.global_position = marker("start") + Vector2(0, -340)
+		camera.zoom = Vector2.ONE * 1.65
+	else:
+		camera.global_position = _two_shot(player, king)
+		camera.zoom = Vector2.ONE * 1.34
 	var page := _palace_backdrop.get_node("Page") as ColorRect
 	if _story_dissolve:
 		_story_dissolve.kill()
@@ -371,10 +552,7 @@ func _step_storyboard(direction: int) -> void:
 	if next < 0:
 		return
 	if next >= STORY_PAGES.size():
-		_story_active = false
-		_story_next.disabled = true
-		_story_back.disabled = true
-		storyboard_finished.emit()
+		_finish_storyboard()
 		return
 	_story_page = next
 	Game.set_flag("palace_page", next)
@@ -382,10 +560,27 @@ func _step_storyboard(direction: int) -> void:
 	_show_storyboard_page(direction > 0)
 
 
+func _skip_storyboard() -> void:
+	if _story_active:
+		_story_skipped = true
+		_finish_storyboard()
+
+
+func _finish_storyboard() -> void:
+	_story_active = false
+	_story_next.disabled = true
+	_story_back.disabled = true
+	_story_skip.disabled = true
+	storyboard_finished.emit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not _story_active or event.is_echo():
 		return
-	if event.is_action_pressed("advance") or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("skip"):
+		get_viewport().set_input_as_handled()
+		_skip_storyboard()
+	elif event.is_action_pressed("advance") or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_step_storyboard(1)
 	elif event.is_action_pressed("ui_left"):
@@ -435,10 +630,14 @@ func _basement_chase() -> Array[Enemy]:
 	player.set_controls(true)
 	UI.hud_visible(true)
 	Quests.start("basement_escape", "Follow Grandpa", "Grandpa: This way! Hold W or Up to run deeper.", 0, false)
+	if _training:
+		Quests.set_text("basement_escape", "Follow Grandpa through the rubble and break through the crates.")
 	_escape_running = true
 	Game.save_game()
 	await basement_escape_finished
 	_escape_running = false
+	if _training:
+		_lesson_box.hide()
 	_siege_db = -60.0
 	camera.follow_focus_offset = Vector2.ZERO
 	Audio.set_music_level(-16.0, 0.55)
@@ -461,18 +660,19 @@ func _basement_chase() -> Array[Enemy]:
 
 func _build_run_obstacles(x: float) -> void:
 	# The stairwell is narrow here; alternate open lanes to teach steering.
-	_add_run_obstacle("RubbleLeft", Vector2(x - 147.0, 8220.0), 560.0)
-	_add_run_obstacle("RubbleRight", Vector2(x + 142.0, 7370.0), 570.0)
+	_add_run_obstacle("RubbleLeft", Vector2(x - 147.0, 8220.0), 560.0, RUN_OBSTACLE.Piece.LEFT_HEAP)
+	_add_run_obstacle("RubbleRight", Vector2(x + 142.0, 7370.0), 570.0, RUN_OBSTACLE.Piece.RIGHT_HEAP)
+	var pieces := [RUN_OBSTACLE.Piece.ROPE, RUN_OBSTACLE.Piece.CRACKED, RUN_OBSTACLE.Piece.BRACED]
 	for lane in range(-1, 2):
-		var crate := _add_run_obstacle("EscapeCrate%d" % (lane + 2), Vector2(x + lane * 292.0, 6460.0), 294.0, true)
+		var crate := _add_run_obstacle("EscapeCrate%d" % (lane + 2), Vector2(x + lane * 292.0, 6460.0), 294.0, pieces[lane + 1])
 		crate.broken.connect(_open_escape_lane)
 
 
-func _add_run_obstacle(label: String, point: Vector2, width: float, can_break := false) -> RUN_OBSTACLE:
+func _add_run_obstacle(label: String, point: Vector2, width: float, piece: RUN_OBSTACLE.Piece) -> RUN_OBSTACLE:
 	var obstacle := RUN_OBSTACLE.new()
 	obstacle.name = label
 	obstacle.width = width
-	obstacle.breakable = can_break
+	obstacle.piece = piece
 	add_actor(obstacle, point)
 	return obstacle
 
@@ -519,7 +719,8 @@ func _tick_basement_escape(delta: float) -> void:
 		hint = 5
 	if hint > _run_hint:
 		_run_hint = hint
-		Quests.set_text("basement_escape", RUN_HINTS[hint - 1])
+		if not _training:
+			Quests.set_text("basement_escape", RUN_HINTS[hint - 1])
 	if _bark_stage == 1 and _run_best_y < 7930.0:
 		_queue_barks(1)
 	elif _bark_stage == 2 and _crate_lane_open and _run_best_y < 6200.0:
@@ -545,7 +746,8 @@ func _spawn_pursuers(start: Vector2) -> void:
 	Audio.sfx_at("slam", start, -9.0)
 	Audio.set_music_level(-10.0, 1.0)
 	Game.shake(0.19)
-	Quests.set_text("basement_escape", "Grandpa: The guards are behind us! Keep running with W / Up.")
+	if not _training:
+		Quests.set_text("basement_escape", "Grandpa: The guards are behind us! Keep running with W / Up.")
 	_queue_barks(0)
 
 
@@ -632,6 +834,9 @@ func _caught() -> void:
 		return
 	_escape_running = false
 	times_caught += 1
+	if _training:
+		restart_tutorial("Caught! Keep moving past the guards.")
+		return
 	player.set_controls(false)
 	Audio.sfx("hit_armor", -6.0)
 	Director.shake(0.35)
@@ -827,6 +1032,9 @@ func _king_fell(_actor: Actor) -> void:
 	_charging = false
 	_clear_defense_camera()
 	camera.zoom_to(camera_zoom, 0.65)
+	if _training:
+		restart_tutorial.call_deferred("Grandpa fell. Keep the soldiers away from him.")
+		return
 	_retry_defense.call_deferred()
 
 
@@ -864,6 +1072,11 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _training:
+		if _restarting or player.dead:
+			return
+		if not Director.busy:
+			_teach(delta)
 	if _escape_running and not Director.busy:
 		_tick_basement_escape(delta)
 		return
@@ -927,6 +1140,11 @@ func _configure_guard(soldier: Enemy, intercept: bool, order: int) -> void:
 
 
 func _finale() -> void:
+	if _training:
+		_lesson_box.hide()
+		_training = false
+		Game.set_flag("basement_training", false)
+		Game.set_flag("tutorial_complete")
 	_clear_defense_camera()
 	player.basement_melee = false
 	king.invulnerable = true

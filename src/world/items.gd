@@ -15,10 +15,10 @@ const ICONS := "res://assets/props/heartwood/"
 const DB := {
 	"rice": {"name": "Paddy rice", "kind": "produce", "price": 3, "owner": "elara", "desc": "Milled grain from Wren's paddies."},
 	"flour": {"name": "Wheat flour", "kind": "produce", "price": 4, "owner": "knate", "desc": "Stone-ground flour for a flaky pie crust."},
-	"porridge": {"name": "Cinnamon rice", "kind": "food", "price": 0, "heal": 4, "owner": "elara", "desc": "Sweet, warm rice with a swirl of cinnamon."},
-	"pilaf": {"name": "Woodland pilaf", "kind": "food", "price": 0, "heal": 5, "owner": "knate", "desc": "Rice with woodland mushrooms and carrots."},
-	"berry_tart": {"name": "Bramble tart", "kind": "food", "price": 0, "heal": 5, "owner": "elara", "desc": "A buttery lattice over a wild berry filling."},
-	"curry": {"name": "Ember fish curry", "kind": "food", "price": 0, "heal": 7, "owner": "knate", "desc": "A fiery bowl of river fish over rice."},
+	"porridge": {"name": "Cinnamon rice", "kind": "food", "price": 16, "heal": 4, "owner": "elara", "desc": "Sweet, warm rice with a swirl of cinnamon."},
+	"pilaf": {"name": "Woodland pilaf", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Rice with woodland mushrooms and carrots."},
+	"berry_tart": {"name": "Bramble tart", "kind": "food", "price": 24, "heal": 5, "owner": "elara", "desc": "A buttery lattice over a wild berry filling."},
+	"curry": {"name": "Ember fish curry", "kind": "food", "price": 30, "heal": 7, "owner": "knate", "desc": "A fiery bowl of river fish over rice."},
 	# --- produce (Pip, Poppy) --------------------------------------------
 	"apple": {"name": "Red apple", "kind": "produce", "price": 3, "owner": "elara", "heal": 1,
 		"desc": "Pip's reddest. Crunchy enough to wake the whole house."},
@@ -32,6 +32,8 @@ const DB := {
 		"desc": "The Heartwood grows whatever it likes. Nobody argues with it."},
 	"coconut": {"name": "Coconut", "kind": "produce", "price": 6, "owner": "knate", "heal": 1,
 		"desc": "Knate insists it is the manliest fruit. It is a nut."},
+	"milk": {"name":"Fresh milk","kind":"produce","price":12,"owner":"elara","desc":"From our cow. Sell at the market."},
+	"wool": {"name":"Soft wool","kind":"produce","price":10,"owner":"knate","desc":"Brushed from our sheep. Sell at the market."},
 	"carrot": {"name": "Carrots", "kind": "produce", "price": 3, "owner": "elara",
 		"desc": "A bunch of Forest Farm carrots, still with the dirt on."},
 	"cabbage": {"name": "Leaf-cabbage", "kind": "produce", "price": 3, "owner": "elara",
@@ -106,13 +108,13 @@ const DB := {
 	"snake_fang": {"name": "Snake fang", "kind": "loot", "price": 18, "owner": "knate",
 		"desc": "Still sharp. Fern grinds them into antidote."},
 	# --- meals cooked at home (see Life at home) --------------------------
-	"veg_stew": {"name": "Vegetable stew", "kind": "food", "price": 0, "owner": "elara", "heal": 4,
+	"veg_stew": {"name": "Vegetable stew", "kind": "food", "price": 22, "owner": "elara", "heal": 4,
 		"desc": "Carrots, cabbage and a pinch of sap-salt. Tastes like home."},
-	"fish_pie": {"name": "Fish pie", "kind": "food", "price": 0, "owner": "elara", "heal": 5,
+	"fish_pie": {"name": "Fish pie", "kind": "food", "price": 26, "owner": "elara", "heal": 5,
 		"desc": "Elara's. Knate is not allowed near the oven."},
-	"fruit_salad": {"name": "Fruit salad", "kind": "food", "price": 0, "owner": "elara", "heal": 3,
+	"fruit_salad": {"name": "Fruit salad", "kind": "food", "price": 18, "owner": "elara", "heal": 3,
 		"desc": "Everything from the grove in one bowl."},
-	"honey_pancakes": {"name": "Honey pancakes", "kind": "food", "price": 0, "owner": "knate", "heal": 4,
+	"honey_pancakes": {"name": "Honey pancakes", "kind": "food", "price": 24, "owner": "knate", "heal": 4,
 		"desc": "The one dish Knate can make. He makes it every chance he gets."},
 	# --- keepsakes and story items (never sold) ---------------------------
 	"water": {"name": "Spring-water flask", "kind": "story", "price": 0, "owner": "knate",
@@ -130,7 +132,7 @@ const DB := {
 }
 
 ## Icons for items whose picture has a different file name.
-const ICON_FILE := {"flower": "flower_pink", "water": "flask", "fish": "trout", "parcel": "honey_bread"}
+const ICON_FILE := {"milk":"flask", "wool":"bundle", "flower": "flower_pink", "water": "flask", "fish": "trout", "parcel": "honey_bread"}
 
 
 static func info(id: String) -> Dictionary:

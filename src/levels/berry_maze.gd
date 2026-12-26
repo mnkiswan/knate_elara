@@ -7,12 +7,12 @@ var run := preload("res://src/levels/orchard_run.gd").new()
 var fruit: Array[BerryBush] = []
 var quest := "berries"
 var hint_time := 0.0
-var autumn := false
+var harvest_visit := false
 
 
 func _setup() -> void:
-	autumn = Life.active() and Life.day() == 3
-	if autumn:
+	harvest_visit = Life.active() and Life.day() == 20
+	if harvest_visit:
 		quest = "life_berries"
 	var crop := "%d/%d" % [Jobs.day(), Life.day()]
 	if Game.flag("orchard_crop", "") != crop:
@@ -195,13 +195,15 @@ func _honey_trail() -> void:
 
 
 func _start() -> void:
-	if autumn:
+	if harvest_visit:
 		await Life.outing(self)
 		return
 	if Quests.is_done(quest):
 		set_exit("East", true, false)
 		Game.set_objective(null)
 		Heartwood.begin_tour()
+		if Heartwood.tour_on() and not Game.flag("tour_flowers"):
+			Quests.set_text("tour", "Find the northeast exit through the hedges to River Bridge.")
 		return
 	Quests.start(quest, "Dinner, Part Two", "Pick six handfuls of red cherries from the hedges.", 6)
 	Quests.set_text(quest, "Pick six handfuls of red cherries from the hedges.")
@@ -255,21 +257,35 @@ func _picked(key: String) -> void:
 	Game.set_objective(null)
 	Quests.progress(quest)
 	var count := int(Quests.quests[quest].progress)
-	if not autumn and Quests.is_done(quest):
+	if not harvest_visit and Quests.is_done(quest):
 		set_exit("East", true, false)
 		Game.set_objective(null)
 		Heartwood.begin_tour()
+		if Heartwood.tour_on() and not Game.flag("tour_flowers"):
+			Quests.set_text("tour", "Find the northeast exit through the hedges to River Bridge.")
 	Game.save_game()
-	if autumn and Quests.is_done(quest):
+	if harvest_visit and Quests.is_done(quest):
 		harvest_finished.emit()
 		return
 	if not buddy:
 		return
-	if count == 2 and not autumn:
+	if count == 2 and not harvest_visit:
 		await _signal_chat()
-	elif count == 3 and autumn:
+	elif count == 3 and harvest_visit:
 		await _return_chat()
-	elif count == 6 and not autumn:
+		FX.ring(player.global_position, 180, Color("ba95ff"), 0.8)
+		var response := await Director.say(["narrator: A second set of footsteps stops just beyond the hedge.",
+			["Call out", "Listen quietly"]])
+		if response == 0:
+			await Director.say(["knate/determined: Who's there?", "elara/worried: Stay beside me. I'll cover us."])
+			for member in [player, buddy]:
+				member.iframes = maxf(member.iframes, 7.0)
+				FX.ring(member.position, 225, Color("ffd277"))
+			UI.toast("Protected together for seven seconds")
+		else:
+			await Director.say(["elara/worried: Gone. Hear that rustling? The next ripe branch is that way."])
+			hint_time = 12.0
+	elif count == 6 and not harvest_visit:
 		await Director.say([
 			"elara/bliss: Six handfuls. You can let go of the basket now.",
 			"knate/worried: Will there be a lot of people in Willowmere?",
@@ -310,18 +326,19 @@ func _signal_chat() -> void:
 
 func _return_chat() -> void:
 	var close := int(Game.flag("closeness", 0)) >= 3
-	if not autumn:
+	if not harvest_visit:
 		match Life.day():
-			0:
+			# Early visits keep the original sequence of conversations.
+			0, 1:
 				await Director.say(["knate/thinking: Is this the row you planted?",
 					"elara/happy: How did you know?",
 					"knate/grin: All the gaps are exactly your size.",
 					"elara/laugh: Turn sideways, Knate."])
-			1:
+			2:
 				await Director.say(["elara/thinking: Should we take some back for the children?",
 					"knate/happy: Two handfuls. One for them, one for you to eat on the way.",
 					"elara/flustered: I did that once."])
-			2:
+			3:
 				await Director.say(["knate/grin: First one to six gets out of washing up.",
 					"elara/laugh: You've already got four in your pocket!",
 					"knate/shock: How can you tell?",
@@ -339,7 +356,7 @@ func _return_chat() -> void:
 		"whistle":
 			lines = ["narrator: Two notes drift over the hedge. The second one squeaks.",
 				"knate/grin: You've been practising.",
-				"elara/happy: It took me all summer to get that wrong."]
+				"elara/happy: It took me weeks to get that wrong."]
 		"crown":
 			lines = ["elara/happy: Your queen requests an audience.",
 				"knate/grin: Has Her Majesty lost her way?",

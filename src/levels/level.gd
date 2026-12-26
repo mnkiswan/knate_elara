@@ -51,8 +51,6 @@ func _ready() -> void:
 	if ambient_fx != "":
 		for k in ambient_fx.split(","):
 			FX.ambient(k.strip_edges(), camera)
-	if Life.active() and level_id in ["home", "clearing", "falls", "maze", "village"]:
-		_apply_heartwood_season()
 	UI.vignette(true)
 	if music != "":
 		Audio.play_music(music)
@@ -74,15 +72,25 @@ func _ready() -> void:
 	await get_tree().process_frame
 	camera.snap_to_target()
 	UI.fade_in(0.8)
-	if show_banner and Game.LEVEL_NAMES.has(level_id) and not Game.flag("seen_" + level_id):
+	if show_banner and not (Game.story_mode() and Life.ongoing()) and Game.LEVEL_NAMES.has(level_id) and not Game.flag("seen_" + level_id):
 		Game.set_flag("seen_" + level_id)
 		UI.banner(Game.LEVEL_NAMES[level_id], "Episode I")
-	_start()
+	await _start()
+	if Life.resting() or (level_id == "home" and Game.flag("bench_started")):
+		var activity = load("res://src/levels/heartwood_days.gd").new()
+		add_child(activity)
+		activity.install(self)
+	if Life.free_time() and (level_id in Heartwood.MAPS or level_id in ["living_room", "kitchen"]):
+		var daily = load("res://src/world/together.gd").new()
+		add_child(daily)
+		daily.install(self)
 
 
 func _add_map_doors() -> void:
 	var doors: Dictionary = Game.map_connections.doors.get(level_id, {})
 	for door: String in doors:
+		if Game.story_mode() and level_id in ["castle_front","vault","prison","throne"]:
+			continue
 		var point: Vector2 = bounds.position + (doors[door] as Vector2) * bounds.size
 		var arrival := Marker2D.new()
 		arrival.name = "door_" + door
@@ -99,30 +107,14 @@ func _add_map_doors() -> void:
 		world.add_child(portal)
 
 
-func _apply_heartwood_season() -> void:
-	var season := Life.day()
-	for layer_name in ["Ground", "GroundDecor", "World"]:
-		# Keep seasonal tint independent across layers.
-		var seasonal := ShaderMaterial.new()
-		seasonal.shader = preload("res://shaders/heartwood_seasons.gdshader")
-		seasonal.set_shader_parameter("season", season)
-		var layer := get_node_or_null(layer_name)
-		if layer:
-			for item in layer.get_children():
-				if item is Sprite2D and item.material == null:
-					item.material = seasonal
-	var weather := FX.ambient(Life.info().fx, camera)
-	if season == 3:
-		var maple := weather.color_ramp
-		maple.colors = PackedColorArray([Color("#db784400"), Color("#e19a4b"), Color("#bb632e"), Color("#b8653600")])
-
-
 ## Override to decide the party dynamically (e.g. after a story event).
 func _party() -> Array:
 	if Game.flag("abducted") and player_character == "elara":
 		return ["knate", ""]
 	if Life.active():
 		return Life.party()
+	if Life.ongoing():
+		return ["knate", "elara"] if player_character == "knate" else ["elara", "knate"]
 	return [player_character, companion]
 
 

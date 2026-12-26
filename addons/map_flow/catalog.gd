@@ -46,8 +46,9 @@ func scan() -> void:
 	exits.snow_assault.departure = ["snow_ending", "start"]
 	for pair in [["prologue","clearing"], ["castle_front","prison"], ["throne","ending"], ["ending","snow_valley"]]:
 		story[pair[0]]["Chapter transition"] = [pair[1], "start"]
-	for day: Dictionary in preload("res://src/levels/life.gd").DAYS.values():
-		story.home[day.season + " outing"] = [day.level,"start"]
+	for date in preload("res://src/levels/life.gd").OUTINGS:
+		var day: Dictionary = preload("res://src/levels/life.gd").OUTINGS[date]
+		story.home["Day %d outing" % date] = [day.level,"start"]
 		story[day.level]["Return home"] = ["home","start"]
 
 func _scene_ports(id: String, path: String) -> void:

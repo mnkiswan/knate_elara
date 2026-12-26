@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/episode_card.tscn" id="5"]
 [ext_resource type="Texture2D" path="res://assets/levels/falls/bg_0_0_0.webp" id="6"]
-[ext_resource type="Texture2D" path="res://assets/snow_realm/maps/gate.png" id="7"]
 
 [node name="Title" type="Control"]
 layout_mode = 3
@@ -117,7 +116,7 @@ layout_mode = 2
 title = "Frostveil Peaks"
 chapter = "EPISODE II"
 subtitle = "Begin in Arrival Valley"
-picture = ExtResource("7")
+
 
 [node name="Buttons" type="HBoxContainer" parent="Column"]
 layout_mode = 2

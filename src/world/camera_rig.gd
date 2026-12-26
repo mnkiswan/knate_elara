@@ -12,11 +12,14 @@ var _noise := FastNoiseLite.new()
 var _t := 0.0
 
 
+func _init() -> void:
+	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+
+
 func _ready() -> void:
 	position_smoothing_enabled = true
 	position_smoothing_speed = 6.0
 	_noise.frequency = 1.6
-	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	Game.camera = self
 	make_current()
 

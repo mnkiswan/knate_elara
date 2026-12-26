@@ -156,8 +156,8 @@ func _show_map(view: String) -> void:
 			else:
 				_heartwood_roads()
 	var location: String = Snow.ROOMS[_current][1] if Snow.ROOMS.has(_current) else Game.LEVEL_NAMES.get(_current, _name(_current))
-	var season_text := "    ·    " + str(Life.info().season) if Life.active() and not snow else ""
-	_where.text = "You are here: " + location + season_text
+	var day_text := "    ·    " + ("Day %d" % Life.day()) if Life.ongoing() and not snow else ""
+	_where.text = "You are here: " + location + day_text
 	if view == "frostveil" and snow and (_current in SNOW_CASTLE or _current in Campaign.CASTLE_ROOMS):
 		_where.text += "    ·    See Castle for rooms"
 	_diagram.queue_redraw()

@@ -307,6 +307,8 @@ static func start(lvl: Level) -> void:
 		await Director.end()
 	match id:
 		"forest_bridge":
+			if not Game.flag("tour_flowers"):
+				Quests.set_text("tour", STOPS[0].text)
 			if not Quests.is_active("flowers") and not Game.flag("tour_flowers"):
 				Quests.start("flowers", "Flowers for the Statues", "Pick one blue, one yellow and one green flower.", 3)
 		"forest_lake":
@@ -1249,7 +1251,7 @@ static func market(lvl: Level) -> void:
 			"knate/worried: They're all staring.",
 			"elara/laugh: You're purple, Knate. Wave!",
 			"elara/default: Here, this is our purse. Twenty coins: spend them on anything you like, as long as it's food.",
-			"elara/thinking: And the notice board by the empty stall always has paid work if we run short. Folk here pay well for a helping hand.",
+			"elara/thinking: Spend a little if you like. We should get home before dark." if Game.story_mode() else "elara/thinking: And the notice board by the empty stall always has paid work if we run short. Folk here pay well for a helping hand.",
 			"knate/grin: A prince with a job. Grandfather would faint.",
 			"elara/default: Home is down the south road whenever you're ready. Let's look around first!",
 		])

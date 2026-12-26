@@ -40,8 +40,6 @@ func surface(room: String, at: Vector2) -> String:
 	if cell.x < 0 or cell.x >= _width or index < 0 or index >= _cells.size():
 		return "grass"
 	var kind: String = SURFACES[_cells[index]]
-	if kind != "stone" and room in ["home", "clearing", "falls", "maze", "village"] and Life.active() and Life.day() == 4:
-		return "snow"
 	return kind
 
 

@@ -6,6 +6,7 @@ var door: Barrier
 var plates: Array[PressurePlate] = []
 var blocks: Array[PushBlock] = []
 var _solved := false
+var _hint_delay := 0.0
 var _reset_it: Interactable
 
 
@@ -62,6 +63,11 @@ func _setup() -> void:
 
 
 func _start() -> void:
+	if Game.story_mode():
+		$Exits/North.target_level = "throne"
+		$Exits/North.target_spawn = "start"
+		if Game.flag("vault_open"):
+			Game.set_objective(marker("exit"))
 	if Game.flag("vault_open"):
 		return
 	if not Game.flag("vault_cleared"):
@@ -121,7 +127,18 @@ func _thorn_arrives() -> void:
 	await Director.end()
 
 
+func _process(delta: float) -> void:
+	if _solved or _hint_delay < 0.0 or Director.busy or not Quests.is_active("pylons"):
+		return
+	_hint_delay += delta
+	if _hint_delay >= 35.0:
+		_hint_delay = -1.0
+		UI.toast("Stuck? The spiral stone at the lower left resets all three pylons.", ThemeBuilder.GOLD)
+		FX.ring(marker("reset"), 125, ThemeBuilder.GOLD)
+
+
 func _check() -> void:
+	_hint_delay = 0.0
 	if _solved:
 		return
 	var n := 0
@@ -156,6 +173,7 @@ func _open_door() -> void:
 
 
 func _reset() -> void:
+	_hint_delay = 0.0
 	if _solved:
 		return
 	for b in blocks:

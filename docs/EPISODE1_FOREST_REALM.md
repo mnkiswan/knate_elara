@@ -14,11 +14,11 @@ every scene here maps to a level that already exists. Names marked **(proposed)*
 | 2 | **Three souls at once** (Swordsman, Spearman and Archer in the castle basement, one Canva doc). | Canva "Knate Get Free" | Dropped. **One soul per episode**, as GAME_DESIGN.md says: Swordsman (I), Archer (II), Spearman (III). |
 | 3 | **Draegon's page is a "winged silhouette"**, which clashes with the Archer as page two. | `throne_arena.gd` | Draegon's soul **refuses** the book. The page fills with **thorns, not ink**: a locked page that pays off in Episode IV. Or remove the line. |
 | 4 | **Elara's magical cooking** is the reason Mortis takes her, but it never matters in gameplay. | Whole episode | **Elara's Flasks**: every dish she teaches becomes a carried item that heals *and refills the Necro meter*, because her food feeds the dead too. The theme becomes a mechanic. |
-| 5 | **How does Mortis know about Elara?** Nothing sets it up. | Seasons | Tree-Folk custom: they leave food for their ancestors at the **Three Statues** (Water, Forest, Land, from your Canva notes). Elara's offerings are so good *the dead notice*. Rumours of missing cooks grow each season. |
+| 5 | **How does Mortis know about Elara?** Nothing sets it up. | Heartwood | Tree-Folk custom: they leave food for their ancestors at the **Three Statues** (Water, Forest, Land, from your Canva notes). Elara's offerings are so good *the dead notice*. Rumours of missing cooks grow over time. |
 | 6 | **Knate gets captured by losing an unwinnable fight** (Canva: "fight… Knate defeated and caught"). | `castle_grounds.gd` | Players hate scripted losses. Knate **wins** the patrol fight, then gets caught in a **thorn snare** Draegon sets off from the walls. A cutscene, not a fail state. |
 | 7 | **Thorn's rescue mission** (Canva) and **Rook in the prison** (game) are two versions of the same scene. | Prison / vault | Merge them: Rook guides Knate, and **Thorn arrives through the roots** in the vault to help with the puzzle, then frees Rook. Each Tree-Folk character gets a payoff. |
-| 8 | **52 days with 13 events** (Canva), with Days 40–45 empty. | `life.gd` | Already improved in the game: **4 playable seasons**. Keep it, and give each season a *story thread* so it is not just chores (see Scene 6). |
-| 9 | **Knate never thinks about his grandfather** after the prologue. | Prologue / Winter | One quiet beat in Winter (Grandpa promised to come back), and the King's line in the prologue sets the Grimoire rule. |
+| 8 | **52 days with 13 events** | Life | The calendar starts after the first dinner. See Act II. |
+| 9 | **Knate never thinks about his grandfather** after the prologue. | Prologue / Day 30 | One quiet beat on Day 30 (Grandpa promised to come back), and the King's line in the prologue sets the Grimoire rule. |
 | 10 | **Nothing links the forest to the snow.** | Ending | **Elara plucks her own shoulder blossoms** and drops them as a trail. Knate finds the first one at Thornhold, which leads straight into Episode II Scene 1. |
 
 ---
@@ -28,8 +28,8 @@ every scene here maps to a level that already exists. Names marked **(proposed)*
 Aldermere falls to Knate's own family: a relative he trusted takes the treasury, the soldiers and the advisors.
 Knate's grandfather, **King Aldric**, holds the basement long enough to throw his grandson, and the Grimoire,
 through a portal, and promises to come back for him. Knate wakes in the Heartwood, where **Elara**, a Tree-Folk girl
-who cooks "the way other people sing", takes him in. Over four seasons he stops looking for a way home.
-But each season her offerings at the Three Statues draw something from the other side, and in other
+who cooks "the way other people sing", takes him in. Over the following weeks he stops looking for a way home.
+But her offerings at the Three Statues draw something from the other side, and in other
 villages cooks start disappearing. On the last night **Mortis's dead soldiers** take her. Knate breaks
 one soldier's sword, and his first soul writes itself into the book. The only road east runs through
 **Castle Thornhold**, where **Draegon**, the rotting Forest King, sells travellers to Mortis in exchange for a
@@ -48,10 +48,10 @@ sets out to bring it back.
 | **Knate** (16) | Exiled prince, Grimoire keeper | A carefree prince who never wanted the throne and trusts too easily (see `OPENING_STORY.md`). Gets the Grimoire from his grandfather in the prologue. |
 | **Elara** (170) | Tree-Folk cook, love interest | Her recipes become **Elara's Flasks**. She leaves the blossom trail (her choice, even while captured). |
 | **King Aldric** | Knate's grandfather, the old king; calls him "Prince" | One line sets the rule: *"It keeps only the souls of those who fall to you. Never take what isn't given."* |
-| **Elder Willowbark** (1000) | Tree-Folk leader | Recognises the Grimoire. Warns about the statues' offerings in the Autumn season. |
+| **Elder Willowbark** (1000) | Tree-Folk leader | Recognises the Grimoire. Warns about the statues' offerings on Day 20. |
 | **Thorn** (50) | Elara's friend | Brings the news and the flasks (already in the game). **New:** comes through the roots in the vault, helps with the puzzle and frees Rook. |
 | **Rook** (exists) | Prisoner in Thornhold | Brannoch's brother. Gives the puzzle hint. **New:** gets home in the epilogue. |
-| **Brannoch** (exists) | Willowmere villager | Rook's brother. Mentioned in a season beat so the prison meeting means something. |
+| **Brannoch** (exists) | Willowmere villager | Rook's brother. Mentioned on Day 7 so the prison meeting means something. |
 | **Draegon** (500) | Forest King, boss | Motive: **the rot.** He is dying from the inside, and Mortis promised to stop it if Draegon sends him travellers and cooks. |
 | **Mortis** | Big bad | Seen only in the abduction. *"The master hungers for her cooking."* |
 | **Dead Swordsman** | First soul | Now *earned*: the soldier whose sword Knate broke. Laughs. Hits hard. |
@@ -62,7 +62,7 @@ sets out to bring it back.
 
 * **Combat:** 3-hit combo, dash i-frames, hit-stop (already built).
 * **Grimoire:** hits fill the Necro meter; summon the Swordsman at 50% (already built). Rule set: *souls are earned*.
-* **Elara's Flasks (new, small):** a 2–3 slot healing item. Each recipe learned in a season = +1 slot or a
+* **Elara's Flasks (new, small):** a 2–3 slot healing item. Each recipe learned at home = +1 slot or a
   stronger flask. A flask also gives **+25% Necro**. This replaces generic heart pickups as the main healing.
 * **Snake bestiary (from Canva):** Basic, Ambush (exists as viper), **Speedy**, **Tank** (rock-scaled, slow) and
   **Spitter** (ranged venom). Spread them over the forest scenes, one new snake per area, so each map teaches something.
@@ -124,15 +124,30 @@ Every map is populated in code: villagers with jobs (farmers hoe, shopkeepers ca
 children play) and animals/insects (`src/world/critter.gd`). After the abduction the same people say worried
 lines instead. New props are drawn by `tools/story/heartwood_art.py`; new sounds by `tools/story/world_sfx.py`.
 
-### ACT II — Seasons in the Heartwood · `life.gd`
-Keep the four playable seasons. Add **one story thread per season** so the months build toward the abduction:
+### ACT II — 52 days in Heartwood · `life.gd`
 
-| Season | Outing (exists) | New thread |
+The forest tour and first dinner take place before the calendar starts. The first
+morning at Elara’s home is Day 1. Job resets and story dates share one clock.
+The downstairs bed advances one day or skips to the next event. Outing evenings
+advance to the next morning. The other 39 days are available for free play.
+
+| Day | Event | What happens |
 |---|---|---|
-| **Spring — Market Day** | Willowmere market errands | A traveller says a cook vanished in a far village. *"Just a story."* New flask recipe. |
-| **Summer — The Fishing Contest** | Whispering Falls | **Tank Snake** in the pond caves. Brannoch talks about his brother Rook, taken on the castle road. |
-| **Autumn — The Harvest** | Bramble Maze | **Spitter Snake.** Willowbark warns Elara: *"Your offerings are too good, child. Something on the other side has learned your name."* She laughs it off. |
-| **Winter — Where We Met** | Heartwood Clearing | The quiet beat: Knate talks about his father for the first time. Then the Midwinter Lantern Festival (Canva's Grand Celebration) and the **confession**. |
+| 1 | A Place to Stay | Elara finds Knate on the floor and introduces free exploration. |
+| 2 | The Spare Key | Elara shows Knate the hidden latch. |
+| 3 | Two Places at the Table | They choose where to sit together. |
+| 5 | Market Day | Knate runs errands in Willowmere and hears about a missing cook. |
+| 7 | The Fishing Contest | Elara leads at the falls. Knate cooks dinner. |
+| 10 | The Neighbours | The farmers ask for help by name. |
+| 15 | A Cooking Lesson | Knate tries the fish again. |
+| 20 | The Harvest | Collect cherries in the maze and learn Elara’s family tune. |
+| 30 | Grandfather’s Hands | Knate shares a memory of Aldric. |
+| 40 | The Waiting Tree | Knate gets the tune right. |
+| 50 | Where We Met | Walk to the clearing and receive the vine bracelet. |
+| 51 | Plans for Tomorrow | They imagine a bench for two. |
+| 52 | An Evening Together | Choosing dinner in the garden starts Act III. Declining keeps free play open. |
+
+The four outings reuse the existing playable scenes. The new home conversations are draft story beats.
 
 ### ACT III — The Night They Came · `elara_home`
 * **Abduction (changed):** Mortis's dead soldiers come in. Knate gets **one playable moment**: a 10-second fight where
@@ -184,7 +199,7 @@ Fight  ▇ Prologue  Hold the stairs
 Quiet  ▁ 1 Clearing
 Light  ▂ 2 Falls / 3 Maze
 Quiet  ▁ 4 Village / 5 First dinner
-Warm   ▂ Seasons ×4 (each with a growing story thread)
+Warm   ▂ 52 days together
 Shock  ▇ Abduction (one swing, one soul)
 Tense  ▄ 6 Thornwood
 Fight  ▅ 7 Castle grounds → snare
@@ -202,14 +217,14 @@ Quiet  ▁ Epilogue
 |---|---|
 | `src/levels/prologue_basement.gd` | *(Rebuilt December 2026, see `OPENING_STORY.md`.)* 11-page storybook, catchable chase with spoken Part Three, farewell from the owner's text. *Not built:* the King's Grimoire rule line. |
 | `src/levels/elara_home.gd` | Abduction: a short playable hit window; breaking the sword triggers the page. First dinner: first flask. |
-| `src/levels/life.gd` | One story line per season (rumour, Rook, Willowbark's warning, father beat); winter confession. |
+| Life | 52 days with 13 events, including four playable outings. |
 | `src/levels/treefolk_village.gd` | Three Statues offering beat. |
 | `src/levels/castle_grounds.gd` | Win the fight, then the thorn-snare cutscene. |
 | `src/levels/castle_vault.gd` | Thorn rises through the roots after the guards fall, then leaves to free the prisoners. |
 | `src/levels/throne_arena.gd` | Rot reveal at 50%; change "winged silhouette" to the thorn-locked page. |
 | `src/levels/thornwood_path.gd` | Blossom trail pickup. |
 | `src/actors/player.gd` | Sweet Fresh Water (the existing flask) now also gives +25 Necro once the Grimoire is awake. |
-| `src/autoload/game.gd` (built 2026-12-11) | **Flask slots:** the first flask opens 2 slots; Thorn's gift opens a 3rd (max 3). Extra flasks past the cap are not kept. **Refills:** every slot refills at rest points (`home`, `village`, `path`, `vault`, `snow_longhouse`, `snow_rebel_town`, `snow_last_post`) and on respawn after death. Old saves get slots that fit what they carry. *Not built:* +1 slot per season recipe (no recipe beat exists yet). |
+| `src/autoload/game.gd` (built 2026-12-11) | **Flask slots:** the first flask opens 2 slots; Thorn's gift opens a 3rd (max 3). Extra flasks past the cap are not kept. **Refills:** every slot refills at rest points (`home`, `village`, `path`, `vault`, `snow_longhouse`, `snow_rebel_town`, `snow_last_post`) and on respawn after death. Old saves get slots that fit what they carry. *Not built:* +1 slot per recipe (no recipe beat exists yet). |
 | `src/main/ending.gd` | Souls bound: 1 (+1 sealed page). Epilogue line about Rook and the blossom trail. |
 | New: `scenes/actors/snake_speedy.tscn`, `snake_tank.tscn`, `snake_spitter.tscn` + `src/actors/enemy_spitter.gd` | Placed in Whispering Falls (Tank), Bramble Maze (Speedy, Spitter) and Thornwood (all three). They reuse the snake art with a colour tint and size change. They need their own sprites later. |
 | *Not built* | Abduction stays a cutscene (the sword-break is shown, not played). |

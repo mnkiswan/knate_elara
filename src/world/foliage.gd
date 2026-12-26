@@ -26,7 +26,7 @@ static func sway(s: Sprite2D, strength := -1.0) -> void:
 	s.material = m
 
 
-const SEASONS := preload("res://shaders/heartwood_seasons.gdshader")
+const HEARTWOOD_SHADER := preload("res://shaders/heartwood_seasons.gdshader")
 const MASKS := preload("res://data/canopy_cells.gd")
 # Fraction of each atlas sprite occupied by its crown, above branches and buildings.
 const CROWNS := {
@@ -48,7 +48,7 @@ static func wake_level(lvl: Node) -> int:
 		var s := c as Sprite2D
 		if not s or not s.texture:
 			continue
-		if s.material and not (s.material is ShaderMaterial and s.material.shader == SEASONS):
+		if s.material and not (s.material is ShaderMaterial and s.material.shader == HEARTWOOD_SHADER):
 			continue
 		var rect := s.region_rect if s.region_enabled else Rect2(Vector2.ZERO, s.texture.get_size())
 		var height: float = CROWNS.get(rect.size, 0.0) if s.region_enabled else 0.0
@@ -58,8 +58,7 @@ static func wake_level(lvl: Node) -> int:
 			var key := [s.texture, rect, s.material]
 			if not materials.has(key):
 				var mat := ShaderMaterial.new()
-				mat.shader = SEASONS
-				mat.set_shader_parameter("season", s.material.get_shader_parameter("season") if s.material else 0)
+				mat.shader = HEARTWOOD_SHADER
 				mat.set_shader_parameter("crown", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y * height))
 				materials[key] = mat
 			s.material = materials[key]
@@ -79,7 +78,6 @@ static func bind_painted_crowns(s: Sprite2D) -> void:
 	var mask := Image.create_from_data(spec[0], spec[1], false, Image.FORMAT_R8, bytes)
 	if not s.material:
 		s.material = ShaderMaterial.new()
-		s.material.shader = SEASONS
-		s.material.set_shader_parameter("season", 0)
+		s.material.shader = HEARTWOOD_SHADER
 	s.material.set_shader_parameter("canopy_mask", ImageTexture.create_from_image(mask))
 	s.material.set_shader_parameter("painted_crowns", true)

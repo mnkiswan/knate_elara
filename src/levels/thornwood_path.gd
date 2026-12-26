@@ -28,6 +28,8 @@ func _setup() -> void:
 
 
 func _start() -> void:
+	if Game.story_mode():
+		Quests.set_text("rescue", "Speak with Corvin at the fork." if not Game.flag("path_scout") else "Follow the eastern road to Thornhold.")
 	set_exit("East", true)
 	if not Game.flag("path_intro"):
 		Game.set_flag("path_intro")
@@ -75,6 +77,7 @@ func _on_scout(_npc: NPC) -> void:
 	await Director.end()
 	UI.dialogue.name_override.erase("villager")
 	Game.set_flag("path_scout")
+	Quests.set_text("rescue", "Follow the eastern road to Thornhold.")
 	Game.add_item("water")
 	Audio.sfx("pickup")
 	# Thornwood Path is a rest point, so the flasks are usually full already.
@@ -96,7 +99,7 @@ func _ambush() -> void:
 	await Director.emote(player, "!")
 	await Director.say([
 		"guard: There! The boy from the Tree-Folk glade. Take him alive — the King wants him!",
-		"knate/angry: Corvin was right… Fine. Come and get me!",
+		"knate/angry: Corvin was right… Fine. Come and get me!" if Game.flag("path_scout") else "knate/angry: Fine. Come and get me!",
 	])
 	await Director.end()
 	while _ambush_alive():

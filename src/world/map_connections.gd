@@ -9,6 +9,8 @@ extends Resource
 
 func route(room: String, door: String, target: String, arrival: String) -> Array:
 	# The rescue chapter reuses the market trigger for a separate story exit.
-	if room == "village" and door == "South" and target == "path":
+	if room == "village" and door == "South" and target in ["path", "home"]:
+		return [target, arrival]
+	if room == "vault" and door == "North" and target == "throne":
 		return [target, arrival]
 	return links.get(room + "/" + door, [target, arrival])

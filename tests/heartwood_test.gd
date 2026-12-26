@@ -15,8 +15,54 @@ func _check(ok: bool, what: String) -> void:
 		fails += 1
 
 
+var flower_step := 0
+var missed := false
+
+func _play_day(today: int) -> void:
+	await _idle(6000)
+	var route: Array = load("res://src/levels/heartwood_days.gd").ROUTES[today]
+	for task in route:
+		if Game.current_level_id != task[0]:
+			await _goto(task[0])
+		var it := get_tree().get_first_node_in_group("day_activity") as Interactable
+		_check(it != null and it.prompt == task[2] and _reachable(_reach(), it.global_position), "Day %d reachable: %s" % [today, task[2]])
+		if not it: return
+		if today == 10 and task[0] == "forest_east":
+			_check(Game.save_game() and Game.load_game(), "reload in the middle of a delivery")
+			await _idle()
+			for frame in 120:
+				if get_tree().get_first_node_in_group("day_activity"): break
+				await _frames(1)
+			it = get_tree().get_first_node_in_group("day_activity")
+			_check(it != null and it.prompt == task[2], "delivery resumed on the correct basket")
+		if not it: return
+		await _interact(it)
+		await _frames(22)
+		await _idle()
+	_check(not Life.pending(), "Day %d finished" % today)
+
 func _physics_process(_d: float) -> void:
 	if _advance and Director.busy and Engine.get_physics_frames() % 8 == 0:
+		var meter = get_tree().get_first_node_in_group("day_meter")
+		if meter:
+			if not missed and meter.elapsed > 0.2 and meter.cursor < 0.4:
+				meter.strike()
+				missed = true
+				_check(meter.margin > 0.13 and meter.ready_for_input, "miss widens the window and retries")
+			elif absf(meter.cursor-meter.target) < 0.13:
+				var tap := InputEventAction.new()
+				tap.action = "interact"
+				tap.pressed = true
+				Input.parse_input_event(tap)
+			return
+		if UI.dialogue._choice_mode and Life.day() in [1,3,10,40,50,51]:
+			var answer := 0
+			if Life.day() == 10: answer = int(Game.flag("activity_10",1))-1
+			if Life.day() == 40:
+				answer = [2,0,1,0][flower_step%4]
+				flower_step += 1
+			UI.dialogue.choice_made.emit(answer)
+			return
 		var e := InputEventAction.new()
 		e.action = "advance"
 		e.pressed = true
@@ -258,7 +304,7 @@ func _ready() -> void:
 	while not Quests.is_active("first_night") and n < 3000:
 		await get_tree().physics_frame
 		n += 1
-	_check(Quests.is_active("first_night") and Game.player.character_id == "knate", "Knate explores the glade while Elara cooks")
+	_check(Quests.is_active("first_night") and Game.level.buddy != null, "Knate and Elara explore the glade before dinner")
 	var looks: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt.begins_with("Look at"))
 	_check(looks.size() >= 5, "there are things to look at (%d)" % looks.size())
 	reach = _reach()
@@ -277,19 +323,17 @@ func _ready() -> void:
 	while not Life.resting() and n < 3000:
 		await get_tree().physics_frame
 		n += 1
-	_check(Life.resting() and Life.day() == 0 and str(Game.flag("first_bed", "")) != "", "sleeping starts free days, not the seasons")
+	_check(Life.resting() and Life.day() == 1 and str(Game.flag("first_bed", "")) != "", "first dinner leads into Day 1")
 	_check(Life._free_intro_lines()[1].contains("FLOOR"), "Elara finds him on the floor in the morning")
 	n = 0
-	while get_tree().get_nodes_in_group("season_gate").is_empty() and n < 6000:
-		await get_tree().physics_frame
-		n += 1
-	await _idle(6000)
-	_check(Game.level.level_id == "home" and get_tree().get_nodes_in_group("season_gate").size() == 1, "the garden gate offers the next season")
+	await _play_day(1)
+	_check(Game.level.level_id == "home" and Game.flag("story_day_1"), "Day 1 completes in the glade")
 	var east: Node = Game.level.get_node("Exits/East")
 	_check(east.enabled, "on free days the east road is open too")
 	# Sleep: a new day, still free.
+	await _goto("living_room")
 	var day0 := Jobs.day()
-	var sleep_spot: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Sleep until tomorrow")
+	var sleep_spot: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Sleep")
 	_check(sleep_spot.size() == 1 and _reachable(_reach(), sleep_spot[0].global_position), "there is a bed for free days")
 	if sleep_spot.size() == 1:
 		await _interact(sleep_spot[0])
@@ -298,18 +342,148 @@ func _ready() -> void:
 		await get_tree().physics_frame
 		n += 1
 	_check(Jobs.day() == day0 + 1 and Life.resting(), "sleeping on a free day starts a new free day")
-	n = 0
-	while get_tree().get_nodes_in_group("season_gate").is_empty() and n < 6000:
-		await get_tree().physics_frame
-		n += 1
-	await _idle(6000)
-	var gate: Node = get_tree().get_nodes_in_group("season_gate")[0]
-	await _interact(gate.get_child(0))
-	n = 0
-	while Life.day() < 1 and n < 3000:
-		await get_tree().physics_frame
-		n += 1
-	_check(Life.day() == 1 and Life.active() and Life.step() == "morning", "the gate starts Spring when you choose")
+	await _play_day(2)
+	await _goto("home")
+	_check(Game.flag("story_day_2") and Game.current_level_id == "home", "sleep triggers Day 2 once")
+	Life.advance_to(5)
+	_check(Life.day() == 2, "cannot skip Day 3")
+	Life.advance_to(3)
+	await _goto("home")
+	await _play_day(3)
+	_check(Game.flag("story_day_3") and Life.next_event() == 5, "Day 3 opens a gap before market day")
+	await _goto("living_room")
+	Game.level.sleep()
+	_advance = false
+	await _frames(5)
+	if UI.dialogue._choice_mode and UI.dialogue._choices.get_child_count() == 3:
+		UI.dialogue._choices.get_child(1).pressed.emit()
+	_advance = true
+	for frame in 1200:
+		if Quests.is_active("life_out"): break
+		await _frames(1)
+	_check(Life.active() and Life.info().level == "village" and Quests.is_active("life_out"), "Day 5 offers the market outing")
+	var departure := get_tree().get_first_node_in_group("outing_departure")
+	_check(is_instance_valid(departure), "market departure available")
+	if departure:
+		await _interact(departure)
+		await _idle()
+		_check(Game.current_level_id == "village" and Quests.is_active("life_errands"), "arrived at the market")
+		if Game.current_level_id == "village":
+			for merchant in Life.ERRANDS:
+				var vendor := Game.level.world.get_node(merchant) as NPC
+				await _interact(vendor.interact)
+			for frame in 2400:
+				if Life.day() == 6 and not Game.transitioning and not Director.busy: break
+				await _frames(1)
+			await _frames(90)
+			_check(Life.day() == 6 and Game.item_count("leaf_cloak") == 1, "three errands grant the cloak and open Day 6")
+			_check(Game.save_game(), "saved Day 6")
+			Game.set_flag("hw_day", 47)
+			_check(Game.load_game(), "loaded the calendar checkpoint")
+			await _idle()
+			_check(Life.day() == 6 and Life.next_event() == 7 and Game.flag("story_day_5"), "Continue preserves the event and the next date")
+	Game.set_flag("hw_day", 7)
+	Game.set_flag("life_step", "out")
+	await _goto("falls")
+	_check(Quests.is_active("life_fish"), "Day 7 contest starts")
+	Game.set_flag("hw_day", 20)
+	await _goto("maze")
+	var harvest_target = Game.objective
+	Quests.progress("life_fish")
+	_check(Game.objective == harvest_target and Life.day() == 20, "old contest cannot redirect the harvest guide")
 
+	# Exercise the normal three quest updates and the automatic return home.
+	Quests.quests.erase("life_fish")
+	Game.set_flag("hw_day", 7)
+	Game.set_flag("life_step", "out")
+	await _goto("falls")
+	for key in ["Spot1", "Spot2", "Spot3"]:
+		var spot := Game.level.world.get_node(key) as FishingSpot
+		_check(Game.objective == spot.global_position and spot.quest_id == "life_fish", "contest guides to " + key)
+		_advance = false
+		spot._on_fish(Game.player)
+		for frame in 1200:
+			var game := get_tree().get_first_node_in_group("fishing_game") as FishingGame
+			if not game or game._stage == 9:
+				printerr("Cast: ", game._title.text if game else "no panel", " / ", Game.player.get_parent().name)
+				break
+			if game._stage == 1:
+				var bite := InputEventScreenTouch.new()
+				bite.pressed = true
+				game._input(bite)
+				bite.pressed = false
+				game._input(bite)
+			elif game._stage == 2:
+				var dest := game._fish_y * (game.BAR_H-70) + 35 - game.ZONE_H*0.5
+				if game._zone_y + game._zone_v*0.12 > dest:
+					Input.action_press("interact")
+				else:
+					Input.action_release("interact")
+			await _frames(1)
+		Input.action_release("interact")
+		for frame in 100:
+			if not spot.casting: break
+			await _frames(1)
+		_advance = true
+		_check(spot.fish_left == 0, "caught a fish on " + key)
+		await _frames(2)
+	for frame in 3000:
+		if is_instance_valid(Game.level) and Game.level.level_id == "home":
+			break
+		await get_tree().physics_frame
+	_check(int(Game.flag("fast_bites",0)) == 3, "three quick hooks scored")
+	_check(Quests.is_done("life_fish") and Game.current_level_id == "home", "Day 7 contest returns the party home")
+
+	for frame in 2000:
+		if Life.day() == 8 and not Game.transitioning and not Director.busy: break
+		await _frames(1)
+	_check(Life.day() == 8 and Life.resting() and Life.next_event() == 10, "contest evening leads to free Day 8")
+	_check(Life.EVENTS.keys() == [1,2,3,5,7,10,15,20,30,40,50,51,52], "all thirteen story dates")
+	await _frames(90)
+	for date in [10,15,30,40]:
+		Game.set_flag("hw_day", date)
+		await _goto("home")
+		await _play_day(date)
+		_check(Game.flag("story_day_%d" % date), "home event on Day %d" % date)
+	Life.advance_to(50)
+	Game.set_flag("life_step", "out")
+	await _goto("clearing")
+	Game.player.global_position = Game.level.marker("knate_fall")
+	for frame in 3600:
+		if Life.day() == 51 and not Game.transitioning and not Director.busy: break
+		await _frames(1)
+	await _play_day(51)
+	_check(Game.item_count("vine_bracelet") > 0 and Game.flag("story_day_51"), "Day 50 walk leads to Day 51 at home")
+	Life.advance_to(52)
+	await _goto("home")
+	var dinner := get_tree().get_first_node_in_group("final_dinner")
+	_check(dinner != null and Life.pending(), "Day 52 waits for dinner")
+	if dinner:
+		await _interact(dinner)
+		Life.advance_to(53)
+		_check(Life.ongoing() and Life.day() == 52 and not Game.flag("abducted"), "declining dinner preserves free play")
+		# Confirm the second option and let the existing cinematic play.
+		dinner.interact(Game.player)
+		for frame in 300:
+			if UI.dialogue._choice_mode: break
+			await _frames(1)
+		_advance = false
+		await _frames(3)
+		if UI.dialogue._choice_mode:
+			UI.dialogue._choices.get_child(1).pressed.emit()
+		_advance = true
+		for frame in 4800:
+			if Game.flag("abducted"): break
+			await _frames(1)
+		_check(Game.flag("abducted") and Game.flag("story_day_52"), "Day 52 confirmation starts the rescue story")
+		await _frames(300)
+		_check(Quests.is_active("rescue") and Game.flag("bench_started") and Game.flag("has_sword"), "rescue begins with the unfinished bench")
+	Game.set_flag("abducted", false)
+	Game.set_flag("life_over", false)
+	Game.flags.erase("heartwood_calendar")
+	Game.set_flag("life_day", 2)
+	Game.set_flag("life_step", "out")
+	Life.migrate_save()
+	_check(Life.day() == 7 and Life.info().level == "falls" and Life.active(), "legacy contest migrates to Day 7")
 	printerr("heartwood_test: %d failure(s)" % fails)
 	get_tree().quit(1 if fails > 0 else 0)

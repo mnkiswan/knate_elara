@@ -206,6 +206,14 @@ var _hitstop_until := 0
 var _refill_on_load := false      ## set by respawn(): refill flasks in the next level
 
 
+func forest_demo() -> bool:
+	return OS.has_feature("forest_demo") or bool(ProjectSettings.get_setting("application/forest_demo_test", false))
+
+
+func story_mode() -> bool:
+	return forest_demo() or bool(flag("linear_forest"))
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	randomize()
@@ -365,15 +373,19 @@ var prologue_continues := false
 
 ## prologue_only plays the opening; then_heartwood carries the run on into
 ## Episode I instead of returning to the title.
-func new_game(prologue_only := false, then_heartwood := false) -> void:
+func new_game(prologue_only := false, then_heartwood := false, tutorial := false) -> void:
 	if transitioning:
 		return
 	# Clear the title theme under the fade, before the first story sound.
 	Audio.stop_music(0.28)
 	_reset_progress()
+	if tutorial:
+		set_flag("linear_forest")
 	standalone_prologue = prologue_only
 	prologue_continues = prologue_only and then_heartwood
 	if prologue_only:
+		if tutorial:
+			set_flag("basement_training")
 		goto_level("prologue", "start", 0.45)
 	else:
 		_start_heartwood()
@@ -453,6 +465,8 @@ func _sealed(room: String, route: Array) -> bool:
 
 func use_door(room: String, door: String, target: String, arrival := "start", fade := 0.6) -> void:
 	var route: Array = map_connections.route(room, door, target, arrival)
+	if story_mode() and not Life.allow_passage(room, door, route):
+		return
 	if route.size() != 2 or not LEVELS.has(route[0]):
 		UI.toast("This door is closed.")
 		return
@@ -470,6 +484,8 @@ func door_prompt(room: String, door: String, target: String, arrival: String) ->
 
 
 func goto_level(id: String, spawn := "start", fade_time := 0.6) -> void:
+	if forest_demo() and id.begins_with("snow_"):
+		return
 	if transitioning or not LEVELS.has(id):
 		return
 	transitioning = true
@@ -703,6 +719,7 @@ func _load_data(data: Dictionary) -> bool:
 	necro = data.get("necro", 0.0)
 	deaths = int(data.get("deaths", 0))
 	Quests.deserialize(data.get("quests", {}))
+	Life.migrate_save()
 	# Older saves stored directions to the farm before the gardeners moved.
 	if Quests.is_active("farm_help"):
 		Quests.set_text("farm_help", Heartwood.SEEDLING_HINT)

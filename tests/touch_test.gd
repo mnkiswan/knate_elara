@@ -117,11 +117,15 @@ func _run() -> void:
 	await _frames(2)
 	_touch(3, ab, true)
 	await _frames(3)
-	var both := p.state == Player.State.ATTACK and Input.is_action_pressed("move_down")
+	var both := p.state == Player.State.ATTACK and p._input_vector().y > 0.9
+	var attack_y := p.global_position.y
 	_touch(3, ab, false)
+	await get_tree().create_timer(0.55).timeout
+	_check(p.global_position.y > attack_y + 10.0, "held stick moves the player through attack recovery")
 	_touch(0, c + Vector2(0, 140), false)
 	await get_tree().create_timer(0.8).timeout
 	_check(both, "joystick + Attack work together")
+	_check(UI.touch.movement_vector().is_zero_approx(), "releasing the stick clears movement")
 
 	# 5) Interact button talks to Corvin (and does not swing the sword)
 	p.global_position = Vector2(2330 + 130, 1235 + 20)

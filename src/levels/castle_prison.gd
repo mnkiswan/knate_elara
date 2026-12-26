@@ -136,14 +136,25 @@ func _start() -> void:
 	thorn.queue_free()
 	Audio.sfx("heartbeat")
 	FX.ring(player.global_position + Vector2(0, -80), 180.0, Color(0.7, 0.4, 1.0), 0.8)
-	await Director.say(["narrator: The Grimoire stirs in Knate's bag. Three seals glow faintly on the page."])
+	if Game.story_mode():
+		await Director.say(["narrator: Violet ink spreads across the first page. A soldier kneels, offering the broken half of his blade.",
+			"knate/shock: You were there. In the garden.",
+			"knate/thinking: Grandfather said never to take what isn't given.",
+			"narrator: The soldier bows his head and places the hilt in Knate's hand.",
+			"knate/determined: Then fight beside me."])
+		Game.set_flag("bound_dead_swordsman")
+	else:
+		await Director.say(["narrator: The Grimoire stirs in Knate's bag. Three seals glow faintly on the page."])
 	Game.set_flag("grimoire_awakened")
 	player.can_summon = not player.available_souls().is_empty()
 	Game.necro = 100.0
 	Game.necro_changed.emit(Game.necro, Game.necro_max)
 	UI.hud.refresh_hints()
 	await Director.end()
-	UI.toast("Open the Grimoire at the castle shrines to bind souls.", ThemeBuilder.GOLD)
+	if Game.story_mode():
+		UI.toast("Press " + UI.key_label("summon") + " to call the Swordsman. Strike enemies to restore energy.", ThemeBuilder.GOLD)
+	else:
+		UI.toast("Open the Grimoire at the castle shrines to bind souls.", ThemeBuilder.GOLD)
 	_after_break()
 
 

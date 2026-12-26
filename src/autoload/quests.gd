@@ -1,12 +1,40 @@
 extends Node
 ## Lightweight objective tracker. Each quest: title, description, progress/target.
 
+# IDs stay stable across saves. Main story progression is the default.
+const MISSION := "Mission"
+const QUEST := "Quest"
+const TASK := "Task"
+const CATEGORIES := [MISSION, QUEST, TASK]
+const SIDE_STORIES := [
+	"hens", "ball", "farm_help", "snow_courier", "snow_eaves",
+	"snow_medicine", "snow_prisoners", "snow_last_patrol",
+]
+
+
 signal quest_started(id: String)
 signal quest_updated(id: String)
 signal quest_completed(id: String)
 
 var quests := {}   # id -> {title, text, progress, target, done}
 var order: Array[String] = []
+
+
+func category(id: String) -> String:
+	if Jobs.DB.has(id):
+		return QUEST if Jobs.DB[id].tag == "Favour" else TASK
+	if id in SIDE_STORIES:
+		return QUEST
+	if id in ["fruit", "flowers"]:
+		return TASK
+	return MISSION
+
+
+func grouped_active() -> Dictionary:
+	var groups := {MISSION: [], QUEST: [], TASK: []}
+	for id in active():
+		groups[category(id)].append(id)
+	return groups
 
 
 func reset() -> void:
@@ -69,6 +97,9 @@ func is_done(id: String) -> bool:
 func active() -> Array:
 	var out := []
 	for id in order:
+		# The linear route only lets players tend Bramble’s beds at River Bridge.
+		if id == "farm_help" and Game.story_mode() and Game.current_level_id != "forest_bridge":
+			continue
 		if quests.has(id) and not quests[id].done:
 			out.append(id)
 	return out

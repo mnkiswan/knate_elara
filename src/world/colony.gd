@@ -52,7 +52,7 @@ static func resting(who: String) -> bool:
 		index = 21 + NEIGHBORS.find(who)
 	if index < 0 or who in QUEST_KIDS:
 		return false
-	var shift := (int(Game.play_time / 240.0) + Jobs.day() - 1) % 4
+	var shift := ((int(Game.flag("farm_minutes", 420) / 240.0) if Life.free_time() else int(Game.play_time / 240.0)) + Jobs.day() - 1) % 4
 	return shift > 0 and (index + int(index / 3.0)) % 3 == shift - 1
 
 

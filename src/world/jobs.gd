@@ -2,8 +2,8 @@ class_name Jobs
 extends RefCounted
 ## Daily life in Willowmere: paid gigs from the market's notice board,
 ## favours for the villagers, errands, and the little jobs of keeping a home
-## together. Every job is a quest (it shows on the HUD and in the Satchel's
-## "Jobs & Favours" tab) with a giver, something to do and a reward.
+## together. Jobs appear in Tasks or Quests on the HUD and in the Satchel's
+## "Jobs & Favours" tab with a giver, something to do and a reward.
 ##
 ## A job is finished by talking to whoever it's for (`to`) while carrying
 ## what they asked for (`need`), or by doing the thing (`flag`, set by
@@ -95,6 +95,8 @@ static func day() -> int:
 ## Called whenever Knate and Elara sleep at home: gigs come back, forage
 ## regrows, the forest rolls new events.
 static func new_day() -> void:
+	if Life.ongoing():
+		load("res://src/world/together.gd").overnight()
 	Game.set_flag("hw_day", day() + 1)
 	Game.set_flag("cooked_today", false)
 	for id in DB:
@@ -106,7 +108,9 @@ static func new_day() -> void:
 
 static func available() -> bool:
 	## Daily life is open once Knate has met the market, and pauses after the abduction.
-	return Game.flag("tour_market") and not Game.flag("abducted")
+	if Life.ongoing():
+		return Life.free_time()
+	return not Game.story_mode() and Game.flag("tour_market") and not Game.flag("abducted")
 
 
 static func active(id: String) -> bool:
@@ -238,6 +242,17 @@ static func _say(speaker: String, lines: Array) -> void:
 ## Residents with ordinary lines: a job first, otherwise their lines.
 static func resident_talk(npc: NPC) -> void:
 	var who := str(npc.display_name).split(" ")[-1].to_lower()
+	if Life.free_time() and int(Game.flag("visited_"+who,0)) != day():
+		Game.set_flag("visited_"+who,day())
+		var friendship := int(Game.flag("friend_"+who,0))+1
+		Game.set_flag("friend_"+who,friendship)
+		if friendship in [3,7,14]:
+			var gift := "honey_bread" if friendship == 3 else ("honey_jar" if friendship == 7 else "honey_cake")
+			Game.add_item(gift)
+			await _say(npc.display_name,["villager: I saved this for you two. Share it on the walk home!"])
+			UI.toast("%s • %s" % [npc.display_name,Items.name_of(gift)])
+		else:
+			UI.toast("%s • Friendship %d" % [npc.display_name,friendship])
 	if await on_talk(who, npc.display_name):
 		return
 	await _say(npc.display_name, preload("res://src/world/colony.gd").story(npc.display_name, Array(npc.lines)))
@@ -250,12 +265,12 @@ static func listing() -> Array:
 	for id in DB:
 		var j: Dictionary = DB[id]
 		if active(id):
-			out.append({"title": j.title, "tag": j.tag, "text": Quests.quests[id].text if Quests.quests.has(id) else j.text,
+			out.append({"title": j.title, "category": Quests.category(id), "tag": j.tag, "text": Quests.quests[id].text if Quests.quests.has(id) else j.text,
 				"reward": _reward_text(j), "done": false})
 	for id in DB:
 		if done(id) and not active(id):
 			var j: Dictionary = DB[id]
-			out.append({"title": j.title, "tag": j.tag + (" · back tomorrow" if j.get("daily", false) else " · done"),
+			out.append({"title": j.title, "category": Quests.category(id), "tag": j.tag + (" · back tomorrow" if j.get("daily", false) else " · done"),
 				"text": j.text, "reward": "", "done": true})
 	return out
 

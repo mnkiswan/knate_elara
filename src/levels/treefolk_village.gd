@@ -41,6 +41,9 @@ func _start() -> void:
 		await Life.outing(self)
 		return
 	if Game.flag("abducted"):
+		if Game.story_mode():
+			Quests.set_text("rescue","Take the south road to Thornhold.")
+			Game.set_objective($Exits/South.global_position)
 		return
 	if Game.flag("tour_started"):
 		await Heartwood.market(self)

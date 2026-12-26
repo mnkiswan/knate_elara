@@ -256,7 +256,7 @@ func _jobs() -> void:
 		var s := Control.new()
 		s.size_flags_horizontal = SIZE_EXPAND_FILL
 		h.add_child(s)
-		h.add_child(T.label(str(j.tag), 22, T.MUTED))
+		h.add_child(T.label("%s / %s" % [j.category, j.tag], 22, T.MUTED))
 		var t := T.label(str(j.text), 24, T.INK)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		jv.add_child(t)

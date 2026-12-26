@@ -134,7 +134,6 @@ func _refresh_corner() -> void:
 	# On phones the pause button sits in the top-right corner: make room for it.
 	var touch: bool = UI.touch_mode() and Settings.show_touch_controls
 	_corner.offset_right = -215.0 if touch else -34.0
-	_quest_panel.offset_right = _corner.offset_right
 	_quest_panel.refresh()
 
 
@@ -211,14 +210,20 @@ func _on_necro(v: float, m: float) -> void:
 
 # ----------------------------------------------------------------- quests
 func _build_quests() -> void:
+	# Keep the right edge fixed even when the tracker shrinks to a single button.
+	var dock := VBoxContainer.new()
+	dock.name = "QuestDock"
+	dock.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	dock.offset_left = -QuestPanel.WIDTH - 34
+	dock.offset_right = -34
+	dock.offset_top = 132
+	dock.offset_bottom = 132
+	dock.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dock)
 	_quest_panel = QuestPanel.new()
-	_quest_panel.anchor_left = 1.0
-	_quest_panel.anchor_right = 1.0
-	_quest_panel.offset_left = -QuestPanel.WIDTH - 34
-	_quest_panel.offset_right = -34
-	_quest_panel.offset_top = 124
-	_quest_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	add_child(_quest_panel)
+	_quest_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dock.add_child(_quest_panel)
 	_quest_box = _quest_panel
 
 
@@ -226,14 +231,13 @@ func _refresh_quests() -> void:
 	_quest_panel.refresh()
 
 
-func _on_quest_started(id: String) -> void:
+func _on_quest_started(_id: String) -> void:
 	Audio.sfx("quest_new", -4.0)
-	toast("New objective: " + Quests.quests[id].title, T.GOLD)
 
 
 func _on_quest_completed(id: String) -> void:
 	Audio.sfx("quest_done", -2.0)
-	toast(Quests.quests[id].title + " — complete!", T.LEAF)
+	_quest_panel.show_completion(Quests.category(id) + " · " + str(Quests.quests[id].title))
 
 
 # ----------------------------------------------------------------- prompt
@@ -293,6 +297,7 @@ func set_prompt(target: Node) -> void:
 
 
 func _process(_delta: float) -> void:
+	_quest_panel.visible = not get_tree().has_group("fishing_game")
 	_update_arrow(_delta)
 	if _prompt.visible:
 		if _prompt_target == null or not is_instance_valid(_prompt_target) or Director.busy:

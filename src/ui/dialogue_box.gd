@@ -29,6 +29,14 @@ const SPEAKERS := {
 	"grimoire": {"name": "The Grimoire", "color": Color(0.8, 0.55, 1.0), "side": "left", "pitch": 0.6},
 }
 
+const PANEL_HALF_WIDTH := 780.0
+const PANEL_TOP := -300.0
+const PORTRAIT_HEIGHT := 480.0
+const PORTRAIT_CENTER := 330.0
+const PORTRAIT_BLEED := 12.0
+
+var _portraits: Control
+var _portrait_tweens := {}
 var _panel: PanelContainer
 var _name_plate: PanelContainer
 var _name_label: Label
@@ -63,6 +71,16 @@ func _ready() -> void:
 	_dim.color = Color(0.02, 0.0, 0.05, 0.0)
 	_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dim)
+	# Both busts share the box's coordinate system, even on wide displays.
+	_portraits = Control.new()
+	_portraits.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_portraits.offset_left = -PANEL_HALF_WIDTH
+	_portraits.offset_right = PANEL_HALF_WIDTH
+	_portraits.offset_top = PANEL_TOP - PORTRAIT_HEIGHT
+	_portraits.offset_bottom = PANEL_TOP + 1.0
+	_portraits.clip_contents = true
+	_portraits.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_portraits)
 	_portrait_l = _make_portrait(false)
 	_portrait_r = _make_portrait(true)
 	_panel = PanelContainer.new()
@@ -76,9 +94,9 @@ func _ready() -> void:
 	_panel.anchor_right = 0.5
 	_panel.anchor_top = 1.0
 	_panel.anchor_bottom = 1.0
-	_panel.offset_left = -780
-	_panel.offset_right = 780
-	_panel.offset_top = -300
+	_panel.offset_left = -PANEL_HALF_WIDTH
+	_panel.offset_right = PANEL_HALF_WIDTH
+	_panel.offset_top = PANEL_TOP
 	_panel.offset_bottom = -42
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_panel.gui_input.connect(_on_panel_input)
@@ -166,27 +184,15 @@ func _ready() -> void:
 func _make_portrait(right: bool) -> TextureRect:
 	var tr := TextureRect.new()
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if false else TextureRect.STRETCH_KEEP_ASPECT
-	tr.anchor_top = 1.0
-	tr.anchor_bottom = 1.0
-	tr.size = Vector2(560, 560)
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
 	tr.flip_h = right
-	if right:
-		tr.anchor_left = 1.0
-		tr.anchor_right = 1.0
-		tr.offset_left = -640
-		tr.offset_right = -80
-	else:
-		tr.offset_left = 80
-		tr.offset_right = 640
-	tr.offset_top = -800
-	tr.offset_bottom = -240
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(tr)
+	_portraits.add_child(tr)
 	return tr
 
 
 func _hide_all() -> void:
+	_portraits.hide()
 	_panel.visible = false
 	_name_plate.visible = false
 	_arrow.visible = false
@@ -201,6 +207,9 @@ func _hide_all() -> void:
 
 
 func close() -> void:
+	for anim in _portrait_tweens.values():
+		anim.kill()
+	_portrait_tweens.clear()
 	var t := create_tween().set_parallel()
 	t.tween_property(_portrait_l, "modulate:a", 0.0, 0.2)
 	t.tween_property(_portrait_r, "modulate:a", 0.0, 0.2)
@@ -221,6 +230,7 @@ func show_line(raw: String) -> void:
 		return
 	_narration.visible = false
 	_narr_bg.visible = false
+	_portraits.show()
 	_panel.visible = true
 	_dim.color.a = 0.25
 	var info: Dictionary = SPEAKERS.get(who, {"name": who.capitalize(), "color": T.INK, "side": "left", "pitch": 1.0})
@@ -229,10 +239,11 @@ func show_line(raw: String) -> void:
 	_name_plate.visible = true
 	var w := _name_plate.get_combined_minimum_size().x
 	var side: String = info.side
-	_name_plate.offset_left = -740.0 if side == "left" else 740.0 - w
+	var center := (PANEL_HALF_WIDTH - PORTRAIT_CENTER) * (-1 if side == "left" else 1)
+	_name_plate.offset_left = center - w * 0.5
 	_name_plate.offset_right = _name_plate.offset_left + w
-	_name_plate.offset_top = -326.0
-	_name_plate.offset_bottom = -326.0 + _name_plate.get_combined_minimum_size().y
+	_name_plate.offset_top = PANEL_TOP - 26.0
+	_name_plate.offset_bottom = PANEL_TOP - 26.0 + _name_plate.get_combined_minimum_size().y
 	_set_portrait(who, emo, side)
 	_text.text = text
 	_text.visible_characters = 0
@@ -242,6 +253,7 @@ func show_line(raw: String) -> void:
 
 
 func _show_narration(text: String) -> void:
+	_portraits.hide()
 	_panel.visible = false
 	_name_plate.visible = false
 	_arrow.visible = false
@@ -283,26 +295,61 @@ func _set_portrait(who: String, emo: String, side: String) -> void:
 	var tex := _portrait(who, emo)
 	var active := _portrait_l if side == "left" else _portrait_r
 	var other := _portrait_r if side == "left" else _portrait_l
+	for anim in _portrait_tweens.values():
+		anim.kill()
+	_portrait_tweens.clear()
 	if tex == null:
 		active.modulate.a = 0.0
 	else:
-		var h := minf(560.0, tex.get_height() * 1.5)
-		active.offset_top = -240.0 - h
 		var changed := active.texture != tex or active.modulate.a < 0.5
 		active.texture = tex
-		if changed:
-			var base := active.offset_top
-			active.position.y += 0.0
-			var t := active.create_tween().set_parallel()
-			t.tween_property(active, "modulate", Color(1, 1, 1, 1), 0.18)
-			active.scale = Vector2(0.97, 0.97)
-			active.pivot_offset = Vector2(280, 560)
-			t.tween_property(active, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK)
-		else:
-			active.modulate = Color(1, 1, 1, 1)
+		var art := tex.get_size()
+		var factor := minf(PORTRAIT_HEIGHT / art.y, (PORTRAIT_CENTER * 2.0 - 60.0) / art.x)
+		active.size = art * factor
+		var x := PORTRAIT_CENTER if side == "left" else PANEL_HALF_WIDTH * 2.0 - PORTRAIT_CENTER
+		active.pivot_offset = Vector2(active.size.x * 0.5, active.size.y - PORTRAIT_BLEED)
+		active.position = Vector2(x, PORTRAIT_HEIGHT) - active.pivot_offset
+		active.scale = Vector2.ONE * (0.97 if changed else 1.0)
+		var t := active.create_tween().set_parallel()
+		_portrait_tweens[active] = t
+		t.tween_property(active, "modulate", Color.WHITE, 0.18)
+		t.tween_property(active, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_SINE)
 	if other.modulate.a > 0.01:
-		other.create_tween().tween_property(other, "modulate", Color(0.42, 0.38, 0.5, 1.0), 0.18)
+		other.scale = Vector2.ONE
+		var dim := other.create_tween()
+		_portrait_tweens[other] = dim
+		dim.tween_property(other, "modulate", Color(0.42, 0.38, 0.5, 1.0), 0.18)
 	_last_side = side
+
+
+# Ignore isolated hair tips, expression marks and transparent margins below
+# the bust. Scan once per cached texture and leave the source PNG untouched.
+func _trim_portrait(tex: Texture2D) -> Texture2D:
+	var image := tex.get_image()
+	if image == null or (image.is_compressed() and image.decompress() != OK):
+		return tex
+	var width := image.get_width()
+	# Several expressions also have a quarter canvas of headroom.
+	var top := 0
+	for y in image.get_height():
+		var hits := 0
+		for x in range(0, width, 4):
+			if image.get_pixel(x, y).a > 0.35:
+				hits += 1
+		if hits >= 3:
+			top = maxi(0, y - 5)
+			break
+	for y in range(image.get_height() - 1, 0, -1):
+		var opaque := 0
+		for x in range(0, width, 4):
+			if image.get_pixel(x, y).a > 0.35:
+				opaque += 4
+		if opaque >= width * 0.18:
+			var crop := AtlasTexture.new()
+			crop.atlas = tex
+			crop.region = Rect2(0, top, width, y + 1 - top)
+			return crop
+	return tex
 
 
 func _portrait(who: String, emo: String) -> Texture2D:
@@ -312,7 +359,7 @@ func _portrait(who: String, emo: String) -> Texture2D:
 	var tex: Texture2D = null
 	for p in ["res://assets/portraits/%s/%s.png" % [who, emo], "res://assets/portraits/%s/default.png" % who]:
 		if ResourceLoader.exists(p):
-			tex = load(p)
+			tex = _trim_portrait(load(p))
 			break
 	_portrait_cache[key] = tex
 	return tex

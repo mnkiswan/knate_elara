@@ -3,7 +3,7 @@ extends RefCounted
 ## Living together at Elara's glade: cook a meal from what's in your bags,
 ## give each other gifts, and slowly make the glade a home (a sapling from
 ## the Elder, flowers in the window boxes, oil for the lantern).
-## Open on free days and Seasons mornings (Life.free_home / Life.home call open()).
+## Open on free days and outing mornings (Life.free_home / Life.home call open()).
 
 const RECIPES := {
 	"porridge": {"need": [[["rice"], 1], [["cinnamon"], 1]],
@@ -38,7 +38,7 @@ const UPGRADES := {
 	"sapling": {"flag": "home_tree", "prompt": "Plant the sapling", "offset": Vector2(-320, -120),
 		"lines": ["elara/bliss: Every Tree-Folk home grows one. It'll be taller than both of us one day."]},
 	"flower_seeds": {"flag": "home_flowers", "prompt": "Sow the window boxes", "offset": Vector2(260, 90),
-		"lines": ["elara/happy: By next season the whole door will be flowers."]},
+		"lines": ["elara/happy: In a few weeks the whole door will be flowers."]},
 	"lamp_oil": {"flag": "home_lantern", "prompt": "Fill the lantern", "offset": Vector2(-150, 40),
 		"lines": ["knate/default: There. Now nobody comes home in the dark."]},
 }
@@ -51,7 +51,7 @@ static func open(lvl: Level) -> void:
 		Jobs.take("home_cook")
 	if not Jobs.active("home_plant") and not Jobs.done("home_plant"):
 		Jobs.take("home_plant")
-	_spot(lvl, lvl.marker("table") + Vector2(0, 90), "Give a gift", func() -> void: gift_menu())
+	_spot(lvl, lvl.marker("door") + Vector2(-280, 140), "Give a gift", func() -> void: gift_menu())
 	for item in UPGRADES:
 		var u: Dictionary = UPGRADES[item]
 		if Game.flag(u.flag):

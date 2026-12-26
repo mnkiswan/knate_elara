@@ -67,7 +67,6 @@ func install(lvl: Level) -> void:
 			continue
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://shaders/heartwood_seasons.gdshader")
-		m.set_shader_parameter("season", Life.day() if s.material != null and Life.active() else 0)
 		if grid:
 			m.set_shader_parameter("depth_map", grid)
 			m.set_shader_parameter("water_extent", Vector2(depth.get_size()) * CELL)

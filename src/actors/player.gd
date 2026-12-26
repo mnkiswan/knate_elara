@@ -413,6 +413,9 @@ func die() -> void:
 	await get_tree().create_timer(0.45, true, false, true).timeout
 	Engine.time_scale = 1.0
 	Audio.unduck_music()
+	if Game.current_level_id == "prologue" and Game.flag("basement_training"):
+		Game.level.restart_tutorial("Knate fell. Try the escape again.")
+		return
 	UI.show_defeat()
 
 

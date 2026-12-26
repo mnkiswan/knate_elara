@@ -2,18 +2,29 @@ class_name QuestPanel
 extends PanelContainer
 ## Collapsible tracker at the top right, on the game's
 ## own parchment (assets/ui/map/parchment.png, cut from dialogue_box.png).
-## Story objectives come first, then daily-life jobs and favours with what
-## they still need (item icons and counts) and who to bring them to.
+## Each tab tracks one category. Inventory updates preserve the selected tab.
 
 const T = preload("res://src/ui/theme_builder.gd")
 const INK := Color("#5c2c30")
 const INK_SOFT := Color("#7d5446")
 const READY := Color("#2f6b2a")
 const WIDTH := 440.0
-## How many jobs show at once; the rest are in the Satchel's Jobs tab.
-const MAX_JOBS := 3
-const MAX_JOBS_TOUCH := 2
-
+const HINTS := {
+	"Mission": "No active story missions.",
+	"Quest": "Talk to villagers to discover stories and favours.",
+	"Task": "No active tasks. Check the market board for work.",
+}
+const TIPS := {
+	"Mission": "Main story",
+	"Quest": "Side stories and favours",
+	"Task": "Jobs, collections and errands",
+}
+var _selected := Quests.MISSION
+var _tabs := {}
+var _page := 0
+var _next: Button
+var _notice: Label
+var _notice_timer: Timer
 var _content: VBoxContainer
 var _close: Button
 var _reopen: Button
@@ -33,7 +44,7 @@ func _ready() -> void:
 	sb.content_margin_top = 18
 	sb.content_margin_bottom = 20
 	add_theme_stylebox_override("panel", sb)
-	_reopen = _control_button("Quests  +", "Show quests", 21)
+	_reopen = _control_button("Journal  +", "Show objectives", 21)
 	_reopen.hide()
 	add_child(_reopen)
 	var v := VBoxContainer.new()
@@ -42,25 +53,41 @@ func _ready() -> void:
 	add_child(v)
 	var head := HBoxContainer.new()
 	v.add_child(head)
-	var title := T.label("Quests", 28, INK, T.serif)
-	title.size_flags_horizontal = SIZE_EXPAND_FILL
-	head.add_child(title)
-	_day = T.label("", 18, INK_SOFT, T.sans_bold)
-	_day.size_flags_vertical = SIZE_SHRINK_CENTER
-	head.add_child(_day)
-	_close = _control_button("\u00d7", "Hide quests", 28)
+	for category in Quests.CATEGORIES:
+		var tab := _control_button("", TIPS[category], 17)
+		tab.size_flags_horizontal = SIZE_EXPAND_FILL
+		tab.pressed.connect(_select.bind(category))
+		_tabs[category] = tab
+		head.add_child(tab)
+	_close = _control_button("\u00d7", "Hide objectives", 28)
 	head.add_child(_close)
+	_close.pressed.connect(_toggle)
+	_reopen.pressed.connect(_toggle)
 	var rule := ColorRect.new()
 	rule.color = Color(INK, 0.35)
 	rule.custom_minimum_size = Vector2(0, 2)
 	v.add_child(rule)
+	_day = T.label("", 16, INK_SOFT, T.sans_bold)
+	v.add_child(_day)
+	_notice = _body("", 2)
+	_notice.hide()
+	v.add_child(_notice)
+	_notice_timer = Timer.new()
+	_notice_timer.one_shot = true
+	_notice_timer.timeout.connect(_notice.hide)
+	add_child(_notice_timer)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 10)
 	v.add_child(_list)
+	_next = _control_button("", "Next page", 16)
+	_next.pressed.connect(_next_page)
+	v.add_child(_next)
 	Quests.quest_updated.connect(_on_updated)
 	Game.inventory_changed.connect(func(_i: String, _n: int) -> void: refresh())
 	Game.flag_changed.connect(func(f: String, _v: Variant) -> void:
-		if f == "hw_day" or f.begins_with("job_done_") or f == "tour_market" or f == "abducted":
+		if f == "farm_minutes":
+			_clock()
+		elif f == "hw_day" or f.begins_with("job_done_") or f == "tour_market" or f == "abducted":
 			refresh())
 	refresh()
 
@@ -70,6 +97,7 @@ func _control_button(caption: String, tip: String, font_size: int) -> Button:
 	button.text = caption
 	button.tooltip_text = tip
 	button.focus_mode = FOCUS_NONE
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	button.custom_minimum_size = Vector2(44,44)
 	button.add_theme_font_override("font", T.sans_bold)
@@ -81,7 +109,6 @@ func _control_button(caption: String, tip: String, font_size: int) -> Button:
 		button.add_theme_stylebox_override(state, style)
 		button.add_theme_color_override("font_" + state + "_color", INK)
 	button.add_theme_color_override("font_color", INK)
-	button.pressed.connect(_toggle)
 	return button
 
 
@@ -90,18 +117,47 @@ func _toggle() -> void:
 	_content.visible = not closing
 	_reopen.visible = closing
 	custom_minimum_size.x = 0 if closing else WIDTH
-	reset_size.call_deferred()
+	if closing:
+		_notice.hide()
+
+
+func show_completion(title: String) -> void:
+	if not _content.visible:
+		return
+	_notice.text = title + " complete!"
+	_notice.add_theme_color_override("font_color", READY)
+	_notice.show()
+	_notice_timer.start(3.0)
+
+
+func _select(category: String) -> void:
+	_selected = category
+	_page = 0
+	refresh()
+
+
+func _next_page() -> void:
+	_page += 1
+	refresh()
 
 
 func handle_touch(point: Vector2) -> bool:
-	var button := _close if _content.visible else _reopen
-	if not button.is_visible_in_tree() or not button.get_global_rect().has_point(point):
-		return false
-	_toggle()
-	return true
+	for button in [_close, _reopen, _next] + _tabs.values():
+		if button.is_visible_in_tree() and button.get_global_rect().has_point(point):
+			button.pressed.emit()
+			return true
+	return false
 
 
 func _on_updated(id: String) -> void:
+	var groups := Quests.grouped_active()
+	if id.is_empty() or groups[_selected].is_empty():
+		_selected = Quests.MISSION
+		for category in Quests.CATEGORIES:
+			if not groups[category].is_empty():
+				_selected = category
+				break
+		_page = 0
 	refresh()
 	if _rows.has(id):
 		var row: Control = _rows[id]
@@ -113,40 +169,48 @@ func refresh() -> void:
 	if _list == null:
 		return
 	for c in _list.get_children():
+		_list.remove_child(c)
 		c.queue_free()
 	_rows.clear()
-	var story := []
-	var jobs := []
-	for id in Quests.active():
-		(jobs if Jobs.DB.has(id) else story).append(id)
-	_day.text = "Day %d" % Jobs.day() if Jobs.available() else ""
-	var touch: bool = UI.touch_mode()
-	for i in story.size():
-		# The newest story objective is the one being followed: show it in full.
-		_add_story(story[i], i == story.size() - 1 or not touch)
-	var cap := MAX_JOBS_TOUCH if touch else MAX_JOBS
-	for i in mini(jobs.size(), cap):
-		_add_job(jobs[i])
-	if jobs.size() > cap:
-		_list.add_child(_note("+%d more in your Bag (%s)" % [jobs.size() - cap, UI.key_label("satchel")]))
-	if story.is_empty() and jobs.is_empty():
-		var hint := "Nothing to do right now."
-		if Jobs.available():
-			hint += " The notice board in Willowmere Market has work."
-		_list.add_child(_note(hint))
+	var groups := Quests.grouped_active()
+	for category in Quests.CATEGORIES:
+		var tab: Button = _tabs[category]
+		tab.text = "%ss %d" % [category, groups[category].size()]
+		var selected: bool = category == _selected
+		for state in ["normal","hover","pressed","hover_pressed"]:
+			var bg := tab.get_theme_stylebox(state) as StyleBoxFlat
+			bg.bg_color = INK if selected else Color(INK, 0.0 if state == "normal" else 0.15)
+			var key: String = "font_color" if state == "normal" else "font_" + state + "_color"
+			tab.add_theme_color_override(key, Color("ffedc3") if selected else INK)
+	_day.visible = Life.ongoing()
+	if _day.visible:
+		_clock()
+	var ids: Array = groups[_selected]
+	var cap := 2 if UI.touch_mode() else 3
+	var pages := maxi(1, ceili(float(ids.size()) / cap))
+	_page %= pages
+	_next.visible = pages > 1
+	_next.text = "Next page   %d / %d" % [_page + 1, pages]
+	ids.reverse()
+	for id in ids.slice(_page * cap, (_page + 1) * cap):
+		if Jobs.DB.has(id):
+			_add_job(id)
+		else:
+			_add_objective(id)
+	if ids.is_empty():
+		_list.add_child(_note(HINTS[_selected]))
 
 
-func _add_story(id: String, full: bool) -> void:
+func _add_objective(id: String) -> void:
 	var q: Dictionary = Quests.quests[id]
 	var row := VBoxContainer.new()
 	row.add_theme_constant_override("separation", 0)
-	var title := _title_row("◆", str(q.title), "Story", T.GOLD_DIM)
+	var title := _title_row("◆", str(q.title), _selected, T.GOLD_DIM)
 	row.add_child(title)
 	var txt := str(q.text)
 	if int(q.target) > 0:
 		txt += "   %d / %d" % [int(q.progress), int(q.target)]
-	if full:
-		row.add_child(_body(txt))
+	row.add_child(_body(txt))
 	_list.add_child(row)
 	_rows[id] = row
 
@@ -228,3 +292,10 @@ static func _who(j: Dictionary) -> String:
 		return str(m.name)
 	return {"wren": "Farmer Wren", "hollis": "Farmer Hollis", "basil": "Gardener Basil", "bramble": "Gardener Bramble",
 		"thorn": "Thorn", "willowbark": "Elder Willowbark"}.get(to, to.capitalize())
+
+
+func _clock() -> void:
+	_day.text = "Day %d" % Jobs.day()
+	if Life.free_time():
+		var time := int(Game.flag("farm_minutes",420))
+		_day.text += "   %02d:%02d   %s" % [time/60,time%60,load("res://src/world/together.gd").weather(Jobs.day())]

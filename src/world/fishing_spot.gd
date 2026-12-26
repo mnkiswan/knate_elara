@@ -1,7 +1,7 @@
 class_name FishingSpot
 extends Node2D
 ## A rippling fishing spot. Interact to start the reel-in minigame.
-## Elara swaps to her painted fishing animation while the minigame runs.
+## Both heroes share the same cast, bite and catch timing.
 
 signal caught
 
@@ -12,10 +12,8 @@ signal caught
 var _inter: Interactable
 var roaming := false
 var casting := false
-var _painted := false
 var _time := 0.0
-var _cast_start := 0.0
-const FISH_FRAMES := preload("res://assets/characters/elara_fishing/elara_fishing_frames.tres")
+const FishingArt := preload("res://src/world/fishing_animation.gd")
 
 
 func _ready() -> void:
@@ -57,22 +55,6 @@ func _draw() -> void:
 	for i in 2:
 		var phase := fmod(_time * 0.54 + i * 0.5, 1.0)
 		draw_arc(Vector2.ZERO, 9 + phase * 44, 0, TAU, 48, Color(0.84,1,1,0.85*(1-phase)), 2.6, true)
-	draw_set_transform(Vector2.ZERO)
-	if not casting or _painted:
-		return
-	var feet := to_local(Game.player.global_position)
-	var dir := -feet.normalized()
-	var hand := feet + Vector2(36 if dir.x >= -0.1 else -36, -58)
-	var tip := hand + dir * minf(108, feet.length() * 0.53) + Vector2(0, -59)
-	var release := clampf((_time - _cast_start) * 2.6, 0, 1)
-	var bob := tip.lerp(Vector2(0, sin(_time * 5) * 3), release)
-	bob.y -= 48 * sin(release * PI)
-	draw_line(hand, tip, Color("#321c28"), 7, true)
-	draw_line(hand, tip, Color("#e2ab61"), 3, true)
-	draw_line(tip, bob, Color(1,1,0.95,0.8), 1.5, true)
-	draw_circle(bob, 7, Color("#38283d"))
-	draw_circle(bob, 5, Color("#e64a45"))
-	draw_circle(bob + Vector2.UP * 3, 3, Color.WHITE)
 
 
 func _on_fish(by: Node) -> void:
@@ -80,7 +62,6 @@ func _on_fish(by: Node) -> void:
 		return
 	var p: Player = by
 	casting = true
-	_cast_start = _time
 	Director.busy = true
 	p.set_controls(false)
 	p.scripted = true
@@ -89,27 +70,40 @@ func _on_fish(by: Node) -> void:
 	p._update_focus()
 	var dir := global_position - p.global_position
 	p.face(dir)
-	var old_frames := p.sprite.sprite_frames
-	var old_offset := p.sprite.offset
-	var old_flip := p.sprite.flip_h
+	var art := FishingArt.new()
+	art.setup(p, global_position)
+	var old_color := p.sprite.self_modulate
+	p.sprite.self_modulate.a = 0.0
 	var game := FishingGame.new()
-	_painted = p.character_id == "elara" and absf(dir.y) < 20 and absf(dir.x) >= 320
-	if _painted:
-		p.sprite.sprite_frames = FISH_FRAMES
-		p.sprite.offset = Vector2(-549, -278)
-		p.sprite.flip_h = dir.x < 0
-		p.sprite.play("fish_wait")
-		game.anim = p.sprite
+	var partner: Companion = Game.level.buddy if Life.ongoing() else null
+	var other: FishingArt
+	if partner:
+		partner.face(global_position-partner.global_position)
+		other = FishingArt.new()
+		other.setup(partner,global_position+Vector2(46,12),p.character_id=="knate")
+		partner.sprite.hide()
+		game.bite.connect(other.change.bind(FishingArt.Phase.BITE))
+		game.reeling.connect(other.change.bind(FishingArt.Phase.REEL))
+		game.resolved.connect(func(won: bool):
+			other.change(FishingArt.Phase.LAND if won else FishingArt.Phase.MISS))
+	game.bite.connect(art.change.bind(FishingArt.Phase.BITE))
+	game.reeling.connect(art.change.bind(FishingArt.Phase.REEL))
+	game.resolved.connect(func(won: bool) -> void:
+		art.change(FishingArt.Phase.LAND if won else FishingArt.Phase.MISS)
+		if won:
+			Audio.sfx("splash")
+			FX.hit_spark(global_position, Color(0.7, 0.95, 1.0), true))
 	Audio.sfx("cast", -2.0)
 	UI.open_modal(game)
 	var ok: bool = await game.finished
-	if _painted:
-		if ok:
-			p.sprite.play("fish_reel")
-			await get_tree().create_timer(0.9).timeout
-		p.sprite.sprite_frames = old_frames
-		p.sprite.offset = old_offset
-		p.sprite.flip_h = old_flip
+	var delay := game.hook_delay
+	if ok and art.elapsed < FishingArt.LAND_TIME:
+		await get_tree().create_timer(FishingArt.LAND_TIME - art.elapsed).timeout
+	art.queue_free()
+	if partner:
+		other.queue_free()
+		partner.sprite.show()
+	p.sprite.self_modulate = old_color
 	p.play_anim("idle", true)
 	p.scripted = false
 	p.set_controls(true)
@@ -119,13 +113,17 @@ func _on_fish(by: Node) -> void:
 		UI.toast("It got away… try again!")
 		return
 	Game.add_item("fish")
-	FX.hit_spark(global_position, Color(0.7, 0.95, 1.0), true)
-	Audio.sfx("splash")
+	if Life.free_time():
+		var extra := "perch" if Game.current_level_id == "forest_lake" else "trout"
+		Game.add_item(extra)
+		UI.toast("Two catches • Fish and "+Items.name_of(extra))
 	if Game.current_level_id == "falls":
 		for key in ["Spot1", "Spot2", "Spot3"]:
 			var marker := p.get_parent().get_node_or_null(key) as FishingSpot
 			if marker and marker.fish_left > 0 and Quests.is_active(marker.quest_id):
 				marker.fish_left = 0
+				if marker.quest_id == "life_fish":
+					Life.contest_catch(delay)
 				marker.caught.emit()
 				Quests.progress(marker.quest_id)
 				break

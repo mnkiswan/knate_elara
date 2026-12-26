@@ -276,14 +276,18 @@ func chapter_card(kicker: String, title: String, hold := 2.6) -> void:
 	_card_active = true
 	_card_skip = false
 	await _hold(1.6 + hold)
-	_card_active = false
 	t.kill()
+	if not is_instance_valid(tl) or tl.is_queued_for_deletion():
+		return
+	_card_active = false
 	tl.modulate.a = 1.0
 	var t2 := create_tween()
 	t2.tween_property(_card, "modulate:a", 0.0, 0.8)
 	await t2.finished
-	for c in _card.get_children():
-		c.queue_free()
+	if is_instance_valid(v):
+		v.queue_free()
+	if is_instance_valid(bg):
+		bg.queue_free()
 
 
 ## Full-screen narration over black (prologue text, montages).

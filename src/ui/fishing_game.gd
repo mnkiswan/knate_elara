@@ -5,15 +5,19 @@ extends Control
 ##  2) Reel — hold Interact to lift the catch zone and keep the fish inside
 ##     it until the progress ring fills. Works on keyboard, pad and touch.
 
+signal bite
+signal reeling
+signal resolved(success: bool)
 signal finished(success: bool)
 
 const T = preload("res://src/ui/theme_builder.gd")
-var anim: AnimatedSprite2D
 
+var hook_delay := 0.0
 var _stage := 0
 var _t := 0.0
 var _bite_at := 0.0
 var _panel: PanelContainer
+var _hint: Label
 var _title: Label
 var _bar: Control
 var _zone: Panel
@@ -25,10 +29,11 @@ var _fish_y := 0.5
 var _fish_target := 0.5
 var _prog := 0.35
 const BAR_H := 520.0
-const ZONE_H := 150.0
+var ZONE_H := 150.0
 
 
 func _ready() -> void:
+	if Life.free_time() and Game.flag("rod_pair"): ZONE_H = 185.0
 	add_to_group("fishing_game")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -97,12 +102,15 @@ func _ready() -> void:
 	hint.alignment = BoxContainer.ALIGNMENT_CENTER
 	if not UI.touch_mode():
 		hint.add_child(T.keycap("interact", 20))
-	var hl := T.label(" press on bite" if not UI.touch_mode() else "Tap the screen on a bite, then hold to reel", 20, T.MUTED)
-	hint.add_child(hl)
+	_hint = T.label(" Press on bite" if not UI.touch_mode() else "Tap on bite", 20, T.MUTED)
+	hint.add_child(_hint)
 	v.add_child(hint)
 	_bar.visible = false
 	_progress.visible = false
 	_bite_at = randf_range(1.4, 3.2)
+	if Life.free_time() and int(Game.flag("bait_count",0)) > 0:
+		Game.set_flag("bait_count",int(Game.flag("bait_count"))-1)
+		_bite_at = 0.95
 	_zone_y = BAR_H - ZONE_H - 8
 
 
@@ -136,17 +144,19 @@ func _process(delta: float) -> void:
 				_title.text = "!  BITE  !"
 				_title.add_theme_color_override("font_color", Color(1, 0.45, 0.35))
 				Audio.sfx("bite")
-				if anim:
-					anim.play("fish_bite")
+				bite.emit()
 				Game.shake(0.15)
 		1:
 			if pressed:
+				hook_delay = _t
 				_stage = 2
 				_t = 0.0
-				_title.text = "Reel it in!\nHold to lift the net"
+				_title.text = "Keep the fish\nin the green zone"
+				_hint.text = " Hold to lift, release to lower"
 				_title.add_theme_color_override("font_color", T.GOLD)
 				_bar.visible = true
 				_progress.visible = true
+				reeling.emit()
 				Audio.sfx("reel")
 			elif _t > 0.75:
 				_finish(false, "Too slow…")
@@ -179,6 +189,8 @@ func _finish(ok: bool, msg: String) -> void:
 	if _stage == 9:
 		return
 	_stage = 9
+	_hint.get_parent().hide()
+	resolved.emit(ok)
 	_title.text = msg
 	_title.add_theme_color_override("font_color", T.LEAF if ok else T.DANGER)
 	Audio.sfx("quest_done" if ok else "ui_deny", -4.0)

@@ -143,8 +143,10 @@ func _test_heartwood() -> void:
 	ok = await _advance_until(func() -> bool: return "stranger" in Quests.active(), 3000)
 	_check(ok, "Elara finds the boy")
 	var knate: Node2D = clearing.knate
-	_check(not is_zero_approx(knate.sprite.rotation), "Knate has collapsed after calling for Grandpa")
+	_check(not knate.sprite.visible and clearing._pose.frame == clearing.Pose.OUT, "Knate has collapsed after calling for Grandpa")
 	clearing._on_wake(Game.player)
+	ok = await _advance_until(func() -> bool: return is_instance_valid(clearing._pose) and clearing._pose.frame == clearing.Pose.SHOCK, 900)
+	_check(ok, "Knate sits up in shock after the nightmare")
 	ok = await _advance_until(func() -> bool: return Game.flag("knate_joined"), 2000)
 	_check(ok, "Knate wakes from the nightmare and joins Elara")
 	_finish()

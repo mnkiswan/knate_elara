@@ -82,6 +82,11 @@ func _drop(animate: bool) -> void:
 
 func _collect(_by: Node) -> void:
 	Game.set_flag(state_key, Jobs.day())
+	if Game.story_mode() and Life.pending() and Life.day() == 40 and int(Game.flag("activity_40",0)) == 1 and not Game.flag("festival_fruit"):
+		Game.set_flag("festival_fruit",fruit)
+		Game.set_objective(null)
+		Game.goto_level("village","start",0.75)
+		return
 	var basket: Dictionary = Game.flag("lake_basket", {})
 	if int(basket.get("day", 0)) != Jobs.day():
 		basket = {"day": Jobs.day(), "kinds": []}
