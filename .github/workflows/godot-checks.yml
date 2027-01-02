@@ -41,6 +41,9 @@ jobs:
       - name: Run Prologue journey into Episode I
         run: godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn -- journey
 
+      - name: Run touchscreen tests
+        run: godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
+
       - name: Run Heartwood campaign tests
         run: godot --headless --fixed-fps 60 --path . res://tests/heartwood_test.tscn
 
@@ -52,9 +55,6 @@ jobs:
 
       - name: Run aim assist tests
         run: godot --headless --fixed-fps 60 --path . res://tests/aim_assist_test.tscn
-
-      - name: Run touchscreen tests
-        run: godot --headless --fixed-fps 60 --path . res://tests/touch_test.tscn
 
       - name: Run Frostveil campaign tests
         run: godot --headless --fixed-fps 120 --path . res://tests/snow_realm_flow.tscn

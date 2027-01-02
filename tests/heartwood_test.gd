@@ -328,6 +328,10 @@ func _ready() -> void:
 	_check(not Quests.is_active("first_night") and Game.item_count("water") >= 1, "dinner is served and Elara gives the first flask")
 	var beds: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt.begins_with("Sleep on"))
 	_check(beds.size() == 3 and beds.all(func(i): return _reachable(reach, i.global_position)), "three places to sleep, all reachable")
+	if beds.is_empty():
+		printerr("heartwood_test: no sleep interaction after dinner, stopping with %d failure(s)" % fails)
+		get_tree().quit(1)
+		return
 	await _interact(beds[0])
 	n = 0
 	while not Life.resting() and n < 3000:
