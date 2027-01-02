@@ -299,6 +299,8 @@ func _animate(delta: float) -> void:
 
 
 func _barks(delta: float) -> void:
+	if Audio.nature_only:
+		return
 	if barks.is_empty() or Director.busy:
 		return
 	_bark_t -= delta

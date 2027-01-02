@@ -12,9 +12,9 @@ signal choice_made(index: int)
 const T = preload("res://src/ui/theme_builder.gd")
 
 const SPEAKERS := {
-	"water": {"name": "Water", "color": Color("62d9ff"), "side": "left", "pitch": 1.2},
-	"mountain": {"name": "Mountain", "color": Color("ffbe58"), "side": "left", "pitch": 0.65},
-	"forest": {"name": "Forest", "color": Color("78ed99"), "side": "left", "pitch": 0.95},
+	"water": {"name": "Goddess of Water", "color": Color("62d9ff"), "side": "left", "pitch": 1.2},
+	"mountain": {"name": "Goddess of Land", "color": Color("ffbe58"), "side": "left", "pitch": 0.65},
+	"forest": {"name": "Goddess of Forest", "color": Color("78ed99"), "side": "left", "pitch": 0.95},
 	"knate": {"name": "Knate", "color": Color(0.72, 0.6, 1.0), "side": "right", "pitch": 1.0},
 	"elara": {"name": "Elara", "color": Color(0.6, 0.92, 0.5), "side": "left", "pitch": 1.35},
 	"king": {"name": "King Aldric", "color": Color(0.85, 0.75, 1.0), "side": "left", "pitch": 0.75},
@@ -177,6 +177,7 @@ func _ready() -> void:
 	_narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_narration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_narration.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_narration.gui_input.connect(_on_panel_input)
 	add_child(_narration)
 	_hide_all()
 
@@ -199,6 +200,10 @@ func _hide_all() -> void:
 	_portrait_l.modulate.a = 0.0
 	_portrait_r.modulate.a = 0.0
 	_narration.visible = false
+	_narration.anchor_top = 0.62
+	_narration.anchor_bottom = 0.9
+	_narration.add_theme_font_override("font", T.serif_italic)
+	_narration.add_theme_font_size_override("font_size", 44)
 	_narr_bg.visible = false
 	_dim.color.a = 0.0
 	_last_side = ""
@@ -219,12 +224,21 @@ func close() -> void:
 
 
 ## Shows one line and waits for the player to advance.
-func show_line(raw: String) -> void:
+func show_line(raw: String, subtitles := false) -> void:
 	var parsed := _parse(raw)
 	var who: String = parsed[0]
 	var emo: String = parsed[1]
 	var text: String = parsed[2]
 	_speaker = who
+	if subtitles and who != "narrator":
+		var title: String = SPEAKERS.get(who, {}).get("name", who.capitalize())
+		_narration.anchor_top = 0.84
+		_narration.anchor_bottom = 1.0
+		_narration.add_theme_font_override("font", T.sans_bold)
+		_narration.add_theme_font_size_override("font_size", 32)
+		_narration.mouse_filter = Control.MOUSE_FILTER_STOP
+		await _show_narration(title + "   ·   " + text, true)
+		return
 	if who == "narrator":
 		await _show_narration(text)
 		return
@@ -252,13 +266,13 @@ func show_line(raw: String) -> void:
 	await advanced
 
 
-func _show_narration(text: String) -> void:
+func _show_narration(text: String, subtitle := false) -> void:
 	_portraits.hide()
 	_panel.visible = false
 	_name_plate.visible = false
 	_arrow.visible = false
 	_narration.visible = true
-	_narr_bg.visible = true
+	_narr_bg.visible = not subtitle
 	_narration.text = text
 	_narration.visible_ratio = 0.0
 	_dim.color.a = 0.0
@@ -302,6 +316,7 @@ func _set_portrait(who: String, emo: String, side: String) -> void:
 		active.modulate.a = 0.0
 	else:
 		var changed := active.texture != tex or active.modulate.a < 0.5
+		active.flip_h = (side == "right") != (who == "traitor")
 		active.texture = tex
 		var art := tex.get_size()
 		var factor := minf(PORTRAIT_HEIGHT / art.y, (PORTRAIT_CENTER * 2.0 - 60.0) / art.x)
@@ -356,6 +371,12 @@ func _portrait(who: String, emo: String) -> Texture2D:
 	var key := who + "/" + emo
 	if _portrait_cache.has(key):
 		return _portrait_cache[key]
+	if who == "traitor":
+		var bust := AtlasTexture.new()
+		bust.atlas = preload("res://assets/levels/prologue/cast/traitor_captain.png")
+		bust.region = Rect2(652,649,564,561)
+		_portrait_cache[key] = bust
+		return bust
 	var tex: Texture2D = null
 	for p in ["res://assets/portraits/%s/%s.png" % [who, emo], "res://assets/portraits/%s/default.png" % who]:
 		if ResourceLoader.exists(p):
@@ -383,6 +404,18 @@ func _process(delta: float) -> void:
 		if shown >= _reveal_total:
 			_finish_reveal()
 	_arrow.visible = _panel.visible and not _typing and _waiting and not _choice_mode
+
+
+func _input(event: InputEvent) -> void:
+	# One fresh key press per basement line, including narration and subtitles.
+	if Game.current_level_id != "prologue" or not _waiting or _choice_mode or get_tree().paused:
+		return
+	if event is InputEventKey and event.pressed:
+		get_viewport().set_input_as_handled()
+		if not event.echo:
+			if _typing:
+				_finish_reveal()
+			_advance()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -415,7 +448,8 @@ func _advance() -> void:
 		return
 	if _waiting:
 		_waiting = false
-		Audio.sfx("ui_tick", -10.0)
+		if Game.current_level_id != "prologue":
+			Audio.sfx("ui_tick", -10.0)
 		advanced.emit()
 
 

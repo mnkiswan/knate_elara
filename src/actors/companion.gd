@@ -1,7 +1,8 @@
 class_name Companion
 extends Actor
-## Party follower (and summoned allies). Follows the leader's breadcrumb trail
-## so it never gets stuck on scenery, and joins fights near the leader.
+## Elara guides Knate. Other companions and summons use the trail.
+const Guide := preload("res://src/actors/elara_guide.gd")
+var guide: Guide
 
 @export var follow_distance := 110.0
 @export var fights := true
@@ -30,6 +31,10 @@ func _ready() -> void:
 		sprite.animation_finished.connect(_on_anim_done)
 		sprite.frame_changed.connect(_on_frame)
 	_life = lifetime
+	if lifetime <= 0 and display_name == "Elara":
+		guide = Guide.new()
+		add_child(guide)
+		guide.install_gestures(sprite)
 
 
 func _tick(delta: float) -> void:
@@ -46,13 +51,13 @@ func _tick(delta: float) -> void:
 			vanish()
 			return
 	_atk_cd = maxf(0.0, _atk_cd - delta)
-	_record_trail()
+	if not guide: _record_trail()
 	if _attacking:
 		velocity = velocity.move_toward(Vector2.ZERO, 2000.0 * delta)
 		move_and_slide()
 		return
 	# Teleport if hopelessly far (e.g. after a scene edge or knockback)
-	if global_position.distance_to(leader.global_position) > 1100.0:
+	if not guide and global_position.distance_to(leader.global_position) > 1100.0:
 		global_position = leader.global_position + Vector2(-60, 20)
 		_trail.clear()
 	if fights:
@@ -68,17 +73,27 @@ func _tick(delta: float) -> void:
 			return
 		move_input = to.normalized() if to.length() > attack_range * 0.7 else Vector2.ZERO
 	else:
-		move_input = _follow_input()
+		if guide and leader is CharacterBody2D:
+			move_input = Vector2.ZERO if Director.busy or Game.transitioning or UI.menu_open() else guide.drive(leader, delta)
+		else:
+			move_input = _follow_input()
+		if not guide and leader is Player and leader.walking and has_anim("walk_down") \
+				and global_position.distance_to(leader.global_position) <= follow_distance * 2.5:
+			move_input *= clampf(leader.move_input.length() * leader.move_speed / move_speed, 0.12, 0.67)
 	if move_input != Vector2.ZERO:
 		set_facing(move_input)
-		play_anim("run")
+		_play_stride(move_input.length() * stride_scale(move_input) if _target == null else 1.0)
 	else:
 		if leader:
 			var to_l := leader.global_position - global_position
 			if to_l.length() > 10.0 and _target == null:
 				set_facing(to_l)
-		play_anim("idle")
+		play_anim(guide.stance() if guide and not Director.busy and not Game.transitioning else "idle")
 	var spd := move_speed * (1.25 if global_position.distance_to(leader.global_position) > follow_distance * 2.5 else 1.0)
+	if _target == null:
+		if guide:
+			spd = move_speed * (1.22 if leader.velocity.length() > 230 else 0.88)
+		spd *= stride_scale(move_input)
 	_apply_movement(delta, spd)
 
 
@@ -133,6 +148,7 @@ func _on_anim_done() -> void:
 ## Forget the breadcrumb trail (call after teleporting the party).
 func reset_trail() -> void:
 	_trail.clear()
+	if guide: guide.reset()
 
 
 func vanish() -> void:

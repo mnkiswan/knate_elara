@@ -4,10 +4,40 @@ extends Level
 var _remarked := false
 
 
+func _setup() -> void:
+	# Leave the pool and the bridge deck clear. Save Stonescale for the maze.
+	for id in Heartwood.PATROLS["falls"]:
+		var snake := world.get_node(id) as Snake
+		Heartwood.wild_snake(snake, level_id, id)
+		if not arrival_wind():
+			continue
+		snake.max_hp = 3
+		snake.hp = 3
+		snake.combo_chance = 0.0
+		snake.windup_time = 0.56
+
+
 func _start() -> void:
 	if Life.active():
 		_remarked = true
 		await Life.outing(self)
+		return
+	if arrival_wind():
+		_remarked = true
+		set_exit("East", true)
+		Game.set_objective($Exits/East.position, "Head east to Bramble Maze")
+		if buddy and not Game.flag("falls_wind_story"):
+			await Director.begin()
+			await Director.say([
+				"elara/thinking: You can usually hear the falls from here. Today I can barely hear myself.",
+				"knate/worried: Do the snakes come out when the wind picks up?",
+				"elara/worried: They usually go to ground. Keep an eye on the far bank.",
+			])
+			Game.set_flag("falls_wind_story")
+			await Director.end()
+		return
+	if Life.ongoing():
+		set_exit("East", true, false)
 		return
 	if Quests.is_done("fish"):
 		set_exit("East", true)
@@ -21,6 +51,7 @@ func _start() -> void:
 			"elara/excited: Welcome to the Whispering Falls! Listen — you can hear the water telling secrets.",
 			"knate/thinking: …It sounds like water.",
 			"elara/annoyed: You have no imagination. Three fish, Knate. Look for the ripples near the banks.",
+			"elara/default: Cast once, then wait. When the rod bends, press again and hold until you land it.",
 			"elara/worried: And watch the tall grass. Vipers love it here.",
 		])
 		await Director.end()

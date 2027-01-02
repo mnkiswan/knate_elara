@@ -146,7 +146,7 @@ func _offer(stem: Sprite2D, foot: Vector2, source: String, kind: String, height:
 	if source in Game.flag("prayer_sources", []) and (Game.flag("tour_flowers") or kind in Game.flag("prayer_bouquet", [])):
 		_regrow(stem, foot, source)
 		return
-	if not Game.flag("tour_started") or Game.flag("tour_flowers") or Game.item_count("flower") >= 3:
+	if level.arrival_wind() or not Game.flag("tour_started") or Game.flag("tour_flowers") or Game.item_count("flower") >= 3:
 		return
 	var it := Interactable.new()
 	if kind in Game.flag("prayer_bouquet", []):

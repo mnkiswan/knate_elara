@@ -21,7 +21,8 @@ func open(lvl: Level, section: String, place := "") -> void:
 	var menu := Menus.make_modal(section if place == "" else place, 1250)
 	root = menu[0]
 	var body: VBoxContainer = menu[1]
-	summary = T.label("", 25, T.MUTED)
+	summary = T.label("", 23, T.MUTED)
+	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(summary)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.y = 530
@@ -34,12 +35,18 @@ func open(lvl: Level, section: String, place := "") -> void:
 	scroll.add_child(list)
 	match section:
 		"Kitchen pantry":
-			for id in Items.DB:
-				if edible(id) and (Game.item_count(id) + HomeLife.stored(id) > 0 or supplied(id)):
-					_stock(id)
-		"Cook":
-			for id in HomeLife.RECIPES:
-				_recipe(id)
+			for stocked in [true, false]:
+				for id in Items.DB:
+					var have: bool = Game.item_count(id) + HomeLife.stored(id) > 0 or Life.desk().has(id) or Game.flag("supper_basket",{}).has(id)
+					if edible(id) and have == stocked and (have or supplied(id)):
+						_stock(id)
+		"Cook", "Recipe book":
+			if Life.free_time(): _recipe(Life.dinner())
+			for ready in [true, false]:
+				for id in HomeLife.RECIPES:
+					if Life.free_time() and id == Life.dinner(): continue
+					if HomeLife.can_cook(id) == ready:
+						_recipe(id)
 		"Dining table":
 			for id in Items.DB:
 				if Items.info(id).kind == "food" and Game.item_count(id) + HomeLife.stored(id) > 0:
@@ -82,9 +89,10 @@ func close() -> void:
 func _refresh() -> void:
 	match mode:
 		"Kitchen pantry":
-			summary.text = "%d coins    •    Order from Willowmere directly into the pantry. Store or take one at a time." % Game.coins
-		"Cook":
-			summary.text = "Pantry first, then both bags. Green counts mean you have enough."
+			var dishes := HomeLife.ready_dishes()
+			summary.text = "%d coins    •    " % Game.coins + ("Ready to cook    " + ", ".join(dishes) if dishes.size() else "Store food here. Lay out supper on the kitchen desk.")
+		"Cook", "Recipe book":
+			summary.text = Life.supper_goal() if Life.free_time() else "%d of %d dishes ready    •    Uses pantry stock first, then both bags." % [HomeLife.ready_dishes().size(), HomeLife.RECIPES.size()]
 		"Dining table":
 			summary.text = "Serve a meal from your pantry or bag and restore vitality."
 		"Decorate":
@@ -120,7 +128,7 @@ func _row(tex: Texture2D, title: String) -> HBoxContainer:
 	return row
 
 
-func _action(row: HBoxContainer, title: String, callback: Callable, width := 155) -> Button:
+func _action(row: Container, title: String, callback: Callable, width := 155) -> Button:
 	var button := Menus.button(title, callback)
 	button.custom_minimum_size = Vector2(width, 67)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -142,33 +150,73 @@ func _stock(id: String) -> void:
 			_changed(), 195)
 	updates.append(func():
 		label.text = "Bag  %d      Pantry  %d" % [Game.item_count(id), HomeLife.stored(id)]
+		if Game.flag("supper_basket",{}).has(id):
+			label.text += "      Dinner basket  %d" % Game.flag("supper_basket",{})[id]
+		if Life.desk().has(id):
+			label.text += "    Desk  %d" % Life.desk()[id]
+		order.visible = not Life.free_time()
 		store.disabled = Game.item_count(id) < 1
 		take.disabled = HomeLife.stored(id) < 1
 		order.disabled = not supplied(id) or Game.coins < Items.price(id))
 
 
 func _recipe(id: String) -> void:
-	var row := _row(Items.icon(id), Items.name_of(id))
+	var tonight := Life.free_time() and id == Life.dinner()
+	var row := _row(Items.icon(id), (("Served • " if Life.plated() else "Tonight • ") if tonight else "") + Items.name_of(id))
 	var label: Label = row.get_child(1).get_node("Detail")
 	label.hide()
-	var parts := HBoxContainer.new()
-	parts.add_theme_constant_override("separation", 20)
+	var parts := HFlowContainer.new()
+	parts.add_theme_constant_override("h_separation", 16)
 	row.get_child(1).add_child(parts)
 	for part in HomeLife.RECIPES[id].need:
 		var names := []
 		var count := 0
+		var staged := 0
 		for ingredient in part[0]:
 			names.append(Items.name_of(ingredient))
+			if tonight: staged += int(Life.desk().get(ingredient, 0))
+			if tonight: count += int(Game.flag("supper_basket", {}).get(ingredient, 0))
 			count += Game.item_count(ingredient) + HomeLife.stored(ingredient)
-		var tag := T.label("%s  %d/%d" % ["/".join(names), count, part[1]], 19, T.LEAF if count >= part[1] else Color("#efa994"))
+		count += staged
+		var enough: bool = count >= part[1]
+		var suffix := "" if enough else "   (need %d more)" % (part[1] - count)
+		if staged: suffix += "   (desk %d)" % staged
+		var tag := T.label("%s  %d/%d%s" % [" or ".join(names), count, part[1], suffix], 19, T.LEAF if enough else Color("#efa994"))
 		parts.add_child(tag)
-	var button := _action(row, "Cook", func():
-		if HomeLife.cook(id):
+	var page: Dictionary = HomeLife.PAGES[id]
+	var sources := PackedStringArray()
+	for part in HomeLife.RECIPES[id].need:
+		var item: String = part[0][0]
+		if item == "fish": item = "trout"
+		for vendor in Market.MERCHANTS.values():
+			if item in vendor.sells:
+				sources.append("%s at %s (%d)" % [Items.name_of(item), str(vendor.id).capitalize(), Items.price(item)])
+				break
+	var guide := T.label("Coins each   " + "   /   ".join(sources), 18, T.MUTED)
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.get_child(1).add_child(guide)
+	if tonight and not Life.plated():
+		var note := T.label("Elara: " + Life.supper_hint(), 18, T.LEAF)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.get_child(1).add_child(note)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 20)
+	label.text = "%s   /   For two   /   %d min\n%s\n" % [page.title, page.minutes, page.measure]
+	for i in page.method.size():
+		label.text += "\n%d. %s" % [i + 1, page.method[i]]
+	var buttons := VBoxContainer.new()
+	buttons.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(buttons)
+	var read := _action(buttons, "Recipe", func():
+		label.visible = not label.visible)
+	read.pressed.connect(func(): read.text = "Close page" if label.visible else "Recipe")
+	if mode == "Recipe book": return
+	var button := _action(buttons, "Cook", func():
+		if HomeLife.can_cook(id):
 			close()
-			room.refresh_house()
-			Game.save_game()
 			await room.cooked(id))
 	button.disabled = not HomeLife.can_cook(id)
+	if button.disabled: button.text = "Missing"
 
 
 func _meal(id: String) -> void:

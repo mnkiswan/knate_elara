@@ -16,6 +16,11 @@ const DB := {
 	"rice": {"name": "Paddy rice", "kind": "produce", "price": 3, "owner": "elara", "desc": "Milled grain from Wren's paddies."},
 	"flour": {"name": "Wheat flour", "kind": "produce", "price": 4, "owner": "knate", "desc": "Stone-ground flour for a flaky pie crust."},
 	"porridge": {"name": "Cinnamon rice", "kind": "food", "price": 16, "heal": 4, "owner": "elara", "desc": "Sweet, warm rice with a swirl of cinnamon."},
+	"herb_trout": {"name": "Pan-seared trout", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Pan-seared trout for two."},
+	"garden_omelet": {"name": "Garden omelet", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Garden omelet for two."},
+	"apple_cakes": {"name": "Apple griddle cakes", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Apple griddle cakes for two."},
+	"mushroom_broth": {"name": "Forest mushroom broth", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Forest mushroom broth for two."},
+	"tomato_rice": {"name": "Tomato rice", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Tomato rice for two."},
 	"pilaf": {"name": "Woodland pilaf", "kind": "food", "price": 24, "heal": 5, "owner": "knate", "desc": "Rice with woodland mushrooms and carrots."},
 	"berry_tart": {"name": "Bramble tart", "kind": "food", "price": 24, "heal": 5, "owner": "elara", "desc": "A buttery lattice over a wild berry filling."},
 	"curry": {"name": "Ember fish curry", "kind": "food", "price": 30, "heal": 7, "owner": "knate", "desc": "A fiery bowl of river fish over rice."},
@@ -161,6 +166,7 @@ static func house_icon(index: int) -> AtlasTexture:
 
 
 static func icon(id: String) -> Texture2D:
+	id = {"herb_trout": "fish_pie", "garden_omelet": "honey_pancakes", "apple_cakes": "honey_pancakes", "mushroom_broth": "veg_stew", "tomato_rice": "pilaf"}.get(id,id)
 	if id in HOUSE_ICONS:
 		return house_icon(HOUSE_ICONS.find(id))
 	var f: String = ICON_FILE.get(id, id)

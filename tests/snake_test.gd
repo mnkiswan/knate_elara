@@ -77,12 +77,25 @@ func _duel(kind: String, dist: float, secs: float, watch := Callable()) -> int:
 	p.iframes = 0.0
 	var e: Enemy = Game.level.spawn(kind, Heartwood.snap(Game.level, p.global_position + Vector2(dist, 0), 30.0))
 	var n := 0
+	var coiled := false
+	var coil_position := Vector2.ZERO
+	var start_position := p.global_position
+	var released := false
 	while n < int(secs * 60.0) and p.hp == 999:
+		var snake := e as Snake
+		if snake.state == Enemy.S.WINDUP and snake._mix >= 0.99 and snake._t <= 0.1:
+			coiled = snake._spine.visible and snake._spine._open_pose.size() > 1
+			coil_position = snake.global_position
+		if snake.state == Enemy.S.ATTACK and snake._release:
+			released = true
 		if watch.is_valid():
 			watch.call(e)
 		await get_tree().physics_frame
 		n += 1
 	var lost := 999 - p.hp
+	_check(coiled, kind + " visibly coils before impact")
+	if kind == "snake_roamer":
+		_check(released and e.global_position.distance_to(start_position) < coil_position.distance_to(start_position) - 15.0, "bite uncoils and moves toward the player")
 	if is_instance_valid(e):
 		e.queue_free()
 	await _frames(2)
@@ -178,6 +191,27 @@ func _ready() -> void:
 	var before: int = Game.player.hp
 	await _frames(60)
 	_check(Game.player.hp < before, "standing in a venom puddle stings")
+	var defender := await _arena()
+	var interrupted := Game.level.spawn("snake_roamer", defender.position + Vector2.RIGHT * 135) as Snake
+	interrupted._cd = 0.0
+	for tick in 100:
+		await _frames(1)
+		if interrupted.state == Enemy.S.WINDUP and interrupted._mix >= 0.99:
+			break
+	var counter := Combat.Hit.new()
+	counter.direction = Vector2.RIGHT
+	counter.damage = 1
+	counter.source = defender
+	interrupted.take_hit(counter)
+	await _frames(3)
+	_check(interrupted.state == Enemy.S.RECOVER and interrupted._mix > 0.0 and interrupted._mix < 1.0, "hurt interrupts a coil and blends to recoil")
+	await _frames(7)
+	_check(not interrupted._spine.visible and interrupted.sprite.self_modulate.a == 1.0, "recoil takes over cleanly")
+	interrupted.die()
+	await _frames(2)
+	_check(interrupted._handoff > 0.0 and interrupted.sprite.animation.begins_with("death"), "hurt blends into the collapse")
+	await _frames(24)
+	_check(defender.hp == 999 and not interrupted._previous.visible and interrupted.sprite.self_modulate.a == 1.0, "no late bite or stale pose after death")
 	# Death plays the snake's own death frames.
 	var dying: Enemy = Game.level.spawn("snake_roamer", Game.player.global_position + Vector2(500, 0))
 	await _frames(2)
@@ -218,5 +252,37 @@ func _ready() -> void:
 	nest = _nest()
 	_check(nest._it.enabled, "coming back, the nest can be fought again")
 
+	var hero := await _arena()
+	var viper := Game.level.spawn("snake_roamer", hero.position + Vector2(150,0)) as Snake
+	Heartwood.wild_snake(viper,"clearing","Snake0")
+	await _frames(60)
+	_check(viper.peaceful and viper.state == Enemy.S.IDLE, "quiet player can wait beside a viper")
+	var blow := Combat.Hit.new()
+	blow.direction = Vector2.RIGHT
+	blow.source = hero
+	blow.heavy = true
+	blow.damage = 1
+	var start := viper.position
+	viper.take_hit(blow)
+	await _frames(8)
+	_check(not viper.peaceful and viper.position.x > start.x+12 and viper.sprite.animation.begins_with("knockback"), "provoked viper recoils")
+	viper.die()
+	_check(Heartwood.patrol_left("clearing") == 1, "partial clear is remembered")
+	_check(Jobs.trail_reward() == 10, "first nest earns a village payment")
+	Game.set_flag("trail_paid",1)
+	Game.set_flag("nest_wins_forest_bank",2)
+	_check(Jobs.trail_reward() == 0, "repeat wins do not double the village payment")
+	for id in Heartwood.NESTS:
+		Game.set_flag("nest_wins_"+id,1)
+	for room in Heartwood.PATROLS:
+		for slot in Heartwood.PATROLS[room]:
+			Game.set_flag("viper_"+room+"_"+slot)
+	_check(Heartwood.safe_count() == 11 and Jobs.trail_reward() == 175, "final clear earns remaining shares plus village bonus")
+	Audio.forest_weather(false)
+	var neighbour := Resident.make("work",0,"Hazel",["villager: Safe travels!"])
+	Game.level.add_actor(neighbour,hero.position+Vector2(130,0))
+	var purse := Game.coins
+	await Jobs.resident_talk(neighbour)
+	_check(Game.coins == purse + 175 and Jobs.trail_reward() == 0, "resident pays once, including the final bonus")
 	printerr("SNAKE TEST: %s (%d failures)" % ["OK" if fails == 0 else "FAILED", fails])
 	get_tree().quit(1 if fails > 0 else 0)

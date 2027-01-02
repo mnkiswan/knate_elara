@@ -10,6 +10,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	Audio.forest_weather(false)
 	T.fonts()
 	UI.hud_visible(false)
 	UI.vignette(false)

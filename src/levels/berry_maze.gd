@@ -8,6 +8,23 @@ var fruit: Array[BerryBush] = []
 var quest := "berries"
 var hint_time := 0.0
 var harvest_visit := false
+var _next_lane := {}
+# Day one uses five separate bends along the guided walk. Test lane
+# distance so a snake across a solid hedge cannot start the next shot.
+const SIGHTINGS := {
+	Vector2i(4,14): ["basic", "elara/default: Another green one. The bigger ones sometimes bite twice. Watch its head."],
+	Vector2i(12,14): ["speed", "elara/worried: Yellow scales. Sidestep that dart viper’s rush. See how dizzy it gets?"],
+	Vector2i(6,9): ["ambush", "elara/worried: See that red head above the dirt? Ember adder. If it dives and the ground turns red, move!"],
+	Vector2i(4,6): ["tank", "elara/default: Blue one’s a stonescale. Back away when it rears up. Once the shockwave passes, go for the head."],
+	Vector2i(13,2): ["spitter", "elara/worried: Pink. Spitter. Keep moving, Knate. That venom stays in the grass."],
+}
+var _encountered := {}
+var _leaf_audio: AudioStreamPlayer
+var _gust_active := false
+var _wind_queue: Array[Sprite2D] = []
+var _shed_delay := 0.0
+var _weather_rng := RandomNumberGenerator.new()
+var _last_lane := Vector2i(-1, -1)
 
 
 func _setup() -> void:
@@ -24,6 +41,18 @@ func _setup() -> void:
 	var hedges := world.get_children().filter(func(n): return n.is_in_group("orchard_hedges"))
 	$Ground.add_child(run)
 	run.setup(self,quest,hedges)
+	if not hedges.is_empty():
+		_leaf_audio = AudioStreamPlayer.new()
+		_leaf_audio.name = "CherryLeaves"
+		_leaf_audio.bus = "Ambience"
+		var leaves := preload("res://assets/audio/sfx/cherry_leaves.ogg").duplicate() as AudioStreamOggVorbis
+		leaves.loop = true
+		_leaf_audio.stream = leaves
+		_leaf_audio.volume_db = -60.0
+		add_child(_leaf_audio)
+		_leaf_audio.play(_weather_rng.randf_range(0.0, leaves.get_length()))
+	if arrival_wind():
+		return
 	# One ripe hedge in each populated patch, stable until the next harvest.
 	var patches := {}
 	for hedge in hedges:
@@ -198,6 +227,14 @@ func _start() -> void:
 	if harvest_visit:
 		await Life.outing(self)
 		return
+	if arrival_wind():
+		set_exit("East", true)
+		_map_exit()
+		_guide_walk()
+		return
+	if Life.ongoing():
+		set_exit("East", true, false)
+		return
 	if Quests.is_done(quest):
 		set_exit("East", true, false)
 		Game.set_objective(null)
@@ -223,7 +260,117 @@ func _start() -> void:
 		await Director.end()
 
 
+# Trace the open lanes backwards once. A wrong turn can then be corrected
+# without searching the maze again or pointing through a hedge.
+func _map_exit() -> void:
+	var end: Vector2i = run.nearest($Exits/East.position)
+	var queue := [end]
+	_next_lane[end] = end
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		for neighbour in run.lanes[cell]:
+			if not _next_lane.has(neighbour):
+				_next_lane[neighbour] = cell
+				queue.append(neighbour)
+
+
+func _check_sighting(cell: Vector2i) -> void:
+	if not buddy or player.dead:
+		return
+	var nearby := [cell]
+	nearby.append_array(run.lanes[cell])
+	for lane in nearby:
+		if not SIGHTINGS.has(lane) or _encountered.has(lane):
+			continue
+		_encountered[lane] = true
+		var info: Array = SIGHTINGS[lane]
+		if Game.flag("viper_maze_" + str(info[0])):
+			continue
+		var snake := run.spawn_viper(info[0], lane, {"wander_radius": 65.0})
+		if not snake:
+			continue
+		var point := snake.home
+		snake.show_from_cover()
+		snake.set_facing(player.global_position - point)
+		snake.play_anim("idle")
+		var flag := "maze_sighting_" + str(info[0])
+		if Game.flag(flag):
+			return
+		await Director.begin()
+		var previous_zoom := camera.zoom.x
+		var focus := point.lerp(player.global_position, 0.24) + Vector2.UP * 45
+		await Director.pan(focus, 0.58, 1.22)
+		await Director.wait(0.3)
+		await Director.say([info[1]])
+		Game.set_flag(flag)
+		camera.zoom_to(previous_zoom, 0.55)
+		await Director.end()
+		return
+
+
+func _guide_walk() -> void:
+	var cell: Vector2i = run.nearest(player.position)
+	if cell == _last_lane:
+		return
+	_last_lane = cell
+	_check_sighting(cell)
+	var turn: Vector2i = _next_lane.get(cell, cell)
+	var target: Vector2 = $Exits/East.position
+	if turn != cell:
+		var direction := turn - cell
+		while _next_lane[turn] - turn == direction:
+			turn = _next_lane[turn]
+		target = run.point(turn)
+	Game.set_objective(target, "Follow the maze path to River Bridge")
+
+
+# One ambient layer for the row so closely spaced hedges never stack.
+# The short directional snake warning stays on the separate SFX bus.
+func _update_leaf_audio(delta: float) -> void:
+	if not _leaf_audio or not player:
+		return
+	var nearest_sq := 1250.0 * 1250.0
+	for hedge: Sprite2D in run._hedges.values():
+		nearest_sq = minf(nearest_sq, player.global_position.distance_squared_to(hedge.global_position))
+	var nearby := 1.0 - smoothstep(200.0, 1250.0, sqrt(nearest_sq))
+	var gust := Audio.gust_strength
+	var gain := db_to_linear(lerpf(-18.0, -8.0, gust)) * nearby
+	var response := 6.0 if gain > _leaf_audio.volume_linear else 3.5
+	_leaf_audio.volume_linear = lerpf(_leaf_audio.volume_linear, maxf(0.0001, gain), 1.0 - exp(-response * delta))
+
+
+# Sample only visible crowns once per gust, then release from west to east.
+func _blow_leaves(delta: float) -> void:
+	if Audio.gust_strength < 0.35:
+		_gust_active = false
+		_wind_queue.clear()
+		return
+	if not _gust_active and Audio.gust_strength >= 0.70:
+		_gust_active = true
+		_shed_delay = 0.0
+		var view := get_viewport_rect()
+		var candidates: Array[Sprite2D] = []
+		for hedge: Sprite2D in run._hedges.values():
+			if view.has_point(hedge.get_global_transform_with_canvas() * Vector2(0, -164)):
+				candidates.append(hedge)
+		while not candidates.is_empty() and _wind_queue.size() < 3:
+			_wind_queue.append(candidates.pop_at(_weather_rng.randi_range(0, candidates.size() - 1)))
+		_wind_queue.sort_custom(func(a, b): return a.position.x < b.position.x)
+	if not _wind_queue.is_empty():
+		_shed_delay -= delta
+		if _shed_delay <= 0.0:
+			BerryBush.scatter_leaves(_wind_queue.pop_front(), Vector2.ZERO, true)
+			_shed_delay = _weather_rng.randf_range(0.13, 0.24)
+
+
 func _process(delta: float) -> void:
+	_update_leaf_audio(delta)
+	if has_node("ArrivalWind"):
+		_blow_leaves(delta)
+	if not _next_lane.is_empty():
+		if player and not Director.busy and not Game.transitioning:
+			_guide_walk()
+		return
 	if Director.busy or not player or not Quests.is_active(quest):
 		return
 	hint_time += delta
@@ -293,7 +440,7 @@ func _picked(key: String) -> void:
 			"knate/happy: Just until I know somebody.",
 			"elara/happy: You know me.",
 			"knate/happy: …I do, don't I?",
-			"elara/default: The bridge is just past the hedges. Last time I tried the straight path, I ended up right back here."
+			"elara/default: The bridge is just past the hedges in the northeast. Stay close."
 		])
 	Game.save_game()
 

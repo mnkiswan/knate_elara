@@ -82,8 +82,19 @@ func _idle(limit := 1800) -> void:
 		n += 1
 
 
+# Outings finish in the evening. Only a night in the living room advances
+# the calendar now, including the quiet days between story events.
+func _sleep_until(date: int) -> void:
+	await _idle(4500)
+	await _goto("living_room")
+	await Game.level.sleep()
+	await _idle(4500)
+	_check(Life.day() == date, "sleep leads to Day %d" % date)
+
+
 func _goto(id: String, spawn := "start") -> void:
-	Game.current_level_id = ""
+	while Game.transitioning:
+		await _frames(1)
 	Game.goto_level(id, spawn, 0.01)
 	await _frames(20)
 	while Game.transitioning or Game.level == null or Game.level.level_id != id:
@@ -146,11 +157,13 @@ func _ready() -> void:
 
 	# Maze done → the tour begins and points east.
 	Heartwood.begin_tour()
-	_check(Quests.is_active("tour") and Heartwood.next_stop().level == "forest_bridge", "finishing the maze starts the Heartwood tour")
+	_check(Quests.is_active("tour") and Heartwood.next_stop().level == "forest_crossroads", "finishing the maze starts the Heartwood tour")
 	_check(Heartwood._first_hop("maze", "village") == "forest_bridge", "route maze → market goes through the River Bridge")
 	_check(Heartwood._first_hop("forest_bridge", "forest_crossroads") == "forest_bank", "route bridge → Elder goes along the riverbank")
 
-	# 4 · River Bridge: three flowers.
+	# Optional gardens remain playable on a free day after the storm.
+	Life.start_calendar()
+	Game.set_flag("hw_day", 4)
 	await _goto("forest_bridge")
 	var reach := _reach()
 	_check(Game.flag("intro_forest_bridge"), "Elara introduces the River Bridge")
@@ -176,9 +189,9 @@ func _ready() -> void:
 	await _interact(picks.front())
 	_check(Game.item_count("flower") == 3 and picks.all(func(p): return not p.enabled), "only three prayer flowers can be taken")
 	await _idle()
-	_check(Game.flag("tour_flowers") and Heartwood.next_stop().flag == "met_thorn", "flowers picked → next stop is Thorn")
-	var south_exit = Heartwood._exits_to(Game.level, "forest_south")[0]
-	_check(Game.objective != null and (Game.objective as Vector2).distance_to(south_exit.global_position) < 5.0, "the arrow points at the road to Thorn's")
+	_check(Game.flag("tour_flowers") and Heartwood.next_stop().flag == "met_elder", "optional flowers do not change the story")
+	var bank_exit = Heartwood._exits_to(Game.level, "forest_bank")[0]
+	_check(Game.objective != null and (Game.objective as Vector2).distance_to(bank_exit.global_position) < 5.0, "the route points to East Riverbank")
 
 	# 7 · Sandy Approach: Thorn.
 	await _goto("forest_south", "from_4_1")
@@ -187,7 +200,7 @@ func _ready() -> void:
 	_check(thorn != null and _reachable(reach, thorn.global_position), "Thorn stands where you can reach him")
 	_check(get_tree().get_nodes_in_group("critters").filter(func(c): return c.kind in ["cow", "sheep", "chicken"]).size() >= 10, "Thorn's farm has cows, sheep and chickens")
 	await _interact(thorn)
-	_check(Game.flag("met_thorn") and Heartwood.next_stop().flag == "tour_offering", "meeting Thorn → next stop is the Statues")
+	_check(Game.flag("met_thorn") and Heartwood.next_stop().flag == "met_elder", "meeting Thorn does not change the story")
 
 	# 8 · East Riverbank: the Statues.
 	await _goto("forest_bank", "from_4_1")
@@ -216,13 +229,16 @@ func _ready() -> void:
 		_check(Game.camera.follow and Game.camera.zoom.is_equal_approx(before), "listening restores the camera")
 		_check(Game.item_count("flower") == 0 and get_tree().get_nodes_in_group("prayer_flowers").size() == 3, "listening preserves offerings")
 
+	# Return to the arrival timeline for Willowbark.
+	Game.flags.erase("heartwood_calendar")
+	Game.flags.erase("hw_day")
 	# 9 · Crossroads: Elder Willowbark.
 	await _goto("forest_crossroads", "from_8_1")
 	reach = _reach()
 	var elder: Node2D = Game.level.get_meta("poi_met_elder")
 	_check(elder != null and _reachable(reach, elder.global_position), "the Elder can be reached at his tree")
 	await _interact(elder)
-	_check(Game.flag("met_elder") and Heartwood.next_stop().flag == "tour_market", "meeting the Elder → next stop is the market")
+	_check(Game.flag("met_elder") and Heartwood.next_stop().flag == "tour_home", "meeting the Elder → head home via Eastern Road")
 	_check(Heartwood._first_hop("forest_crossroads", "village") == "forest_bend", "route to the market goes through the Market Approach")
 
 	# The other colony maps are populated and reachable.
@@ -299,23 +315,17 @@ func _ready() -> void:
 	await _idle(6000)
 	_check(Game.flag("tour_home") and Quests.is_done("tour"), "arriving home finishes the tour")
 
-	# The first night: look around as Knate while Elara cooks, dinner, bed.
+	# The first night goes straight indoors without a sightseeing quota.
 	var n := 0
-	while not Quests.is_active("first_night") and n < 3000:
-		await get_tree().physics_frame
-		n += 1
-	_check(Quests.is_active("first_night") and Game.level.buddy != null, "Knate and Elara explore the glade before dinner")
-	var looks: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt.begins_with("Look at"))
-	_check(looks.size() >= 5, "there are things to look at (%d)" % looks.size())
 	reach = _reach()
-	_check(looks.all(func(i): return _reachable(reach, i.global_position)), "every one of them can be reached")
-	for i in 3:
-		await _interact(looks[i])
-	n = 0
+	var doors := get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt == "Go upstairs for dinner")
+	_check(doors.size() == 1 and _reachable(reach, doors[0].global_position), "dinner door is reachable")
+	if doors.size() == 1:
+		await _interact(doors[0])
 	while not Quests.is_active("sleep") and n < 6000:
 		await get_tree().physics_frame
 		n += 1
-	_check(Quests.is_done("first_night") and Game.item_count("water") >= 1, "dinner is served and Elara gives the first flask")
+	_check(not Quests.is_active("first_night") and Game.item_count("water") >= 1, "dinner is served and Elara gives the first flask")
 	var beds: Array = get_tree().get_nodes_in_group("interactables").filter(func(i): return i.prompt.begins_with("Sleep on"))
 	_check(beds.size() == 3 and beds.all(func(i): return _reachable(reach, i.global_position)), "three places to sleep, all reachable")
 	await _interact(beds[0])
@@ -351,13 +361,8 @@ func _ready() -> void:
 	await _goto("home")
 	await _play_day(3)
 	_check(Game.flag("story_day_3") and Life.next_event() == 5, "Day 3 opens a gap before market day")
-	await _goto("living_room")
-	Game.level.sleep()
-	_advance = false
-	await _frames(5)
-	if UI.dialogue._choice_mode and UI.dialogue._choices.get_child_count() == 3:
-		UI.dialogue._choices.get_child(1).pressed.emit()
-	_advance = true
+	await _sleep_until(4)
+	await _sleep_until(5)
 	for frame in 1200:
 		if Quests.is_active("life_out"): break
 		await _frames(1)
@@ -373,8 +378,9 @@ func _ready() -> void:
 				var vendor := Game.level.world.get_node(merchant) as NPC
 				await _interact(vendor.interact)
 			for frame in 2400:
-				if Life.day() == 6 and not Game.transitioning and not Director.busy: break
+				if Game.flag("story_day_5") and not Game.transitioning and not Director.busy: break
 				await _frames(1)
+			await _sleep_until(6)
 			await _frames(90)
 			_check(Life.day() == 6 and Game.item_count("leaf_cloak") == 1, "three errands grant the cloak and open Day 6")
 			_check(Game.save_game(), "saved Day 6")
@@ -435,8 +441,9 @@ func _ready() -> void:
 	_check(Quests.is_done("life_fish") and Game.current_level_id == "home", "Day 7 contest returns the party home")
 
 	for frame in 2000:
-		if Life.day() == 8 and not Game.transitioning and not Director.busy: break
+		if Game.flag("story_day_7") and not Game.transitioning and not Director.busy: break
 		await _frames(1)
+	await _sleep_until(8)
 	_check(Life.day() == 8 and Life.resting() and Life.next_event() == 10, "contest evening leads to free Day 8")
 	_check(Life.EVENTS.keys() == [1,2,3,5,7,10,15,20,30,40,50,51,52], "all thirteen story dates")
 	await _frames(90)
@@ -445,17 +452,19 @@ func _ready() -> void:
 		await _goto("home")
 		await _play_day(date)
 		_check(Game.flag("story_day_%d" % date), "home event on Day %d" % date)
+	Game.set_flag("hw_day", 49)
 	Life.advance_to(50)
 	Game.set_flag("life_step", "out")
 	await _goto("clearing")
 	Game.player.global_position = Game.level.marker("knate_fall")
 	for frame in 3600:
-		if Life.day() == 51 and not Game.transitioning and not Director.busy: break
+		if Game.flag("story_day_50") and not Game.transitioning and not Director.busy: break
 		await _frames(1)
+	await _sleep_until(51)
 	await _play_day(51)
 	_check(Game.item_count("vine_bracelet") > 0 and Game.flag("story_day_51"), "Day 50 walk leads to Day 51 at home")
 	Life.advance_to(52)
-	await _goto("home")
+	await _goto("kitchen")
 	var dinner := get_tree().get_first_node_in_group("final_dinner")
 	_check(dinner != null and Life.pending(), "Day 52 waits for dinner")
 	if dinner:

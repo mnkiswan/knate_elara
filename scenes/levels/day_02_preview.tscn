@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="GDScript" id="DayTwo"]
+script/source = "extends Node
+
+func _ready() -> void:
+	Game.room_preview = true
+	Game.current_level_id = \"home\"
+	for key in [\"linear_forest\", \"knate_joined\", \"met_elder\", \"tour_started\", \"tour_home\", \"has_sword\", \"clearing_intro\"]:
+		Game.set_flag(key)
+	Life.start_calendar()
+	get_tree().change_scene_to_file.call_deferred(Game.LEVELS.home)
+"
+
+[node name="DayTwoPreview" type="Node"]
+script = SubResource("DayTwo")

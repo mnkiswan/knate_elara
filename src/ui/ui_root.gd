@@ -184,7 +184,7 @@ func set_black(on: bool) -> void:
 
 
 func flash(color := Color(1, 1, 1), time := 0.5) -> void:
-	_flash.color = color
+	_flash.color = Color(color,color.a * Settings.flash_strength)
 	create_tween().tween_property(_flash, "color:a", 0.0, time)
 
 
@@ -226,11 +226,13 @@ func set_prompt(target: Node) -> void:
 
 
 func toast(text: String, color := T.INK) -> void:
-	hud.toast(text, color)
+	if not Audio.nature_only:
+		hud.toast(text, color)
 
 
 func banner(title: String, sub := "") -> void:
-	hud.banner(title, sub)
+	if not Audio.nature_only:
+		hud.banner(title, sub)
 
 
 func show_boss_bar(a: Node) -> void:
@@ -376,6 +378,8 @@ var _satchel: Control = null
 
 ## Knate's and Elara's bags, the purse and their jobs (I / LB / Bag button).
 func toggle_satchel() -> void:
+	if Audio.nature_only:
+		return
 	if is_instance_valid(_satchel):
 		_satchel.queue_free()
 		_satchel = null
@@ -394,12 +398,16 @@ func toggle_satchel() -> void:
 
 
 func toggle_story_map() -> void:
+	if Audio.nature_only:
+		return
 	if is_instance_valid(_story_map):
 		_story_map.queue_free()
 		_story_map = null
 		get_tree().paused = false
 		return
 	if Game.transitioning or Director.busy or not is_instance_valid(Game.player) or Game.player.dead or get_tree().paused:
+		return
+	if Game.current_level_id == "prologue":
 		return
 	# The first Snow Realm (old saves) has no painted map: it keeps the route diagram.
 	var legacy := Game.current_level_id in preload("res://src/levels/snow_layouts.gd").ROOMS \
@@ -472,6 +480,8 @@ func show_defeat() -> void:
 		"Hitting foes fills the Grimoire. Summon at 50%.",
 		"Hearts sometimes drop from defeated enemies.",
 	]
+	if is_instance_valid(Game.player) and Game.player.get("basement_melee"):
+		tips = ["Dash past the shields and intercept the runners.", "Circle the stone to reach Grandpa."]
 	var tip := T.label(tips[randi() % tips.size()], 26, T.MUTED, T.serif_italic)
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

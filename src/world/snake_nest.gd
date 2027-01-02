@@ -33,7 +33,7 @@ var _wobble := 0.0
 func _ready() -> void:
 	z_index = -1
 	_it = Interactable.new()
-	_it.prompt = "Disturb the snake nest"
+	_it.prompt = "Challenge the nest again" if wins() else "Disturb the snake nest"
 	_it.radius = 170.0
 	_it.prompt_height = 110.0
 	add_child(_it)
@@ -43,6 +43,10 @@ func _ready() -> void:
 func _draw() -> void:
 	var shake := sin(_wobble * 30.0) * 2.0 if _wobble > 0.0 else 0.0
 	draw_texture_rect(preload("res://assets/props/burrow.png"), Rect2(-96,-80,192,114), false)
+	if wins() and not active:
+		draw_line(Vector2(40,-12),Vector2(51,0),Color("a3f298"),6,true)
+		draw_line(Vector2(51,0),Vector2(79,-31),Color("a3f298"),6,true)
+		return
 	draw_texture_rect(preload("res://assets/props/eggs.png"), Rect2(22 + shake,-28,58,44), false)
 
 
@@ -50,7 +54,7 @@ func _process(delta: float) -> void:
 	if _wobble > 0.0:
 		_wobble = maxf(0.0, _wobble - delta)
 		queue_redraw()
-	elif not active and _it.enabled and randf() < delta * 0.25:
+	elif not active and not wins() and _it.enabled and randf() < delta * 0.25:
 		_wobble = 0.5   # the eggs twitch now and then: something lives here
 		Audio.sfx_at("rustle", global_position, -14.0)
 
@@ -71,7 +75,7 @@ func _fight() -> void:
 		await Director.say([
 			"elara/worried: Knate, that's a snake nest! If you poke it, they'll all come out.",
 			"knate/thinking: …And if we win?",
-			"elara/happy: Then the burrow's safe for a while, and I'll top up our flasks. Deal?",
+			"elara/happy: Our neighbours can use the path again. They’ve been pooling coins for whoever clears it.",
 		])
 		await Director.end()
 		if not is_inside_tree():
@@ -146,7 +150,8 @@ func _reward() -> void:
 		Game.add_item("snake_fang")
 	Jobs.nest_cleared(nest_id)
 	Audio.sfx("quest_done", -4.0)
-	UI.banner("Nest cleared!", "Flasks refilled" if refilled > 0 else "The burrow falls quiet… for now")
+	queue_redraw()
+	UI.banner("Nest cleared!", "%d/%d areas safe • %s" % [Heartwood.safe_count(), Heartwood.area_count(), "Flasks refilled" if refilled else "The path is clear"])
 	cleared.emit()
 
 

@@ -13,6 +13,7 @@ var _necro_box: Control
 var _necro_bar: ProgressBar
 var _necro_label: Label
 var _quest_box: Control   # the quest panel (kept under this name for test tools)
+var _defending := false
 var _quest_panel: QuestPanel
 var _corner: HBoxContainer
 var _coins: HBoxContainer
@@ -32,6 +33,7 @@ var _boss_ghost: ProgressBar
 var _boss_name: Label
 var _boss_actor: Node = null
 var _hints: HBoxContainer
+var _destination: Label
 var _arrow: Control
 var _arrow_t := 0.0
 
@@ -127,6 +129,7 @@ func _round_button(icon: String, caption: String, tip: String) -> TextureButton:
 
 func _refresh_corner() -> void:
 	var lvl := Game.current_level_id
+	_corner.visible = not Audio.nature_only and lvl != "prologue" and not _defending
 	var outdoors_life := not (lvl.begins_with("snow_") or lvl == "prologue")
 	_bag_button.visible = outdoors_life
 	_coins.visible = outdoors_life and (Game.coins > 0 or Game.flag("tour_market"))
@@ -186,6 +189,9 @@ func _build_status() -> void:
 func bind_player(p: Node) -> void:
 	player = p
 	_health_display.bind(p as Player)
+	_health_display.visible = not Audio.nature_only
+	_portrait.get_parent().get_parent().visible = not Audio.nature_only
+	_refresh_corner()
 	_map_button.visible = p != null
 	if p == null:
 		return
@@ -195,7 +201,7 @@ func bind_player(p: Node) -> void:
 
 
 func _refresh_necro_visibility() -> void:
-	var show: bool = Game.flag("grimoire_awakened") and player != null and player.get("can_summon")
+	var show: bool = not _defending and Game.flag("grimoire_awakened") and player != null and player.get("can_summon")
 	_necro_box.visible = show
 	_on_necro(Game.necro, Game.necro_max)
 
@@ -232,10 +238,14 @@ func _refresh_quests() -> void:
 
 
 func _on_quest_started(_id: String) -> void:
+	if Audio.nature_only or Game.current_level_id == "prologue":
+		return
 	Audio.sfx("quest_new", -4.0)
 
 
 func _on_quest_completed(id: String) -> void:
+	if Audio.nature_only or Game.current_level_id == "prologue":
+		return
 	Audio.sfx("quest_done", -2.0)
 	_quest_panel.show_completion(Quests.category(id) + " · " + str(Quests.quests[id].title))
 
@@ -297,7 +307,7 @@ func set_prompt(target: Node) -> void:
 
 
 func _process(_delta: float) -> void:
-	_quest_panel.visible = not get_tree().has_group("fishing_game")
+	_quest_panel.visible = not Audio.nature_only and not _defending and Game.current_level_id != "prologue" and not get_tree().has_group("fishing_game")
 	_update_arrow(_delta)
 	if _prompt.visible:
 		if _prompt_target == null or not is_instance_valid(_prompt_target) or Director.busy:
@@ -305,7 +315,8 @@ func _process(_delta: float) -> void:
 		if _prompt.visible:
 			var h := float(_prompt_target.get("prompt_height"))
 			var screen := get_viewport().get_canvas_transform() * (_prompt_target.global_position + Vector2(0, -h - 40.0))
-			_prompt.position = screen - Vector2(_prompt.size.x / 2.0, _prompt.size.y)
+			_prompt.position = (screen - Vector2(_prompt.size.x / 2.0, _prompt.size.y)).clamp(
+				Vector2(12, 78), get_viewport_rect().size - _prompt.size - Vector2(12, 12))
 	if _boss.visible and _boss_actor and is_instance_valid(_boss_actor):
 		_boss_bar.value = _boss_actor.hp
 		_boss_ghost.value = move_toward(_boss_ghost.value, _boss_bar.value, 30.0 * _delta)
@@ -452,6 +463,14 @@ func hide_boss_bar() -> void:
 
 # -------------------------------------------------------------- objective
 func _build_arrow() -> void:
+	_destination = T.label("", 26, T.GOLD, T.sans_bold, 6)
+	_destination.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_destination.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_destination.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_destination.offset_top = 30
+	_destination.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_destination)
+	_destination.hide()
 	_arrow = Control.new()
 	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_arrow.draw.connect(func() -> void:
@@ -468,7 +487,11 @@ func _build_arrow() -> void:
 
 func _update_arrow(delta: float) -> void:
 	var obj = Game.objective
-	if obj == null or Director.busy or Game.player == null:
+	_destination.visible = Audio.nature_only and not Director.busy and obj != null and Game.objective_text != "" and not UI.menu_open()
+	if _destination.visible and _destination.text != Game.objective_text:
+		_destination.text = Game.objective_text
+		_destination.reset_size()
+	if _defending or UI.menu_open() or obj == null or Director.busy or Game.player == null:
 		_arrow.visible = false
 		return
 	_arrow_t += delta
@@ -481,7 +504,10 @@ func _update_arrow(delta: float) -> void:
 		_arrow.position = screen + Vector2(0, -150 + sin(_arrow_t * 4.0) * 10.0)
 		_arrow.rotation = PI * 0.5
 		_arrow.modulate.a = 0.85
-		_arrow.visible = (Game.player as Node2D).global_position.distance_to(obj) > 200.0
+		var maze_turn := Audio.nature_only and Game.current_level_id == "maze"
+		if maze_turn:
+			_arrow.position.y = maxf(90.0, screen.y - 58.0 + sin(_arrow_t * 4.0) * 6.0)
+		_arrow.visible = (Game.player as Node2D).global_position.distance_to(obj) > (60.0 if maze_turn else 150.0 if Audio.nature_only else 200.0)
 	else:
 		var c := vp / 2.0
 		var d := (screen - c)
@@ -490,6 +516,8 @@ func _update_arrow(delta: float) -> void:
 		_arrow.rotation = d.angle()
 		_arrow.modulate.a = 0.95
 		_arrow.visible = true
+	if _arrow.position.y < 180 and absf(_arrow.position.x - vp.x * 0.5) < 380 and has_node("DefenseBar"):
+		_arrow.position.y = 180
 	_arrow.queue_redraw()
 
 
@@ -508,7 +536,7 @@ func _build_hints() -> void:
 func _refresh_hints() -> void:
 	for c in _hints.get_children():
 		c.queue_free()
-	_hints.visible = not UI.touch_mode()
+	_hints.visible = not Audio.nature_only and not _defending and Game.current_level_id != "prologue" and not UI.touch_mode()
 	if not _hints.visible:
 		return
 	var attack_hint := "Throw stick" if is_instance_valid(player) and player.get("throws_sticks") else "Attack"
@@ -532,3 +560,15 @@ func refresh_hints() -> void:
 	_refresh_hints()
 	_refresh_corner()
 	_refresh_necro_visibility()
+
+func defense_mode(active: bool) -> void:
+	if active == _defending:
+		return
+	_defending = active
+	# Preserve the player's quest panel preference across the encounter.
+	_quest_panel.visible = not active and Game.current_level_id != "prologue"
+	_banner.visible = not active
+	if active:
+		_arrow.hide()
+		_prompt.hide()
+	refresh_hints()

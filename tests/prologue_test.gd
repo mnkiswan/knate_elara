@@ -1,5 +1,5 @@
 extends Node
-## Opening story: storybook pages, the basement chase (including being caught),
+## Opening story: storybook pages, the cinematic pursuit and defense,
 ## the portal and Part Five in the Heartwood.
 ##   godot --headless --fixed-fps 60 --path . res://tests/prologue_test.tscn
 ## Add "-- standalone" for the replay-only opening, "-- journey" for the
@@ -67,54 +67,28 @@ func _ready() -> void:
 	var pages: Array = lvl.STORY_PAGES
 	_check(pages.size() >= 10, "the storybook tells Parts One to Three (%d pages)" % pages.size())
 	var titles := {}
+	var pages_seen := {}
 	for i in pages.size():
 		titles[lvl._story_heading.text] = true
+		var picture: AtlasTexture = lvl._story_art.texture
+		pages_seen[[picture.atlas.resource_path,picture.region]] = true
 		_check(lvl._story_caption.text == pages[i][1], "page %d shows its words" % (i + 1))
 		if pages[i][0] == 3:
 			_check(lvl.get("_siege_db") > -30.0, "the palace fight is heard from the night page")
 		await _frames(4)
 		lvl._step_storyboard(1)
+	_check(pages_seen.size() == pages.size(), "each page has a distinct illustration")
 	_check(titles.size() == 3, "headings name all three parts")
-	ok = await _advance_until(func() -> bool: return lvl.get("_escape_running"), 900)
-	_check(ok, "the chase hands control to the player")
-	# Run a little, then stand still: the soldiers must catch up.
-	Input.action_press("move_up")
-	ok = await _advance_until(func() -> bool: return not lvl.get("_run_pursuers").is_empty(), 400)
-	_check(ok, "soldiers give chase")
-	_check(lvl.get("_run_pursuers").any(func(g) -> bool: return g.display_name == "Traitor Squire"), "a squire runs with the knights")
-	_release()
-	ok = await _advance_until(func() -> bool: return lvl.times_caught > 0, 600)
-	_check(ok, "standing still gets Knate caught")
-	await _advance_until(func() -> bool: return lvl.get("_escape_running"), 200)
-	var caught_before: int = lvl.times_caught
-	# Now run properly to the chamber.
-	var finished := false
-	for i in 3600:
-		await get_tree().physics_frame
-		if UI.dialogue.get("_waiting"):
-			UI.dialogue.advanced.emit()
-		if not lvl.get("_escape_running"):
-			if lvl.get("_charging"):
-				finished = true
-				break
-			_release()
-			continue
-		_release()
-		var p: Vector2 = Game.player.global_position
-		var gx: float = lvl._escape_route_x(p.y - 160.0, true)
-		Input.action_press("move_up")
-		if gx - p.x > 30.0:
-			Input.action_press("move_right")
-		elif p.x - gx > 30.0:
-			Input.action_press("move_left")
-		if not lvl.get("_crate_lane_open") and p.y < 6700.0 and i % 12 < 3:
-			Input.action_press("attack")
-	_release()
-	_check(finished, "Knate reaches the stone and the defense begins")
-	_check(lvl.times_caught == caught_before, "a steady run is not caught (caught %d more)" % (lvl.times_caught - caught_before))
-	_check(lvl.get("_bark_stage") == 3, "every chase line from Part Three was spoken")
-	if not finished:
-		return _finish()
+	ok = await _advance_until(func() -> bool: return is_instance_valid(lvl._flight), 120)
+	_check(ok and not Game.player.controls_enabled, "the original flight starts under cinematic control")
+	if not ok: return _finish()
+	var film: AnimationPlayer = lvl._flight.get_node("AnimationPlayer")
+	_check(film.current_animation == "BasementAnimation" and lvl._flight.get_node("enemy").get_child_count() == 6, "six guards pursue Knate and Grandpa")
+	ok = await _advance_until(func() -> bool: return film.current_animation == "BasementScene_2", 2500)
+	_check(ok, "Grandpa begins the ritual")
+	ok = await _advance_until(func() -> bool: return lvl._charging, 600)
+	_check(ok and Game.player.controls_enabled and Quests.is_active("defend"), "cinematic hands control directly to defense")
+	if not ok: return _finish()
 	Game.player.invulnerable = true
 	lvl.charge = 0.99
 	if journey:
@@ -144,7 +118,13 @@ func _test_heartwood() -> void:
 	_check(ok, "Elara finds the boy")
 	var knate: Node2D = clearing.knate
 	_check(not knate.sprite.visible and clearing._pose.frame == clearing.Pose.OUT, "Knate has collapsed after calling for Grandpa")
-	clearing._on_wake(Game.player)
+	_check(not knate.interact.enabled, "Wake waits for both objects")
+	for prop in [clearing.sword, clearing.book]:
+		prop.get_node("Interactable").interact(Game.player)
+		ok = await _advance_until(func() -> bool: return not Director.busy, 900)
+		_check(ok and not prop.visible, "Elara collected the object")
+	_check(knate.interact.enabled, "Both objects unlock wake")
+	knate.interact.interact(Game.player)
 	ok = await _advance_until(func() -> bool: return is_instance_valid(clearing._pose) and clearing._pose.frame == clearing.Pose.SHOCK, 900)
 	_check(ok, "Knate sits up in shock after the nightmare")
 	ok = await _advance_until(func() -> bool: return Game.flag("knate_joined"), 2000)

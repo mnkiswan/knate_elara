@@ -5,10 +5,6 @@ const ROUTES := {
 	1: [
 		["home", Vector2(2490, 1880), "Share the warm bread", "honey_bread"],
 		["home", Vector2(1300, 2800), "Plan your first trip", "feather"]],
-	2: [
-		["home", Vector2(1650, 1930), "Press the knot", "mound_planted"],
-		["home", Vector2(1650, 1930), "Press again to unlock", "mound_planted"],
-		["living_room", Vector2(1130, 700), "Fetch Elara's scarf", "scarf"]],
 	3: [
 		["kitchen", Vector2(1280, 780), "Take two breakfast bowls", "honey_pancakes"],
 		["home", Vector2(2720, 1850), "Set the breakfast table", "honey_pancakes"]],
@@ -25,7 +21,7 @@ const ROUTES := {
 		["kitchen", Vector2(1450, 580), "Cook both sides", "fish_pie"]],
 	30: [
 		["home", Vector2(2490, 1880), "Peel an apple", "apple"],
-		["living_room", Vector2(1130, 700), "Examine the Grimoire", "feather"]],
+		["living_room", Vector2(1370, 625), "Examine the Grimoire", "feather"]],
 	40: [
 		["forest_bridge", Vector2(820, 1080), "Gather fallen flowers", "flower_pink"],
 		["village", Vector2(1380, 1950), "Lay out the honey cakes", "honey_cake"],
@@ -55,6 +51,11 @@ func install(level: Level) -> void:
 			gate.add_to_group("rescue_departure")
 			Quests.set_text("rescue","Leave through the garden gate for Willowmere.")
 			Game.set_objective(gate.global_position)
+	if (lvl.level_id == "forest_farm" and int(Game.flag("paddy_rows",0)) > 0) or (date == 2 and Life.pending() and Game.flag("morning_2")):
+		var planting = preload("res://src/levels/paddy_day.gd").new()
+		add_child(planting)
+		planting.install(lvl)
+		if date == 2 and Life.pending(): return
 	if Life.pending() and date in ROUTES and Game.flag("morning_%d" % date):
 		if Game.story_mode():
 			if date == 40 and index == 1 and not Game.flag("festival_fruit"):
@@ -91,13 +92,17 @@ func _guide() -> void:
 		var spot := Heartwood.glow_item(lvl, step[3], _site() if step[1] == Vector2.ZERO else step[1], "", "", step[2])
 		if date == 30 and index == 1:
 			var book := spot.get_parent().get_child(0) as Sprite2D
-			book.texture = preload("res://assets/props/grimoire_closed.png")
-			book.scale = Vector2.ONE * 82.0 / book.texture.get_width()
+			if Game.flag("grimoire_in_safe"):
+				book.hide()
+				spot.prompt = "Unlock the safe"
+			else:
+				book.texture = preload("res://assets/props/grimoire_closed.png")
+				book.scale = Vector2.ONE * 82.0 / book.texture.get_width()
 		if Game.story_mode() and date == 1 and index == 1:
 			spot.prompt = "Look back at the glade"
 		spot.add_to_group("day_activity")
 		spot.interacted.connect(_act)
-		Game.set_objective(spot.global_position)
+		Game.set_objective(spot.global_position, spot.prompt)
 		return
 	var inside := target in ["living_room", "kitchen"]
 	match lvl.level_id:
@@ -125,7 +130,7 @@ func _act(_by: Node) -> void:
 					await Director.pan(lvl.marker("cook"),1.4,0.83)
 					var answer := await Director.say(["elara/default: What do you see?", ["A place to stay", "Someone who helped me"]])
 					Game.set_flag("first_thanks", answer == 1)
-					await Director.say(["knate/happy: You. Thanks for coming to find me." if answer == 1 else "knate/happy: Somewhere I can sleep without a sword in my hand.", "elara/laugh: Tomorrow I'll show you the secret of the door."])
+					await Director.say(["knate/happy: You. Thanks for coming to find me." if answer == 1 else "knate/happy: Somewhere I can sleep without a sword in my hand.", "elara/laugh: Tomorrow we'll get our feet muddy."])
 				else:
 					var choice := await Director.say(["knate/thinking: Where should we start?", ["Find work in Willowmere", "Visit the farm", "Stay in the garden"]])
 					if choice in [0,1]:
@@ -134,11 +139,6 @@ func _act(_by: Node) -> void:
 							Game.set_objective(ex.global_position)
 							break
 						UI.toast("Follow the path towards " + Game.LEVEL_NAMES[dest])
-		2:
-			if index == 0:
-				UI.toast("Click… once more.")
-			elif index == 2:
-				await Director.say(["knate/happy: Your scarf. And I didn't wake anyone.", "elara/laugh: Except the whole tree."])
 		3:
 			if index == 1:
 				var seat := await Director.say(["knate/thinking: Where does her bowl go?", ["Beside mine", "Across from mine"]])
@@ -173,6 +173,8 @@ func _act(_by: Node) -> void:
 			if index == 0:
 				await _memory()
 			else:
+				if Game.flag("grimoire_in_safe"):
+					await preload("res://src/levels/somewhere_safe.gd").retrieve(lvl)
 				_pulse()
 				await Director.say(["narrator: Knate turns the pages. Every one is blank.", "elara/default: Tell me about the apple.", "knate/happy: He could take the whole peel off in one piece. Almost every time."])
 		40:
@@ -215,8 +217,6 @@ func _act(_by: Node) -> void:
 	_guide()
 	await Director.end()
 	Game.save_game()
-	if date == 2 and index == 2:
-		Game.goto_level("living_room", "start", 0.4)
 
 func _pulse() -> void:
 	Audio.sfx("heartbeat")

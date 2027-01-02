@@ -11,7 +11,13 @@ extends Node
 signal cutscene_started
 signal cutscene_ended
 
-var busy := false
+var busy := false:
+	set(value):
+		if value and not busy:
+			Audio.stop_combat_cues()
+			if is_instance_valid(Game.player) and Game.player is Player:
+				Game.player.cancel_combat()
+		busy = value
 var _depth := 0
 var skipping := false
 
@@ -52,7 +58,7 @@ func end() -> void:
 
 ## Show dialogue lines. If the last element is an Array, it is treated as a
 ## list of choices and the chosen index is returned.
-func say(lines: Array) -> int:
+func say(lines: Array, subtitles := false) -> int:
 	var owned := not busy
 	if owned:
 		busy = true
@@ -60,11 +66,13 @@ func say(lines: Array) -> int:
 	Audio.duck_music(-6.0, 0.3)
 	var result := -1
 	for i in lines.size():
+		if skipping:
+			break
 		var line = lines[i]
 		if line is Array:
 			result = await UI.dialogue.choose(line)
 		else:
-			await UI.dialogue.show_line(str(line))
+			await UI.dialogue.show_line(str(line), subtitles)
 	await UI.dialogue.close()
 	Audio.unduck_music(0.5)
 	if owned:

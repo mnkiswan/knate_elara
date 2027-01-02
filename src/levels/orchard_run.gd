@@ -13,6 +13,7 @@ const SPAWNS := {
 }
 const GOLD := Color("ffda72")
 var lanes := {}
+var _hedges := {}
 var flowers := {}
 var streak := 0
 var playing := false
@@ -34,6 +35,21 @@ func nearest(pos: Vector2) -> Vector2i:
 			cell = c
 	return cell
 
+# Keep the story triggers in place even at intersections with no adjacent hedge.
+func spawn_viper(kind: String, trigger: Vector2i, options := {}) -> Snake:
+	var cells := [trigger]
+	cells.append_array(lanes[trigger])
+	for cell: Vector2i in cells:
+		for side in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var hedge := _hedges.get(cell + side) as Sprite2D
+			if hedge:
+				var snake := level.spawn(SnakeNest.SCENES[kind], point(cell), options) as Snake
+				Heartwood.wild_snake(snake, "maze", kind, hedge)
+				return snake
+	push_error("No accessible cherry hedge for " + kind)
+	return null
+
+
 func setup(room: Level, task: String, hedges: Array) -> void:
 	level = room
 	quest = task
@@ -43,19 +59,25 @@ func setup(room: Level, task: String, hedges: Array) -> void:
 				continue
 			lanes[Vector2i(x,y)] = []
 	for hedge in hedges:
-		lanes.erase(Vector2i((hedge.position-ORIGIN)/STEP))
+		var cell := Vector2i((hedge.position-ORIGIN)/STEP)
+		_hedges[cell] = hedge
+		lanes.erase(cell)
 	for c in lanes:
 		for d in DIRS:
 			if lanes.has(c+d):
 				lanes[c].append(c+d)
+	if task == "berries" and not room.arrival_wind():
+		for kind in SPAWNS:
+			if not Game.flag("viper_maze_" + kind):
+				spawn_viper(kind, SPAWNS[kind])
 	if Quests.is_done(quest):
 		set_physics_process(false)
 		queue_redraw()
 		return
 	# Life.outing keeps the Day 20 visit peaceful.
-	if task == "berries":
-		for kind in SPAWNS:
-			level.spawn(SnakeNest.SCENES[kind], point(SPAWNS[kind]))
+	if room.arrival_wind():
+		set_physics_process(false)
+		return
 	level.player.damaged.connect(_on_damage)
 	for c in [Vector2i(3,10),Vector2i(7,4),Vector2i(12,8)]:
 		var bloom := Sprite2D.new()

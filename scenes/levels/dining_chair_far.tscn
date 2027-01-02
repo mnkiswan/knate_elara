@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/levels/tree_home/kitchen.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(84, 60)
+
+[node name="Chair" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Cushion" type="Marker2D" parent="."]
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, 13)
+shape = SubResource("Footprint")
+
+[node name="Backrest" type="Polygon2D" parent="."]
+texture = ExtResource("1")
+polygon = PackedVector2Array(-42, -16, -41, -74, -37, -81, -29, -81, -27, -72, -15, -75, 13, -77, 26, -74, 30, -82, 38, -83, 43, -77, 42, -16, 28, -15, 16, -11, -26, -11)
+uv = PackedVector2Array(347, 1074, 348, 1016, 352, 1009, 360, 1009, 362, 1018, 374, 1015, 402, 1013, 415, 1016, 419, 1008, 427, 1007, 432, 1013, 431, 1074, 417, 1075, 405, 1079, 363, 1079)
+
+[node name="Seat" type="Polygon2D" parent="."]
+texture = ExtResource("1")
+polygon = PackedVector2Array(-43, -16, -38, -19, -26, -16, -14, -14, 9, -15, 24, -16, 37, -20, 42, -17, 43, 13, -43, 13)
+uv = PackedVector2Array(346, 1074, 351, 1071, 363, 1074, 375, 1076, 398, 1075, 413, 1074, 426, 1070, 431, 1073, 432, 1103, 346, 1103)

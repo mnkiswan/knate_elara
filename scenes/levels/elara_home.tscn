@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/levels/elara_home.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/home/bg_0_0_0.webp" id="2_r"]
@@ -6,6 +6,9 @@
 [ext_resource type="Script" path="res://src/world/exit.gd" id="4_r"]
 
 
+
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bend/props.png" id="6_bend"]
+[ext_resource type="Texture2D" path="res://assets/props/heartwood/prayer_plants.png" id="8_prayer"]
 
 [node name="ElaraHome" type="Node2D"]
 script = ExtResource("1_r")
@@ -632,6 +635,1292 @@ region_rect = Rect2(1966, 0, 295, 745)
 position = Vector2(3398.5, 1560.0)
 offset = Vector2(0, 19.5)
 scale = Vector2(1.0, 1.0)
+
+[node name="RootsGarden001" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1024, 1732)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden002" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1082, 1734)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden003" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1111, 1864)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden004" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1170, 1858)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden005" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1179, 1951)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden006" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1253, 1946)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden007" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1326, 1956)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden008" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1396, 1949)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden009" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1369, 1977)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden010" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1433, 1963)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden011" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1893, 1944)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden012" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1968, 1947)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden013" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2048, 1941)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden014" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2128, 1878)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden015" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2186, 1877)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden016" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2188, 1782)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden017" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2230, 1769)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden018" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(869, 1368)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden019" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(930, 1365)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden020" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(999, 1358)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden021" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(872, 1855)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden022" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(922, 1865)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden023" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(872, 2406)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden024" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(961, 2398)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden025" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1032, 2397)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden026" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2207, 1357)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden027" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2276, 1344)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden028" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2344, 1353)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden029" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2731, 1347)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden030" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2792, 1341)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="RootsGarden031" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2870, 1337)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden032" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2989, 1240)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden033" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3041, 1251)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="YardGarden034" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3107, 1261)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden035" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3186, 1338)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="YardGarden036" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3261, 1333)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden037" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3209, 1692)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden038" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3263, 1696)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden039" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3220, 1917)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="YardGarden040" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3282, 1919)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="YardGarden041" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3315, 1970)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="YardGarden042" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3387, 1989)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden043" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3466, 1982)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden044" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3534, 1991)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="YardGarden045" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3447, 2304)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="YardGarden046" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3500, 2314)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden047" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3053, 2619)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden048" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3126, 2628)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="YardGarden049" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3194, 2615)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden050" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2545, 2609)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="YardGarden051" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2610, 2619)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="YardGarden052" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2659, 2627)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden053" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1635, 2626)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="YardGarden054" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1710, 2643)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden055" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1786, 2635)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="YardGarden056" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1858, 2635)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden057" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1995, 2618)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden058" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2045, 2620)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="YardGarden059" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(652, 2750)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="YardGarden060" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(730, 2753)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="YardGarden061" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(793, 2742)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="YardGarden062" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(876, 2761)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="YardGarden063" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(939, 2758)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden064" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1547, 2774)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="YardGarden065" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3209, 2757)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden066" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(576, 2965)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden067" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(649, 2977)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden068" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(721, 2966)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden069" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(794, 2982)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden070" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(857, 2962)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden071" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(927, 2956)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden072" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1555, 2982)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden073" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1626, 2972)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden074" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1684, 2979)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden075" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1753, 2974)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden076" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2128, 2952)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden077" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2190, 2954)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden078" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2240, 2954)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden079" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2757, 2976)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden080" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2806, 2980)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden081" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2880, 2977)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden082" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3262, 2967)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden083" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3328, 2978)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden084" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3405, 2978)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden085" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3483, 2981)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden086" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3546, 3024)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden087" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3612, 3024)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden088" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3679, 2841)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden089" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3744, 2826)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden090" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3679, 2220)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden091" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3755, 2220)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden092" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3652, 1234)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden093" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3705, 1234)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden094" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3771, 1216)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden095" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(398, 2737)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden096" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(458, 2726)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden097" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(421, 1455)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FenceGarden098" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(489, 1462)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden099" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(167, 3335)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden100" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(232, 3335)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden101" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(307, 3340)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BankGarden102" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(690, 3328)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden103" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(752, 3331)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden104" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1331, 3305)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="BankGarden105" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1382, 3302)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden106" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1817, 3237)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BankGarden107" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1882, 3237)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden108" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2302, 3210)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden109" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2346, 3203)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden110" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2602, 3417)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BankGarden111" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2659, 3400)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BankGarden112" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2685, 3674)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="BankGarden113" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2764, 3671)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BankGarden114" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2851, 3679)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden115" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2276, 3818)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden116" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2322, 3809)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden117" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(2384, 3815)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="BankGarden118" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1616, 3757)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="BankGarden119" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1704, 3741)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden120" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1781, 3742)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BankGarden121" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1837, 3757)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden122" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(948, 3745)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BankGarden123" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(1011, 3740)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden124" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(277, 3725)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BankGarden125" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(327, 3747)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden126" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(387, 3732)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden127" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3186, 3826)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="BankGarden128" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3273, 3826)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden129" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3333, 3833)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden130" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3777, 3793)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BankGarden131" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3845, 3777)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BankGarden132" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3923, 3792)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="BankGarden133" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3980, 3793)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BankGarden134" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3918, 3225)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BankGarden135" type="Sprite2D" parent="World" groups=["home_understory"]]
+position = Vector2(3985, 3226)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
 
 [node name="PropCollision" type="StaticBody2D" parent="."]
 collision_layer = 1

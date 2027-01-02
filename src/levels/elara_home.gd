@@ -3,26 +3,41 @@ extends Level
 ## Mortis's dead soldiers come for the girl who cooks the finest food in the realm.
 
 var elara_npc: NPC
+var walk_in := false
+
+func _physics_process(_delta: float) -> void:
+	if not walk_in or Director.busy or Game.transitioning: return
+	var entry := preload("res://src/levels/glade_arrival.gd")
+	if entry.at_door(self):
+		walk_in = false
+		var door := entry.new()
+		add_child(door)
+		await door.walk_inside(self)
+
 
 
 func _party() -> Array:
-	if Game.flag("first_supper","") == "bedtime":
-		return ["knate","elara"]
 	if Game.flag("abducted"):
 		return ["knate", ""]
-	if Life.active():
-		return Life.party()
-	return ["elara", "knate"]
+	if Game.flag("life_over"):
+		return ["elara", "knate"]
+	return ["knate", "elara"]
 
 
 func _setup() -> void:
+	preload("res://src/levels/glade_arrival.gd").fit_handle(world.get_node("Prop2"))
+	if arrival_wind():
+		show_banner = false
+		if not Game.flag("glade_revealed") and Game.flag("first_supper","") == "" and buddy:
+			player.position = marker("from_11_1")
+			buddy.position = player.position+Vector2(-132,-64)
+			buddy.reset_trail()
 	if Game.story_mode() and Life.ongoing() and not Life.free_time():
 		return
-	if Life.pending() and Life.day() == 2 and int(Game.flag("activity_2",0)) < 2:
+	if Life.pending() and Life.day() == 2:
 		return
 	if Game.flag("abducted") or Life.resting() or (Life.active() and Life.step() != "evening"):
-		HomeLife._spot(self, marker("door"), "Enter home", func() -> void:
-			Game.goto_level("living_room", "start", 0.4))
+		walk_in = true
 
 
 func _start() -> void:
@@ -46,8 +61,8 @@ func _start() -> void:
 	if Game.flag("tour_started") and not Game.flag("tour_home"):
 		Heartwood.advance("tour_home")
 	if Game.flag("first_supper","") == "bedtime":
-		set_tint(NIGHT_TINT,0.01)
-		await _bedtime()
+		Game.set_flag("first_supper", "rest")
+		Game.goto_level("living_room", "stairs")
 	else:
 		await _first_night()
 
@@ -60,6 +75,11 @@ var _looked := {}
 
 
 func _first_night() -> void:
+	if arrival_wind():
+		var storm := preload("res://src/levels/glade_arrival.gd").new()
+		add_child(storm)
+		await storm.enter_home(self)
+		return
 	set_tint(DUSK_TINT, 0.01)
 	await Director.begin()
 	var g := marker("gate")
@@ -67,11 +87,8 @@ func _first_night() -> void:
 	player.face(buddy)
 	buddy.face(player)
 	await Director.say([
-		"elara/excited: Here we are — home sweet tree! The kitchen's upstairs. I'll cook.",
-		"knate/worried: Can I help?",
-		"elara/annoyed: Have you ever cooked anything?",
-		"knate/thinking: …I once watched the royal cooks boil an egg.",
-		"elara/laugh: Let's look around first. Then you can help me upstairs.",
+		"elara/default: Come in. We can dry off downstairs before we cook.",
+		"knate/default: I’ll bring the book in first.",
 	])
 	set_tint(NIGHT_TINT, 4.0)
 	FX.ambient("fireflies", camera)
@@ -90,14 +107,14 @@ func _first_night() -> void:
 	while not Quests.is_done("first_night") and waited < 150.0:
 		await get_tree().create_timer(0.5, false).timeout
 		waited += 0.5
-	# End the inspection phase before the sleep spots can compete for focus.
+	# End the garden inspection before entering the house.
 	while Director.busy:
 		await get_tree().process_frame
 	for spot in get_tree().get_nodes_in_group("first_night_inspections"):
 		spot.set_enabled(false)
 	Quests.complete("first_night")
-	Game.set_flag("first_supper","cook")
-	Game.goto_level("kitchen","start")
+	Game.set_flag("first_supper", "arrival")
+	Game.goto_level("living_room", "start", 0.42)
 
 
 func _inspect_spot(id: String, pos: Vector2, prompt: String) -> void:
@@ -160,52 +177,6 @@ func _look(id: String) -> void:
 	_looked[id] = true
 	await Director.say(LOOK_LINES[id])
 	Quests.progress("first_night")
-
-
-func _bedtime() -> void:
-	await Director.begin()
-	await Director.say([
-		"elara/bliss: Mmh… bed for me. Big day tomorrow.",
-		"elara/default: There are spare blankets by the door. Find yourself somewhere cosy. Goodnight, Knate.",
-		"knate/happy: Goodnight, Elara.",
-	])
-	await Director.walk(buddy, marker("door") + Vector2(0, 40))
-	await buddy.create_tween().tween_property(buddy,"modulate:a",0.0,0.6).finished
-	buddy.hide()
-	await Director.end()
-	Quests.start("sleep", "Somewhere to Sleep", "Find somewhere to sleep for the night.")
-	var spots := [["the bench by the hedge", Vector2(3300, 1800)], ["the soft moss by the door", marker("door") + Vector2(-160, 80)], ["the chair at the table", marker("table") + Vector2(120, 40)]]
-	var chosen := [""]
-	for sp in spots:
-		var n := Node2D.new()
-		n.position = Heartwood.snap(self, sp[1], 24.0)
-		world.add_child(n)
-		var it := Interactable.new()
-		it.prompt = "Sleep on " + str(sp[0])
-		it.prompt_height = 110.0
-		it.radius = 170.0
-		n.add_child(it)
-		it.interacted.connect(func(_by: Node) -> void:
-			if chosen[0] == "":
-				chosen[0] = sp[0])
-	Game.set_objective(null)
-	var waited := 0.0
-	while chosen[0] == "" and waited < 120.0:
-		await get_tree().create_timer(0.3, false).timeout
-		waited += 0.3
-	if chosen[0] == "":
-		chosen[0] = "the soft moss by the door"
-	Game.set_flag("first_bed", chosen[0])
-	Quests.complete("sleep")
-	await UI.fade_out(1.0)
-	Audio.play_music("hearth", 1.0)
-	await UI.narrate([
-		"Knate curled up on " + str(chosen[0]) + ", under a roof of living leaves.",
-		"For the first time since the night of the portal, he did not dream of it.",
-	], 2.0)
-	Game.set_flag("first_supper","")
-	Life.start_calendar()
-	Game.goto_level("home", "start", 0.05)
 
 
 func _final_evening() -> void:

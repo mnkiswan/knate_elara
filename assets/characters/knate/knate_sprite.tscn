@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="SpriteFrames" path="res://assets/characters/knate/knate_frames.tres" id="1_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/heroes/knate_frames.tres" id="1_frames"]
 
 [node name="Sprite" type="AnimatedSprite2D"]
 sprite_frames = ExtResource("1_frames")

@@ -20,6 +20,8 @@ var _side := 1
 func surface(room: String, at: Vector2) -> String:
 	if room in WOOD:
 		return "wood"
+	if room == "forest_farm" and Rect2(2210,1660,285,490).has_point(at):
+		return "wood"
 	if room == "forest_bridge" and Rect2(1670, 2270, 1030, 1030).has_point(at):
 		return "wood"
 	if room == "forest_south" and Rect2(2240, 1070, 760, 250).has_point(at):

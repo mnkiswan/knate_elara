@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/levels/whispering_falls.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/falls/bg_0_0_0.webp" id="2_r"]
@@ -7,7 +7,10 @@
 [ext_resource type="Script" path="res://src/world/exit.gd" id="5_r"]
 [ext_resource type="Script" path="res://src/world/fishing_spot.gd" id="6_r"]
 [ext_resource type="PackedScene" path="res://scenes/actors/snake.tscn" id="7_r"]
-[ext_resource type="PackedScene" path="res://scenes/actors/snake_tank.tscn" id="sn_tank"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bend/props.png" id="6_bend"]
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bank/props.png" id="7_bank"]
+[ext_resource type="Texture2D" path="res://assets/props/heartwood/prayer_plants.png" id="8_prayer"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
 shader = ExtResource("4_r")
@@ -105,19 +108,16 @@ script = ExtResource("6_r")
 face_left = true
 
 [node name="Snake3" parent="World" instance=ExtResource("7_r")]
-position = Vector2(1730, 760)
+position = Vector2(1080, 2210)
 
 [node name="Snake4" parent="World" instance=ExtResource("7_r")]
-position = Vector2(3470, 860)
+position = Vector2(3410, 1030)
 
 [node name="Snake5" parent="World" instance=ExtResource("7_r")]
-position = Vector2(2170, 3220)
+position = Vector2(1720, 1975)
 
 [node name="Snake6" parent="World" instance=ExtResource("7_r")]
-position = Vector2(2650, 2250)
-
-[node name="Snake7" parent="World" instance=ExtResource("sn_tank")]
-position = Vector2(3250, 2750)
+position = Vector2(2530, 2420)
 
 [node name="from_1_1" type="Marker2D" parent="Markers"]
 position = Vector2(200, 2229.0)
@@ -131,3 +131,1698 @@ target_spawn = "from_2_1"
 
 [node name="from_3_1" type="Marker2D" parent="Markers"]
 position = Vector2(3896, 2979.0)
+
+[node name="SprayLedge01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2056, 364)
+scale = Vector2(0.69, 0.69)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2172, 332)
+scale = Vector2(0.77, 0.77)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1972, 404)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2564, 248)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2652, 264)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2704, 288)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2856, 384)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2776, 360)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="SprayLedge09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2944, 396)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="FallsPool01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2220, 496)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -55.0)
+region_enabled = true
+region_rect = Rect2(2215, 1386, 216, 118)
+region_filter_clip_enabled = true
+
+[node name="FallsPool02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2252, 512)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="FallsPool04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2244, 560)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="FallsPool05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2588, 504)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -59.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1972, 1386, 239, 126)
+region_filter_clip_enabled = true
+
+[node name="FallsPool06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2616, 536)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="FallsPool07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2544, 512)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="FallsPool08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2592, 584)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="FallsPool10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2684, 600)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="FallsPool11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2300, 564)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -13.0)
+region_enabled = true
+region_rect = Rect2(3807, 1386, 48, 34)
+region_filter_clip_enabled = true
+
+[node name="MistGarden01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2048, 548)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="MistGarden02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1972, 580)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="MistGarden03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2020, 596)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="MistGarden04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2124, 584)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="MistGarden05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2084, 604)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="MistGarden06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2252, 636)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="MistGarden07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2300, 648)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="MistGarden08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2580, 656)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="MistGarden09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2628, 652)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="MistGarden10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2908, 660)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="MistGarden11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2972, 708)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="MistGarden12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2892, 692)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="MistGarden13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2840, 676)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="FernShelf01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1688, 712)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="FernShelf02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1620, 740)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FernShelf03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1756, 708)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="FernShelf04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1740, 732)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="FernShelf05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1572, 792)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="FernShelf06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1412, 864)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="FernShelf07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1316, 896)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="FernShelf08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1448, 892)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="FernShelf09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1212, 912)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="FernShelf10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1892, 808)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1281, 0, 35, 53)
+region_filter_clip_enabled = true
+
+[node name="FernShelf11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1932, 820)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="FernShelf12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2056, 852)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="FernShelf13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1996, 860)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="NorthBend01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3176, 840)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -55.0)
+region_enabled = true
+region_rect = Rect2(2215, 1386, 216, 118)
+region_filter_clip_enabled = true
+
+[node name="NorthBend02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3264, 836)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthBend03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3072, 860)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="NorthBend04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3512, 704)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="NorthBend05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3416, 724)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="NorthBend06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3592, 732)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="NorthBend07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3652, 752)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="NorthBend08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3412, 772)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthBend09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2948, 976)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="NorthBend10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2864, 1016)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthBend11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2988, 964)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2536, 1136)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2580, 1168)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2520, 1204)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2416, 1360)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2372, 1428)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2444, 1408)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2712, 1332)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2716, 1448)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2660, 1464)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2748, 1620)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="BridgeHead11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2800, 1608)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2248, 1600)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2188, 1656)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2188, 1788)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2220, 1800)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2756, 1720)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2692, 1780)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2636, 1904)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BridgeWater10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2604, 1920)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2160, 1896)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2208, 1920)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2156, 1952)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2120, 1968)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2600, 2008)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2568, 2044)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2616, 2064)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2312, 2264)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2236, 2276)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="SouthLanding10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2184, 2300)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="WestTrail01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(264, 1912)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="WestTrail02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(152, 1912)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="WestTrail03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(344, 1936)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1281, 0, 35, 53)
+region_filter_clip_enabled = true
+
+[node name="WestTrail04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(364, 1928)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="WestTrail05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(220, 1952)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="WestTrail06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(552, 2284)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="WestTrail07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(484, 2300)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="WestTrail08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(616, 2272)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="WestTrail09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(680, 2240)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="WestTrail10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(768, 2048)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="WestTrail11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(816, 2056)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="WestTrail12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(872, 2072)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="WestTrail13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(744, 2072)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="WestTrail14" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(916, 2352)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="WestTrail15" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(964, 2372)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1216, 1892)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -59.0)
+region_enabled = true
+region_rect = Rect2(1972, 1386, 239, 126)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1328, 1856)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1124, 1920)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1268, 1920)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1388, 1880)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1716, 1972)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1784, 1988)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1684, 2004)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1932, 2064)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1856, 2084)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="CliffWalk11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1984, 2080)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="BrookLip01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1140, 2424)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="BrookLip02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1200, 2432)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="BrookLip03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1088, 2416)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="BrookLip04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1428, 2440)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="BrookLip05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1356, 2440)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1281, 0, 35, 53)
+region_filter_clip_enabled = true
+
+[node name="BrookLip06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1500, 2448)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="BrookLip07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1768, 2452)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="BrookLip08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1680, 2444)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BrookLip09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1832, 2480)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="BrookLip10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1896, 2392)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="BrookLip11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1932, 2376)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="BrookLip13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1300, 2620)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="BrookLip14" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1660, 2588)
+scale = Vector2(0.71, 0.71)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -20.0)
+region_enabled = true
+region_rect = Rect2(3524, 1386, 100, 48)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2488, 2624)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2512, 2672)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2556, 2624)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2740, 2852)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2700, 2892)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2724, 2944)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2376, 3080)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2320, 3124)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1281, 0, 35, 53)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2432, 3052)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2480, 3284)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2528, 3248)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2432, 3312)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2092, 3344)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack14" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2140, 3328)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack15" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2212, 3512)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="LowerTrack16" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2232, 3452)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1364, 3208)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1464, 3212)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1648, 3224)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1724, 3208)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1800, 3232)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1220, 3440)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -59.0)
+region_enabled = true
+region_rect = Rect2(1972, 1386, 239, 126)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1280, 3460)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1312, 3412)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1208, 3508)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -13.0)
+region_enabled = true
+region_rect = Rect2(3807, 1386, 48, 34)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1336, 3476)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -20.0)
+region_enabled = true
+region_rect = Rect2(3524, 1386, 100, 48)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1348, 3488)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -14.5)
+region_enabled = true
+region_rect = Rect2(3763, 1386, 40, 37)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1680, 3396)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge14" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1768, 3424)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge15" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1824, 3468)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge17" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(2016, 3724)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge18" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1932, 3800)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -20.0)
+region_enabled = true
+region_rect = Rect2(3524, 1386, 100, 48)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge19" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1856, 3836)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -13.0)
+region_enabled = true
+region_rect = Rect2(3807, 1386, 48, 34)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge20" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1944, 3812)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -14.5)
+region_enabled = true
+region_rect = Rect2(3763, 1386, 40, 37)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge22" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(976, 3732)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge23" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1052, 3728)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -13.0)
+region_enabled = true
+region_rect = Rect2(3807, 1386, 48, 34)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge24" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1112, 3872)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -20.0)
+region_enabled = true
+region_rect = Rect2(3524, 1386, 100, 48)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge25" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1212, 3976)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge26" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1292, 4016)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="LakeEdge28" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(1608, 3924)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(152, 91, 47, 56)
+region_filter_clip_enabled = true
+
+[node name="EastPath01" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3240, 1280)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="EastPath02" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3288, 1316)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="EastPath03" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3248, 1348)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EastPath04" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3624, 1504)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="EastPath05" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3684, 1548)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="EastPath06" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3580, 1516)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EastPath07" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3444, 1672)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="EastPath08" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3476, 1728)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="EastPath09" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3792, 1904)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="EastPath10" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3732, 1936)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="EastPath11" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3816, 1940)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="EastPath12" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3560, 2220)
+scale = Vector2(1, 1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="EastPath13" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3604, 2232)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EastPath14" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3584, 2284)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EastPath15" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3896, 2500)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -55.0)
+region_enabled = true
+region_rect = Rect2(2215, 1386, 216, 118)
+region_filter_clip_enabled = true
+
+[node name="EastPath16" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3876, 2420)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="EastPath17" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3836, 2524)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="EastPath18" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3952, 2532)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="EastPath19" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3608, 2748)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="EastPath20" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3656, 2720)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="EastPath21" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3700, 3072)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="EastPath22" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3760, 3116)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="EastPath23" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3808, 3124)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="EastPath24" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3952, 2768)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="EastPath25" type="Sprite2D" parent="World" groups=["falls_understory"]]
+position = Vector2(3996, 2792)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1281, 0, 35, 53)
+region_filter_clip_enabled = true

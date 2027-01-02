@@ -578,6 +578,7 @@ func _bind_archer() -> void:
 		"dead archer: The far latch is held by a rope. At the shooting post, face the rope and signal me. I’ll shoot where you’re looking.",
 	])
 	Game.set_flag("snow_archer_bound")
+	Game.set_flag("snow_summon", "dead_archer")
 	Game.set_flag("grimoire_awakened")
 	Game.add_necro(65.0)
 	UI.toast("Dead Archer bound. " + ("RT / LT" if UI.using_gamepad else "1 / 2") + " selects a soul. " + UI.key_label("summon") + " summons it.")

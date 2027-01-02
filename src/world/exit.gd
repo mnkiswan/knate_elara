@@ -37,5 +37,6 @@ func _on_body(b: Node) -> void:
 			_cool = 3.0
 			UI.toast(locked_message)
 		return
-	Audio.sfx("whoosh", -8.0)
+	if Game.level.level_id != "clearing":
+		Audio.sfx("whoosh", -8.0)
 	Game.use_door(Game.level.level_id, str(name), target_level, target_spawn)

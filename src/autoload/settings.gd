@@ -11,6 +11,7 @@ var music_volume := 0.75
 var sfx_volume := 0.85
 var fullscreen := not OS.has_feature("web") and not OS.has_feature("mobile")
 var vsync := true
+var flash_strength := 1.0
 var screen_shake := 1.0       # 0..1 multiplier
 var text_speed := 1.0         # 0.5 slow .. 2.0 fast
 var show_touch_controls := false
@@ -35,6 +36,7 @@ func load_settings() -> void:
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
 	vsync = cfg.get_value("video", "vsync", vsync)
+	flash_strength = cfg.get_value("access","flash_strength",flash_strength)
 	screen_shake = cfg.get_value("access", "screen_shake", screen_shake)
 	text_speed = cfg.get_value("access", "text_speed", text_speed)
 	show_touch_controls = cfg.get_value("access", "touch", show_touch_controls)
@@ -47,6 +49,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("video", "vsync", vsync)
+	cfg.set_value("access","flash_strength",flash_strength)
 	cfg.set_value("access", "screen_shake", screen_shake)
 	cfg.set_value("access", "text_speed", text_speed)
 	cfg.set_value("access", "touch", show_touch_controls)

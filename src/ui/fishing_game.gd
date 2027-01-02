@@ -50,6 +50,7 @@ func _ready() -> void:
 	_panel.offset_bottom = 0
 	_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(_panel)
+	_panel.visible = not Audio.nature_only
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	_panel.add_child(v)
@@ -158,9 +159,16 @@ func _process(delta: float) -> void:
 				_progress.visible = true
 				reeling.emit()
 				Audio.sfx("reel")
-			elif _t > 0.75:
+			elif _t > (1.55 if Audio.nature_only else 0.75):
 				_finish(false, "Too slow…")
 		2:
+			# On arrival, read the rod itself and hold through the pull.
+			if Audio.nature_only:
+				if holding and _t > 0.85:
+					_finish(true, "")
+				elif not holding and _t > 0.24:
+					_finish(false, "")
+				return
 			# Catch zone physics
 			_zone_v += (-2000.0 if holding else 1400.0) * delta
 			_zone_v = clampf(_zone_v, -900.0, 900.0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/levels/level.gd" id="1_r"]
 [ext_resource type="Texture2D" path="res://assets/levels/forest_crossroads/bg_0_0_0.webp" id="2_r"]
@@ -8,6 +8,9 @@
 
 
 [ext_resource type="Script" path="res://src/world/exit.gd" id="ForestExit"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bend/props.png" id="6_bend"]
+[ext_resource type="Texture2D" path="res://assets/props/heartwood/prayer_plants.png" id="8_prayer"]
 
 [node name="ForestScene9" type="Node2D"]
 script = ExtResource("1_r")
@@ -2230,6 +2233,2196 @@ region_rect = Rect2(1356, 2787, 43, 39)
 position = Vector2(7864.5, 1660.0)
 offset = Vector2(0, 64.5)
 scale = Vector2(1.0, 1.0)
+
+[node name="PlayGarden001" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(717, 613)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden002" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(805, 615)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden003" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(943, 616)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.0)
+region_enabled = true
+region_rect = Rect2(2823, 1386, 208, 78)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden004" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1077, 608)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden005" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1133, 611)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden006" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1054, 489)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden007" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1139, 504)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden008" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1202, 494)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden009" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1913, 517)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden010" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1995, 498)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden011" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2089, 498)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden012" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2173, 502)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden013" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2245, 494)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden014" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2310, 594)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden015" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2382, 593)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden016" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(375, 982)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden017" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(456, 964)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden018" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(534, 972)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden019" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(596, 967)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden020" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(370, 1093)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden021" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(421, 1088)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden022" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(397, 1575)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden023" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(490, 1584)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden024" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(574, 1572)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden025" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(391, 1858)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden026" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(462, 1880)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden027" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(532, 1860)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden028" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(601, 1874)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden029" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1174, 1843)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden030" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1244, 1835)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden031" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1307, 1830)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden032" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1592, 1848)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden033" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1679, 1863)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden034" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1760, 1877)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden035" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1840, 1863)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden036" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2228, 1774)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden037" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2292, 1784)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden038" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2373, 1789)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden039" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2467, 1785)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden040" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2540, 1788)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden041" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2342, 1638)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden042" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2399, 1666)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden043" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(152, 2064)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden044" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(246, 2076)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden045" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(328, 2051)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden046" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(401, 2066)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden047" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(386, 2133)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden048" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(438, 2146)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden049" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(413, 2949)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden050" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(485, 2939)
+scale = Vector2(1.13, 1.13)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden051" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(579, 2955)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden052" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(671, 2966)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden053" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(739, 2996)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="PlayGarden054" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(790, 3021)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden055" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2663, 672)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden056" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2745, 673)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden057" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2818, 665)
+scale = Vector2(1.13, 1.13)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden058" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3288, 674)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden059" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3361, 685)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden060" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3440, 690)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden061" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3511, 674)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden062" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4109, 674)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden063" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4182, 670)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden064" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4281, 670)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden065" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4745, 641)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden066" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4811, 640)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden067" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4877, 658)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden068" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2962, 930)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden069" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3024, 953)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden070" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2957, 1522)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden071" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3031, 1513)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden072" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3277, 2105)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden073" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3339, 2091)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden074" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2908, 2122)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden075" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2993, 2116)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden076" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3061, 2105)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden077" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3138, 2108)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden078" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3554, 2108)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden079" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3618, 2124)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden080" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3674, 2129)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden081" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4152, 2125)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden082" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4236, 2110)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden083" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4308, 2127)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden084" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4382, 2127)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden085" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4701, 2125)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden086" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4773, 2126)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden087" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4854, 2127)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden088" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4931, 2125)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden089" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3478, 1338)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden090" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3556, 1339)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden091" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4174, 1344)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden092" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4244, 1366)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden093" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4919, 1175)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden094" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4973, 1150)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden095" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4886, 1765)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden096" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4963, 1749)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden097" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(5076, 1927)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden098" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(5142, 1937)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden099" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(5114, 997)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="ParkGarden100" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(5185, 997)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden101" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6098, 416)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden102" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6161, 416)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden103" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6244, 420)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden104" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6142, 916)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden105" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6225, 911)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden106" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6298, 921)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden107" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6364, 921)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden108" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6283, 1029)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden109" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6350, 1019)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden110" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6142, 1533)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden111" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6213, 1508)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden112" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6256, 2108)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden113" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6315, 2103)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden114" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6385, 2114)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden115" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6582, 2117)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden116" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6674, 2105)
+scale = Vector2(1.13, 1.13)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="NorthGarden117" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6752, 2114)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden118" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6435, 1357)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden119" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6501, 1334)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden120" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6598, 1336)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden121" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6699, 1357)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden122" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6647, 1427)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden123" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6714, 1419)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden124" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6795, 1397)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden125" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6879, 1429)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden126" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6870, 1424)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden127" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6938, 1423)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden128" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7359, 1423)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden129" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7439, 1434)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden130" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7527, 1441)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden131" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7606, 1418)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden132" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7663, 1439)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden133" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7680, 1376)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden134" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7739, 1350)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden135" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7822, 1352)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden136" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7832, 1260)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden137" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7907, 1262)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden138" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7964, 1265)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden139" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7962, 931)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden140" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8020, 924)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden141" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8109, 922)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden142" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8190, 922)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden143" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7902, 1034)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden144" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7973, 1063)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden145" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8036, 1038)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden146" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8218, 1320)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden147" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8285, 1316)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden148" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8364, 1327)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden149" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8370, 1384)
+scale = Vector2(1.13, 1.13)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden150" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8449, 1408)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden151" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8538, 1407)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden152" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8621, 1412)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden153" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8614, 1427)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden154" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8680, 1427)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden155" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8742, 1408)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden156" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9093, 1421)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden157" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9141, 1413)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden158" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9217, 1414)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden159" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9300, 1416)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden160" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9380, 1434)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden161" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9435, 1350)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden162" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9495, 1349)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden163" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9582, 1369)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden164" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9593, 1245)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden165" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9651, 1249)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden166" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9715, 1261)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden167" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9756, 1040)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden168" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9820, 1063)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden169" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9946, 878)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden170" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10017, 866)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden171" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10100, 895)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden172" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10207, 1571)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden173" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10301, 1584)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden174" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10363, 1568)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden175" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10098, 1985)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden176" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10172, 1976)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden177" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10272, 1973)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden178" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10351, 1978)
+scale = Vector2(1.18, 1.18)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden179" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9729, 2117)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden180" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9800, 2126)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden181" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9207, 2145)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden182" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9263, 2167)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden183" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9343, 2143)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden184" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9431, 2155)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden185" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8424, 2118)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden186" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8512, 2123)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden187" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8585, 2125)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden188" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8647, 2120)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden189" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8733, 2130)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden190" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8800, 2127)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden191" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8229, 2154)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden192" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8298, 2142)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden193" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7446, 2140)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden194" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7531, 2146)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden195" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7600, 2134)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden196" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7672, 2120)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden197" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6897, 2131)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden198" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6965, 2153)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden199" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7033, 2132)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden200" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7962, 1656)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden201" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8011, 1665)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden202" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8074, 1673)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden203" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9522, 1791)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden204" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9584, 1815)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden205" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10163, 2855)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -29.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3237, 1386, 80, 67)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden206" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10249, 2872)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden207" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10348, 2875)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -36.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2641, 1386, 105, 80)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden208" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10207, 2262)
+scale = Vector2(1.04, 1.04)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden209" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10284, 2248)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="GroveGarden210" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(10337, 2260)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -15.5)
+region_enabled = true
+region_rect = Rect2(439, 115, 49, 39)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden211" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1826, 2660)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden212" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(1897, 2655)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden213" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2250, 2561)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden214" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2560, 2721)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden215" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(2625, 2701)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden216" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3554, 2636)
+scale = Vector2(1.14, 1.14)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden217" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(3620, 2654)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden218" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4076, 2655)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden219" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4165, 2678)
+scale = Vector2(1.21, 1.21)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden220" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(4353, 2538)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden221" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6815, 2644)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden222" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(6873, 2652)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden223" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7316, 2576)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden224" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7571, 2704)
+scale = Vector2(1.09, 1.09)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden225" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(7632, 2717)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -31.0)
+region_enabled = true
+region_rect = Rect2(3152, 1386, 81, 70)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden226" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8674, 2655)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden227" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(8740, 2637)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden228" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9174, 2622)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden229" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9250, 2613)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="BedsGarden230" type="Sprite2D" parent="World" groups=["crossroads_understory"]]
+position = Vector2(9484, 2559)
+scale = Vector2(1.12, 1.12)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
 
 [node name="PropCollision" type="StaticBody2D" parent="."]
 collision_layer = 1

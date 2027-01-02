@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cdx6tf0hpmqhq" path="res://assets/levels/maze/props.png" id="3_r"]
 [ext_resource type="Script" uid="uid://j0vqsovl2ell" path="res://src/world/exit.gd" id="4_r"]
 
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bend/props.png" id="6_bend"]
+[ext_resource type="Texture2D" path="res://assets/levels/forest_bank/props.png" id="7_bank"]
+[ext_resource type="Texture2D" path="res://assets/props/heartwood/prayer_plants.png" id="8_prayer"]
+
 [node name="BerryMaze" type="Node2D" unique_id=28972912]
 script = ExtResource("1_r")
 level_id = "maze"
@@ -1412,3 +1416,1587 @@ target_spawn = "from_3_1"
 
 [node name="from_4_1" type="Marker2D" parent="Markers"]
 position = Vector2(3896, 750.0)
+
+[node name="EntryGrass01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(96, 3248)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(212, 3788)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(152, 3760)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(252, 3804)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(492, 3384)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(556, 3384)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(604, 3388)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(540, 3808)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(636, 3792)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(692, 3796)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(876, 3756)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1108, 3780)
+scale = Vector2(1.01, 1.01)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1156, 3784)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1020, 3368)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(968, 3368)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EntryGrass16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1296, 3384)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="WestVerge01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(428, 3056)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="WestVerge02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(472, 2988)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="WestVerge03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(452, 3024)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="WestVerge04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(376, 2720)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="WestVerge05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(412, 2728)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="WestVerge06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(680, 2640)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="WestVerge07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(488, 2376)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="WestVerge08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(436, 2396)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="WestVerge09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(584, 2156)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="WestVerge10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(624, 2164)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="WestVerge11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(448, 1932)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="WestVerge12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(428, 1960)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="WestVerge13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(588, 1760)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1460, 3776)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="SouthRow02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1500, 3788)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="SouthRow03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1556, 3776)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1948, 3776)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="SouthRow05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2012, 3776)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="SouthRow06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2208, 3760)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="SouthRow07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2160, 3772)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="SouthRow08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2512, 3744)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="SouthRow09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2556, 3760)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="SouthRow10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2852, 3776)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="SouthRow11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2908, 3756)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2992, 3776)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="SouthRow13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3448, 3756)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="SouthRow14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3484, 3764)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2008, 3372)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="SouthRow16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2056, 3376)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="SouthRow17" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2416, 3368)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow18" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2952, 3364)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="SouthRow19" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3004, 3380)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="SouthRow20" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3372, 3376)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(888, 2960)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(944, 2968)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1260, 2956)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1464, 2944)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1660, 2692)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1644, 2728)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1936, 3156)
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2116, 2960)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2164, 2964)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2432, 2560)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2480, 2568)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2784, 3164)
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3032, 2952)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3072, 2964)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3252, 2716)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3236, 2752)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="OrchardCorners17" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3484, 3160)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EastVerge01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3752, 3544)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="EastVerge02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3812, 3524)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EastVerge03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3924, 3184)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="EastVerge04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3880, 3180)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EastVerge05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3916, 2820)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="EastVerge06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3888, 2856)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EastVerge07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3912, 2584)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="EastVerge08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3924, 2628)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EastVerge09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3920, 2168)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="EastVerge10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3948, 2184)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="EastVerge11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3892, 1752)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="EastVerge12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3928, 1560)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="EastVerge13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3896, 1592)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="EastVerge14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3796, 1364)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="EastVerge15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3908, 1124)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="EastVerge16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3944, 1080)
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1068, 2156)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1104, 2172)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1488, 2172)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(760, 1760)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(812, 1764)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(876, 1772)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1384, 1764)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1428, 1756)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1904, 1728)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2116, 1760)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2164, 1772)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2452, 2224)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2440, 2260)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2884, 2160)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2852, 1828)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3220, 1756)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge17" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3264, 1772)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge18" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3452, 2336)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge19" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3484, 2180)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge20" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3512, 2196)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="InnerHedge21" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2948, 2576)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(920, 1352)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="UpperRows02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(964, 1364)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="UpperRows03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1268, 1348)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1632, 1352)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="UpperRows05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1688, 1360)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="UpperRows06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2024, 1364)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2236, 1340)
+scale = Vector2(0.69, 0.69)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="UpperRows08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2608, 1356)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="UpperRows09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2656, 1364)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="UpperRows10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3044, 1348)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="UpperRows11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3084, 1360)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="UpperRows12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3300, 1528)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3580, 1372)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1716, 960)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="UpperRows15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1764, 964)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2312, 972)
+scale = Vector2(0.77, 0.77)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="UpperRows17" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2364, 960)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="UpperRows18" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2488, 964)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows19" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2912, 964)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -35.5)
+region_enabled = true
+region_rect = Rect2(2750, 1386, 69, 79)
+region_filter_clip_enabled = true
+
+[node name="UpperRows20" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2956, 972)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="UpperRows21" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3272, 960)
+scale = Vector2(0.71, 0.71)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1532, 564)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1580, 580)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1620, 572)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1840, 560)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2240, 576)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2296, 568)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2684, 564)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2724, 580)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3036, 568)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3080, 568)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3556, 564)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3776, 464)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3844, 480)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3724, 484)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3920, 516)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="NorthEdge16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3692, 964)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(620, 1172)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -55.0)
+region_enabled = true
+region_rect = Rect2(2215, 1386, 216, 118)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(700, 1124)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(676, 1200)
+scale = Vector2(1.02, 1.02)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(596, 1220)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(752, 1132)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(836, 864)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(900, 832)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -37.0)
+region_enabled = true
+region_rect = Rect2(1805, 312, 64, 82)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(956, 820)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1068, 732)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -26.5)
+region_enabled = true
+region_rect = Rect2(3321, 1386, 112, 61)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1140, 708)
+scale = Vector2(1.07, 1.07)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1152, 740)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1216, 664)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1336, 584)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1392, 584)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1296, 616)
+scale = Vector2(1, 1)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1464, 880)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden17" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1404, 888)
+scale = Vector2(1, 1)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -24.5)
+region_enabled = true
+region_rect = Rect2(1594, 333, 62, 57)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden18" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1512, 860)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden19" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1064, 1072)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="CliffGarden20" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1116, 1080)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins01" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1532, 1544)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins02" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1576, 1524)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -17.0)
+region_enabled = true
+region_rect = Rect2(1391, 0, 32, 42)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins03" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2328, 1924)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -32.0)
+region_enabled = true
+region_rect = Rect2(1925, 316, 78, 72)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins04" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2280, 1908)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins05" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2372, 1932)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins06" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1244, 1524)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins07" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1108, 1140)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -15.0)
+region_enabled = true
+region_rect = Rect2(3699, 1386, 60, 38)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins08" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1936, 1152)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins09" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1972, 1136)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins10" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2752, 1556)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_bend")
+offset = Vector2(0, -41.5)
+region_enabled = true
+region_rect = Rect2(2435, 1386, 56, 91)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins11" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2704, 1540)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins12" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(2796, 1548)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1625, 0, 35, 35)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins13" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3248, 2332)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("8_prayer")
+offset = Vector2(0, -22.5)
+region_enabled = true
+region_rect = Rect2(1211, 506, 95, 53)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins14" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(3208, 2320)
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -8.0)
+region_enabled = true
+region_rect = Rect2(1810, 0, 33, 24)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins15" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1520, 2740)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -24.0)
+region_enabled = true
+region_rect = Rect2(1233, 0, 44, 56)
+region_filter_clip_enabled = true
+
+[node name="GladeMargins16" type="Sprite2D" parent="World" groups=["maze_understory"]]
+position = Vector2(1484, 2728)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("7_bank")
+offset = Vector2(0, -13.5)
+region_enabled = true
+region_rect = Rect2(1664, 0, 47, 35)
+region_filter_clip_enabled = true

@@ -20,10 +20,26 @@ z_index = -100
 texture = ExtResource("2")
 centered = false
 
+[node name="ElaraBed" type="StaticBody2D" parent="."]
+position = Vector2(1120, 585)
+z_index = -90
+collision_mask = 0
+
+[node name="Frame" type="Polygon2D" parent="ElaraBed"]
+texture = ExtResource("2")
+polygon = PackedVector2Array(-124, -28, -123, -151, -129, -166, -126, -181, -117, -189, -108, -188, -97, -177, -97, -164, -104, -157, -103, -141, -82, -166, -53, -180, -7, -191, 22, -189, 51, -181, 77, -168, 98, -147, 98, -161, 93, -170, 98, -183, 108, -189, 119, -186, 127, -173, 126, -164, 117, -157, 117, -33, 126, -17, 124, -6, 118, 0, 125, 20, 122, 66, 134, 79, 134, 91, 127, 98, 127, 185, 124, 192, 106, 192, 103, 174, -109, 177, -113, 192, -132, 192, -133, 183, -130, 99, -138, 88, -135, 76, -123, 68, -119, -6, -124, -13)
+uv = PackedVector2Array(605, 557, 606, 434, 600, 419, 603, 404, 612, 396, 621, 397, 632, 408, 632, 421, 625, 428, 626, 444, 647, 419, 676, 405, 722, 394, 751, 396, 780, 404, 806, 417, 827, 438, 827, 424, 822, 415, 827, 402, 837, 396, 848, 399, 856, 412, 855, 421, 846, 428, 846, 552, 855, 568, 853, 579, 847, 585, 854, 605, 851, 651, 863, 664, 863, 676, 856, 683, 856, 770, 853, 777, 835, 777, 832, 759, 620, 762, 616, 777, 597, 777, 596, 768, 599, 684, 591, 673, 594, 661, 606, 653, 610, 579, 605, 572)
+
+[node name="Mattress" type="CollisionPolygon2D" parent="ElaraBed"]
+polygon = PackedVector2Array(-127,-170,127,-170,127,186,-127,186)
+
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="Markers" type="Node2D" parent="."]
+
+[node name="descending" type="Marker2D" parent="Markers"]
+position = Vector2(345,410)
 
 [node name="start" type="Marker2D" parent="Markers"]
 position = Vector2(1040,1440)

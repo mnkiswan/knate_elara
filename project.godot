@@ -16,17 +16,17 @@ config/version="1.0.0"
 run/main_scene="res://scenes/main/title.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="KnateElaraGame"
-config/custom_user_dir_name.forest_demo="KnateElaraForestDemo"
-config/name.forest_demo="Knate & Elara - Forest Demo"
-config/description.forest_demo="The forest chapter of Knate and Elara's journey."
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.051, 0.027, 0.086, 1)
 boot_splash/show_image=false
 config/icon="res://assets/ui/grimoire_icon.png"
+config/custom_user_dir_name.forest_demo="KnateElaraForestDemo"
+config/name.forest_demo="Knate & Elara - Forest Demo"
+config/description.forest_demo="The forest chapter of Knate and Elara's journey."
 
 [audio]
 
-buses/default_bus_layout="uid://cxi0ns1o3evsc"
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [autoload]
 

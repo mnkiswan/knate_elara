@@ -3,7 +3,7 @@ extends RefCounted
 ## The Heartwood after the Bramble Maze: storyboard scenes 4–13.
 ##
 ##   4  River Bridge      — the flower garden. Pick flowers for the statues.
-##   5  Forest Farm       — Hollis and Wren planting rice.
+##   5  Forest Farm       — Hollis and Wren tending seedlings.
 ##   6  Lakeside Dock     — fruit grove. Optional: mango, banana, coconut.
 ##   7  Sandy Approach    — Thorn's home and the animals. Meet Thorn.
 ##   8  East Riverbank    — colony entrance, the Three Statues. Leave the flowers.
@@ -30,21 +30,35 @@ const MAPS := ["forest_bridge", "forest_farm", "forest_lake", "forest_south", "f
 	"forest_crossroads", "forest_east", "forest_bend", "village", "home", "clearing", "falls", "maze"]
 const LEVELS_DIR := "res://assets/levels/"
 
+# The opening walk ends at the tree house. The farm and market remain
+# available to visit later, without claiming we met anyone there.
+const ARRIVAL_ROUTE := ["clearing", "falls", "maze", "forest_bridge", "forest_bank",
+	"forest_crossroads", "forest_east", "home"]
+
+
+static func arrival_passage(room: String, dest: String) -> bool:
+	var index := ARRIVAL_ROUTE.find(room)
+	if index < 0 or index + 1 >= ARRIVAL_ROUTE.size() or dest != ARRIVAL_ROUTE[index + 1]:
+		return false
+	match room:
+		"forest_crossroads", "forest_east": return Game.flag("met_elder")
+	return true
+
+
 ## The guided route, in order. A stop is done when its flag is set.
 const STOPS := [
-	{"flag": "tour_flowers", "level": "forest_bridge",
-		"text": "Pick one blue, one yellow and one green flower at River Bridge."},
-	{"flag": "met_thorn", "level": "forest_south",
-		"text": "Visit Thorn and his animals, south of the River Bridge."},
-	{"flag": "tour_offering", "level": "forest_bank",
-		"text": "Plant one flower before each statue on the East Riverbank."},
 	{"flag": "met_elder", "level": "forest_crossroads",
 		"text": "Meet Elder Willowbark at his tree in the Crossroads park."},
-	{"flag": "tour_market", "level": "village",
-		"text": "Walk through the Market Approach to Willowmere Market."},
 	{"flag": "tour_home", "level": "home",
-		"text": "Go home with Elara for dinner (the south road out of the market)."},
+		"text": "Take the Eastern Road home with Elara for dinner."},
 ]
+
+const STORM_LINES := {
+	"forest_bridge": ["elara/happy: Third plank squeaks. I used to jump it on my way home so nobody heard me coming."],
+	"forest_bank": ["elara/default: We come here to pray to the goddesses of Water, Land and Forest.", "elara/thinking: See those statues? Willowbark says one of them used to face the other way.", "knate/worried: Who moved it?", "elara/default: That’s where he always stops telling the story."],
+	"forest_crossroads": ["elara/default: There. Under the big tree to the east. Looks like Willowbark’s been waiting."],
+	"forest_east": ["elara/thinking: I can find my way home from here with my eyes shut. Tonight I’d rather keep them open."],
+}
 
 ## Elara introduces each place the first time you arrive (storyboard:
 ## "with every board a dialogue starts introducing the place").
@@ -54,13 +68,10 @@ const INTROS := {
 		"elara/default: Basil and Bramble grew these gardens together. Every Tree-Folk child gets a flower planted in these gardens the day they're born.",
 		"knate/thinking: Which one is yours?",
 		"elara/flustered: …The loud orange one. Don't laugh.",
-		"elara/default: Follow the little lights from left to right. Blue for Water, yellow for Mountain, green for Forest. Take one of each, roots and all.",
-		"knate/thinking: And the rest?",
-		"elara/happy: The bees get those. We'll plant ours at the Three Statues when we pray.",
 	],
 	"forest_farm": [
 		"elara/happy: The farm! Rice in the wet fields, roots in the dry ones.",
-		"elara/default: Hollis and Wren plant the rice together. Wren can spot a crooked row from the other side of the river.",
+		"elara/default: The village helps Hollis and Wren plant every year. Wren can spot a crooked row from the other side of the river.",
 	],
 	"forest_lake": [
 		"elara/excited: Lakeside! The fruit grove is just past the dock — mangoes, bananas, coconuts…",
@@ -75,7 +86,7 @@ const INTROS := {
 	],
 	"forest_bank": [
 		"elara/default: The East Riverbank. This is where the colony begins.",
-		"elara/thinking: And those are the Three Statues. Water, Mountain and Forest. Plant a flower at their feet and listen.",
+		"elara/thinking: We bring flowers here to the goddesses of Water, Land and Forest. I’ll tell you their story when the wind dies down.",
 	],
 	"forest_crossroads": [
 		"elara/happy: The Crossroads park. The children play here all day long.",
@@ -85,7 +96,7 @@ const INTROS := {
 	],
 	"forest_east": [
 		"elara/default: The Eastern Road. Half the colony lives along here.",
-		"elara/thinking: My glade is down the south road, past the market. We'll go home after the market.",
+		"elara/thinking: Turn west here, Knate. My tree is just down the path. We can get inside before the next gust.",
 	],
 	"forest_bend": [
 		"elara/happy: Market Approach — smell that? Fresh bread and sap-candy.",
@@ -105,6 +116,7 @@ const DECOR := {
 	"flower_blue": ["forest_bridge", Rect2(1300, 0, 90, 61)],
 	"mushroom_red": ["forest_bridge", Rect2(1715, 0, 43, 39)],
 	"pebbles": ["forest_bridge", Rect2(1762, 0, 35, 35)],
+	"viper_bush": ["clearing", Rect2(0, 0, 152, 133)],
 	"shrub": ["forest_bridge", Rect2(1993, 0, 105, 80)],
 	"bush_wide": ["forest_bridge", Rect2(2102, 0, 208, 78)],
 	"bush_round": ["forest_bridge", Rect2(2314, 0, 80, 67)],
@@ -128,7 +140,7 @@ const PRAYER_BLOOMS := ["sky_bloom", "sun_bloom", "leaf_bloom"]
 const PRAYER_COLORS := ["blue", "yellow", "green"]
 const SHRINES := ["statue_water", "statue_land", "statue_forest"]
 const PLANTS := preload("res://assets/props/heartwood/prayer_plants.png")
-const BEDS := preload("res://assets/props/heartwood/prayer_beds.png")
+const BEDS := preload("res://assets/levels/forest_bank/clean_beds.png")
 
 
 static func arrange_flowers(lvl: Level, bank: bool) -> void:
@@ -186,6 +198,68 @@ const NESTS := {
 		"waves": [["basic", "basic", "basic", "speed"], ["spitter", "spitter", "ambush"], ["tank", "tank", "speed", "speed"]]},
 }
 
+# One flag per roaming snake so leaving halfway through a patrol is safe.
+const PATROLS := {
+	"clearing": ["Snake0","Snake1"],
+	"falls": ["Snake3","Snake4","Snake5","Snake6"],
+	"maze": ["basic","speed","ambush","tank","spitter"],
+}
+
+
+static func wild_snake(snake: Snake, room: String, slot: String, hedge: Sprite2D = null) -> void:
+	var key := "viper_" + room + "_" + slot
+	if Game.flag(key):
+		snake.queue_free()
+		return
+	snake.settle()
+	if hedge:
+		snake.take_hedge_cover(hedge)
+	else:
+		snake.take_cover(decor(Game.level, "viper_bush", snake.position, 1.3, true))
+	snake.died.connect(func(_body):
+		Game.set_flag(key)
+		if patrol_left(room) == 0:
+			UI.toast("%s is safe • %d/%d" % [Game.LEVEL_NAMES[room],safe_count(),area_count()], ThemeBuilder.LEAF)
+	, CONNECT_ONE_SHOT)
+
+
+static func patrol_left(room: String) -> int:
+	var count := 0
+	for slot in PATROLS[room]:
+		if not Game.flag("viper_" + room + "_" + slot):
+			count += 1
+	return count
+
+
+static func area_count() -> int:
+	return NESTS.size() + PATROLS.size()
+
+
+static func safe_count() -> int:
+	var count := 0
+	for id in NESTS:
+		if int(Game.flag("nest_wins_" + id, 0)) > 0:
+			count += 1
+	for room in PATROLS:
+		if patrol_left(room) == 0:
+			count += 1
+	return count
+
+
+static func trail_report() -> String:
+	var remaining := PackedStringArray()
+	for room in PATROLS:
+		var left := patrol_left(room)
+		if left:
+			remaining.append("%s (%d)" % [Game.LEVEL_NAMES[room],left])
+	for id in NESTS:
+		if int(Game.flag("nest_wins_" + id, 0)) == 0:
+			remaining.append(NESTS[id].name)
+	if remaining.is_empty():
+		return "Every path is safe. The people of Willowmere can travel again."
+	return "Still active • " + ", ".join(remaining)
+
+
 ## Music, ambience loop and drifting particles per map.
 const MOOD := {
 	"forest_bridge": ["heartwood", "brook_amb", "motes,petals"],
@@ -217,7 +291,7 @@ static func begin_tour() -> void:
 		return
 	Game.set_flag("tour_started")
 	Quests.complete("market")
-	Quests.start("tour", "A Tour of the Heartwood", STOPS[0].text)
+	Quests.start("tour", "The Elder’s Tree", STOPS[0].text, 0, false)
 
 
 static func next_stop() -> Dictionary:
@@ -245,20 +319,17 @@ static func populate(lvl: Level) -> void:
 		var m: Array = MOOD[lvl.level_id]
 		if m[0] != "" and not Life.active():
 			Audio.play_music(m[0])
-		Audio.play_ambience(m[1])
+		if not lvl.arrival_wind():
+			Audio.play_ambience(m[1])
 		if m[2] != "" and not Life.active():
 			for k in str(m[2]).split(","):
 				FX.ambient(k, lvl.camera)
-	if lvl.level_id in ["forest_farm", "home"] and Game.flag("tour_started"):
-		for ex in _exits_to(lvl, "home") if lvl.level_id != "home" else []:
+	if lvl.level_id == "forest_farm" and tour_on():
+		for ex in _exits_to(lvl, "home"):
 			if ex.get("required_flag") == "met_elder":
 				ex.set("required_flag", "tour_market")
 				ex.set("locked_message", "Elara: Market first, then home. You haven't met half of Willowmere yet!")
-	if lvl.level_id == "forest_east" and Game.flag("tour_started"):
-		for ex in _exits_to(lvl, "home"):
-			ex.set("required_flag", "tour_market")
-			ex.set("locked_message", "Elara: Market first, then home. You haven't met half of Willowmere yet!")
-	if NESTS.has(lvl.level_id):
+	if NESTS.has(lvl.level_id) and not (Life.day() == 2 and Life.pending() and lvl.level_id == "forest_farm"):
 		snake_nest(lvl)
 	match lvl.level_id:
 		"forest_bridge":
@@ -287,13 +358,35 @@ static func populate(lvl: Level) -> void:
 			_pop_falls(lvl)
 		"maze":
 			_pop_maze(lvl)
-	Colony.populate(lvl)
-	ForestEvents.populate(lvl)
+	if not (lvl.arrival_wind() and lvl.level_id in ARRIVAL_ROUTE):
+		Colony.populate(lvl)
+	if not lvl.arrival_wind():
+		ForestEvents.populate(lvl)
 
 
 ## Async story for maps without a script of their own (scenes 4–12).
 static func start(lvl: Level) -> void:
 	if Life.active() or Game.flag("abducted"):
+		return
+	if lvl.arrival_wind() and lvl.level_id in ["forest_bridge", "forest_bank", "forest_crossroads", "forest_east"]:
+		begin_tour()
+		if lvl.level_id == "forest_crossroads" and Game.flag("met_elder"):
+			var shower := preload("res://src/levels/crossroads_farewell.gd").new()
+			lvl.add_child(shower)
+			shower.z_index = 500
+			shower.begin_rain(0.0)
+			shower.guide_run(lvl)
+			return
+		if lvl.level_id == "forest_east" and lvl.buddy and Game.flag("met_elder"):
+			var storm := preload("res://src/levels/east_run.gd").new()
+			lvl.add_child(storm)
+			await storm.run_home(lvl)
+			return
+		guide(lvl)
+		var flag := "storm_walk_" + lvl.level_id
+		if lvl.buddy and not Game.flag(flag):
+			await Director.say(STORM_LINES[lvl.level_id])
+			Game.set_flag(flag)
 		return
 	if Quests.is_active("market") and not Game.flag("met_elder"):
 		begin_tour()   # an Episode I save from before the tour existed
@@ -306,11 +399,6 @@ static func start(lvl: Level) -> void:
 		await Director.say(INTROS[id])
 		await Director.end()
 	match id:
-		"forest_bridge":
-			if not Game.flag("tour_flowers"):
-				Quests.set_text("tour", STOPS[0].text)
-			if not Quests.is_active("flowers") and not Game.flag("tour_flowers"):
-				Quests.start("flowers", "Flowers for the Statues", "Pick one blue, one yellow and one green flower.", 3)
 		"forest_lake":
 			if not Quests.is_active("fruit") and not Quests.is_done("fruit"):
 				Quests.start("fruit", "Fruit for Dinner", "Collect a mango, a banana and a coconut. Try the pond and lakeshore.", 3)
@@ -322,6 +410,18 @@ static func start(lvl: Level) -> void:
 # ======================================================================
 static func guide(lvl: Level) -> void:
 	if not tour_on():
+		return
+	if lvl.arrival_wind() and lvl.level_id in ARRIVAL_ROUTE:
+		if lvl.level_id == "forest_crossroads" and not Game.flag("met_elder"):
+			var elder: Node2D = lvl.get_meta("poi_met_elder")
+			Game.set_objective(elder.global_position, "Talk to Elder Willowbark")
+			return
+		var next := ARRIVAL_ROUTE.find(lvl.level_id) + 1
+		if next < ARRIVAL_ROUTE.size():
+			var dest: String = ARRIVAL_ROUTE[next]
+			for exit in _exits_to(lvl, dest):
+				exit.enabled = true
+				Game.set_objective(exit.global_position, "Go to Elara’s home" if dest == "home" else "Head to " + Game.LEVEL_NAMES[dest])
 		return
 	var s := next_stop()
 	if s.is_empty():
@@ -437,6 +537,8 @@ static func child(lvl: Level, _girl: bool, name_: String, pos: Vector2, lines: A
 
 
 static func critters(lvl: Level, kind: String, area: Rect2, count: int, ground := false) -> void:
+	if lvl.arrival_wind() and (kind in ["bird", "duck", "chicken"] or kind in Critter.FLYERS):
+		return
 	for i in count:
 		var c := Critter.new()
 		c.kind = kind
@@ -589,7 +691,10 @@ static func _barks(day: Array, sad: Array) -> Array:
 # 4 · River Bridge — flower garden
 # ======================================================================
 static func _pop_bridge(lvl: Level) -> void:
-	_west_garden(lvl)
+	if lvl.arrival_wind():
+		arrange_flowers(lvl, false)
+	else:
+		_west_garden(lvl)
 	critters(lvl, "butterfly", Rect2(80, 80, 3900, 1300), 12)
 	critters(lvl, "bee", Rect2(1500, 60, 2500, 500), 6)
 	critters(lvl, "bee", Rect2(60, 60, 900, 1300), 4)
@@ -600,13 +705,17 @@ static func _pop_bridge(lvl: Level) -> void:
 	critters(lvl, "rabbit", Rect2(1800, 300, 1800, 600), 2, true)
 	for p in [Vector2(1300, 1700), Vector2(2900, 1650), Vector2(600, 2250), Vector2(3600, 3850), Vector2(1550, 3500)]:
 		decor(lvl, ["flower_pink", "flower_yellow", "lavender", "flower_blue"].pick_random(), snap(lvl, p, 20), 1.0, true)
+	if lvl.arrival_wind():
+		return
 	child(lvl, false, "Nettle", Vector2(1800, 1800), ["villager: Race you to the bridge! …No? Boring."],
 		_barks(["Ha! Can't catch me!", "Wheee!"], ["Mum says no running today."]))
 	child(lvl, true, "Bluebell", Vector2(2500, 1000), ["villager: Elara's flower is the golden one. Mine's the blue one. It's better."],
 		_barks(["One, two, three flowers…", "Don't step on the lavender!"], ["Even the flowers have gone quiet."]), {"radius": 260.0})
 	child(lvl, false, "Bud", Vector2(2300, 2350), ["villager: I'm watching the fish. That one's called Gerald. That one's also called Gerald."],
 		_barks(["Hi, Gerald!", "Fishies!"], ["The fish are hiding today."]), {"role": "sit"})
-	if Game.flag("tour_started") and not Game.flag("tour_flowers"):
+	if Game.flag("tour_started") and not Game.flag("tour_flowers") and not lvl.arrival_wind() and Life.free_time():
+		if not Quests.is_active("flowers"):
+			Quests.start("flowers", "Flowers for the Statues", "Pick one blue, one yellow and one green flower.", 3)
 		if not Quests.quest_completed.is_connected(_on_flowers):
 			Quests.quest_completed.connect(_on_flowers)
 
@@ -624,26 +733,41 @@ static func _on_flowers(id: String) -> void:
 	Quests.quest_completed.disconnect(_on_flowers)
 	await Director.say([
 		"elara/bliss: That's three. Keep the roots wrapped in this damp cloth.",
-		"elara/default: Thorn lives just south of the bridge — let's say hello on the way. Then the riverbank.",
+		"elara/default: See that path to the east? It follows the riverbank to the Three Statues.",
 	])
-	advance("tour_flowers")
+	Game.set_flag("tour_flowers")
 
 
 # ======================================================================
 # 5 · Forest Farm — farmers at work
 # ======================================================================
 static func _pop_farm(lvl: Level) -> void:
-	# Rice farmers, husband and wife, knee-deep in the planted paddy.
-	var rice := _barks(["Hup! …Hup!", "Rain tomorrow, my knees say.", "Rice won't plant itself."],
-		["Keep working. It's what she'd want.", "Quiet without Elara singing."])
-	for f in [["farmer_hollis", "Farmer Hollis", Vector2(1470, 2720),
-			["villager: The paddies need knee-deep water and a strong back. I've got one of those. Wren's got the other.",
-			"villager: Thirty springs we've planted this field together. She still says my rows are crooked."]],
-			["farmer_wren", "Farmer Wren", Vector2(1600, 2960),
-			["villager: Thorn's chickens got into the seed sacks again. Every. Single. Morning.",
-			"villager: Hollis plants, I count. If I didn't count, he'd plant the whole forest."]]]:
-		var fr := folk(lvl, "work", f[0], f[1], f[2], f[3], rice, {"radius": 0.0, "in_water": true})
+	# The original idle frames include water rings outside the boots.
+	var dry_boots := ShaderMaterial.new()
+	dry_boots.shader = Shader.new()
+	dry_boots.shader.code = """
+shader_type canvas_item;
+varying vec2 local_pos;
+void vertex() { local_pos = VERTEX; }
+void fragment() {
+	if (local_pos.y > -32.0 && (abs(local_pos.x) > 22.0 || local_pos.y > -3.0)) {
+		COLOR.a = 0.0;
+	}
+}
+"""
+	# The elders raise the seedlings and supply the village planting teams.
+	var rice := _barks(["Keep the roots damp.", "Good hands make good rows."],
+		["We've saved you a bundle.", "Quiet without Elara singing."])
+	for f in [["farmer_hollis", "Farmer Hollis", Vector2(1850, 2560),
+			["villager: I still raise every seedling. These knees leave the planting to our neighbours.",
+			"villager: Come harvest, the first sacks go to the hands that helped."]],
+			["farmer_wren", "Farmer Wren", Vector2(1850, 2850),
+			["villager: We tie the seedlings in pairs. One bundle for each of you.",
+			"villager: Hollis still counts them twice."]]]:
+		var fr := folk(lvl, "idle", f[0], f[1], f[2], f[3], rice, {"radius": 0.0})
+		fr.sprite.material = dry_boots
 		fr.interact.radius = 300.0
+		if Life.day() == 2 and Life.pending(): fr.interact.set_enabled(false)
 	child(lvl, false, "Rowan", Vector2(2400, 3150), ["villager: I leave a gap every fourth row. Saves my back when the beans are ready."],
 		_barks(["Mind the beans!", "A little more soil…"], ["…"]), {"radius": 260.0})
 	critters(lvl, "bird", Rect2(1700, 2100, 900, 1500), 5, true)
@@ -863,11 +987,11 @@ static func _talk_thorn() -> void:
 		"thorn: Well, any friend of Elara's is a friend of mine. Come meet the family — that's Clover, that's Bun-Bun, and that's the goose. Don't look the goose in the eye.",
 		"knate/worried: Noted.",
 		"thorn: If anyone gives you trouble, I know every root in this forest. And every animal under it.",
-		"elara/default: We're off to the Statues, then the Elder. Come for dinner sometime!",
+		"elara/default: Come for dinner sometime!",
 		"thorn: She never cooks for ME. Lucky sky-boy.",
 	])
 	await Director.end()
-	advance("met_thorn")
+	Game.set_flag("met_thorn")
 
 
 # ======================================================================
@@ -888,6 +1012,7 @@ static func _pop_bank(lvl: Level) -> void:
 		var foot := Vector2(p.x, 1068)
 		var bed := Sprite2D.new()
 		bed.texture = BEDS
+		bed.material = preload("res://assets/levels/forest_bank/bed_outline.tres")
 		bed.region_enabled = true
 		bed.region_rect = Rect2(30 + i * 512, 645, 452, 270)
 		bed.scale = Vector2.ONE * 0.27
@@ -902,6 +1027,16 @@ static func _pop_bank(lvl: Level) -> void:
 				planted[names[i]] = PRAYER_BLOOMS[i]
 			guardian.enable_replay(foot)
 			_shrine_flower(lvl, foot, PRAYER_BLOOMS[i])
+			continue
+		if lvl.arrival_wind():
+			var prayer := Interactable.new()
+			prayer.prompt = "Pray quietly"
+			prayer.position = foot
+			prayer.highlight = false
+			prayer.radius = 123
+			prayer.prompt_height = 100
+			lvl.world.add_child(prayer)
+			prayer.interacted.connect(lvl.get_node("SanctuaryLight").quiet_prayer.bind(foot, i))
 			continue
 		var it := Interactable.new()
 		it.prompt = "Plant %s flower · %s" % [PRAYER_COLORS[i], guardian.title]
@@ -928,9 +1063,6 @@ static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Ve
 	if not Game.flag("tour_flowers"):
 		await Director.say(["elara/default: We need flowers first — the gardens by the River Bridge are full of them."])
 		return
-	if not Game.flag("met_thorn"):
-		await Director.say(["elara/thinking: Hmm… Thorn would never forgive me if we did the Statues without him meeting you. He's just south of the bridge."])
-		return
 	var planted: Dictionary = Game.flag("prayer_planted", {})
 	if planted.has(statue) or Game.item_count("flower") == 0:
 		return
@@ -940,6 +1072,9 @@ static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Ve
 		UI.toast("Bring a %s flower." % PRAYER_COLORS[SHRINES.find(statue)])
 		return
 	it.set_enabled(false)
+	await Director.begin()
+	var sanctuary := lvl.get_node("SanctuaryLight")
+	await sanctuary.kneel(it.position)
 	bouquet.erase(kind)
 	Game.set_flag("prayer_bouquet", bouquet)
 	planted[statue] = kind
@@ -949,10 +1084,10 @@ static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Ve
 	bloom.scale = Vector2.ONE * 0.15
 	bloom.create_tween().set_trans(Tween.TRANS_SINE).tween_property(bloom, "scale", Vector2.ONE * 0.47, 0.45)
 	Audio.sfx("rustle", -4.0)
-	await Director.begin()
 	await guardian.tell()
 	guardian.enable_replay(it.position)
 	if planted.size() < 3:
+		await sanctuary.rise()
 		await Director.end()
 		UI.toast("Prayer flowers planted · %d/3" % planted.size())
 		for plot in lvl.get_tree().get_nodes_in_group("prayer_plots"):
@@ -961,8 +1096,10 @@ static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Ve
 				guide(lvl)
 				break
 		return
+	var old_zoom: float = Game.camera.zoom.x
 	await Director.pan(base + Vector2.UP * 72, 0.55)
 	lvl.get_tree().call_group("river_guardians", "resonate")
+	await sanctuary.unite()
 	await Director.say([
 		"knate/thinking: Did Linn ever come back here?",
 		"elara/default: Every spring. She planted a flower for each of the three who brought her home.",
@@ -982,12 +1119,15 @@ static func _offering(lvl: Level, it: Interactable, guardian: Guardian, base: Ve
 		t.tween_property(flower, "rotation", 0.0, 0.85)
 	Audio.sfx("whoosh", -10.0)
 	await Director.say([
-		"narrator: All three flowers bow toward Knate. The grass around them is perfectly still.",
+		"narrator: All three flowers bow toward Knate, against the wind.",
+		"water: I remember those hands. His grandfather held them just so.",
 		"knate/shock: …Did you see that?",
 		"elara/thinking: …The river breathes sometimes. Come on. The Elder's park is just east.",
 	])
+	await sanctuary.rise()
+	await Director.zoom(old_zoom, 0.4)
 	await Director.end()
-	advance("tour_offering")
+	Game.set_flag("tour_offering")
 
 
 # ======================================================================
@@ -999,37 +1139,48 @@ static func _pop_crossroads(lvl: Level) -> void:
 	critters(lvl, "bird", Rect2(1200, 2200, 8500, 650), 10, true)
 	critters(lvl, "bird", Rect2(5800, 1500, 3800, 600), 4, true)
 	critters(lvl, "rabbit", Rect2(5800, 1400, 3800, 700), 2, true)
-	var kid_barks := _barks(["Tag! You're it!", "No fair!", "Higher! Push me higher!", "Hahaha!"], ["Mum says stay inside today…", "Where did Elara go?"])
-	child(lvl, true, "Tilly", Vector2(1000, 1000), ["villager: Are you really from the sky? Can you fly? Can you fly ME?"], kid_barks, {"radius": 380.0})
-	child(lvl, false, "Pippin", Vector2(1300, 1200), ["villager: I'm the fastest Tree-Folk alive. Probably. Nobody's checked."], kid_barks, {"radius": 380.0})
-	child(lvl, true, "Moss-Bean", Vector2(800, 1300), ["villager: The seesaw is MINE today. It's in the rules. I made the rules."], kid_barks, {"radius": 380.0})
-	child(lvl, false, "Thistle", Vector2(4200, 1100), ["villager: I chart the stars with my grandfather, Willowbark. The night you fell, we both saw a gap in the sky."],
-		_barks(["One star missing…", "Where did I put that chart?"], ["Nobody's laughing in the park today."]), {"radius": 300.0})
+	if not lvl.arrival_wind():
+		var kid_barks := _barks(["Tag! You're it!", "No fair!", "Higher! Push me higher!", "Hahaha!"], ["Mum says stay inside today…", "Where did Elara go?"])
+		child(lvl, true, "Tilly", Vector2(1000, 1000), ["villager: Are you really from the sky? Can you fly? Can you fly ME?"], kid_barks, {"radius": 380.0})
+		child(lvl, false, "Pippin", Vector2(1300, 1200), ["villager: I'm the fastest Tree-Folk alive. Probably. Nobody's checked."], kid_barks, {"radius": 380.0})
+		child(lvl, true, "Moss-Bean", Vector2(800, 1300), ["villager: The seesaw is MINE today. It's in the rules. I made the rules."], kid_barks, {"radius": 380.0})
+		child(lvl, false, "Thistle", Vector2(4200, 1100), ["villager: I chart the stars with my grandfather, Willowbark. The night you fell, we both saw a gap in the sky."],
+			_barks(["One star missing…", "Where did I put that chart?"], ["Nobody's laughing in the park today."]), {"radius": 300.0})
 	for p in [Vector2(2400, 3300), Vector2(4700, 3300), Vector2(7000, 3300), Vector2(9200, 3300)]:
 		decor(lvl, ["flower_pink", "flower_yellow", "lavender"].pick_random(), snap(lvl, p, 20), 1.0, true)
 	if Game.flag("abducted"):
 		return
 	var elder: NPC = load("res://scenes/actors/elder_npc.tscn").instantiate()
 	elder.custom_talk = true
+	elder.talk_prompt = "Talk to Elder Willowbark"
 	lvl.add_actor(elder, snap(lvl, Vector2(8870, 1420)))
-	elder.talked.connect(func(_n: NPC) -> void: _talk_elder())
+	elder.talked.connect(func(n: NPC) -> void: _talk_elder(lvl, n))
 	lvl.set_meta("poi_met_elder", elder)
 
 
-static func _talk_elder() -> void:
+static func _talk_elder(lvl: Level, elder: NPC) -> void:
+	if Director.busy:
+		return
+	if Game.flag("met_elder") and lvl.arrival_wind():
+		await Director.say(["elder: I’ll keep watch, Knate. You two get in out of this rain."])
+		return
 	if Game.flag("met_elder") and await Jobs.on_talk("willowbark", "Elder Willowbark"):
 		return
 	if Game.flag("met_elder"):
-		await Director.say(Colony.story("Elder Willowbark", ["elder: The book will speak when it is ready, child. Until then — eat, rest, live."], "elder"))
+		await Director.say(Colony.story("Elder Willowbark", ["elder: Still watching, Knate. Has anything changed in the book since we last spoke?"], "elder"))
 		return
-	if tour_on() and not Game.flag("tour_offering"):
-		await Director.say(["elder: Hm? Ah — the Statues first, little one. Manners, even for the old."])
+	if lvl.arrival_wind() and lvl.buddy:
+		var scene := preload("res://src/levels/crossroads_farewell.gd").new()
+		lvl.add_child(scene)
+		await scene.play(lvl, elder)
+		advance("met_elder")
+		await scene.depart(lvl)
 		return
 	await Director.begin()
 	await Director.say([
-		"elder: So. The stars did not lie. A child fell from a wound in the sky.",
+		"elder: Welcome, Knate. I’ve been waiting for you since the sky opened.",
 		"knate/worried: You… knew I'd come?",
-		"elder: I knew [i]something[/i] would. Show me what you carry.",
+		"elder: The roots beneath the clearing felt you land. The wind brought me your name. Show me what you carry.",
 		"narrator: Knate hands him the purple book. The Elder's fingers tremble on the cover.",
 		"elder: The Grimoire of the Dead. In the old tongue — the Necronomicum Veridis.",
 		"elder: Its pages are empty because they have not yet met the dead they belong to.",
@@ -1038,9 +1189,9 @@ static func _talk_elder() -> void:
 		"elder: Then it has chosen. Keep it close. Keep it secret. And Knate…",
 		"elder: …whatever world you came from, the Tree-Folk welcome you. You are home, if you wish it.",
 		"knate/cry: …Thank you.",
-		"elder: The flowers at the Statues bowed just now. I felt it in my roots. Be gentle with your offerings, Elara.",
-		"elara/thinking: …Yes, Elder.",
-		"elara/bliss: See? I told you nobody here bites. Well. Except the snakes. Now — the market!",
+		"elder: Elara, take him home before the wind brings those branches down.",
+		"elara/default: I will. Thank you, Elder.",
+		"elara/bliss: Come on, Knate. The north path leads to the Eastern Road. Let’s get you home.",
 	])
 	await Director.end()
 	advance("met_elder")
@@ -1053,6 +1204,8 @@ static func _pop_east(lvl: Level) -> void:
 	critters(lvl, "butterfly", Rect2(1200, 1800, 4000, 500), 8)
 	critters(lvl, "bee", Rect2(1300, 1900, 3800, 300), 4)
 	critters(lvl, "bird", Rect2(500, 1550, 6000, 350), 7, true)
+	if lvl.arrival_wind():
+		return
 	child(lvl, false, "Fennel", Vector2(3300, 1750), ["villager: See the grain in this offcut? That's the bend I need for a rake handle."],
 		_barks(["Measure twice…", "That should fit."], ["…"]), {"radius": 420.0})
 	child(lvl, true, "Sorrel", Vector2(5100, 1700), ["villager: I sweep this lane at sunrise. By noon the trees have had the last word."],
@@ -1218,6 +1371,8 @@ static func npc_barks(npc: NPC, lines: Array) -> void:
 
 
 static func _bubble(npc: Node2D, text: String) -> void:
+	if Audio.nature_only:
+		return
 	var b := Label.new()
 	b.text = text
 	b.add_theme_font_override("font", FX.ui_font())
@@ -1258,7 +1413,7 @@ static func market(lvl: Level) -> void:
 		await Director.end()
 		Game.add_coins(20)
 		UI.toast("The purse: 20 coins. Press I (or LB) to open your Satchel.")
-		advance("tour_market")
+		Game.set_flag("tour_market")
 	var south := lvl.get_node_or_null("Exits/South")
 	if south:
 		south.set("target_level", "home")

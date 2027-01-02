@@ -45,6 +45,8 @@ static func strike(attacker: Node2D, center: Vector2, radius: float, damage: int
 		var target: Node = area.get_meta("actor")
 		if target == attacker or target in hits or target in exclude:
 			continue
+		if attacker is Companion and target is Snake and target.peaceful:
+			continue
 		if not is_instance_valid(target) or target.get("dead"):
 			continue
 		if check_world and not clear_world_path(attacker, attacker.global_position, (target as Node2D).global_position):
@@ -76,6 +78,8 @@ static func nearest_enemy_of(actor: Node2D, max_range := 99999.0) -> Node2D:
 	var best_d := max_range
 	for n in actor.get_tree().get_nodes_in_group(group):
 		if n == actor or not is_instance_valid(n) or n.get("dead") or n.get("hidden_ambush"):
+			continue
+		if actor is Companion and n is Snake and n.peaceful:
 			continue
 		var d := actor.global_position.distance_to((n as Node2D).global_position)
 		if d < best_d:

@@ -4,6 +4,7 @@ extends Camera2D
 
 var target: Node2D = null
 var trauma := 0.0
+var shot_rotation := 0.0
 var look_ahead := 70.0
 var follow := true
 # Optional framing bias for encounters; the player remains the follow target.
@@ -49,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	trauma = maxf(0.0, trauma - delta * 1.6)
 	var s := trauma * trauma
 	offset = Vector2(_noise.get_noise_2d(_t * 60.0, 0.0), _noise.get_noise_2d(0.0, _t * 60.0)) * 46.0 * s
-	rotation = _noise.get_noise_2d(_t * 40.0, 99.0) * 0.03 * s
+	rotation = shot_rotation + _noise.get_noise_2d(_t * 40.0, 99.0) * 0.03 * s
 
 
 func add_trauma(a: float) -> void:

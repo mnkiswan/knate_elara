@@ -55,10 +55,14 @@ static func wake_level(lvl: Node) -> int:
 		if s.texture.resource_path.get_file().begins_with("tree_"):
 			height = 0.7
 		if height > 0.0:
-			var key := [s.texture, rect, s.material]
+			var hedge := s.is_in_group("orchard_hedges")
+			var key := [s.texture, rect, s.material, hedge]
 			if not materials.has(key):
 				var mat := ShaderMaterial.new()
 				mat.shader = HEARTWOOD_SHADER
+				if lvl is Level and lvl.arrival_wind():
+					mat.set_shader_parameter("gale", 1.0)
+					mat.set_shader_parameter("hedge", hedge)
 				mat.set_shader_parameter("crown", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y * height))
 				materials[key] = mat
 			s.material = materials[key]
@@ -81,3 +85,6 @@ static func bind_painted_crowns(s: Sprite2D) -> void:
 		s.material.shader = HEARTWOOD_SHADER
 	s.material.set_shader_parameter("canopy_mask", ImageTexture.create_from_image(mask))
 	s.material.set_shader_parameter("painted_crowns", true)
+	var room := s.get_parent().get_parent()
+	if room is Level and room.arrival_wind():
+		s.material.set_shader_parameter("gale", 1.0)

@@ -296,6 +296,6 @@ static func _who(j: Dictionary) -> String:
 
 func _clock() -> void:
 	_day.text = "Day %d" % Jobs.day()
-	if Life.free_time():
+	if Life.free_time() or Life.day() == 2 and Life.pending():
 		var time := int(Game.flag("farm_minutes",420))
 		_day.text += "   %02d:%02d   %s" % [time/60,time%60,load("res://src/world/together.gd").weather(Jobs.day())]

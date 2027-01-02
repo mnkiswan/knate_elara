@@ -201,6 +201,7 @@ var necro := 0.0
 var necro_max := 100.0
 var transitioning := false
 var deaths := 0
+var objective_text := ""
 var objective = null           ## Vector2 world point the HUD guides toward (or null)
 var _hitstop_until := 0
 var _refill_on_load := false      ## set by respawn(): refill flasks in the next level
@@ -373,19 +374,17 @@ var prologue_continues := false
 
 ## prologue_only plays the opening; then_heartwood carries the run on into
 ## Episode I instead of returning to the title.
-func new_game(prologue_only := false, then_heartwood := false, tutorial := false) -> void:
+func new_game(prologue_only := false, then_heartwood := false, linear_story := false) -> void:
 	if transitioning:
 		return
 	# Clear the title theme under the fade, before the first story sound.
 	Audio.stop_music(0.28)
 	_reset_progress()
-	if tutorial:
+	if linear_story:
 		set_flag("linear_forest")
 	standalone_prologue = prologue_only
 	prologue_continues = prologue_only and then_heartwood
 	if prologue_only:
-		if tutorial:
-			set_flag("basement_training")
 		goto_level("prologue", "start", 0.45)
 	else:
 		_start_heartwood()
@@ -465,7 +464,7 @@ func _sealed(room: String, route: Array) -> bool:
 
 func use_door(room: String, door: String, target: String, arrival := "start", fade := 0.6) -> void:
 	var route: Array = map_connections.route(room, door, target, arrival)
-	if story_mode() and not Life.allow_passage(room, door, route):
+	if (story_mode() or Audio.nature_only) and not Life.allow_passage(room, door, route):
 		return
 	if route.size() != 2 or not LEVELS.has(route[0]):
 		UI.toast("This door is closed.")
@@ -503,7 +502,7 @@ func goto_level(id: String, spawn := "start", fade_time := 0.6) -> void:
 	level = null
 	player = null
 	camera = null
-	objective = null
+	set_objective(null)
 	var packed: PackedScene = ResourceLoader.load_threaded_get(path) as PackedScene if threaded else null
 	var err := get_tree().change_scene_to_packed(packed) if packed else get_tree().change_scene_to_file(path)
 	if err != OK:
@@ -527,8 +526,9 @@ func register_level(l: Node) -> void:
 		save_game()
 
 
-func set_objective(pos) -> void:
+func set_objective(pos, text := "") -> void:
 	objective = pos
+	objective_text = text
 
 
 func goto_title() -> void:

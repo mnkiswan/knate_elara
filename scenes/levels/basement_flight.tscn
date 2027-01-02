@@ -1,0 +1,1649 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/KnateSprite.png" id="3_vabs3"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/MagicalBook.png" id="5_fbk4e"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/SquireNew.png" id="5_q0xeb"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/2.png" id="13_mq2he"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/KingNew.png" id="15_sj701"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/shadow.png" id="17_px3a1"]
+
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/3.1.png" id="rim1"]
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/seal3.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/levels/prologue/cast/seal1.png" id="lines"]
+
+[sub_resource type="Animation" id="Animation_iwvfj"]
+resource_name = "Khante_sword"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(1039, 68, 146, 182)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dcbeh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(28, 1518, 171, 174)]
+}
+
+[sub_resource type="Animation" id="Animation_rir44"]
+resource_name = "khante_down"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(28, 1518, 171, 174), Rect2(203, 1520, 171, 174), Rect2(380, 1520, 178, 174), Rect2(570, 1522, 181, 174), Rect2(772, 1521, 171, 174)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(12, 0), Vector2(12, 0), Vector2(9, 0), Vector2(7, 0), Vector2(12, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hgkyn"]
+resource_name = "khante_up"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(51, 918, 140, 153), Rect2(233, 920, 143, 147), Rect2(427, 920, 142, 151), Rect2(591, 922, 139, 151), Rect2(754, 920, 138, 157)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(5, 0), Vector2(3, -2), Vector2(4, 0), Vector2(5, 0), Vector2(6, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dwmk1"]
+_data = {
+"Khante_sword": SubResource("Animation_iwvfj"),
+"RESET": SubResource("Animation_dcbeh"),
+"khante_down": SubResource("Animation_rir44"),
+"khante_up": SubResource("Animation_hgkyn")
+}
+
+[sub_resource type="Animation" id="Animation_lsr2y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(3081, 19, 189, 183)]
+}
+
+[sub_resource type="Animation" id="Animation_o1f7h"]
+resource_name = "enemy_down"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(2849, 837, 143, 181), Rect2(2847, 640, 145, 184), Rect2(2844, 442, 146, 192), Rect2(2825, 4, 135, 208), Rect2(2297, 268, 131, 196), Rect2(2312, 45, 130, 196)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(10, -6), Vector2(10, -3), Vector2(11, 1), Vector2(-4, 9), Vector2(-7, 3), Vector2(-7, 3)]
+}
+[sub_resource type="Animation" id="Animation_qy808"]
+resource_name = "enemy_up"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(2594, 831, 194, 183), Rect2(2593, 634, 207, 183), Rect2(2550, 431, 234, 189), Rect2(2520, 227, 258, 193), Rect2(2520, 23, 234, 189), Rect2(1985, 260, 207, 183), Rect2(1989, 71, 196, 183)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-25, 2), Vector2(-20, 1), Vector2(-33, -1), Vector2(-25, -3), Vector2(-33, -1), Vector2(-20, 2), Vector2(-9, 2)]
+}
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rm8kg"]
+_data = {
+"RESET": SubResource("Animation_lsr2y"),
+"enemy_down": SubResource("Animation_o1f7h"),
+"enemy_up": SubResource("Animation_qy808")
+}
+
+[sub_resource type="Animation" id="Animation_ba7ka"]
+resource_name = "BasementAnimation"
+length = 18.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KnateSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 7, 11, 11.1, 15, 16.5, 17, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-100, 5200), Vector2(-100, 5200), Vector2(-100, 4300), Vector2(-100, 2000), Vector2(-100, 2440), Vector2(-100, 641), Vector2(-50, 120), Vector2(0, -38), Vector2(0, -38)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KnateSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 7, 11, 15, 16.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("KingSpriteSheet:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5, 6, 8, 11, 11.1, 15, 15.1, 16.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(200, 5300), Vector2(200, 5300), Vector2(200, 5300), Vector2(200, 4226), Vector2(200, 2423), Vector2(200, 2735), Vector2(200, 1027), Vector2(89.5556, 142.222), Vector2(94, -265)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("KingSpriteSheet:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(8, 11, 15, 15.1, 16.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("enemy/enemy:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5, 7, 9, 11, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("enemy/enemy:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5, 7, 9, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-280, 5634), Vector2(-280, 5634), Vector2(-280, 5634), Vector2(-176, 4254), Vector2(-176, 2969), Vector2(-176, 3285), Vector2(-176, 1670)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("enemy/enemy2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5, 6.8, 8.9, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(189, 5519), Vector2(189, 5519), Vector2(189, 5519), Vector2(189, 4254), Vector2(189, 3009), Vector2(189, 3325), Vector2(189, 1710)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("enemy/enemy2:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5, 6.8, 8.9, 11, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("enemy/enemy3:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5, 8, 9.8, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(109, 5383), Vector2(109, 5383), Vector2(109, 5383), Vector2(48, 4219), Vector2(15, 3360), Vector2(15, 3689), Vector2(15, 1994)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("enemy/enemy3:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 5, 8, 9.8, 11, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("enemy/enemy4:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 5, 8.7, 10.5, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-196, 5383), Vector2(-196, 5383), Vector2(-196, 5383), Vector2(-88, 4271), Vector2(-49, 3851), Vector2(-49, 4253), Vector2(-49, 2734)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("enemy/enemy4:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 5, 8.7, 10.5, 11, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("camera:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 5, 11, 11.1, 15, 15.1, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 3268), Vector2(0, 3268), Vector2(0, 4731), Vector2(0, 1455), Vector2(0, 4257), Vector2(0, 27), Vector2(0, 27)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("enemy/enemy5:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 5, 9.5, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-252, 5384), Vector2(-252, 5384), Vector2(-252, 5384), Vector2(-136, 4550.75), Vector2(-136, 5146), Vector2(-136, 3926)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("enemy/enemy5:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 5, 9.5, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.125, 1.125), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("enemy/enemy6:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 5, 10.2, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(212, 5384), Vector2(212, 5384), Vector2(212, 5384), Vector2(212, 4836.13), Vector2(212, 5472), Vector2(212, 4421)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("enemy/enemy6:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 5, 10.2, 11, 11.1, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.26667, 1.26667), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(3.5, 4.9, 10.9, 11, 11.2, 11.5, 14.9, 15, 15.2, 15.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("camera:rotation")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 11, 11.1, 15, 15.1, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 3.14159, 3.14159, 0.0, 0.0]
+}
+tracks/19/type = "animation"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("KnateSprite/khanteAnimationPlayer")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"clips": PackedStringArray("khante_down", "khante_up", "khante_down", "Khante_sword", "Khante_sword"),
+"times": PackedFloat32Array(0, 11.1, 15.1, 16.6, 17)
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("KnateSprite:flip_v")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 11, 11.1, 15, 15.1, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true, false, false]
+}
+tracks/21/type = "animation"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("KingSpriteSheet/kingAnimationPlayer")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"clips": PackedStringArray("king_up", "king_down", "king_up", "king_idle"),
+"times": PackedFloat32Array(0, 11.1, 15.1, 16.3)
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("KingSpriteSheet:flip_v")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 11, 11.1, 15, 15.1667, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true, false, false]
+}
+tracks/23/type = "animation"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("enemy/enemy/enemyAnimationPlayer")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/24/type = "animation"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("enemy/enemy2/enemyAnimationPlayer")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/25/type = "animation"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("enemy/enemy3/enemyAnimationPlayer")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/26/type = "animation"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("enemy/enemy4/enemyAnimationPlayer")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/27/type = "animation"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("enemy/enemy5/enemyAnimationPlayer")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/28/type = "animation"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("enemy/enemy6/enemyAnimationPlayer")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"clips": PackedStringArray("enemy_down"),
+"times": PackedFloat32Array(11)
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("enemy/enemy6:flip_v")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("enemy/enemy5:flip_v")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("enemy/enemy4:flip_v")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("enemy/enemy3:flip_v")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("enemy/enemy2:flip_v")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("enemy/enemy:flip_v")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 11, 11.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("KingSpriteSheet/MagicalBook:visible")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("enemy/enemy/Shadow:position")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(5.126e-06, -67.9999)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("enemy/enemy2/Shadow2:position")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(5.126e-06, -77.9999)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("enemy/enemy3/Shadow3:position")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(3.57628e-07, -77.9999)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("enemy/enemy4/Shadow4:position")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(1.3113e-06, -67.0001)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("enemy/enemy5/Shadow5:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(5.126e-06, -74.0001)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("enemy/enemy6/Shadow6:position")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(11, 11.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333), Vector2(0.666667, -72.6667)]
+}
+
+[sub_resource type="Animation" id="Animation_1b756"]
+resource_name = "BasementScene_2"
+length = 7.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KingSpriteSheet:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 1.8, 2.5, 3, 3.5, 4, 4.5, 5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, -2395), Vector2(-1, -3331), Vector2(-1, -3318), Vector2(-1, -3318), Vector2(-1, -3340), Vector2(-1, -3318), Vector2(-1, -3340), Vector2(-1, -3318), Vector2(-1, -3340), Vector2(-1, -3318)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KingSpriteSheet:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.6, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.11, 1.11), Vector2(1.1, 1.1)]
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("KingSpriteSheet/kingAnimationPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("king_up", "king_readingBook"),
+"times": PackedFloat32Array(0, 1.6)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("camera:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.15, 1.9, 2.15, 4.4, 6.45),
+"transitions": PackedFloat32Array(1, 0.5, 1, -2, -2, 1),
+"update": 0,
+"values": [Vector2(0, -2555), Vector2(0, -3143), Vector2(0, -3335), Vector2(0, -3335), Vector2(0, -3195), Vector2(0, -3100)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("KingSpriteSheet:flip_v")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.0001, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("KingSpriteSheet/MagicalBook:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("center_circle:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.8, 3.8),
+"transitions": PackedFloat32Array(1, -1.6, 1),
+"update": 0,
+"values": [Vector2(0, -2957), Vector2(0, -2957), Vector2(0, -3081)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("KingSpriteSheet:z_index")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.9, 3.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, -1]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("center_circle:z_index")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-2, -1]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("center_circle2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.12, 2.5),
+"transitions": PackedFloat32Array(1, -1.6, 1),
+"update": 0,
+"values": [Vector2(3, -2945), Vector2(3, -2945), Vector2(0, -2957)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("center_circle2:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 2.12, 2.5),
+"transitions": PackedFloat32Array(1, -1.6, 1),
+"update": 0,
+"values": [Vector2(1.377, 1.377), Vector2(1.377, 1.377), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r4l4t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KnateSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KnateSprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-100, 5200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("enemy/enemy:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("enemy/enemy2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(189, 4254)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("enemy/enemy2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("enemy/enemy3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(109, 4219)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("enemy/enemy3:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("enemy/enemy4:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-196, 5383)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("enemy/enemy4:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("camera:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 3268)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("enemy/enemy5:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-252, 4273)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("enemy/enemy5:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("enemy/enemy6:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(212, 5384)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("enemy/enemy6:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("camera:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("KnateSprite:flip_v")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("KingSpriteSheet:flip_v")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("enemy/enemy6:flip_v")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("enemy/enemy5:flip_v")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("enemy/enemy4:flip_v")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("enemy/enemy3:flip_v")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("enemy/enemy2:flip_v")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("enemy/enemy:flip_v")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("KingSpriteSheet/MagicalBook:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("center_circle:position")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -3081)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("center_circle:z_index")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-1]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("center_circle2:position")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -2957)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("center_circle2:scale")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("KingSpriteSheet:region_rect")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(33, 1118, 147, 190)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("enemy/enemy/Shadow:position")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("enemy/enemy2/Shadow2:position")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("enemy/enemy3/Shadow3:position")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("enemy/enemy4/Shadow4:position")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("enemy/enemy5/Shadow5:position")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("enemy/enemy6/Shadow6:position")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.333333, 70.8333)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ijm8"]
+_data = {
+"BasementAnimation": SubResource("Animation_ba7ka"),
+"BasementScene_2": SubResource("Animation_1b756"),
+"RESET": SubResource("Animation_r4l4t")
+}
+
+[sub_resource type="Animation" id="Animation_r8g0x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(33, 1118, 147, 190)]
+}
+
+[sub_resource type="Animation" id="Animation_4u8a0"]
+resource_name = "king_down"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(33, 1118, 147, 190), Rect2(286, 1117, 155, 193), Rect2(530, 1118, 155, 193), Rect2(734, 1119, 172, 193), Rect2(941, 1104, 172, 189), Rect2(1191, 1115, 172, 187), Rect2(34, 1318, 155, 187), Rect2(294, 1321, 155, 202), Rect2(522, 1342, 172, 193)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(4, -1), Vector2(-7, 1), Vector2(8, 1), Vector2(7, 1), Vector2(7, -1), Vector2(-6, -2), Vector2(8, -2), Vector2(-7, 5), Vector2(7, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ea3kq"]
+resource_name = "king_idle"
+length = 1.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.16, 0.32, 0.48, 0.64, 0.8, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(75, 37, 147, 190), Rect2(318, 45, 159, 183), Rect2(542, 70, 185, 170), Rect2(804, 72, 157, 160), Rect2(1027, 63, 185, 170), Rect2(1292, 50, 159, 183), Rect2(1529, 37, 147, 190)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.16, 0.32, 0.48, 0.64, 0.8, 0.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(4, 0), Vector2(1, 4), Vector2(3, 10), Vector2(5, 14), Vector2(3, 10), Vector2(1, 4), Vector2(4, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v3ifl"]
+resource_name = "king_readingBook"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Rect2(75, 37, 147, 190)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(4, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5y8bh"]
+resource_name = "king_up"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(1071, 833, 134, 191), Rect2(1072, 632, 129, 192), Rect2(1484, 834, 129, 192), Rect2(1279, 827, 129, 192), Rect2(1277, 630, 136, 168), Rect2(1646, 1313, 134, 191), Rect2(1650, 1112, 129, 192), Rect2(1470, 595, 129, 192), Rect2(1460, 1312, 129, 192), Rect2(1455, 1115, 136, 168)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(9, 0), Vector2(6, 0), Vector2(6, 0), Vector2(6, 0), Vector2(2, 12), Vector2(-8, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(-1, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fj2r"]
+_data = {
+"RESET": SubResource("Animation_r8g0x"),
+"king_down": SubResource("Animation_4u8a0"),
+"king_idle": SubResource("Animation_ea3kq"),
+"king_readingBook": SubResource("Animation_v3ifl"),
+"king_up": SubResource("Animation_5y8bh")
+}
+
+[node name="Basement_scene" type="Node2D"]
+
+[node name="KnateSprite" type="Sprite2D" parent="."]
+position = Vector2(-100, 5200)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_vabs3")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(28, 1518, 171, 174)
+
+[node name="khanteAnimationPlayer" type="AnimationPlayer" parent="KnateSprite"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_dwmk1")
+}
+autoplay = "khante_down"
+
+[node name="Shadow" type="Sprite2D" parent="KnateSprite"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy" type="Node2D" parent="."]
+
+[node name="enemy" type="Sprite2D" parent="enemy"]
+position = Vector2(-280, 5634)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow" type="Sprite2D" parent="enemy/enemy"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy2" type="Sprite2D" parent="enemy"]
+position = Vector2(189, 4254)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy2"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow2" type="Sprite2D" parent="enemy/enemy2"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy3" type="Sprite2D" parent="enemy"]
+position = Vector2(109, 4219)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy3"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow3" type="Sprite2D" parent="enemy/enemy3"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy4" type="Sprite2D" parent="enemy"]
+position = Vector2(-196, 5383)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy4"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow4" type="Sprite2D" parent="enemy/enemy4"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy5" type="Sprite2D" parent="enemy"]
+position = Vector2(-252, 4273)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy5"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow5" type="Sprite2D" parent="enemy/enemy5"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="enemy6" type="Sprite2D" parent="enemy"]
+position = Vector2(212, 5384)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_q0xeb")
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(3081, 19, 189, 183)
+
+[node name="enemyAnimationPlayer" type="AnimationPlayer" parent="enemy/enemy6"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_rm8kg")
+}
+autoplay = "enemy_up"
+
+[node name="Shadow6" type="Sprite2D" parent="enemy/enemy6"]
+z_index = -1
+position = Vector2(0.333333, 70.8333)
+scale = Vector2(0.666667, 0.666667)
+texture = ExtResource("17_px3a1")
+
+[node name="camera" type="Camera2D" parent="."]
+position = Vector2(0, 3268)
+ignore_rotation = false
+process_callback = 0
+enabled = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_2ijm8")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+mouse_filter = 2
+
+[node name="KingSpriteSheet" type="Sprite2D" parent="."]
+position = Vector2(200, 2735)
+texture = ExtResource("15_sj701")
+flip_v = true
+region_enabled = true
+region_filter_clip_enabled = true
+region_rect = Rect2(33, 1118, 147, 190)
+
+[node name="kingAnimationPlayer" type="AnimationPlayer" parent="KingSpriteSheet"]
+callback_mode_process = 0
+libraries = {
+"": SubResource("AnimationLibrary_7fj2r")
+}
+autoplay = "king_up"
+
+[node name="MagicalBook" type="Sprite2D" parent="KingSpriteSheet"]
+position = Vector2(0.909091, 18.1818)
+scale = Vector2(0.0951178, 0.0951178)
+texture = ExtResource("5_fbk4e")
+
+[node name="Shadow" type="Sprite2D" parent="KingSpriteSheet"]
+z_index = -1
+position = Vector2(0, 87.2727)
+scale = Vector2(0.909091, 0.909091)
+texture = ExtResource("17_px3a1")
+
+[node name="SealFloor" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -2945)
+texture = ExtResource("floor")
+
+[node name="SealInlay" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -2945)
+texture = ExtResource("lines")
+region_enabled = true
+region_rect = Rect2(1420, 1164, 660, 660)
+
+[node name="center_circle" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -3081)
+texture = ExtResource("13_mq2he")
+
+[node name="center_circle2" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, -2957)
+texture = ExtResource("13_mq2he")
+
+[node name="Rim1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-1, -2947)
+texture = ExtResource("rim1")

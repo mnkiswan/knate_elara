@@ -1,11 +1,11 @@
 class_name Life
 extends RefCounted
-## Heartwood starts counting on the morning after the first dinner.
+## The storm and first pie count as Day 1.
 ## Jobs owns the clock. A visit to another map never advances it.
 
 const LAST_DAY := 52
 const EVENTS := {
-	1: "A Place to Stay", 2: "The Spare Key", 3: "Two Places at the Table",
+	1: "A Place to Stay", 2: "Hands in the Water", 3: "Two Places at the Table",
 	5: "Market Day", 7: "The Fishing Contest", 10: "The Neighbours",
 	15: "A Cooking Lesson", 20: "The Harvest", 30: "Grandfather's Hands",
 	40: "The Waiting Tree", 50: "Where We Met", 51: "Plans for Tomorrow",
@@ -13,9 +13,9 @@ const EVENTS := {
 }
 const OUTINGS := {
 	5: {"level": "village", "lead": "knate", "place": "Willowmere Market"},
-	7: {"level": "falls", "lead": "elara", "place": "Whispering Falls"},
+	7: {"level": "falls", "lead": "knate", "place": "Whispering Falls"},
 	20: {"level": "maze", "lead": "knate", "place": "the Bramble Maze"},
-	50: {"level": "clearing", "lead": "elara", "place": "Heartwood Clearing"},
+	50: {"level": "clearing", "lead": "knate", "place": "Heartwood Clearing"},
 }
 const MORNING_TINT := Color(1.0, 0.96, 0.88)
 const DUSK_TINT := Color(1.0, 0.72, 0.55)
@@ -67,7 +67,9 @@ static func next_event() -> int:
 
 static func start_calendar() -> void:
 	Game.set_flag("heartwood_calendar")
-	Game.set_flag("hw_day", 1)
+	Game.set_flag("story_day_1")
+	Game.set_flag("hw_day", 2)
+	Game.set_flag("farm_minutes", 360)
 	Game.set_flag("life_step", "rest")
 
 
@@ -93,13 +95,15 @@ static func migrate_save() -> void:
 
 
 static func advance_to(date: int) -> void:
-	if not resting() or pending() or date != day() + 1 or date > next_event():
+	if not resting() or not plated() or pending() or date != day() + 1 or date > next_event():
 		return
 	Jobs.new_day()
 	_start_day()
 
 
 static func _start_day() -> void:
+	Game.set_flag("supper_basket", {})
+	Game.set_flag("supper_desk", {})
 	Game.set_flag("life_step", "morning" if day() in OUTINGS else "rest")
 	if active():
 		Quests.complete("roam")
@@ -107,14 +111,107 @@ static func _start_day() -> void:
 		_roam_goal()
 
 
+# Each date has a fixed menu, including after a save reload. The arrival
+# pie is cooked through the custom first-night sequence.
+const MENU := ["veg_stew", "pilaf", "curry", "porridge", "fruit_salad", "berry_tart", "fish_pie", "honey_pancakes"]
+const STORY_MENU := {
+	1:"fish_pie", 2:"pilaf", 3:"porridge", 5:"fruit_salad", 7:"herb_trout",
+	10:"garden_omelet", 15:"curry", 20:"berry_tart", 30:"apple_cakes",
+	40:"honey_pancakes", 50:"mushroom_broth", 51:"tomato_rice", 52:"veg_stew"
+}
+
+
+static func dinner(date := 0) -> String:
+	if date <= 0:
+		date = maxi(1, day())
+	return STORY_MENU.get(date, MENU[(date - 1) % MENU.size()])
+
+
+static func plated() -> bool:
+	return int(Game.flag("supper_ready", 0)) == day() and ongoing()
+
+
+static func market_food(item: String) -> void:
+	if not free_time() or plated():
+		return
+	for part in HomeLife.RECIPES[dinner()].need:
+		if item in part[0]:
+			_roam_goal()
+			return
+
+
+static func desk() -> Dictionary:
+	return Game.flag("supper_desk", {})
+
+
+# Each group accepts any mix of its listed substitutes.
+static func shopping() -> Dictionary:
+	var wanted := {}
+	if plated():
+		return wanted
+	var basket: Dictionary = Game.flag("supper_basket", {})
+	var reserved := desk()
+	for part in HomeLife.RECIPES[dinner()].need:
+		var left := int(part[1])
+		for food in part[0]:
+			left -= HomeLife.stored(food) + Game.item_count(food) + int(basket.get(food, 0)) + int(reserved.get(food, 0))
+		if left > 0:
+			var item: String = part[0][0]
+			wanted["trout" if item == "fish" else item] = left
+	return wanted
+
+
+# A partial delivery does not change the shopping list, but it does
+# change the next stop while the pair are in the kitchen.
+static func has_delivery() -> bool:
+	if plated():
+		return false
+	var reserved := desk()
+	var basket: Dictionary = Game.flag("supper_basket", {})
+	for part in HomeLife.RECIPES[dinner()].need:
+		var left := int(part[1])
+		var available := 0
+		for food in part[0]:
+			left -= int(reserved.get(food, 0))
+			available += HomeLife.stored(food) + Game.item_count(food) + int(basket.get(food, 0))
+		if left > 0 and available > 0:
+			return true
+	return false
+
+
+static func supper_hint() -> String:
+	if plated():
+		return "Come sit with me upstairs before it gets cold."
+	var missing := shopping()
+	if missing.is_empty():
+		if HomeLife.can_cook(dinner()):
+			return "Everything's laid out. Meet me at the stove and we'll start."
+		return "That's everything. Let's put it on the kitchen desk upstairs."
+	var item: String = missing.keys()[0]
+	var food := Items.name_of(item).to_lower()
+	for merchant in Market.MERCHANTS.values():
+		if item in merchant.sells:
+			return "Let's get %s. Try %s for %d coins each, or collect our free share in Willowmere." % [food, merchant.shop, Items.price(item)]
+	return "Let's look for %s in the Willowmere trading lanes." % food
+
+
+static func supper_goal() -> String:
+	var name := Items.name_of(dinner())
+	if plated():
+		return "Share %s at the upstairs kitchen table to end Day %d." % [name, day()]
+	var needed := shopping()
+	if needed.is_empty():
+		if not HomeLife.can_cook(dinner()):
+			return "Lay out the ingredients for %s on the upstairs kitchen desk." % name
+		return "Cook %s together at the upstairs stove." % name
+	var parts := PackedStringArray()
+	for id in needed:
+		parts.append("%d× %s" % [needed[id], Items.name_of(id)])
+	return "%s • Buy or gather in Willowmere: %s." % [name, ", ".join(parts)]
+
+
 static func _roam_goal() -> void:
-	var text := "Explore freely. Sleep at home to advance to the next day."
-	if pending():
-		text = "Meet Elara in the glade."
-		if day() == LAST_DAY:
-			text = "Go upstairs to the kitchen table for supper."
-	else:
-		text = "H • Homestead or return home. Sleep inside. Next story on Day %d." % next_event()
+	var text := supper_goal() if free_time() else "Meet Elara in the glade."
 	Quests.start("roam", "Life in the Heartwood", text, 0, false)
 	Quests.set_text("roam", text)
 
@@ -141,10 +238,8 @@ static func _reset_trail(lvl: Level) -> void:
 
 
 static func _go_home(lvl: Level) -> void:
-	Game.set_flag("life_step", "evening")
-	Game.set_objective(null)
 	await lvl.get_tree().create_timer(0.4, false).timeout
-	Game.goto_level("kitchen", "start", 1.0)
+	next_scene()
 
 
 # ===================================================================== HOME
@@ -153,7 +248,7 @@ static func home(lvl: Level) -> void:
 	var elara: Actor = lvl.player if d.lead == "elara" else lvl.buddy
 	var knate: Actor = lvl.buddy if d.lead == "elara" else lvl.player
 	if step() == "evening":
-		Game.goto_level("kitchen","start")
+		next_scene()
 		return
 	# Morning (also used if you come home before setting out)
 	Game.set_flag("life_step", "morning")
@@ -265,7 +360,7 @@ static func _evening_lines(n: int) -> Array:
 	match n:
 		5:
 			return [
-				"narrator: Supper: Pip's apples baked with Old Fern's honey.",
+				"narrator: Pip’s apples, sliced thin and tossed with fruit from the grove.",
 				"elara/thinking: Knate… you never talk about where you came from. Before the sky spat you out.",
 				"knate/worried: …There was a castle. Aldermere. My grandfather was the king.",
 				"elara/shock: A real king? So you're a prince?!",
@@ -278,7 +373,7 @@ static func _evening_lines(n: int) -> Array:
 			]
 		7:
 			return [
-				"narrator: Knate lost the contest. Badly. And so, for the first time in his life, Knate cooked.",
+				"narrator: Knate lost the contest. Badly. He insisted on watching the pan himself.",
 				"knate/worried: It's… supposed to be that colour. Probably.",
 				"elara/thinking: It's black, Knate.",
 				"knate/annoyed: Your note didn't say when to stop cooking!" if Game.flag("noticed_letter") else "knate/annoyed: Crispy. It's crispy.",
@@ -290,7 +385,7 @@ static func _evening_lines(n: int) -> Array:
 			]
 		20:
 			return [
-				"narrator: That night the cherries simmered with wild honey while the fire crackled low.",
+				"narrator: The berry filling bubbles through the lattice as Elara cuts the tart.",
 				"knate/thinking: Elara — that tune you always hum while you cook. What is it?",
 				"elara/flustered: You noticed that? It's an old Tree-Folk song. My mother sang it to the seedlings.",
 				"elara/default: It's about a tree that waits a hundred years for a bird to land on it. When the bird finally comes, it stays.",
@@ -302,7 +397,7 @@ static func _evening_lines(n: int) -> Array:
 			]
 		50:
 			return [
-				"narrator: Rain on the roof. Stew on the fire. The vine bracelet warm on Knate's wrist.",
+				"narrator: Rain on the roof. Mushroom broth on the fire. The vine bracelet warm on Knate's wrist.",
 				"elara/default: Knate. Do you still look at the sky? For a way home?",
 				"knate/thinking: …Every night, at first.",
 				"knate/happy: Not anymore. I think I stopped the night you laughed at my fish.",
@@ -323,6 +418,13 @@ static func free_home(lvl: Level) -> void:
 		_reset_trail(lvl)
 		lvl.camera.snap_to_target()
 		await Director.begin(false)
+		if today == 2:
+			lvl.set_tint(Color(0.58,0.61,0.82),0.01)
+			await Director.wait(0.25)
+			lvl.set_tint(Color(1.0,0.77,0.55),2.4)
+			await Director.pan(lvl.marker("gate"), 2.5, 0.87)
+			lvl.set_tint(MORNING_TINT,3.2)
+			await Director.pan(lvl.player.global_position,2.2,1.0)
 		await day_card()
 		if not is_instance_valid(lvl) or Game.level != lvl:
 			return
@@ -349,22 +451,13 @@ static func free_home(lvl: Level) -> void:
 			await Director.say(["elara/happy: Bring the bowls upstairs, would you? Tomorrow we can eat on our new bench.", "knate/grin: Only if you let me finish building it first."])
 			Game.set_flag("morning_52")
 			await Director.end()
-		Game.set_objective(lvl.marker("door"))
-
-
-static func _final_dinner() -> void:
-	if Director.busy or Game.transitioning or day() != LAST_DAY or not pending():
-		return
-	var choice := await Director.say([
-		"elara/happy: Ready for supper?" if Game.story_mode() else "narrator: Starting the evening will end free exploration with Elara. Finish any jobs you want to do together first.",
-		["Stay a little longer", "Start the evening"],
-	])
-	if choice != 1:
-		return
-	Game.set_flag("story_day_52")
-	Game.set_flag("life_over")
-	Quests.complete("roam")
-	Game.goto_level("kitchen", "start")
+	if free_time() and int(Game.flag("supper_intro", 0)) != day():
+		Game.set_flag("supper_intro", day())
+		var lines := ["elara/default: How about %s for dinner?" % Items.name_of(dinner()).to_lower()]
+		lines.append("elara/happy: " + supper_hint())
+		if not shopping().is_empty():
+			lines.append("elara/default: We can leave what we find on the kitchen desk and come back for the rest.")
+		await Director.say(lines)
 
 
 static func _home_lines(today: int) -> Array:
@@ -373,10 +466,11 @@ static func _home_lines(today: int) -> Array:
 			return _free_intro_lines()
 		2:
 			return [
-				"elara/happy: You thanked me yesterday. Today you get your own key." if Game.flag("first_thanks") else "elara/happy: Time to show you the door's secret.",
-				"elara/default: See the little knot beside the door? Press it twice and the latch opens.",
-				"knate/thinking: You trust me with the key already?",
-				"elara/laugh: I trust you to come in quietly when I'm asleep. Let's see how that goes.",
+				"knate/default: I woke up before the birds. I kept listening for the rain.",
+				"elara/default: Look down the hill. See the sky between the trees? That's water in the rice fields.",
+				"elara/happy: Hollis and Wren need hands for planting today. Shall we go together?",
+				"knate/default: I've never planted rice. Show me where to put my feet first.",
+				"elara/laugh: Leave your boots here. And if we come back late, press that knot twice. It's your key too.",
 			]
 		3:
 			return [
@@ -422,15 +516,10 @@ static func _home_lines(today: int) -> Array:
 
 
 static func _free_intro_lines() -> Array:
-	var lines := []
-	var bed := str(Game.flag("first_bed", ""))
-	if bed != "":
-		lines = [
-			"narrator: Morning. Knate is not on " + bed + ". Knate is on the floor, wrapped in every blanket in the house.",
-			"elara/shock: Knate! Why are you on the FLOOR?",
-			"knate/annoyed: …I started on " + bed + ". I don't know what happened.",
-			"elara/laugh: Sky-boys. Breakfast is in the garden, sleepy-head. Honey bread, still warm.",
-		]
+	var lines := [
+		"elara/default: Morning. The storm’s passed. I put breakfast out in the garden.",
+		"knate/default: The pages are dry. I can still read every word he wrote.",
+	]
 	return lines + [
 		"elara/default: So. You live here now. Come on, I'll show you my favourite view.",
 		"knate/thinking: I could get used to that.",
@@ -439,8 +528,6 @@ static func _free_intro_lines() -> Array:
 		"knate/thinking: …Not even you?",
 		"elara/laugh: Especially not me. Well — mostly not me.",
 		"elara/happy: The notice board in Willowmere always has work. The farmers and gardeners need hands. The forest has things to find.",
-		"elara/default: Come inside to sleep. The bed is downstairs, and the pantry and stove are up the stairs on the left.",
-		"elara/excited: You can sleep ahead to our next plans, too.",
 	]
 
 
@@ -472,6 +559,12 @@ const ERRANDS := {
 
 
 static func _market(lvl: Level) -> void:
+	# The storm sends the party straight home. Give the original purse once
+	# on the first actual visit, including if the player waited until Day 5.
+	if not Game.flag("tour_market"):
+		await Director.say(["elara/happy: Welcome to Willowmere Market! Here, take our purse. Twenty coins between us."])
+		Game.set_flag("tour_market")
+		Game.add_coins(20)
 	Audio.play_music("treefolk", 0.6)
 	await Director.begin()
 	await Director.say([
@@ -671,8 +764,8 @@ static func _walk(lvl: Level) -> void:
 	Quests.complete("life_walk")
 	Game.set_objective(null)
 	await Director.begin()
-	var elara := lvl.player
-	var knate := lvl.buddy
+	var elara := lvl.buddy
+	var knate := lvl.player
 	await Director.walk(knate, spot + Vector2(110, 20))
 	_reset_trail(lvl)
 	knate.face(elara)
@@ -760,6 +853,8 @@ static func allow_passage(room: String, door: String, route: Array) -> bool:
 	if route.size() != 2:
 		return true
 	var dest: String = route[0]
+	if not ongoing() and not Game.flag("abducted") and room in Heartwood.ARRIVAL_ROUTE:
+		return Heartwood.arrival_passage(room, dest)
 	var wanted := ""
 	if ongoing():
 		if free_time() and (dest in Heartwood.MAPS or dest in ["living_room", "kitchen"]):

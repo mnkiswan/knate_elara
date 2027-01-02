@@ -240,7 +240,27 @@ static func _say(speaker: String, lines: Array) -> void:
 
 
 ## Residents with ordinary lines: a job first, otherwise their lines.
+const TRAIL_PAY := 10
+const TRAIL_BONUS := 75
+
+
+static func trail_reward() -> int:
+	var safe := Heartwood.safe_count()
+	var paid := int(Game.flag("trail_paid", 0))
+	return maxi(0, safe-paid) * TRAIL_PAY + (TRAIL_BONUS if safe == Heartwood.area_count() and paid < safe else 0)
+
+
 static func resident_talk(npc: NPC) -> void:
+	var reward := trail_reward()
+	if reward > 0 and npc is Resident and npc.role != "shop" and not Audio.nature_only:
+		var safe := Heartwood.safe_count()
+		Game.set_flag("trail_paid", safe)
+		Game.add_coins(reward)
+		var thanks := "The families here put a little aside for you both. We can take the short way home again."
+		if safe == Heartwood.area_count():
+			thanks = "From the falls to the market, every path is safe. We’re taking the little ones berry picking tomorrow. You two made that possible."
+		UI.toast("Willowmere • +%d coins" % reward, ThemeBuilder.LEAF)
+		await _say(npc.display_name, ["villager: " + thanks])
 	var who := str(npc.display_name).split(" ")[-1].to_lower()
 	if Life.free_time() and int(Game.flag("visited_"+who,0)) != day():
 		Game.set_flag("visited_"+who,day())
@@ -262,6 +282,12 @@ static func resident_talk(npc: NPC) -> void:
 ## For the Satchel's Jobs tab: active jobs first, then the ones finished today.
 static func listing() -> Array:
 	var out := []
+	if Game.flag("knate_joined"):
+		var reward := trail_reward()
+		var safe := Heartwood.safe_count()
+		out.append({"title": "Safe Paths of Heartwood", "category": "Favour", "tag": "%d/%d" % [safe,Heartwood.area_count()],
+			"text": Heartwood.trail_report(), "done": safe == Heartwood.area_count() and reward == 0,
+			"reward": "Talk to a resident for %d coins." % reward if reward else ("Paid in full" if safe == Heartwood.area_count() else "10 coins per area, plus 75 for all paths.")})
 	for id in DB:
 		var j: Dictionary = DB[id]
 		if active(id):

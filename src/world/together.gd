@@ -8,6 +8,10 @@ var lvl: Level
 var seconds := 0.0
 var sky := ""
 var last_hour := -1
+var supper_points: Array[Interactable] = []
+var supper_state := ""
+var collecting := false
+var check_time := 0.0
 
 static func weather(date: int) -> String:
 	return WEATHER[(date - 1) % WEATHER.size()]
@@ -24,11 +28,46 @@ static func overnight() -> void:
 			Game.set_flag(key, bed)
 	Game.set_flag("farm_minutes",420)
 
+const BookArt := preload("res://src/levels/somewhere_safe.gd")
+var cookbook := preload("res://src/ui/house_menu.gd").new()
+
+
+var prefer_market := false
+var last_tip := ""
+var delivery := false
+
+
+func _ask_elara() -> void:
+	if Director.busy or Game.transitioning:
+		return
+	if lvl.level_id == "village" and not Life.shopping().is_empty():
+		var choice := await Director.say(["elara/default: " + Life.supper_hint(),
+			["Read the recipe", "Show me the free share", "Lead me to the seller"]])
+		if choice in [1, 2]:
+			prefer_market = choice == 2
+			_update_supper()
+			return
+	cookbook.open(lvl, "Recipe book", "Elara's recipes")
+
+
+func _book_stand(point: Vector2) -> void:
+	var stand := HomeLife._spot(lvl, point, "Elara's recipe book and directions", _ask_elara)
+	stand.radius = 118
+	var cover := Sprite2D.new()
+	cover.texture = BookArt.icon(BookArt.RECIPE)
+	cover.scale = Vector2.ONE * 0.38
+	cover.position.y = -30
+	stand.add_child(cover)
+
+
 func install(room: Level) -> void:
 	lvl = room
 	sky = weather(Life.day())
 	add_to_group("shared_day")
+	if lvl.level_id == "village":
+		_book_stand(lvl.marker("start") + Vector2(-180,120))
 	if lvl.level_id == "home":
+		_book_stand(Vector2(1750,2220))
 		for i in (6 if Game.flag("garden_extension") else 3):
 			_plot(i)
 		_station(Vector2(1450,2220),"Our homestead","bundle",_menu)
@@ -42,6 +81,7 @@ func install(room: Level) -> void:
 	elif lvl.level_id in TRAILS and not Game.flag("hidden_"+lvl.level_id):
 		var point := Vector2(1600,2900) if lvl.level_id == "forest_lake" else lvl.bounds.get_center()+Vector2(540,-390)
 		_station(point,"Search together","purse",_find).add_to_group("forest_cache")
+	_update_supper()
 	if lvl.level_id in Heartwood.MAPS:
 		global_position = lvl.camera.global_position
 		z_index = 90
@@ -75,6 +115,14 @@ func _process(delta: float) -> void:
 	if not lvl or UI.menu_open() or Director.busy or Game.transitioning or not Life.free_time():
 		return
 	global_position = lvl.camera.global_position
+	check_time -= delta
+	if check_time <= 0:
+		check_time = 0.25
+		if not collecting and (supper_state != Life.supper_goal() or (lvl.level_id == "kitchen" and delivery != Life.has_delivery())):
+			_update_supper()
+	if lvl.level_id == "village" and last_tip != supper_state:
+		last_tip = supper_state
+		UI.toast("Elara: " + Life.supper_hint())
 	seconds += delta
 	if seconds < 5.0:
 		return
@@ -86,6 +134,83 @@ func _process(delta: float) -> void:
 			get_tree().call_group("breakfast","set_enabled",false)
 		if lvl.level_id in Heartwood.MAPS:
 			_light()
+
+func _update_supper() -> void:
+	supper_state = Life.supper_goal()
+	Life._roam_goal()
+	for old in supper_points:
+		if is_instance_valid(old):
+			old.set_enabled(false)
+			old.queue_free()
+	supper_points.clear()
+	var list := Life.shopping()
+	if lvl.level_id == "home":
+		if list.is_empty():
+			Game.set_objective(lvl.marker("door"), "Head inside for supper")
+		else:
+			var trip := _station(Vector2(1260, 2770), "Visit Willowmere for dinner supplies", "bundle", _market_trip)
+			supper_points.append(trip)
+			Game.set_objective(trip.position, "Walk to Willowmere together")
+	elif lvl.level_id == "living_room":
+		Game.set_objective(Vector2(324,765) if list.is_empty() else Vector2(1035,1640), supper_state)
+	elif lvl.level_id == "kitchen":
+		delivery = Life.has_delivery()
+		if delivery:
+			Game.set_objective(Vector2(1430,1008), "Leave the ingredients we have on the kitchen desk")
+		elif not list.is_empty():
+			Game.set_objective(Vector2(315,655), supper_state)
+		else:
+			Game.set_objective(Vector2(700,1205) if Life.plated() else Vector2(1680,515), supper_state)
+	elif lvl.level_id == "village":
+		var back := _station(lvl.marker("start") + Vector2(170,120), "Return home together", "bundle", _return_home)
+		supper_points.append(back)
+		if list.is_empty():
+			Game.set_objective(back.position, "Head home together")
+			return
+		# The communal baskets occupy the open trading lanes, away from shopkeepers.
+		var lanes := [Vector2(1120, 1770), Vector2(1820, 1870), Vector2(2180, 1520), Vector2(1530, 2250)]
+		var requirements: Array = HomeLife.RECIPES[Life.dinner()].need
+		for i in requirements.size():
+			var item: String = requirements[i][0][0]
+			if item == "fish": item = "trout"
+			if not list.has(item): continue
+			var spot := _station(lanes[i], "Gather %s (free, %d needed)" % [Items.name_of(item).to_lower(), list[item]], item, _gather.bind(item))
+			supper_points.append(spot)
+		var next: String = list.keys()[0]
+		if prefer_market:
+			for merchant in Market.MERCHANTS.values():
+				if next in merchant.sells:
+					Game.set_objective(Heartwood.snap(lvl, merchant.stall), "Buy %s at %s" % [Items.name_of(next), merchant.shop])
+					return
+		Game.set_objective(supper_points[1].position, "Gather %s free or press H for directions" % Items.name_of(next).to_lower())
+
+
+func _market_trip() -> void:
+	if not Director.busy and not Game.transitioning:
+		Game.goto_level("village", "start", 0.45)
+
+
+func _return_home() -> void:
+	if not Director.busy and not Game.transitioning:
+		Game.goto_level("home", "door", 0.45)
+
+
+func _gather(item: String) -> void:
+	if collecting or Director.busy or Game.transitioning or not Life.shopping().has(item):
+		return
+	collecting = true
+	await _pair(lvl.player.position + Vector2(0, -40))
+	# The village share goes straight into the supper basket, never into
+	# saleable inventory. Spend it only on today's meal.
+	var basket: Dictionary = Game.flag("supper_basket", {}).duplicate()
+	basket[item] = int(basket.get(item, 0)) + 1
+	Game.set_flag("supper_basket", basket)
+	Life.market_food(item)
+	Audio.sfx("pickup", -5)
+	_update_supper()
+	Game.save_game()
+	collecting = false
+
 
 func _light() -> void:
 	var hour := int(Game.flag("farm_minutes",420)) / 60
@@ -228,8 +353,10 @@ func _animals() -> void:
 	Game.save_game()
 
 func _menu() -> void:
-	var choice := await Director.say([["Tools & garden • %d coins" % Game.coins,"Walk together","Share a quiet moment","Stay here"]])
+	var choice := await Director.say([["Tools & garden • %d coins" % Game.coins,"Walk together","Share a quiet moment","Ask Elara about supper","Stay here"]])
 	match choice:
+		3:
+			await _ask_elara()
 		0:
 			var option := await Director.say([["Three extra beds • 12 coins" if not Game.flag("garden_extension") else "Six garden beds ✓","Reinforced rods • 15 coins" if not Game.flag("rod_pair") else "Reinforced rods ✓","Bait for 5 casts • 3 coins","Later"]])
 			if option < 0 or option > 2: return
@@ -297,5 +424,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if lvl.level_id == "home":
 		await _menu()
-	elif await Director.say([["Walk home together","Keep exploring"]]) == 0:
+	else:
+		var choice := await Director.say([["Walk home together", "Ask Elara about supper", "Keep exploring"]])
+		if choice == 1:
+			await _ask_elara()
+			return
+		if choice != 0:
+			return
 		Game.goto_level("home","cook",0.45)

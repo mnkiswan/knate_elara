@@ -112,6 +112,7 @@ static func settings(on_close: Callable) -> Control:
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
 		v.add_child(toggle_row("Fullscreen", Settings.fullscreen, func(x: bool) -> void: Settings.set_value("fullscreen", x)))
 		v.add_child(toggle_row("V-Sync", Settings.vsync, func(x: bool) -> void: Settings.set_value("vsync", x)))
+	v.add_child(slider_row("Screen flashes", Settings.flash_strength, func(x: float) -> void: Settings.set_value("flash_strength", x)))
 	v.add_child(slider_row("Screen shake", Settings.screen_shake, func(x: float) -> void: Settings.set_value("screen_shake", x)))
 	v.add_child(slider_row("Text speed", (Settings.text_speed - 0.5) / 1.5, func(x: float) -> void: Settings.set_value("text_speed", 0.5 + x * 1.5)))
 	v.add_child(toggle_row("Touch controls", Settings.show_touch_controls, func(x: bool) -> void:

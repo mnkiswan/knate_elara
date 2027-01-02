@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Location title over the live clearing. The camera drives every cue.
 const GOLD := Color("ffdc8c")
 var _sun := ShaderMaterial.new()
+var _progress := 0.0
 var _title := Control.new()
 
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	_title.draw.connect(_ornament)
 	_caption("T H E    F O R E S T    R E A L M", 24, ThemeBuilder.sans_bold, GOLD, -102)
 	_caption("Heartwood", 122, ThemeBuilder.serif, Color("fff5d9"), -6)
+	_caption("Chapter I   ·   The Girl of the Vines", 36, ThemeBuilder.serif, GOLD, 152)
 	advance(0.0)
 
 
@@ -37,6 +39,13 @@ func _caption(words: String, pixels: int, font: Font, ink: Color, y: float) -> v
 
 
 func _ornament() -> void:
+	for i in 42:
+		var phase := i * 2.39996
+		var u := smoothstep(0.07,0.37,_progress)
+		var p := Vector2(cos(phase),sin(phase)) * Vector2(610,284)
+		p = p.lerp(Vector2(480*sin(phase),98+12*cos(phase)),u)
+		var a := (1.0-smoothstep(0.22,0.48,_progress))*(0.54+0.36*sin(phase+_progress*20))
+		_title.draw_circle(p,1.8+sin(phase),Color(GOLD,a),true,-1,true)
 	var origin := Vector2(0, 98)
 	for side in [-1, 1]:
 		var axis := Vector2(side, 0)
@@ -50,6 +59,9 @@ func _ornament() -> void:
 
 
 func advance(progress: float) -> void:
+	_progress = progress
+	if progress < 0.55:
+		_title.queue_redraw()
 	_sun.set_shader_parameter("progress", progress)
 	_title.modulate.a = smoothstep(0.06, 0.26, progress) * (1.0 - smoothstep(0.53, 0.76, progress))
 	_title.scale = Vector2.ONE * lerpf(0.92, 1.05, progress)

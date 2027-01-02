@@ -34,7 +34,10 @@ jobs:
       - name: Export browser build
         run: |
           mkdir -p build/web
-          godot --headless --path . --export-release "Web Playtest" build/web/index.html
+          # A stable landing page loads revision-specific game files, even on repeat visits.
+          entry="build/web/game-${GITHUB_SHA:0:12}.html"
+          godot --headless --path . --export-release "Web Playtest" "$entry"
+          mv "$entry" build/web/index.html
           test -s build/web/index.html
           test -n "$(find build/web -maxdepth 1 -type f -name '*.wasm' -print -quit)"
           test -n "$(find build/web -maxdepth 1 -type f -name '*.pck' -print -quit)"

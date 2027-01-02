@@ -233,6 +233,8 @@ static func telegraph(pos: Vector2, radius: float, time: float, color := Color(1
 
 
 static func damage_number(pos: Vector2, value: int, color := Color(1, 1, 1), big := false) -> void:
+	if Audio.nature_only:
+		return
 	var l := Label.new()
 	l.text = str(value)
 	l.add_theme_font_override("font", ui_font())

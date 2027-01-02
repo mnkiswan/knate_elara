@@ -36,5 +36,5 @@ func _draw() -> void:
 			var leaf := Color("c4de65") if i % 2 else Color("66bb62")
 			leaf.a = fade
 			var tip := motion * (7 + i % 8)
-			var side := motion.orthogonal() * (2.0 + 4.0 * sin(age * 14.0 + i))
+			var side := motion.orthogonal() * (1.2 + 4.8 * absf(sin(age * 14.0 + i)))
 			draw_colored_polygon(PackedVector2Array([pos-tip, pos+side, pos+tip, pos-side*0.65]), leaf)

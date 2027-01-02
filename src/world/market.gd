@@ -12,7 +12,7 @@ extends RefCounted
 ## `sign` is where the shop's name hangs.
 const MERCHANTS := {
 	"Villager1": {"name": "Pip the Fruiter", "shop": "Pip's Fruit Stall", "id": "pip",
-		"sells": ["apple", "pear", "plum", "mango", "banana", "coconut"], "buys": ["produce"],
+		"sells": ["apple", "pear", "plum", "mango", "banana", "coconut", "berries"], "buys": ["produce"],
 		"stall": Vector2(2570, 800), "sign": Vector2(2568, 290),
 		"lines": ["villager: Apples, pears, plums, the odd mango when the Lakeside grove's feeling generous.",
 			"villager: If it grows on a branch, Pip sells it. If it grows underground, go and see Poppy."],
@@ -47,7 +47,7 @@ const MERCHANTS := {
 		"barks": ["Bread! Honey bread!", "Still warm!", "Acorn buns, two a coin!"],
 		"sad": ["I baked her favourite. Habit."]},
 	"Villager6": {"name": "Old Fern", "shop": "Fern's Apothecary", "id": "fern",
-		"sells": ["willow_tea", "moss_salve", "honey_jar"], "buys": ["remedy", "forage", "loot"],
+		"sells": ["herb", "willow_tea", "moss_salve", "honey_jar"], "buys": ["remedy", "forage", "loot"],
 		"stall": Vector2(660, 3420), "sign": Vector2(588, 2730),
 		"lines": ["villager: Herbs for the cough, honey for the throat, moss-salve for scrapes. Nine hundred years and I've cured everything but old age.",
 			"villager: If the Elder sends you, the willow tea is free."],
@@ -157,6 +157,7 @@ static func buy(m: Dictionary, id: String) -> bool:
 		UI.toast("Not enough coins.")
 		return false
 	Game.add_item(id)
+	Life.market_food(id)
 	Audio.sfx("pickup", -4.0)
 	UI.toast("Bought %s. It's in %s's bag." % [Items.name_of(id), Game.holder(id).capitalize()])
 	return true

@@ -24,6 +24,7 @@ signal hit_received(amount: int, source_direction: Vector2)
 
 enum State { MOVE, ATTACK, DASH, DEAD }
 
+var check_in_pose := ""
 var state := State.MOVE
 var controls_enabled := true
 var armed := true
@@ -34,6 +35,12 @@ var basement_breakable_aim := false
 var combo := 0
 var _combo_buffer := false
 var _hit_done := false
+# Keep the next sword stroke across a dodge, including the end of recovery.
+const DASH_LINK_TIME := 0.26
+var _dash_link := 0.0
+var _next_stroke := 0
+var _after_dash := false
+var _lunging := false
 var _dash_t := 0.0
 var _dash_cd := 0.0
 var _dash_dir := Vector2.ZERO
@@ -48,6 +55,7 @@ var _aim_target: Node2D = null
 func _ready() -> void:
 	team = Team.PLAYER
 	hurt_iframes = 0.9
+	blink_on_hit = false
 	super._ready()
 	add_to_group("player")
 	for i in 3:
@@ -60,6 +68,10 @@ func _ready() -> void:
 
 func _tick(delta: float) -> void:
 	_dash_cd = maxf(0.0, _dash_cd - delta)
+	if _dash_link > 0.0:
+		_dash_link = maxf(0.0, _dash_link - delta)
+		if _dash_link == 0.0:
+			_clear_dash_link()
 	match state:
 		State.MOVE:
 			_state_move(delta)
@@ -70,8 +82,13 @@ func _tick(delta: float) -> void:
 	_update_focus()
 
 
+# Only movement is allowed between cooking stations. Attacks and
+# world interactions remain blocked by Director during the recipe.
+var kitchen_walk := false
+
+
 func _input_vector() -> Vector2:
-	if not controls_enabled or Director.busy:
+	if not controls_enabled or (Director.busy and not kitchen_walk):
 		return Vector2.ZERO
 	var physical := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var touch := UI.touch.movement_vector() if is_instance_valid(UI.touch) else Vector2.ZERO
@@ -80,14 +97,20 @@ func _input_vector() -> Vector2:
 
 func _state_move(delta: float) -> void:
 	move_input = _input_vector()
+	if Input.is_key_pressed(KEY_SHIFT):
+		move_input = move_input.limit_length(WALK_PACE)
 	if stun > 0.0:
 		move_input = Vector2.ZERO
+		if sprite and (sprite.animation.begins_with("hurt_") or sprite.animation.begins_with("knockback_")):
+			_apply_movement(delta, move_speed)
+			return
 	if move_input != Vector2.ZERO:
 		set_facing(move_input)
-		play_anim("run", false, clampf(velocity.length() / move_speed, 0.55, 1.2))
+		_play_stride(move_input.length() * stride_scale(move_input))
 	else:
-		play_anim("idle")
-	_apply_movement(delta, move_speed)
+		walking = false
+		play_anim(check_in_pose if check_in_pose != "" and not Director.busy and not Game.transitioning else "idle")
+	_apply_movement(delta, move_speed * stride_scale(move_input))
 	if not controls_enabled or Director.busy or stun > 0.0:
 		return
 	if can_summon:
@@ -99,7 +122,7 @@ func _state_move(delta: float) -> void:
 	if Input.is_action_just_pressed("dash") and _dash_cd <= 0.0:
 		_start_dash()
 	elif Input.is_action_just_pressed("attack") and not _attack_names.is_empty() and armed:
-		_start_attack(0)
+		_start_attack(_next_stroke if _after_dash else 0, _after_dash)
 	elif Input.is_action_just_pressed("interact"):
 		_update_focus()
 		if _focus:
@@ -115,7 +138,24 @@ func _state_move(delta: float) -> void:
 
 
 # ---------------------------------------------------------------- attack
-func _start_attack(index: int) -> void:
+func _can_link() -> bool:
+	return basement_melee and not throws_sticks and _can_attack()
+
+
+func _can_attack() -> bool:
+	return armed and not _attack_names.is_empty() \
+		and controls_enabled and not Director.busy and not dead and stun <= 0.0
+
+
+func _clear_dash_link() -> void:
+	_dash_link = 0.0
+	_next_stroke = 0
+	_after_dash = false
+
+
+func _start_attack(index: int, lunge := false) -> void:
+	_lunging = lunge and _can_link()
+	_clear_dash_link()
 	state = State.ATTACK
 	combo = index
 	_combo_buffer = false
@@ -140,9 +180,16 @@ func _start_attack(index: int) -> void:
 			if get_world_2d().direct_space_state.intersect_ray(sight).is_empty():
 				set_facing(nearby.global_position - global_position)
 	velocity = Vector2.ZERO if throws_sticks else facing * (420.0 if basement_melee else 300.0)
+	if _lunging:
+		velocity = facing * 590.0
+		FX.ghost(sprite, Color(0.88, 0.74, 1.0, 0.45), 0.13)
 	var tempo := (1.42 if index < 2 else 1.26) if basement_melee else 1.0
-	play_anim(_attack_names[index], true, tempo)
-	Audio.sfx("swing", -2.0, 0.08, 1.0 + index * 0.06)
+	play_anim(_attack_names[index], true, tempo * (1.12 if _lunging else 1.0))
+	if basement_melee:
+		Audio.knate_effort(index >= 2 or _lunging)
+		Audio.sfx(["rite_cut", "rite_backhand", "rite_finish"][mini(index, 2)], -3.0, 0.035)
+	else:
+		Audio.sfx("swing", -2.0, 0.08, 1.0 + index * 0.06)
 	attacked.emit(index)
 
 
@@ -178,10 +225,13 @@ func _basement_attack_direction(aim: Vector2) -> Vector2:
 			continue
 		var to := enemy.global_position - global_position
 		var distance := to.length()
-		if distance < 1.0 or distance > 245.0:
+		if distance < 1.0 or distance > (295.0 if _lunging else 245.0):
 			continue
 		var dot := facing.dot(to / distance)
 		var minimum := 0.65 if aim != Vector2.ZERO else (-0.25 if distance < 125.0 else 0.2)
+		# With no movement held, turn back toward a soldier we just passed.
+		if _lunging and aim == Vector2.ZERO and distance <= 215.0:
+			minimum = -1.01
 		if dot < minimum or not Combat.clear_world_path(self, global_position, enemy.global_position):
 			continue
 		var score := distance + (1.0 - dot) * 100.0
@@ -206,15 +256,16 @@ func _state_attack(delta: float) -> void:
 
 func _hit_frame_index() -> int:
 	var n := sprite.sprite_frames.get_frame_count(sprite.animation)
-	return clampi(int(n * (0.40 if basement_melee and combo < 2 else 0.5)), 1, n - 1)
+	return clampi(int(n * 0.5), 1, n - 1)
 
 
 func _on_frame_changed() -> void:
 	if state == State.ATTACK and not _hit_done and sprite.frame >= _hit_frame_index():
 		_hit_done = true
 		_do_hit()
-	elif state == State.MOVE and sprite.animation.begins_with("run"):
-		if sprite.frame in [1, 3] and Game.player == self and controls_enabled \
+	elif state == State.MOVE and _stride_clip(sprite.animation) and not sprite.animation.begins_with("run_raise_"):
+		var contact := sprite.frame in [0, 2] if sprite.animation.begins_with("walk_") else sprite.frame in [1, 3]
+		if contact and Game.player == self and controls_enabled \
 				and not Director.busy and move_input != Vector2.ZERO:
 			_steps.land(self)
 
@@ -233,12 +284,23 @@ func _do_hit() -> void:
 		if not heavy:
 			dmg += 1
 		force = 750.0 if heavy else 470.0
-		FX.blade_arc(origin, facing, 184.0 if heavy else 156.0, heavy, combo == 1)
+		if _lunging:
+			r += 20.0
+			force += 135.0
+		var reach := 165.0 if heavy else 132.0
+		FX.blade_arc(origin, facing, reach + (20.0 if _lunging else 0.0), heavy, combo == 1)
 	var hits := Combat.strike(self, center, r, dmg, force, heavy, [], basement_melee)
+	if basement_melee and hits.is_empty() and not Combat.clear_world_path(self, global_position, global_position + facing*155):
+		FX.hit_spark(origin + facing*88, Color("b6a4ce"),false)
+		Audio.sfx("hit_armor",-18.0,0.04,0.78)
 	if not hits.is_empty():
 		Game.hitstop((0.109 if heavy else 0.067) if basement_melee else (0.09 if heavy else 0.05))
 		Game.shake((0.49 if heavy else 0.28) if basement_melee else (0.35 if heavy else 0.18))
-		Audio.sfx("hit_heavy" if heavy else "hit", -1.0)
+		if basement_melee:
+			# One contact per swing even when the blade catches a whole rank.
+			Audio.sfx(["rite_clash", "rite_bash", "rite_crush"][mini(combo, 2)], -2.0, 0.045)
+		else:
+			Audio.sfx("hit_heavy" if heavy else "hit", -1.0)
 		if basement_melee and heavy:
 			for victim: Actor in hits:
 				FX.ring(victim.global_position, 115.0, Color(1.0, 0.71, 0.32, 0.8), 0.24)
@@ -290,12 +352,24 @@ func _on_anim_finished() -> void:
 	if _combo_buffer and combo + 1 < _attack_names.size():
 		_start_attack(combo + 1)
 	else:
+		if _can_link() and _hit_done and combo + 1 < _attack_names.size():
+			_next_stroke = combo + 1
+			_dash_link = DASH_LINK_TIME
 		state = State.MOVE
 		combo = 0
 
 
 # ------------------------------------------------------------------ dash
 func _start_dash() -> void:
+	# Dodge immediately. Cancelling before contact must not award a free hit.
+	if _can_link() and state == State.ATTACK and _hit_done and combo + 1 < _attack_names.size():
+		_next_stroke = combo + 1
+	elif not _can_link() or _after_dash:
+		_next_stroke = 0
+	_dash_link = 0.0
+	_after_dash = false
+	_lunging = false
+	_combo_buffer = _can_attack() and Input.is_action_just_pressed("attack")
 	state = State.DASH
 	var v := _input_vector()
 	_dash_dir = v.normalized() if v != Vector2.ZERO else facing
@@ -304,12 +378,17 @@ func _start_dash() -> void:
 	_dash_cd = dash_cooldown
 	iframes = maxf(iframes, dash_time + 0.08)
 	_ghost_t = 0.0
-	play_anim("run", false, 1.6)
+	if has_anim("dash_" + dir_name):
+		play_anim("dash", true, 0.16 / maxf(dash_time, 0.001))
+	else:
+		play_anim("run", false, 1.6)
 	FX.dust(global_position, Color(0.85, 0.8, 0.75, 0.5), 8)
-	Audio.sfx("dash", -3.0)
+	Audio.sfx("rite_dash" if basement_melee else "dash", -3.0)
 
 
 func _state_dash(delta: float) -> void:
+	if _can_attack() and Input.is_action_just_pressed("attack"):
+		_combo_buffer = true
 	_dash_t -= delta
 	velocity = _dash_dir * dash_speed
 	_ghost_t -= delta
@@ -320,6 +399,16 @@ func _state_dash(delta: float) -> void:
 	if _dash_t <= 0.0:
 		velocity = _input_vector() * move_speed
 		state = State.MOVE
+		if _can_link():
+			_after_dash = true
+			_dash_link = DASH_LINK_TIME
+			if _combo_buffer:
+				_start_attack(_next_stroke, true)
+		else:
+			_clear_dash_link()
+			if _combo_buffer and _can_attack():
+				_start_attack(0)
+			_combo_buffer = false
 
 
 # ------------------------------------------------------------- interact
@@ -387,15 +476,39 @@ func take_hit(hit: Combat.Hit) -> bool:
 			FX.hit_spark(global_position + Vector2(0, -100), Color(0.75, 0.9, 1.0))
 			Audio.sfx("hit_armor", -6.0)
 			return false
+	# Only a hit that would land spends the shared shrine ward.
+	if hit.damage > 0 and not dead and not invulnerable and iframes <= 0.0 and Game.flag("land_ward_day", -1) == Life.day():
+		Game.set_flag("land_ward_day", -1)
+		iframes = maxf(0.45, hurt_iframes)
+		FX.hit_spark(global_position + Vector2.UP * 80, Color("ffcc64"))
+		Audio.sfx("hit_armor", -6.0)
+		return false
 	var ok := super.take_hit(hit)
 	if ok:
+		_clear_dash_link()
+		_combo_buffer = false
 		hit_received.emit(previous_hp - hp, -hit.direction.normalized())
 		Game.shake(0.3)
-		Game.hitstop(0.07)
-		Audio.sfx("player_hurt", -2.0)
+		if not dead:
+			Game.hitstop(0.055)
+			Audio.sfx("player_hurt", -2.0)
 		if state == State.ATTACK:
 			state = State.MOVE
 	return ok
+
+
+func _on_hurt(hit: Combat.Hit) -> void:
+	if hit.direction != Vector2.ZERO:
+		set_facing(-hit.direction)
+	if hp <= 0 or stun <= 0.0:
+		return
+	# Face the impact while the existing physics impulse carries us backwards.
+	var reaction := "knockback" if hit.heavy or knock.length() >= 400.0 else "hurt"
+	if has_anim(reaction + "_" + dir_name):
+		state = State.MOVE
+		_lunging = false
+		velocity = Vector2.ZERO
+		play_anim(reaction, true, 0.22 / stun)
 
 
 func die() -> void:
@@ -403,28 +516,43 @@ func die() -> void:
 		return
 	dead = true
 	state = State.DEAD
+	velocity = Vector2.ZERO
+	_hurt_blink = false
+	sprite.visible = true
+	play_anim("death", true)
 	died.emit(self)
-	Engine.time_scale = 0.35
 	Audio.sfx("player_die")
 	Audio.duck_music(-18.0, 0.3)
-	var t := create_tween()
-	t.tween_property(sprite, "rotation", deg_to_rad(-80.0 if facing.x < 0 else 80.0), 0.4)
-	t.parallel().tween_property(sprite, "modulate", Color(0.6, 0.4, 0.8, 0.8), 0.5)
-	await get_tree().create_timer(0.45, true, false, true).timeout
-	Engine.time_scale = 1.0
+	if shadow:
+		var settle := create_tween().set_trans(Tween.TRANS_SINE)
+		settle.tween_property(shadow, "scale", shadow.scale * Vector2(1.65 if absf(facing.x) > 0.7 else 1.3, 1.25), 0.45)
+	# Let the final cel settle before the defeat menu pauses the scene.
+	await get_tree().create_timer(0.82, false).timeout
 	Audio.unduck_music()
-	if Game.current_level_id == "prologue" and Game.flag("basement_training"):
-		Game.level.restart_tutorial("Knate fell. Try the escape again.")
-		return
-	UI.show_defeat()
+	if basement_melee and Game.current_level_id == "prologue":
+		UI.toast("Knate fell. Retrying…")
+		await get_tree().create_timer(1.0,false).timeout
+		if not Game.transitioning and Game.player == self:
+			Game.respawn()
+	else:
+		UI.show_defeat()
+
+
+func cancel_combat() -> void:
+	_clear_dash_link()
+	_combo_buffer = false
+	move_input = Vector2.ZERO
+	if state == State.ATTACK or state == State.DASH:
+		state = State.MOVE
+		_lunging = false
+		velocity = Vector2.ZERO
+		play_anim("idle")
 
 
 func set_controls(enabled: bool) -> void:
 	controls_enabled = enabled
 	if not enabled:
-		move_input = Vector2.ZERO
-		if state == State.ATTACK or state == State.DASH:
-			state = State.MOVE
+		cancel_combat()
 
 
 # ---------------------------------------------------------------- healing

@@ -3,6 +3,38 @@
 [ext_resource type="Script" path="res://src/levels/tree_home.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/levels/tree_home/kitchen.png" id="2"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/dining_chair_far.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/dining_chair_near.tscn" id="4"]
+
+[sub_resource type="Shader" id="Shader_counter"]
+code = "shader_type canvas_item;
+// Widen the middle run of wood, retaining the original corner and end cap.
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() {
+	vec2 p = UV / TEXTURE_PIXEL_SIZE;
+	float band = smoothstep(730.0,780.0,p.y)*(1.0-smoothstep(1026.0,1090.0,p.y));
+	float shift = clamp((p.x-1520.0)/240.0,0.0,1.0)*(1.0-clamp((p.x-1806.0)/101.0,0.0,1.0));
+	// Continue the original rug and tabletop behind the four movable chairs.
+	float blend = 0.0;
+	float sample_x = p.x - 130.0*band*shift;
+	bool left = p.x > 329.0 && p.x < 446.0;
+	bool right = p.x > 497.0 && p.x < 613.0;
+	if ((left || right) && ((p.y > (left ? 1004.0 : 985.0) && p.y < 1105.0) || (p.y > 1207.0 && p.y < 1380.0))) {
+		float mid = left ? 387.5 : 555.0;
+		float patch = 444.0 + abs(mod(p.x - 440.0, 100.0) - 50.0);
+		blend = 1.0-smoothstep(46.0,58.0,abs(p.x-mid));
+		sample_x = patch;
+	}
+	vec4 painted = texture(TEXTURE,vec2(sample_x,p.y)*TEXTURE_PIXEL_SIZE);
+	if (left || right) painted = mix(texture(TEXTURE,UV),painted,blend);
+	COLOR = painted*tint;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Material_counter"]
+shader = SubResource("Shader_counter")
+
 [node name="Kitchen" type="Node2D"]
 script = ExtResource("1")
 level_id = "kitchen"
@@ -17,13 +49,29 @@ show_banner = false
 z_index = -100
 
 [node name="Painting" type="Sprite2D" parent="Ground"]
+material = SubResource("Material_counter")
 texture = ExtResource("2")
 centered = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="FarLeft" parent="World" instance=ExtResource("3")]
+position = Vector2(391, 1091)
+
+[node name="FarRight" parent="World" instance=ExtResource("3")]
+position = Vector2(555, 1091)
+
+[node name="NearLeft" parent="World" instance=ExtResource("4")]
+position = Vector2(391, 1320)
+
+[node name="NearRight" parent="World" instance=ExtResource("4")]
+position = Vector2(555, 1320)
+
 [node name="Markers" type="Node2D" parent="."]
+
+[node name="ascending" type="Marker2D" parent="Markers"]
+position = Vector2(330,673)
 
 [node name="start" type="Marker2D" parent="Markers"]
 position = Vector2(550,605)
@@ -40,10 +88,10 @@ polygon = PackedVector2Array(155, 440, 1375, 440, 1375, 330, 2070, 330, 2070, 15
 polygon = PackedVector2Array(150, 712, 480, 712, 480, 958, 150, 958)
 
 [node name="Dining" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(286, 1070, 668, 1070, 668, 1300, 586, 1300, 586, 1360, 344, 1360, 344, 1300, 286, 1300)
+polygon = PackedVector2Array(286, 1120, 668, 1120, 668, 1300, 286, 1300)
 
 [node name="Counter" type="CollisionPolygon2D" parent="Walls"]
-polygon = PackedVector2Array(1375, 320, 1507, 320, 1507, 800, 1654, 800, 1654, 1012, 1375, 1012)
+polygon = PackedVector2Array(1375, 320, 1507, 320, 1507, 800, 1790, 800, 1790, 1012, 1375, 1012)
 
 [node name="Oven" type="CollisionPolygon2D" parent="Walls"]
 polygon = PackedVector2Array(1505, 320, 1815, 320, 1815, 495, 1505, 495)

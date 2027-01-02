@@ -63,7 +63,6 @@ func _begin_windup(to: Vector2) -> void:
 	Game.level.add_fx(_lane)
 	var tw := _lane.create_tween()
 	tw.tween_property(_lane, "default_color:a", 0.45, windup_time * 0.8)
-	Audio.sfx_at("snake_hiss", global_position, -4.0)
 
 
 func _clear_lane() -> void:

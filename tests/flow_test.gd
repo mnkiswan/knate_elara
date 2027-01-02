@@ -140,8 +140,7 @@ func _run() -> void:
 	get_tree().current_scene.get_node("%Continue").pressed.emit()
 	await _wait(1.2)
 	_check(Game.level._story_page == 1, "Continue restores the palace page")
-	while Game.level._story_active:
-		Game.level._step_storyboard(1)
+	Game.level._skip_storyboard()
 	await _wait(3)
 	var point: Vector2 = Game.player.global_position + Vector2(0, -150)
 	Game.player.global_position = point
@@ -149,7 +148,7 @@ func _run() -> void:
 	await _wait(1.0)
 	get_tree().current_scene.get_node("%Continue").pressed.emit()
 	await _wait(1.5)
-	_check(Game.level._escape_running and Game.player.global_position.distance_to(point) < 1, "Continue resumes the live escape")
+	_check(Game.level._charging and Game.player.global_position.distance_to(point) < 1, "Continue resumes the defense")
 	await Game.goto_title()
 	await _wait(1.0)
 	Game._reset_progress()

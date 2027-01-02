@@ -31,6 +31,7 @@ var facing := Vector2.DOWN
 var dir_name := "down"
 var knock := Vector2.ZERO
 var iframes := 0.0
+var blink_on_hit := true
 var _hurt_blink := false
 var stun := 0.0
 var dead := false
@@ -56,6 +57,8 @@ func _ready() -> void:
 		mat.shader = ACTOR_SHADER
 		mat.set_shader_parameter("noise_tex", FX.noise_tex())
 		sprite.material = mat
+		if display_name in ["Knate", "Elara"]:
+			sprite.add_child(preload("res://src/fx/hero_blend.gd").new())
 	_make_shadow()
 	_make_hurtbox()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -145,6 +148,30 @@ func _tick(delta: float) -> void:
 	_apply_movement(delta, move_speed)
 
 
+# Set by ArrivalWind for the two leads only. Never push an idle actor.
+var wind_load := 0.0
+var wind_guard := 0.0
+var _shielding := false
+
+
+# One reversible gesture for standing, stepping and turning.
+func update_wind_guard(gust: float, delta: float) -> void:
+	var elf := display_name == "Elara"
+	if gust >= (0.34 if elf else 0.39):
+		_shielding = true
+	elif gust < 0.30:
+		_shielding = false
+	var duration := (0.52 if elf else 0.56) if _shielding else (0.64 if elf else 0.68)
+	wind_guard = move_toward(wind_guard, float(_shielding), delta / duration)
+
+
+func stride_scale(direction: Vector2) -> float:
+	if wind_load <= 0.0 or direction.is_zero_approx():
+		return 1.0
+	var along := direction.normalized().dot(Vector2(1, 0.16).normalized())
+	return 1.0 - wind_load * (0.12 - 0.09 * along)
+
+
 func _apply_movement(delta: float, speed: float) -> void:
 	var target_v := move_input * speed
 	if move_input != Vector2.ZERO:
@@ -173,10 +200,41 @@ func has_anim(n: String) -> bool:
 	return sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(n)
 
 
+const WALK_PACE := 0.52
+var walking := false
+
+
+func _stride_clip(clip: String) -> bool:
+	return clip.begins_with("walk_") or clip.begins_with("run_")
+
+
+func _play_stride(pace: float) -> void:
+	# Separate thresholds keep a stick near the changeover from flickering.
+	walking = pace <= (0.76 if walking else 0.68) and has_anim("walk_" + dir_name)
+	if walking:
+		play_anim("walk", false, clampf(pace / WALK_PACE, 0.45, 1.35))
+	else:
+		play_anim("run", false, clampf(pace, 0.6, 1.3))
+
+
 ## Plays `<base>_<dir>` with sensible fallbacks (mirroring, down-facing, bare).
 func play_anim(base: String, restart := false, speed := 1.0) -> String:
 	if sprite == null or sprite.sprite_frames == null:
 		return ""
+	if wind_guard > 0.0 and base in ["idle", "run", "walk"] and not scripted and _walk_target == null and not Director.busy:
+		if base == "walk" and has_anim("run_gust_" + dir_name):
+			base = "run"
+			speed *= 0.75
+		if wind_guard < 1.0 and has_anim(base + "_raise_" + dir_name):
+			var pose := base + "_raise_" + dir_name
+			sprite.flip_h = false
+			if sprite.animation != pose:
+				sprite.animation = pose
+				sprite.pause()
+			sprite.frame = mini(3, int(wind_guard * 4.0))
+			return pose
+		if has_anim(base + "_gust_" + dir_name):
+			base += "_gust"
 	var n := base + "_" + dir_name
 	var flip := false
 	if not has_anim(n):
@@ -196,7 +254,14 @@ func play_anim(base: String, restart := false, speed := 1.0) -> String:
 	sprite.flip_h = flip
 	sprite.speed_scale = speed
 	if sprite.animation != n or restart or not sprite.is_playing():
+		var keep_stride := not restart and _stride_clip(n) and _stride_clip(sprite.animation) \
+				and not sprite.animation.begins_with("run_raise_") and sprite.animation != n \
+				and display_name in ["Knate", "Elara"]
+		var step := sprite.frame
+		var progress := sprite.frame_progress
 		sprite.play(n)
+		if keep_stride:
+			sprite.set_frame_and_progress(step, progress)
 		if restart:
 			sprite.frame = 0
 	return n
@@ -213,13 +278,22 @@ func take_hit(hit: Combat.Hit) -> bool:
 	stun = hit.stun * (1.0 - knockback_resist * 0.7)
 	if hurt_iframes > 0.0:
 		iframes = hurt_iframes
-		_hurt_blink = team == Team.PLAYER
-	flash(Color(1, 1, 1), 0.16)
+		_hurt_blink = blink_on_hit and team == Team.PLAYER
+	if self is Player:
+		flash(Color.WHITE, 0.075, 0.42)
+	else:
+		flash(Color.WHITE, 0.16)
 	var center := global_position + Vector2(0, -body_height * 0.5)
+	if is_instance_valid(hurtbox):
+		center += hurtbox.position
 	FX.hit_spark(center + hit.direction * 10.0, Color(1.0, 0.85, 0.55) if team == Team.ENEMY else Color(1.0, 0.4, 0.4), hit.heavy)
-	FX.damage_number(center + Vector2(0, -body_height * 0.45), hit.damage,
+	var number_offset := Vector2(0,-body_height*0.45)
+	if team == Team.ENEMY and Game.current_level_id == "prologue":
+		number_offset += Vector2(signf(hit.direction.x)*38.0,-float(get_instance_id()%3)*18.0)
+	FX.damage_number(center + number_offset, hit.damage,
 		Color(1.0, 0.92, 0.55) if team == Team.ENEMY else Color(1.0, 0.45, 0.45), hit.heavy)
-	Audio.sfx_at(hit_sfx, global_position)
+	if not hit_sfx.is_empty():
+		Audio.sfx_at(hit_sfx, global_position)
 	if hit.source and hit.source.get("team") == Team.PLAYER:
 		Game.add_necro(6.0 if not hit.heavy else 10.0)
 	_on_hurt(hit)
@@ -238,14 +312,14 @@ func heal(amount: int) -> void:
 	flash(Color(0.5, 1.0, 0.6), 0.3)
 
 
-func flash(color: Color, time := 0.15) -> void:
+func flash(color: Color, time := 0.15, strength := 1.0) -> void:
 	if mat == null:
 		return
 	mat.set_shader_parameter("flash_color", color)
 	if _flash_tween:
 		_flash_tween.kill()
 	_flash_tween = create_tween()
-	_flash_tween.tween_method(func(v: float) -> void: mat.set_shader_parameter("flash", v), 1.0, 0.0, time)
+	_flash_tween.tween_method(func(v: float) -> void: mat.set_shader_parameter("flash", v), Settings.flash_strength * strength, 0.0, time)
 
 
 func die() -> void:
@@ -257,7 +331,9 @@ func die() -> void:
 	if hurtbox:
 		hurtbox.set_deferred("monitorable", false)
 	died.emit(self)
-	_on_death()
+	# A scene may replace the actor with its own collapse during the signal.
+	if not is_queued_for_deletion():
+		_on_death()
 
 
 ## Default death: white flash → dissolve with rising soul particles.
@@ -267,7 +343,11 @@ func _on_death() -> void:
 	FX.smoke(global_position, Color(0.35, 0.3, 0.45, 0.6), 12, 0.7)
 	if has_anim("death_" + dir_name) or has_anim("death_right"):
 		play_anim("death")
-		await get_tree().create_timer(0.55, false).timeout
+		var hold := 0.55
+		if self is Snake:
+			var frames := sprite.sprite_frames
+			hold = frames.get_frame_count(sprite.animation) / frames.get_animation_speed(sprite.animation) + 0.22
+		await get_tree().create_timer(hold, false).timeout
 	if mat:
 		mat.set_shader_parameter("edge_color", Color(1.0, 0.75, 0.4))
 		var t := create_tween()
@@ -314,7 +394,10 @@ func _scripted_walk(delta: float) -> void:
 	else:
 		_walk_stuck = 0.0
 	_walk_last = global_position
-	play_anim("run", false, clampf(_walk_speed / move_speed, 0.6, 1.3))
+	if _walk_speed <= move_speed * 0.76 and has_anim("walk_" + dir_name):
+		play_anim("walk", false, clampf(_walk_speed / (move_speed * WALK_PACE), 0.45, 1.35))
+	else:
+		play_anim("run", false, clampf(_walk_speed / move_speed, 0.6, 1.3))
 
 
 func face(target) -> void:

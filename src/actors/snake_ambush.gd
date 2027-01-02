@@ -33,6 +33,20 @@ func _ready() -> void:
 	_go_under(true)
 
 
+# Leave the scales visible while travelling. Only the waiting adder burrows.
+func _update_cover(delta: float) -> void:
+	super._update_cover(delta)
+	if phase != P.UNDER:
+		return
+	# Rest with the head above the dirt. Stay burrowed for combat until
+	# the warning ring resolves, just like the adder in a nest wave.
+	var watching := peaceful and visible
+	if sprite.visible and not watching and visible:
+		FX.dust(global_position, Color(0.53,0.37,0.24,0.85), 10)
+	sprite.visible = watching
+	_mound.visible = not watching or (_crawl == 1.0 and _trail.is_empty())
+
+
 func _draw_mound() -> void:
 	var dirt := Color(0.36, 0.25, 0.16, 0.95)
 	var pts := PackedVector2Array()
@@ -75,6 +89,7 @@ func _surface() -> void:
 	if hurtbox:
 		hurtbox.monitorable = true
 	_mound.visible = false
+	_mound.position = Vector2.ZERO
 	if sprite:
 		sprite.visible = true
 	if shadow:
@@ -102,13 +117,23 @@ func _surface() -> void:
 func _tick(delta: float) -> void:
 	match phase:
 		P.UNDER:
-			_tick_under(delta)
+			if not _undisturbed(delta):
+				_tick_under(delta)
 		P.TELL:
 			_flinch = 0.0
 			_phase_t -= delta
 			move_input = Vector2.ZERO
 			_apply_movement(delta, burrow_speed)
 			_mound.position = Vector2(randf_range(-4, 4), randf_range(-2, 2))
+			# The head rises through the warning mound before the eruption.
+			if _phase_t <= windup_time:
+				if state != S.WINDUP:
+					state = S.WINDUP
+					if is_instance_valid(target):
+						set_facing(target.global_position - global_position)
+					sprite.show()
+					play_anim("coil", true, 1.0 / windup_time)
+				_t = _phase_t
 			if _phase_t <= 0.0:
 				_mound.position = Vector2.ZERO
 				_surface()

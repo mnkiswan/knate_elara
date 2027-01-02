@@ -26,7 +26,27 @@ var buddy: Companion
 var modulate_node: CanvasModulate
 
 
+func arrival_wind() -> bool:
+	if Game.flag("heartwood_calendar") or Game.flag("abducted") or Game.flag("life_over"):
+		return false
+	return level_id in Heartwood.MAPS or level_id in ["kitchen", "living_room", "thorn_home"]
+
+
 func _ready() -> void:
+	# F6 can start mid-walk without an entry checkpoint. Keep test progress
+	# local and supply only the prerequisites from earlier rooms.
+	if (OS.has_feature("editor") and Game.current_level_id.is_empty() and Game.flags.is_empty()
+			and level_id != "clearing" and level_id in Heartwood.ARRIVAL_ROUTE):
+		Game.room_preview = true
+		Game.current_level_id = level_id
+		Game.set_flag("clearing_intro")
+		Game.set_flag("knate_joined")
+		Game.set_flag("has_sword")
+		var stage := Heartwood.ARRIVAL_ROUTE.find(level_id)
+		if stage >= Heartwood.ARRIVAL_ROUTE.find("forest_bridge"):
+			Heartwood.begin_tour()
+		if stage >= Heartwood.ARRIVAL_ROUTE.find("forest_east"):
+			Game.set_flag("met_elder")
 	world = get_node_or_null("World")
 	if world == null:
 		world = Node2D.new()
@@ -46,15 +66,35 @@ func _ready() -> void:
 	add_child(camera)
 	camera.set_bounds(bounds)
 	_add_map_doors()
+	var first_sky: bool = level_id == "clearing" and not Game.flag("clearing_intro") and not Game.flag("knate_joined") and not Life.active()
+	Audio.forest_weather(arrival_wind(), level_id not in Heartwood.MAPS, first_sky)
+	if arrival_wind():
+		# Retire unfinished errands from arrival checkpoints saved before the direct walk.
+		for id in ["fish", "berries", "first_night"]:
+			if Quests.is_active(id):
+				Quests.quests.erase(id)
+				Quests.order.erase(id)
+				Quests.quest_updated.emit(id)
 	Game.register_level(self)
 	_spawn_party()
 	if ambient_fx != "":
 		for k in ambient_fx.split(","):
 			FX.ambient(k.strip_edges(), camera)
 	UI.vignette(true)
-	if music != "":
+	if first_sky:
+		Audio.stop_music(0.65)
+	elif music != "":
 		Audio.play_music(music)
-	Audio.play_ambience(ambience)
+	if arrival_wind() and level_id in Heartwood.MAPS:
+		Audio.play_ambience("" if first_sky else "arrival_gale", -7.0 if level_id in ["forest_east", "home"] and Game.flag("met_elder") else -2.0)
+		var breeze := preload("res://src/fx/dry_gale.gd").new()
+		breeze.name = "ArrivalWind"
+		breeze.strength = 0.0 if first_sky else 1.0
+		add_child(breeze)
+	elif arrival_wind() and level_id in ["kitchen", "living_room", "thorn_home"]:
+		Audio.play_ambience("arrival_gale", -16.0)
+	else:
+		Audio.play_ambience(ambience)
 	_setup()
 	if level_id in Heartwood.MAPS:
 		Heartwood.populate(self)
@@ -114,7 +154,7 @@ func _party() -> Array:
 	if Life.active():
 		return Life.party()
 	if Life.ongoing():
-		return ["knate", "elara"] if player_character == "knate" else ["elara", "knate"]
+		return ["knate", "elara"]
 	return [player_character, companion]
 
 
