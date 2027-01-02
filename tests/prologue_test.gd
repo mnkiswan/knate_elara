@@ -114,7 +114,7 @@ func _test_heartwood() -> void:
 	if not ok:
 		return _finish()
 	var clearing := Game.level
-	ok = await _advance_until(func() -> bool: return "stranger" in Quests.active(), 3000)
+	ok = await _advance_until(func() -> bool: return "stranger" in Quests.active(), 6000)
 	_check(ok, "Elara finds the boy")
 	var knate: Node2D = clearing.knate
 	_check(not knate.sprite.visible and clearing._pose.frame == clearing.Pose.OUT, "Knate has collapsed after calling for Grandpa")

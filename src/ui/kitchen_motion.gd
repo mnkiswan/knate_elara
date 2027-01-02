@@ -38,6 +38,10 @@ func _dock() -> Vector2:
 
 
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_RESIZED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		dragging = false
+		finger = -1
+		released = false
 	if what == NOTIFICATION_RESIZED and not path.is_empty():
 		# Hit targets follow the guide if the window changes during a stroke.
 		var shift := _dock() - origin
@@ -137,8 +141,13 @@ func handle(event: InputEvent) -> bool:
 		var touch := event is InputEventScreenTouch
 		if not touch and event.button_index != MOUSE_BUTTON_LEFT: return false
 		var id: int = event.index if touch else -1
+		if touch and event.canceled:
+			if finger == id:
+				dragging = false
+				finger = -1
+			return true
 		if event.is_pressed():
-			if not dragging and event.position.distance_to(cursor) < 52:
+			if not dragging and event.position.distance_to(cursor) < (84 if touch else 52):
 				dragging = true
 				released = false
 				finger = id
@@ -167,8 +176,8 @@ func _drag(point: Vector2) -> void:
 		while index < 32:
 			var mark := path[index+1]
 			var closest := Geometry2D.get_closest_point_to_segment(mark,start,point)
-			if mark.distance_to(closest) > 6 or (point-start).dot(mark-cursor) <= 0: break
-			if point.distance_to(cursor) < cursor.distance_to(mark)*0.65: break
+			if mark.distance_to(closest) > (35 if finger >= 0 else 6) or (point-start).dot(mark-cursor) <= 0: break
+			if (point-cursor).dot(cursor.direction_to(mark)) < cursor.distance_to(mark)*0.55: break
 			index += 1
 			cursor = mark
 		progress = float(index)/32

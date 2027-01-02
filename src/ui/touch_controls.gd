@@ -18,6 +18,19 @@ const STICK_RADIUS := 102.0
 const DEAD_ZONE := 0.10
 const MARGIN := 70.0
 
+var kitchen_mode := false
+
+func kitchen_walk(enabled: bool) -> void:
+	_release_all()
+	kitchen_mode = enabled
+	for action in _buttons:
+		var button: Control = _buttons[action].node
+		button.visible = action == "interact" or (not enabled and action in ["attack", "dash", "pause"])
+		button.scale = Vector2.ONE
+	_layout()
+	UI.refresh_touch()
+
+
 var _stick_touch := -1
 var _stick_center := Vector2.ZERO
 var _stick_home := Vector2.ZERO
@@ -95,12 +108,16 @@ func _add_button(action: String, icon: String, offset: Vector2, size: float, lab
 
 
 func _layout() -> void:
+	if _stick_touch >= 0 or not _touch_to_button.is_empty():
+		_release_all()
 	var vs := get_viewport_rect().size
 	var safe := _safe_margins()
 	for a in _buttons:
 		var b: Dictionary = _buttons[a]
 		var n: Control = b.node
 		var off: Vector2 = b.offset
+		if kitchen_mode and a == "interact":
+			off = Vector2(-207, -213)
 		var sz: float = b.size
 		var x: float = vs.x - safe.z + off.x - sz / 2.0
 		var y: float = (safe.y + MARGIN * 0.4 + off.y) if b.top else (vs.y - safe.w + off.y - sz / 2.0)
@@ -134,7 +151,7 @@ func _process(_d: float) -> void:
 	if not visible:
 		return
 	var p := Game.player
-	var playing := p != null and not Director.busy and not get_tree().paused
+	var playing := _can_play()
 	modulate.a = move_toward(modulate.a, 1.0 if playing else 0.0, _d * 6.0)
 	if not playing and (_stick_touch != -1 or not _touch_to_button.is_empty()):
 		_release_all()
@@ -145,10 +162,16 @@ func _process(_d: float) -> void:
 	# Context: Interact
 	var focus: Node = p.get("_focus") if p else null
 	var ib: Dictionary = _buttons["interact"]
-	var has_focus := focus != null and is_instance_valid(focus)
+	if kitchen_mode:
+		ib.node.modulate.a = 1.0
+		ib.label.text = "Use"
+		return
+	var has_focus := is_instance_valid(focus)
 	(ib.node as Control).modulate.a = 1.0 if has_focus else 0.4
 	if ib.label:
-		(ib.label as Label).text = str(focus.get("prompt")) if has_focus else "Interact"
+		(ib.label as Label).text = "Use" if has_focus else "Interact"
+	if not has_focus and not _pressed_vis.has("interact"):
+		ib.node.scale = Vector2.ONE
 	if has_focus and not _pressed_vis.has("interact"):
 		var s := 1.0 + sin(Time.get_ticks_msec() / 180.0) * 0.05
 		(ib.node as Control).scale = Vector2(s, s)
@@ -180,10 +203,10 @@ func _input(event: InputEvent) -> void:
 				_stick_vec = Vector2.ZERO
 				_place_stick(_stick_home, _stick_home)
 		elif _can_play():
-			if UI.hud._quest_panel.handle_touch(e.position):
+			if not kitchen_mode and UI.hud._quest_panel.handle_touch(e.position):
 				get_viewport().set_input_as_handled()
 				return
-			if UI.hud.story_map_button_at(e.position):
+			if not kitchen_mode and UI.hud.story_map_button_at(e.position):
 				UI.toggle_story_map()
 				get_viewport().set_input_as_handled()
 				return
@@ -212,7 +235,9 @@ func movement_vector() -> Vector2:
 
 
 func _can_play() -> bool:
-	return is_visible_in_tree() and is_instance_valid(Game.player) and not Director.busy and not get_tree().paused
+	if not is_visible_in_tree() or not is_instance_valid(Game.player) or get_tree().paused or Game.transitioning:
+		return false
+	return Game.player.kitchen_walk if kitchen_mode else not Director.busy
 
 
 func _button_at(pos: Vector2) -> String:
@@ -272,7 +297,7 @@ func _release_all() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and not visible:
 		_release_all()
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		_release_all()
 
 

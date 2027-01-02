@@ -98,7 +98,7 @@ var pad_family := "xbox"
 
 func _input(event: InputEvent) -> void:
 	# A phone that somehow started with touch controls off: turn them on at the first touch.
-	if event is InputEventScreenTouch and not Settings.show_touch_controls and OS.has_feature("mobile"):
+	if event is InputEventScreenTouch and not Settings.show_touch_controls and (OS.has_feature("mobile") or OS.has_feature("web")) and event.pressed:
 		Settings.set_value("show_touch_controls", true)
 		refresh_touch()
 	var pad := event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5)
@@ -207,7 +207,7 @@ func hud_visible(on: bool) -> void:
 
 func refresh_touch() -> void:
 	TouchControls.set_touch_mode(Settings.show_touch_controls)
-	touch.visible = Settings.show_touch_controls and hud.visible
+	touch.visible = Settings.show_touch_controls and (hud.visible or touch.kitchen_mode)
 	if hud:
 		hud.refresh_hints()
 

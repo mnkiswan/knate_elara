@@ -83,6 +83,7 @@ var _strength_left := 1
 var _finishing := false
 var _leaving := false
 var _skip_time := 0.0
+var _skip_finger := -1
 var _skip_hint: Label
 @onready var _stone_x: float = $World/RitualPedestal.position.x
 var _last_push := false
@@ -618,6 +619,20 @@ func _finish_storyboard() -> void:
 	storyboard_finished.emit()
 
 
+func _input(event: InputEvent) -> void:
+	if not _finishing or _leaving or not is_instance_valid(_skip_hint):
+		return
+	var area := _skip_hint.get_global_rect().grow(32)
+	if event is InputEventScreenTouch:
+		if event.pressed and not event.canceled and _skip_finger == -1 and area.has_point(event.position):
+			_skip_finger = event.index
+			get_viewport().set_input_as_handled()
+		elif event.index == _skip_finger and (not event.pressed or event.canceled):
+			_skip_finger = -1
+	elif event is InputEventScreenDrag and event.index == _skip_finger and not area.has_point(event.position):
+		_skip_finger = -1
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _flight and event.is_action_pressed("skip") and _flight.get_node("AnimationPlayer").is_playing():
 		_skip_flight = true
@@ -904,8 +919,8 @@ func _retry_defense() -> void:
 
 func _process(delta: float) -> void:
 	if _finishing and not _leaving:
-		_skip_time = _skip_time + delta if Input.is_action_pressed("skip") else 0.0
-		_skip_hint.text = "Hold to skip   %d%%" % mini(100,int(_skip_time*100)) if _skip_time > 0 else "Hold %s to skip" % UI.key_label("skip")
+		_skip_time = _skip_time + delta if Input.is_action_pressed("skip") or _skip_finger >= 0 else 0.0
+		_skip_hint.text = "Hold to skip   %d%%" % mini(100,int(_skip_time*100)) if _skip_time > 0 else ("Hold to skip" if UI.touch_mode() else "Hold %s to skip" % UI.key_label("skip"))
 		if _skip_time >= 1.0:
 			_leave_basement(true)
 			return
@@ -1253,6 +1268,9 @@ func _finale() -> void:
 	_finishing = true
 	_skip_hint = ThemeBuilder.label("",22,ThemeBuilder.INK,ThemeBuilder.sans_bold)
 	UI.dialogue.add_child(_skip_hint)
+	_skip_hint.custom_minimum_size = Vector2(260, 64)
+	_skip_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	get_window().focus_exited.connect(func() -> void: _skip_finger = -1)
 	_skip_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_skip_hint.position = Vector2(get_viewport_rect().size.x-304,24)
 	_strength_left = king.hp

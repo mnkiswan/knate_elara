@@ -131,6 +131,7 @@ func _reach(left: Vector2, right: Vector2, focus: Vector2, title: String) -> voi
 	if room.buddy: _partner_walk(path)
 	var lead := room.player
 	lead.kitchen_walk = true
+	UI.touch.kitchen_walk(true)
 	lead.scripted = false
 	await room.camera.resume_follow(0.32)
 	var time := 0.0
@@ -144,13 +145,14 @@ func _reach(left: Vector2, right: Vector2, focus: Vector2, title: String) -> voi
 			turn = "up" if offset.y < 0 else "down"
 		if (lead.position.x < 1375 or (lead.position.y > 975 and lead.position.x < 1825)):
 			turn = "down around the desk" if lead.position.y < 975 else "right along the desk"
-		hint.text = "Walk " + turn + " to the " + title.to_lower() if not near else "E / A or click to begin"
+		hint.text = "Walk " + turn + " to the " + title.to_lower() if not near else ("Tap Use to begin" if UI.touch_mode() else "E / A or click to begin")
 		if route_ready and room.buddy:
 			room.buddy.face(lead)
 			if not near and time > 5.0: hint.text = "Elara: This way, Knate. Walk " + turn + "."
 		if near and pressed: break
 		pressed = false
 	lead.kitchen_walk = false
+	UI.touch.kitchen_walk(false)
 	lead.scripted = true
 	lead.velocity = Vector2.ZERO
 	station.hide()
@@ -320,7 +322,7 @@ func _do_step(part: Array, total: int) -> void:
 			if count>1: hint.text += "    %d / %d" % [strokes+1,count]
 		if motion.visible:
 			motion.tick(dt)
-			cue_label.text = motion.feedback if motion.feedback else "Drag at bottom right   /   WASD or stick"
+			cue_label.text = motion.feedback if motion.feedback else ("Drag the cream handle along the guide" if UI.touch_mode() else "Drag at bottom right   /   WASD or stick")
 			held = motion.movement>0
 			if held: idle=0
 			portion = (strokes+motion.progress)/count
@@ -597,8 +599,23 @@ func _done() -> void:
 	hint.text = "Tap to finish" if serving else "Tap to pack your meal"
 
 
+func _exit_tree() -> void:
+	if is_instance_valid(UI.touch) and UI.touch.kitchen_mode:
+		if is_instance_valid(room) and is_instance_valid(room.player):
+			room.player.kitchen_walk = false
+		UI.touch.kitchen_walk(false)
+
+
 func _input(event: InputEvent) -> void:
 	if get_tree().paused:
+		return
+	# A single tap can generate both touch and an emulated click.
+	if UI.touch_mode() and event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if stage == "done" and not locked and event is InputEventScreenTouch and event.pressed and not event.canceled:
+		get_viewport().set_input_as_handled()
+		locked = true
+		finished.emit(true)
 		return
 	if motion.visible and not event.is_action_pressed("ui_cancel"):
 		if motion.handle(event) or event.is_action("interact") or event.is_action("ui_accept"):
@@ -609,7 +626,7 @@ func _input(event: InputEvent) -> void:
 			var target: Vector2 = room.get_canvas_transform().affine_inverse() * event.position
 			if Rect2(285,990,395,359).has_point(target):
 				requested_place = int(target.x >= 473) + 2*int(target.y >= 1175)
-			get_viewport().set_input_as_handled()
+				get_viewport().set_input_as_handled()
 			return
 		if event.is_action_pressed("ui_cancel") and not story and stage not in ["setting","serve"]:
 			cancelled = true
@@ -683,7 +700,7 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	if motion.visible:
 		motion.tick(delta)
-		cue_label.text = motion.feedback if motion.feedback else "Drag at bottom right   /   WASD or stick"
+		cue_label.text = motion.feedback if motion.feedback else ("Drag the cream handle along the guide" if UI.touch_mode() else "Drag at bottom right   /   WASD or stick")
 	if stage in WORK:
 		_work_tick(delta)
 		return
@@ -736,7 +753,7 @@ func _begin_motion(kind: String, food: Texture2D = null, count := 4) -> void:
 	motion.ingredients = mixed_food
 	motion.begin(kind, strokes, food, cinema != null and stage not in ["preheat","serve"],count)
 	hint.text = motion.hint
-	cue_label.text = "Drag at bottom right   /   WASD or stick"
+	cue_label.text = ("Drag the cream handle along the guide" if UI.touch_mode() else "Drag at bottom right   /   WASD or stick")
 
 
 func _end_motion() -> void:
@@ -1130,7 +1147,7 @@ func _deliver() -> bool:
 	held = false
 	track.hide()
 	station.show()
-	cue_label.text = "Move freely with WASD or the stick"
+	cue_label.text = "Drag the left stick to walk" if UI.touch_mode() else "Move freely with WASD or the stick"
 	action.text = "Carry dinner to the table"
 	previous.clear()
 	for cook in cooks:
@@ -1144,6 +1161,7 @@ func _deliver() -> bool:
 		_partner_walk([Vector2(AISLE,705),Vector2(AISLE,1100),Vector2(816,1100),Vector2(895,912)])
 	var lead := room.player
 	lead.kitchen_walk = true
+	UI.touch.kitchen_walk(true)
 	lead.scripted = false
 	_follow_tray()
 	room.camera.resume_follow(0.42)
@@ -1156,11 +1174,12 @@ func _deliver() -> bool:
 		if p.x < 1815 and p.y < 810 and p.x > 1350:
 			hint.text = "Walk around the counter on the right"
 		if near:
-			hint.text = "E / A to choose a place, or click any chair" if route_ready else "Wait for Elara to reach the table"
+			hint.text = ("Tap Use to choose a chair" if UI.touch_mode() else "E / A to choose a place, or click any chair") if route_ready else "Wait for Elara to reach the table"
 		if near and route_ready and (pressed or requested_place >= 0): break
 		pressed = false
 		requested_place = -1
 	lead.kitchen_walk = false
+	UI.touch.kitchen_walk(false)
 	lead.scripted = true
 	lead.velocity = Vector2.ZERO
 	pressed = false
@@ -1172,9 +1191,9 @@ func _deliver() -> bool:
 	stage = "choose_place"
 	var choice := int(lead.position.x >= 473) + 2*int(lead.position.y >= 1175)
 	action.text = "Where will you sit?"
-	cue_label.text = "WASD / stick to choose    E / A to serve"
+	cue_label.text = "Tap a chair at the table to serve" if UI.touch_mode() else "WASD / stick to choose    E / A to serve"
 	while requested_place < 0 and not cancelled:
-		hint.text = ["Top left","Top right","Bottom left","Bottom right"][choice] + " chair for Knate"
+		hint.text = "Choose any of the four chairs" if UI.touch_mode() else ["Top left","Top right","Bottom left","Bottom right"][choice] + " chair for Knate"
 		await get_tree().physics_frame
 		if Input.is_action_just_pressed("move_left"): choice = choice & 2
 		if Input.is_action_just_pressed("move_right"): choice = choice | 1
@@ -1185,6 +1204,8 @@ func _deliver() -> bool:
 		guiding = false
 		return false
 	Game.set_flag("dinner_chair",requested_place)
+	cue_label.text = ""
+	hint.text = ""
 	station.hide()
 	stage = "setting"
 	room.camera.pan_to(Vector2(610,1050),0.75,1.55)

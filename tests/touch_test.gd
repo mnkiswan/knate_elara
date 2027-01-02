@@ -45,14 +45,14 @@ func _touch(idx: int, pos: Vector2, pressed: bool) -> void:
 	e.index = idx
 	e.position = pos
 	e.pressed = pressed
-	Input.parse_input_event(e)
+	get_viewport().push_input(e, true)
 
 
 func _drag(idx: int, pos: Vector2) -> void:
 	var e := InputEventScreenDrag.new()
 	e.index = idx
 	e.position = pos
-	Input.parse_input_event(e)
+	get_viewport().push_input(e, true)
 
 
 func _btn_center(action: String) -> Vector2:
@@ -61,6 +61,7 @@ func _btn_center(action: String) -> Vector2:
 
 
 func _shot(tag: String) -> void:
+	if DisplayServer.get_name() == "headless": return
 	get_viewport().get_texture().get_image().save_png("%s_%s.png" % [out, tag])
 
 
@@ -126,6 +127,29 @@ func _run() -> void:
 	await get_tree().create_timer(0.8).timeout
 	_check(both, "joystick + Attack work together")
 	_check(UI.touch.movement_vector().is_zero_approx(), "releasing the stick clears movement")
+
+	var dash := _btn_center("dash")
+	_touch(5, dash, true)
+	await _frames(3)
+	_check(p.state == Player.State.DASH, "Dash starts with a tap")
+	_touch(5, dash, false)
+	await _frames(45)
+
+	# During dinner the main HUD is hidden, including during free movement.
+	UI.hud_visible(false)
+	p.kitchen_walk = true
+	UI.touch.kitchen_walk(true)
+	await _frames(3)
+	_touch(0, c, true)
+	_drag(0, c + Vector2(140, 0))
+	await _frames(2)
+	_check(UI.touch.visible and p._input_vector().x > 0.9, "kitchen stick works with hidden HUD")
+	_check(UI.touch._buttons["interact"].node.visible and not UI.touch._buttons["attack"].node.visible, "kitchen offers Use without combat")
+	UI.touch.kitchen_walk(false)
+	_check(UI.touch.movement_vector().is_zero_approx() and not UI.touch.visible, "entering recipe clears stick")
+	_touch(0, c, false)
+	p.kitchen_walk = false
+	UI.hud_visible(true)
 
 	# 5) Interact button talks to Corvin (and does not swing the sword)
 	p.global_position = Vector2(2330 + 130, 1235 + 20)

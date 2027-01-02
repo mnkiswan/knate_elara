@@ -407,6 +407,10 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _waiting and not _choice_mode and not get_tree().paused and event is InputEventScreenTouch and event.pressed and not event.canceled:
+		get_viewport().set_input_as_handled()
+		_advance()
+		return
 	# One fresh key press per basement line, including narration and subtitles.
 	if Game.current_level_id != "prologue" or not _waiting or _choice_mode or get_tree().paused:
 		return
@@ -436,6 +440,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_panel_input(event: InputEvent) -> void:
+	if event.device == InputEvent.DEVICE_ID_EMULATION and UI.touch_mode(): return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_advance()
 	elif event is InputEventScreenTouch and event.pressed:
